@@ -1,0 +1,28 @@
+{
+  "id": "ai-task-length",
+  "status": "draft",
+  "factor": "ai",
+  "statement": {
+    "en": "The longest software task a leading AI model completes half the time at least doubled in each year from 2023 to 2026.",
+    "pt-BR": "A tarefa de programação mais longa que um modelo de IA de ponta completa metade das vezes pelo menos dobrou em cada ano, de 2023 a 2026."
+  },
+  "measured": "Length of the task, in the time a human expert needs, at a 50% success rate",
+  "population": "Leading AI models, on software tasks",
+  "world": false,
+  "period": "2023 to 2026, year by year",
+  "threshold": "At least two times longer at the end of each year than at the end of the year before",
+  "wrong_if": "In any one of these years, the best model did not at least double the best of the year before.",
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "where": "METR, time horizons page and raw data",
+      "found": "One series that covers every year. 2026 is measured until April only, above the 16 hours where METR calls its measurements unreliable."
+    },
+    {
+      "on": "2026-12-26",
+      "where": "Search for results against it",
+      "found": "No second, independent series found. METR says its tasks are mostly software, so this says little about other work."
+    }
+  ]
+}

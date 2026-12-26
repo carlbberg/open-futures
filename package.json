@@ -9,7 +9,7 @@
   },
   "scripts": {
     "check": "tsc --noEmit && eslint . && prettier --check . && vitest run",
-    "build": "tsc -p tsconfig.build.json"
+    "build": "tsc -p tsconfig.build.json && node dist/main.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

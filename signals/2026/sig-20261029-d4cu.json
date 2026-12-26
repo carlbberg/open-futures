@@ -1,0 +1,33 @@
+{
+  "id": "sig-20261029-d4cu",
+  "status": "proposed",
+  "title": "Three firms hold 61% of the world cloud market",
+  "summary": "Synergy puts Amazon at 26%, Microsoft at 19% and Google at 16% of what companies spent on cloud infrastructure in the third quarter of 2026. A year earlier the three had 62%. Smaller firms that rent out AI computers are growing fast.",
+  "url": "https://www.srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion",
+  "source": "synergy-research-group",
+  "published": "2026-10-29",
+  "opened_on": "2026-12-26",
+  "population_studied": ["WORLD"],
+  "regions": ["World"],
+  "income_groups": ["all"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "synergy-cloud-share",
+  "data_until": "2026-09-30",
+  "update_months": 3,
+  "quote": "Q3’s worldwide market share for these companies was 26%, 19%, and 16%, respectively.",
+  "factors": ["geopolitics", "ai"],
+  "claims": [
+    {
+      "id": "cloud-three-largest",
+      "effect": "supports",
+      "directness": "direct",
+      "covers_whole_claim": true,
+      "why": "It measures this share, one point above the line. The sum of the three is ours."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

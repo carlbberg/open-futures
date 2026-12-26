@@ -1,0 +1,28 @@
+{
+  "id": "clean-electricity-growth",
+  "status": "draft",
+  "factor": "energy-climate",
+  "statement": {
+    "en": "From 2020 to the latest year, clean electricity grew less than demand in at least half of the years.",
+    "pt-BR": "De 2020 até o último ano, a eletricidade limpa cresceu menos que a demanda em pelo menos metade dos anos."
+  },
+  "measured": "Yearly growth in low-carbon electricity and in demand, in terawatt-hours",
+  "population": "World",
+  "world": true,
+  "period": "2020 to the latest year",
+  "threshold": "Half of the years",
+  "wrong_if": "Clean electricity grew at least as much as demand in more than half of the years.",
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "where": "Our World in Data, energy data file",
+      "found": "Clean electricity grew less than demand in 2021, 2022, 2023 and 2024, and more in 2020 and 2025."
+    },
+    {
+      "on": "2026-12-26",
+      "where": "The same file, for evidence against",
+      "found": "2025 is the first year since 2020 in which clean electricity grew more. In 2020 demand fell because of the pandemic."
+    }
+  ]
+}

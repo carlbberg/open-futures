@@ -1,0 +1,28 @@
+{
+  "id": "worry-about-ai",
+  "status": "draft",
+  "factor": "politics-trust",
+  "statement": {
+    "en": "In more than half of the countries surveyed, more adults are mainly concerned than mainly excited about AI.",
+    "pt-BR": "Em mais da metade dos países pesquisados, mais adultos estão principalmente preocupados do que principalmente animados com a IA."
+  },
+  "measured": "Share of adults more concerned than excited, and more excited than concerned, about AI in daily life",
+  "population": "Adults in the places surveyed",
+  "world": true,
+  "period": "The latest survey",
+  "threshold": "More than half of the countries",
+  "wrong_if": "In half of the countries or fewer, concerned adults outnumber excited ones.",
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "where": "Pew Research Center, 2025 and 2026 results",
+      "found": "31 of 37 places in 2026, and 23 of 25 in 2025."
+    },
+    {
+      "on": "2026-12-26",
+      "where": "The same tables, for evidence against",
+      "found": "Excited adults outnumber concerned ones in Bangladesh, Ghana, Israel, Nigeria and South Korea in 2026. In many places the largest group feels both equally."
+    }
+  ]
+}

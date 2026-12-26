@@ -1,0 +1,34 @@
+{
+  "id": "sig-20260129-fxz6",
+  "status": "proposed",
+  "title": "AI models finish longer and longer software tasks",
+  "summary": "The longest software task that the best tested model finishes half the time went from under a minute at the end of 2022 to four minutes at the end of 2023, 39 minutes at the end of 2024 and almost six hours at the end of 2025. A model measured in April 2026 reached about 17 hours, which METR calls beyond what its tasks can measure well.",
+  "url": "https://metr.org/time-horizons/",
+  "source": "metr",
+  "published": "2026-01-29",
+  "date_note": "The day this version of the series came out. The data was updated later.",
+  "opened_on": "2026-12-26",
+  "population_studied": ["WORLD"],
+  "regions": ["World"],
+  "income_groups": ["all"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "metr-time-horizon",
+  "data_until": "2026-04-07",
+  "update_months": 6,
+  "quote": "Measurements above 16 hrs are unreliable with our current task suite",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "ai-task-length",
+      "effect": "supports",
+      "directness": "direct",
+      "covers_whole_claim": true,
+      "why": "It measures exactly this, for every year so far."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

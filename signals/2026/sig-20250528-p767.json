@@ -1,0 +1,33 @@
+{
+  "id": "sig-20250528-p767",
+  "status": "proposed",
+  "title": "The fall continues in the ILO figures for 2014 to 2024",
+  "summary": "A later ILO report puts the part of world income that goes to workers at 53.0% in 2014 and 52.4% in 2024.",
+  "url": "https://www.ilo.org/publications/flagship-reports/world-employment-and-social-outlook-may-2025-update",
+  "source": "ilo",
+  "published": "2025-05-28",
+  "opened_on": "2026-12-26",
+  "population_studied": ["WORLD"],
+  "regions": ["World"],
+  "income_groups": ["all"],
+  "language": "en",
+  "evidence_type": "official_series",
+  "origin_id": "ilo-labour-income-share",
+  "data_until": "2024-12-31",
+  "update_months": 12,
+  "quote": null,
+  "factors": ["economy"],
+  "claims": [
+    {
+      "id": "labour-income-share",
+      "effect": "supports",
+      "directness": "indirect",
+      "covers_whole_claim": false,
+      "why": "Same series, but it starts in 2014 instead of 2004."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

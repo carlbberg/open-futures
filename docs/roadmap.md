@@ -24,6 +24,7 @@ will use this data. Nothing here waits for it.
     copied, and the README starts by saying it has nothing to do with trading and is an
     early draft not accepting contributions yet.
 - [ ] **S4. Open Futures: empty project that runs.**
+  - Note: passes in GitHub Actions. Nobody has tried it on a laptop yet.
   - Needs: S3
   - Done when: a fresh copy passes `npm ci && npm run check && npm run build`, on a
     laptop and in GitHub Actions.
@@ -40,11 +41,13 @@ will use this data. Nothing here waits for it.
   - Done when: `docs/licences.md` has the exact wording, version, credit line, link and
     date for each, and marks it store, cite or link.
 - [ ] **D2. Three records by hand.** Check. One source, one signal, one claim.
+  - Note: written on 2026-12-26, with more than three. Nobody has read them yet.
   - Needs: S3
   - Done when: someone who has not read `open-data.md` can explain all three.
   - For assistants: fields are in `open-data.md`. Paths are `sources/<id>.json`,
     `signals/2026/<id>.json`, `claims/<id>.json`.
-- [ ] **D3. Record format and checks.**
+- [x] **D3. Record format and checks.**
+  - Note: the separate job that warns about dead links is still missing.
   - Needs: S4, D2
   - Done when: `npm run check` accepts the three records and rejects one bad example
     per rule.
@@ -53,6 +56,7 @@ will use this data. Nothing here waits for it.
     final slash), missing licence or credit on a measurement, and stored figures from
     a cite-only source. Dead links warn in a separate job, never fail.
 - [ ] **D4. Evidence rule.** Check. First as a table in plain words, then as code.
+  - Note: both exist, with tests. A second reader still has to review the table.
   - Needs: D3
   - Done when: the table is in plain words, it covers every combination, and tests
     include ten articles on one study, events only, forecasts only, one official
@@ -75,6 +79,7 @@ will use this data. Nothing here waits for it.
     outside contributors need approval before checks run.
 - [ ] **D8. The file the game will read.** Its format, a version number and a small
       sample.
+  - Note: the file and the rule for breaking changes exist. Its own check is missing.
   - Needs: D3
   - Done when: the sample passes its own check, and the rule for breaking changes is
     written down.
@@ -94,6 +99,8 @@ will use this data. Nothing here waits for it.
 ### First ingestion
 
 - [ ] **D12. Freeze the 12 claims before collecting anything.** Check.
+  - Note: some evidence was read first, on 2026-12-26, to test the format. The wording is
+    still the original draft. Whoever freezes it should not look at `docs/first-look.md`.
   - Needs: D2
   - Done when: two assistants, without seeing each other's answer, say what would make
     each claim wrong, and agree. Each claim has a fixed id.

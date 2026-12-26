@@ -1,0 +1,28 @@
+{
+  "id": "care-workers-and-over-80s",
+  "status": "draft",
+  "factor": "demography",
+  "statement": {
+    "en": "From 2015 to the latest year, people aged 80 and over grew faster in number than paid care workers in at least half of the countries with data.",
+    "pt-BR": "De 2015 até o último ano, o número de pessoas com 80 anos ou mais cresceu mais rápido do que o de cuidadores pagos em pelo menos metade dos países com dados."
+  },
+  "measured": "Growth in people aged 80 and over, and in paid care workers",
+  "population": "Countries with both figures",
+  "world": false,
+  "period": "2015 to the latest year",
+  "threshold": "Half of the countries",
+  "wrong_if": "Care workers grew at least as fast in more than half of the countries.",
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "where": "OECD, Health at a Glance",
+      "found": "The site refuses automated visits, so nothing was read. A person has to open it."
+    },
+    {
+      "on": "2026-12-26",
+      "where": "Web search",
+      "found": "The figures found compare care workers with people aged 65 and over, not 80. The claim may need to follow the data that exists."
+    }
+  ]
+}

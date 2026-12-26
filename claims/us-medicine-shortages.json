@@ -1,0 +1,23 @@
+{
+  "id": "us-medicine-shortages",
+  "status": "draft",
+  "factor": "geopolitics",
+  "statement": {
+    "en": "The average number of active US medicine shortages was higher in 2024 to 2026 than in 2017 to 2019.",
+    "pt-BR": "O número médio de remédios em falta nos Estados Unidos foi maior em 2024 a 2026 do que em 2017 a 2019."
+  },
+  "measured": "Active medicine shortages at the end of each quarter",
+  "population": "United States",
+  "world": false,
+  "period": "2017 to 2019, compared with 2024 to 2026",
+  "threshold": "Any increase in the average",
+  "wrong_if": "The average for 2024 to 2026 is the same or lower.",
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "where": "ASHP, Drug Shortages Statistics",
+      "found": "The site refuses automated visits, so nothing was read. A person has to open it."
+    }
+  ]
+}

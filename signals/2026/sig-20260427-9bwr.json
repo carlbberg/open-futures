@@ -1,0 +1,34 @@
+{
+  "id": "sig-20260427-9bwr",
+  "status": "proposed",
+  "title": "Clean electricity grew more than demand in 2025, for the first time since 2020",
+  "summary": "From 2021 to 2024, the world used more extra electricity each year than clean sources added. In 2025, clean sources added about 880 terawatt-hours and demand grew by about 840.",
+  "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv",
+  "source": "our-world-in-data",
+  "published": "2026-04-27",
+  "date_note": "The last data update listed in its change log.",
+  "opened_on": "2026-12-26",
+  "population_studied": ["WORLD"],
+  "regions": ["World"],
+  "income_groups": ["all"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "ember-yearly-electricity",
+  "data_until": "2025-12-31",
+  "update_months": 12,
+  "quote": null,
+  "factors": ["energy-climate"],
+  "claims": [
+    {
+      "id": "clean-electricity-growth",
+      "effect": "supports",
+      "directness": "direct",
+      "covers_whole_claim": true,
+      "why": "Four of the six years from 2020 to 2025 fit the claim. The latest one does not."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

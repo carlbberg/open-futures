@@ -1,0 +1,34 @@
+{
+  "id": "sig-20261216-5q75",
+  "status": "proposed",
+  "title": "About as many countries have a shrinking working-age population as ten years before",
+  "summary": "The population aged 15 to 64 fell in 51 of 217 countries and territories from 2010 to 2015, and in 50 from 2020 to 2025. It is not the same list: South Korea and Thailand joined, while Spain and France left.",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.1564.TO?format=json&date=2010:2025&per_page=20000",
+  "source": "world-bank",
+  "published": "2026-12-16",
+  "date_note": "The day the World Bank last updated the figures.",
+  "opened_on": "2026-12-26",
+  "population_studied": ["WORLD"],
+  "regions": ["World"],
+  "income_groups": ["all"],
+  "language": "en",
+  "evidence_type": "official_series",
+  "origin_id": "un-world-population-prospects",
+  "data_until": "2025-12-31",
+  "update_months": 12,
+  "quote": null,
+  "factors": ["demography"],
+  "claims": [
+    {
+      "id": "shrinking-working-age",
+      "effect": "weakens",
+      "directness": "direct",
+      "covers_whole_claim": false,
+      "why": "The number went down by one instead of up. The latest years may be projections, which the claim does not accept."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}
