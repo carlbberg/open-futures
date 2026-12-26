@@ -1,0 +1,33 @@
+{
+  "id": "sig-20261120-34dq",
+  "status": "proposed",
+  "title": "New, harder tests show the same fast growth",
+  "summary": "With harder tasks added, METR estimates that the length of tasks AI can finish doubles about every 3.6 months. It also found that some tasks are too costly or too hard to score well.",
+  "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+  "source": "metr",
+  "published": "2026-11-20",
+  "opened_on": "2026-12-26",
+  "population_studied": ["WORLD"],
+  "regions": ["World"],
+  "income_groups": ["all"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "metr-time-horizon",
+  "data_until": "2026-11-20",
+  "update_months": 6,
+  "quote": "time horizons are doubling roughly every 3.6 months",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "ai-task-length",
+      "effect": "supports",
+      "directness": "indirect",
+      "covers_whole_claim": false,
+      "why": "Same organisation and partly the same tasks, so it is not a second original."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

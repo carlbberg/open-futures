@@ -1,0 +1,33 @@
+{
+  "id": "young-workers-ai-exposed-jobs",
+  "status": "draft",
+  "factor": "ai",
+  "statement": {
+    "en": "Since late 2022, employment of 22 to 25 year olds fell in the most AI-exposed jobs compared with the least exposed, in at least three of five named countries.",
+    "pt-BR": "Desde o fim de 2022, o emprego de pessoas de 22 a 25 anos caiu nos trabalhos mais expostos à IA, comparado com os menos expostos, em pelo menos três de cinco países definidos."
+  },
+  "measured": "Employment by age in the most and least AI-exposed jobs",
+  "population": "Workers aged 22 to 25 in five countries. The five still have to be named",
+  "world": false,
+  "period": "Late 2022 to the latest data",
+  "threshold": "At least three of the five countries",
+  "wrong_if": "Three or more of the five countries show no relative fall.",
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "where": "Stanford Digital Economy Lab",
+      "found": "One country, the United States, shows a relative fall."
+    },
+    {
+      "on": "2026-12-26",
+      "where": "Web search for studies in other countries",
+      "found": "Results name studies in Denmark, Finland, Sweden and Norway that do not agree with each other. None has been opened, because this network does not allow those sites."
+    },
+    {
+      "on": "2026-12-26",
+      "where": "The claim itself",
+      "found": "The five countries were never named. That has to be done before more evidence is collected."
+    }
+  ]
+}

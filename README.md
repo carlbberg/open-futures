@@ -2,8 +2,9 @@
 
 Open signals about how life and work could change. **Nothing to do with trading.**
 
-> **Early draft.** There is no data here yet, and we aren't taking contributions yet.
-> The plan is public so that you can see where it is going.
+> **Early draft.** The first 12 claims and 23 signals are here, collected by an AI
+> assistant. **No person has checked them yet**, so don't quote them. We aren't taking
+> contributions yet.
 
 A **signal** is one dated thing that happened or was published. A **claim** is one
 statement about today that could turn out to be wrong. Each signal says which claim it
@@ -21,18 +22,21 @@ What makes it different, if it works:
 
 ## Where things are
 
-| File                                   | What it is                                                 |
-| -------------------------------------- | ---------------------------------------------------------- |
-| [docs/open-data.md](docs/open-data.md) | How it works: records, rules for evidence, licences, risks |
-| [docs/roadmap.md](docs/roadmap.md)     | The steps to a first release, with checks                  |
-| [AGENTS.md](AGENTS.md)                 | How to run it, and rules for assistants                    |
+| File                                               | What it is                                                 |
+| -------------------------------------------------- | ---------------------------------------------------------- |
+| [docs/open-data.md](docs/open-data.md)             | How it works: records, rules for evidence, licences, risks |
+| [docs/roadmap.md](docs/roadmap.md)                 | The steps to a first release, with checks                  |
+| [docs/first-look.md](docs/first-look.md)           | What the first records say, and what is still missing      |
+| [docs/evidence-rule.md](docs/evidence-rule.md)     | How a claim gets its answer, in plain words                |
+| `claims/`, `signals/`, `sources/`, `measurements/` | The records, one small file each                           |
+| [AGENTS.md](AGENTS.md)                             | How to run it, and rules for assistants                    |
 
 ## Running it
 
 ```bash
 npm ci
 npm run check   # types, style, formatting and tests
-npm run build
+npm run build   # writes dist/data/open-futures.json
 ```
 
 Node 22 or newer.

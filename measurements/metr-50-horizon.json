@@ -1,0 +1,35 @@
+{
+  "id": "metr-50-horizon",
+  "source": "metr",
+  "title": "Longest software task the best tested AI model finishes half the time",
+  "url": "https://metr.org/assets/benchmark_results_1_1.yaml",
+  "unit": "minutes a human expert needs",
+  "place": "WORLD",
+  "licence": "CC BY 4.0",
+  "credit": "METR, Time Horizon 1.1, https://metr.org/time-horizons/, CC BY 4.0",
+  "changed": "We picked the best model released by the end of each year, or by April in 2026, and rounded to one decimal.",
+  "fetched_on": "2026-12-26",
+  "points": [
+    {
+      "date": "2022-12-31",
+      "value": 0.6
+    },
+    {
+      "date": "2023-12-31",
+      "value": 4.0
+    },
+    {
+      "date": "2024-12-31",
+      "value": 38.8
+    },
+    {
+      "date": "2025-12-31",
+      "value": 352.2
+    },
+    {
+      "date": "2026-04-07",
+      "value": 1044.8,
+      "note": "Above 16 hours, which METR calls unreliable"
+    }
+  ]
+}

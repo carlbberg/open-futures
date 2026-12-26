@@ -1,6 +1,6 @@
 # Open data project: plan
 
-Updated: 2026-12-26. Status: **early draft. No data yet.**
+Updated: 2026-12-26. Status: **early draft. First records in, none checked by a person.**
 Licences: CC BY 4.0 for data, MIT for code.
 
 A quick search found no foresight project with this name, but most results are
