@@ -1,0 +1,34 @@
+{
+  "id": "ai-does-ai-research",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai"],
+  "statement": {
+    "en": "By the end of 2027, AI does most of the research work at three or more of the largest AI companies.",
+    "pt-BR": "Até o fim de 2027, a IA faz a maior parte do trabalho de pesquisa em pelo menos três das maiores empresas de IA."
+  },
+  "by": 2027,
+  "wrong_if": "By the end of 2027, fewer than three of them report it, or independent checks show that people still do most of it.",
+  "idea": "It started with the idea that AI may help to build better versions of itself. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "leads_to",
+      "claim": "ai-writes-all-code",
+      "why": "Better AI would write more of the code."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "One web search, and the page of one AI company",
+      "found": "One company says that AI does most of the task in about half of its research work."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

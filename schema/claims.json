@@ -13,7 +13,13 @@
       "enum": ["draft", "frozen", "withdrawn"]
     },
     "area": {
-      "enum": ["health", "technology", "education", "everyday-life"]
+      "enum": [
+        "health",
+        "technology",
+        "education",
+        "everyday-life",
+        "work-and-money"
+      ]
     },
     "factors": {
       "type": "array",

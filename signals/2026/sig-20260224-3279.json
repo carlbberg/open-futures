@@ -26,8 +26,8 @@
     },
     {
       "id": "tests-in-person-for-diplomas",
-      "effect": "supports",
-      "why": "Schools can no longer be sure who did the homework."
+      "effect": "context",
+      "why": "It's about teenagers and homework. It says nothing about university exams."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

@@ -1,7 +1,7 @@
 {
   "id": "fewer-first-jobs",
   "status": "draft",
-  "area": "technology",
+  "area": "work-and-money",
   "factors": ["ai", "economy"],
   "statement": {
     "en": "By 2035, in at least five rich countries, companies hire half as many beginners for office jobs as in 2022.",
@@ -15,6 +15,11 @@
       "type": "leads_to",
       "claim": "experts-run-short",
       "why": "People who never start can't become experts."
+    },
+    {
+      "type": "leads_to",
+      "claim": "start-own-company-first",
+      "why": "If companies hire fewer beginners, some start on their own."
     }
   ],
   "last_checked": "2026-12-26",

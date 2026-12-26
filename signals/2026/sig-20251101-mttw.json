@@ -22,8 +22,8 @@
   "claims": [
     {
       "id": "devices-without-maker",
-      "effect": "supports",
-      "why": "It has already happened to hundreds of people."
+      "effect": "context",
+      "why": "It shows the problem. It doesn't show AI keeping an implant working."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

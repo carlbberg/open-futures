@@ -1,0 +1,33 @@
+{
+  "id": "sig-20260910-wnr5",
+  "status": "proposed",
+  "title": "Most lottery winners keep working",
+  "summary": "Researchers at Google DeepMind read older studies of lottery winners in the United States and Sweden. Between 85% and 89% kept working after they won. Many took time off or worked fewer hours.",
+  "url": "https://arxiv.org/pdf/2609.11019",
+  "source": "google-deepmind",
+  "published": "2026-09-10",
+  "opened_on": "2026-12-26",
+  "population_studied": ["US", "SE"],
+  "regions": ["Americas", "Europe"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "lottery-winners-keep-working",
+  "data_until": "2026-09-10",
+  "date_note": "This is the date of the paper. The studies of lottery winners in it are older.",
+  "update_months": 0,
+  "quote": "the vast majority of people choose to continue working after their windfall (consistently 85%–89% across studies)",
+  "factors": ["economy"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "work-without-needing-money",
+      "effect": "supports",
+      "why": "People who suddenly have money mostly keep their job. But everyone around them still works, and that may matter."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

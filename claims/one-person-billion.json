@@ -1,0 +1,34 @@
+{
+  "id": "one-person-billion",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "By 2035, at least ten companies with only one worker are worth a billion dollars each.",
+    "pt-BR": "Até 2035, pelo menos dez empresas com uma só pessoa valem um bilhão de dólares cada."
+  },
+  "by": 2035,
+  "wrong_if": "Fewer than ten companies with one worker have been sold, or valued by investors, at that price.",
+  "idea": "It started with the idea that AI lets one person do the work of a whole company. An AI assistant wrote it for discussion. Nobody has looked for signals yet.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "related",
+      "claim": "start-own-company-first",
+      "why": "In both, one person can do more alone."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Nowhere yet",
+      "found": "Nobody has looked for signals yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

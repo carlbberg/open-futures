@@ -1,0 +1,34 @@
+{
+  "id": "ai-buys-for-you",
+  "status": "draft",
+  "area": "everyday-life",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "By 2035, in at least three countries, AI buys most groceries without asking each time.",
+    "pt-BR": "Até 2035, em pelo menos três países, a IA compra a maior parte do mercado sem perguntar a cada vez."
+  },
+  "by": 2035,
+  "wrong_if": "Shoppers still approve most grocery orders one by one in all but two countries.",
+  "idea": "It started with the idea that AI programs buy things before people ask. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "leads_to",
+      "claim": "most-web-visits-by-ai",
+      "why": "If AI does the shopping, it visits the shops' pages too."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The list of predictions, and the pages opened from it",
+      "found": "What sources predict, but no signals yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

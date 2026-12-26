@@ -34,8 +34,8 @@
     },
     {
       "id": "three-companies-health-records",
-      "effect": "supports",
-      "why": "Three firms already hold most of the market for storage and computing."
+      "effect": "context",
+      "why": "It's about cloud computing in general. It says nothing about health records."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

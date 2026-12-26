@@ -22,8 +22,8 @@
   "claims": [
     {
       "id": "data-centre-limits",
-      "effect": "supports",
-      "why": "The pressure on the grid, one cause of limits, is already large."
+      "effect": "context",
+      "why": "It shows how much data centres use. It isn't a limit."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

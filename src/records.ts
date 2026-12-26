@@ -80,7 +80,8 @@ export interface Relation {
 export interface Claim {
   id: string;
   status: "draft" | "frozen" | "withdrawn";
-  area: "health" | "technology" | "education" | "everyday-life";
+  area:
+    "health" | "technology" | "education" | "everyday-life" | "work-and-money";
   factors: string[];
   statement: { en: string; "pt-BR": string };
   by: number;

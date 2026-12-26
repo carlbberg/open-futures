@@ -21,8 +21,8 @@
   "claims": [
     {
       "id": "no-social-media-under-15",
-      "effect": "supports",
-      "why": "Voters in a third country want it."
+      "effect": "context",
+      "why": "A poll shows what people want. It doesn't show that a law is changing."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

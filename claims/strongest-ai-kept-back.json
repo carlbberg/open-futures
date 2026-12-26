@@ -1,0 +1,34 @@
+{
+  "id": "strongest-ai-kept-back",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai", "geopolitics", "politics-trust"],
+  "statement": {
+    "en": "By 2035, at least 50 governments decide who may use the strongest AI models.",
+    "pt-BR": "Até 2035, pelo menos 50 governos decidem quem pode usar os modelos de IA mais fortes."
+  },
+  "by": 2035,
+  "wrong_if": "Fewer than 50 governments have such a rule in force.",
+  "idea": "It started with the idea that the newest AI stays closed to most people. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "leads_to",
+      "claim": "governments-run-own-ai",
+      "why": "A country that can't get the strongest AI has a reason to run its own."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The list of predictions only",
+      "found": "Nobody has looked for signals yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

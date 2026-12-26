@@ -1,0 +1,34 @@
+{
+  "id": "ai-supervision-burnout",
+  "status": "draft",
+  "area": "health",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "By 2035, at least five countries list exhaustion from supervising AI as a work-related health problem.",
+    "pt-BR": "Até 2035, pelo menos cinco países reconhecem o esgotamento por supervisionar IA como problema de saúde do trabalho."
+  },
+  "by": 2035,
+  "wrong_if": "Fewer than five countries name it in their official rules or lists.",
+  "idea": "It started with the idea that people who check AI all day get tired of making decisions. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "related",
+      "claim": "jobs-change-not-vanish",
+      "why": "If jobs turn into checking AI, more people face this."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The list of predictions only",
+      "found": "Nobody has looked for signals yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

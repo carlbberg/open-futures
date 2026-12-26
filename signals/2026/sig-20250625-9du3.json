@@ -26,8 +26,8 @@
     },
     {
       "id": "tests-in-person-for-diplomas",
-      "effect": "supports",
-      "why": "Work done with AI can hide how much a student has learned."
+      "effect": "context",
+      "why": "It's about school students. It says nothing about university exams."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

@@ -21,8 +21,8 @@
   "claims": [
     {
       "id": "lasting-citizens-assemblies",
-      "effect": "supports",
-      "why": "Cities and regions in Europe use them, although the number fell in 2023."
+      "effect": "context",
+      "why": "These assemblies met once. The claim is about permanent ones."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

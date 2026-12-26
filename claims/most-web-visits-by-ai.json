@@ -1,0 +1,28 @@
+{
+  "id": "most-web-visits-by-ai",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "By 2035, AI programs make more visits to websites than people do.",
+    "pt-BR": "Até 2035, programas de IA visitam mais sites do que as pessoas."
+  },
+  "by": 2035,
+  "wrong_if": "Large companies that measure web traffic still count more visits by people, or most automatic visits aren't by AI.",
+  "idea": "It started with the idea that many users of a product won't be human. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.",
+  "trends": [],
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The list of predictions only",
+      "found": "Nobody has looked for signals yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

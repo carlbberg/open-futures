@@ -1,0 +1,39 @@
+{
+  "id": "largest-companies-get-larger",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "By 2040, the ten largest companies are a bigger part of the world's stock markets than in 2025.",
+    "pt-BR": "Até 2040, as dez maiores empresas são uma parte maior das bolsas do mundo do que em 2025."
+  },
+  "by": 2040,
+  "wrong_if": "Their share of the value of all listed companies is the same as in 2025 or smaller.",
+  "idea": "It started with the idea that the owners of AI gain the most. An AI assistant wrote it for discussion. Nobody has looked for signals yet.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "works_against",
+      "claim": "one-person-billion",
+      "why": "If a few companies own the AI, it's harder for a small one to grow."
+    },
+    {
+      "type": "related",
+      "claim": "ai-investment-crash",
+      "why": "A crash would make the largest companies smaller, at least for a time."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Nowhere yet",
+      "found": "Nobody has looked for signals yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

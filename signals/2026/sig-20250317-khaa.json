@@ -2,7 +2,7 @@
   "id": "sig-20250317-khaa",
   "status": "proposed",
   "title": "South Africa ended its rolling power cuts in 2024",
-  "summary": "The national research council called 2022 the worst year of power cuts so far. It reports none from April 2024 to the end of the year. Demand fell as companies made their own electricity, and power stations broke down less.",
+  "summary": "The national research council reports no power cuts from April 2024 to the end of the year. Demand fell as companies made their own electricity, and power stations broke down less.",
   "url": "https://www.csir.co.za/media-hub/media-room/csir-releases-statistics-on-power-generation-in-south-africa-for-2024",
   "source": "csir",
   "published": "2025-03-17",
@@ -22,8 +22,8 @@
   "claims": [
     {
       "id": "home-electricity-limits",
-      "effect": "weakens",
-      "why": "The country with the best-known power cuts ended them."
+      "effect": "context",
+      "why": "The claim is about rich countries, and South Africa isn't one of them."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

@@ -1,0 +1,34 @@
+{
+  "id": "ai-fault-or-attack-stops-services",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai"],
+  "statement": {
+    "en": "By 2030, a mistake in AI-written code, or an attack run by AI, stops services in ten countries on one day.",
+    "pt-BR": "Até 2030, um erro em código escrito por IA, ou um ataque feito por IA, para serviços em dez países no mesmo dia."
+  },
+  "by": 2030,
+  "wrong_if": "No official report by the end of 2030 names either one as the cause of such a failure.",
+  "idea": "It started with the idea that AI writes code faster than people can test it. Attacks run by AI were added later. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "leads_to",
+      "claim": "one-fault-many-hospitals",
+      "why": "Hospitals depend on the same programs as everyone else."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The list of predictions, and the pages opened from it",
+      "found": "What sources predict, but no signals yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

@@ -1,7 +1,7 @@
 {
   "id": "pension-age-70",
   "status": "draft",
-  "area": "everyday-life",
+  "area": "work-and-money",
   "factors": ["demography", "economy"],
   "statement": {
     "en": "By 2040, at least five countries have a pension age of 70 or more.",
