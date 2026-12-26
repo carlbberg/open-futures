@@ -4,18 +4,18 @@
   "area": "work-and-money",
   "factors": ["ai", "economy", "politics-trust"],
   "statement": {
-    "en": "By 2040, at least one country lets a company exist with no people in charge.",
-    "pt-BR": "Até 2040, pelo menos um país permite que exista uma empresa sem nenhuma pessoa no comando."
+    "en": "By 2040, companies run by AI, with no workers, are legal and common in at least ten countries.",
+    "pt-BR": "Até 2040, empresas tocadas por IA, sem funcionários, são legais e comuns em pelo menos dez países."
   },
   "by": 2040,
-  "wrong_if": "Every country still asks for a person who is responsible for each company.",
+  "wrong_if": "In fewer than ten countries, the law allows them and at least one in 100 new companies is of this kind.",
   "idea": "It started with the question of what is left of a company when AI does all the work. An AI assistant wrote it for discussion. Nobody has looked for signals yet.",
   "trends": [],
   "relations": [
     {
-      "type": "works_against",
+      "type": "related",
       "claim": "ai-programs-carry-id",
-      "why": "One removes the person responsible. The other asks for one."
+      "why": "When AI runs a company, others need to know who is responsible for it."
     }
   ],
   "last_checked": "2026-12-26",
@@ -25,6 +25,12 @@
       "looked_for": "for",
       "where": "Nowhere yet",
       "found": "Nobody has looked for signals yet."
+    },
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Web search, and The Next Web",
+      "found": "A bill in Argentina would allow such companies. It still asks for a person who represents the company. Reports from late 2026 say that Congress has not passed it. We have not opened those reports."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",
