@@ -2,7 +2,7 @@
 
 Open signals about how life and work could change. **Nothing to do with trading.**
 
-> **Early draft.** The first 47 claims, 35 statements, 12 trends and 54 signals are here,
+> **Early draft.** The first 44 claims, 27 statements, 12 trends and 65 signals are here,
 > collected by an AI assistant. **No person has checked them yet**, so don't quote them. We aren't taking
 > contributions yet.
 

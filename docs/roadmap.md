@@ -144,6 +144,9 @@ will use this data. Nothing here waits for it.
     playable version uses it.
 - [ ] **D16b. Claims about the future.** Carlos. Read the first 47 and say which to keep,
       change or drop.
+  - Note: Carlos read all 47 on 2026-12-26. He kept 32, changed 10, dropped 5 and added 1.
+    One change became two claims, so there are 44. Eleven had a search for evidence against
+    them. The other 33 still need one.
   - Note: written on 2026-12-26 with 35 statements. Only seven had a search for evidence
     against them. Carlos asked for the four levels and for the links between claims.
   - Needs: D3
