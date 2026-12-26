@@ -1,0 +1,34 @@
+{
+  "id": "ai-does-ai-research",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai"],
+  "statement": {
+    "en": "By 2035, AI does most of the research that makes new AI better.",
+    "pt-BR": "Até 2035, a IA faz a maior parte da pesquisa que melhora a própria IA."
+  },
+  "by": 2035,
+  "wrong_if": "The largest AI companies say that people still do most of it, or independent checks show it.",
+  "idea": "It started with the idea that AI may help to build better versions of itself. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "leads_to",
+      "claim": "ai-writes-all-code",
+      "why": "Better AI would write more of the code."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The list of predictions only",
+      "found": "Nobody has looked for signals yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

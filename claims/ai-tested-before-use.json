@@ -1,0 +1,34 @@
+{
+  "id": "ai-tested-before-use",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai", "politics-trust"],
+  "statement": {
+    "en": "By 2035, at least 50 countries require a safety test before AI is used in hospitals or schools.",
+    "pt-BR": "Até 2035, pelo menos 50 países exigem um teste de segurança antes de usar IA em hospitais ou escolas."
+  },
+  "by": 2035,
+  "wrong_if": "Fewer than 50 countries have such a rule in force.",
+  "idea": "It started with European rules for AI that can cause serious harm, and with a call for a national law in the United States. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "works_against",
+      "claim": "ai-replaces-doctors",
+      "why": "Tests take time, and some AI won't pass."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The list of predictions only",
+      "found": "Nobody has looked for signals yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

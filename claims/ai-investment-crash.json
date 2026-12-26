@@ -1,0 +1,34 @@
+{
+  "id": "ai-investment-crash",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "By 2030, the largest AI companies lose half their value within a year, and the world economy slows down.",
+    "pt-BR": "Até 2030, as maiores empresas de IA perdem metade do valor em um ano, e a economia mundial desacelera."
+  },
+  "by": 2030,
+  "wrong_if": "The largest AI companies on the stock market never fall by half within a year, or world growth doesn't fall with them.",
+  "idea": "It started with a scenario in which investment in AI collapses. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "works_against",
+      "claim": "data-centres-double",
+      "why": "Less money for AI means fewer new data centres."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The list of predictions only",
+      "found": "Nobody has looked for signals yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

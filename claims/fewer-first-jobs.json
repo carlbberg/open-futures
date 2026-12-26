@@ -15,6 +15,11 @@
       "type": "leads_to",
       "claim": "experts-run-short",
       "why": "People who never start can't become experts."
+    },
+    {
+      "type": "leads_to",
+      "claim": "start-own-company-first",
+      "why": "If companies hire fewer beginners, some start on their own."
     }
   ],
   "last_checked": "2026-12-26",

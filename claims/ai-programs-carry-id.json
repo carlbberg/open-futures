@@ -1,0 +1,34 @@
+{
+  "id": "ai-programs-carry-id",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai", "politics-trust"],
+  "statement": {
+    "en": "By 2035, at least ten countries require AI programs that act for someone to show who is responsible for them.",
+    "pt-BR": "Até 2035, pelo menos dez países exigem que programas de IA que agem por alguém mostrem quem é o responsável."
+  },
+  "by": 2035,
+  "wrong_if": "Fewer than ten countries have such a rule in force.",
+  "idea": "It started with the idea that people won't trust AI with money or health if nobody can check who sent it. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "related",
+      "claim": "ai-buys-for-you",
+      "why": "A shop needs to know who pays when an AI buys."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The list of predictions only",
+      "found": "Nobody has looked for signals yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

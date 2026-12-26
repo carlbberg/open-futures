@@ -1,0 +1,34 @@
+{
+  "id": "small-social-networks",
+  "status": "draft",
+  "area": "everyday-life",
+  "factors": ["politics-trust", "ai"],
+  "statement": {
+    "en": "By 2035, people spend more time in small online groups than on the largest social networks.",
+    "pt-BR": "Até 2035, as pessoas passam mais tempo em grupos pequenos na internet do que nas maiores redes sociais."
+  },
+  "by": 2035,
+  "wrong_if": "Surveys of time online still show more time on the public pages of the largest networks.",
+  "idea": "It started with a title about very small social networks. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "related",
+      "claim": "no-social-media-under-15",
+      "why": "Both move people away from the largest networks."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The list of predictions only",
+      "found": "Nobody has looked for signals yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ai-bug-stops-many-countries",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai"],
+  "statement": {
+    "en": "By 2030, a mistake in code written by AI stops services in at least ten countries on the same day.",
+    "pt-BR": "Até 2030, um erro em código escrito por IA para serviços em pelo menos dez países no mesmo dia."
+  },
+  "by": 2030,
+  "wrong_if": "No official report by the end of 2030 names code written by AI as the cause of such a failure.",
+  "idea": "It started with the idea that AI writes code faster than people can test it. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "leads_to",
+      "claim": "one-fault-many-hospitals",
+      "why": "Hospitals depend on the same programs as everyone else."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The list of predictions only",
+      "found": "Nobody has looked for signals yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}
