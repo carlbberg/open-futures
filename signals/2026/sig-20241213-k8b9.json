@@ -22,8 +22,8 @@
   "claims": [
     {
       "id": "ai-teaches-people-cost-extra",
-      "effect": "supports",
-      "why": "Missing teachers are one cause that could push schools to use AI."
+      "effect": "context",
+      "why": "Missing teachers are a possible cause. It says nothing about lessons with AI."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

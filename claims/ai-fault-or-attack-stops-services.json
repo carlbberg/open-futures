@@ -1,15 +1,15 @@
 {
-  "id": "ai-bug-stops-many-countries",
+  "id": "ai-fault-or-attack-stops-services",
   "status": "draft",
   "area": "technology",
   "factors": ["ai"],
   "statement": {
-    "en": "By 2030, a mistake in code written by AI stops services in at least ten countries on the same day.",
-    "pt-BR": "Até 2030, um erro em código escrito por IA para serviços em pelo menos dez países no mesmo dia."
+    "en": "By 2030, a mistake in AI-written code, or an attack run by AI, stops services in ten countries on one day.",
+    "pt-BR": "Até 2030, um erro em código escrito por IA, ou um ataque feito por IA, para serviços em dez países no mesmo dia."
   },
   "by": 2030,
-  "wrong_if": "No official report by the end of 2030 names code written by AI as the cause of such a failure.",
-  "idea": "It started with the idea that AI writes code faster than people can test it. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.",
+  "wrong_if": "No official report by the end of 2030 names either one as the cause of such a failure.",
+  "idea": "It started with the idea that AI writes code faster than people can test it. Attacks run by AI were added later. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.",
   "trends": [],
   "relations": [
     {

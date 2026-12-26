@@ -21,8 +21,8 @@
   "claims": [
     {
       "id": "data-centre-limits",
-      "effect": "weakens",
-      "why": "A large country does the opposite."
+      "effect": "context",
+      "why": "Easier building permits aren't a rule about electricity."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

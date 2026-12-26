@@ -1,0 +1,10 @@
+{
+  "id": "anthropic",
+  "publisher": "Anthropic",
+  "publisher_country": "US",
+  "permission": "cite",
+  "licence": "Not opened yet",
+  "licence_opened": null,
+  "credit": "Anthropic",
+  "interest": "Makes and sells AI models. The assistant that collected this data runs on one of them."
+}

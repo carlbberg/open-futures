@@ -4,11 +4,11 @@
   "area": "technology",
   "factors": ["ai"],
   "statement": {
-    "en": "By 2035, AI does most of the research that makes new AI better.",
-    "pt-BR": "Até 2035, a IA faz a maior parte da pesquisa que melhora a própria IA."
+    "en": "By the end of 2027, AI does most of the research work at three or more of the largest AI companies.",
+    "pt-BR": "Até o fim de 2027, a IA faz a maior parte do trabalho de pesquisa em pelo menos três das maiores empresas de IA."
   },
-  "by": 2035,
-  "wrong_if": "The largest AI companies say that people still do most of it, or independent checks show it.",
+  "by": 2027,
+  "wrong_if": "By the end of 2027, fewer than three of them report it, or independent checks show that people still do most of it.",
   "idea": "It started with the idea that AI may help to build better versions of itself. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.",
   "trends": [],
   "relations": [
@@ -23,8 +23,8 @@
     {
       "on": "2026-12-26",
       "looked_for": "for",
-      "where": "The list of predictions only",
-      "found": "Nobody has looked for signals yet."
+      "where": "One web search, and the page of one AI company",
+      "found": "One company says that AI does most of the task in about half of its research work."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

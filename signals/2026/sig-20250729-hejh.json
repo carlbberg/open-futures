@@ -22,8 +22,8 @@
   "claims": [
     {
       "id": "ai-writes-all-code",
-      "effect": "supports",
-      "why": "Programmers already work with AI every day."
+      "effect": "context",
+      "why": "Using AI every day isn't the same as AI writing the code."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

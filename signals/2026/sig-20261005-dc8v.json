@@ -21,8 +21,8 @@
   "claims": [
     {
       "id": "visits-without-doctor",
-      "effect": "weakens",
-      "why": "People may refuse a visit without a person."
+      "effect": "context",
+      "why": "A poll shows what people want. It doesn't show how visits are changing."
     },
     {
       "id": "same-doctor-costs-extra",

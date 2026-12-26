@@ -4,11 +4,11 @@
   "area": "technology",
   "factors": ["ai", "geopolitics", "politics-trust"],
   "statement": {
-    "en": "By 2035, at least five governments decide who may use the strongest AI models.",
-    "pt-BR": "Até 2035, pelo menos cinco governos decidem quem pode usar os modelos de IA mais fortes."
+    "en": "By 2035, at least 50 governments decide who may use the strongest AI models.",
+    "pt-BR": "Até 2035, pelo menos 50 governos decidem quem pode usar os modelos de IA mais fortes."
   },
   "by": 2035,
-  "wrong_if": "Fewer than five governments have such a rule in force.",
+  "wrong_if": "Fewer than 50 governments have such a rule in force.",
   "idea": "It started with the idea that the newest AI stays closed to most people. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.",
   "trends": [],
   "relations": [
