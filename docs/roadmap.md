@@ -23,7 +23,8 @@ will use this data. Nothing here waits for it.
   - Done when: nothing in it needs a private document to make sense, nothing private was
     copied, and the README starts by saying it has nothing to do with trading and is an
     early draft not accepting contributions yet.
-- [x] **S4. Open Futures: empty project that runs.**
+- [ ] **S4. Open Futures: empty project that runs.**
+  - Note: passes in GitHub Actions. Nobody has tried it on a laptop yet.
   - Needs: S3
   - Done when: a fresh copy passes `npm ci && npm run check && npm run build`, on a
     laptop and in GitHub Actions.
@@ -46,6 +47,7 @@ will use this data. Nothing here waits for it.
   - For assistants: fields are in `open-data.md`. Paths are `sources/<id>.json`,
     `signals/2026/<id>.json`, `claims/<id>.json`.
 - [x] **D3. Record format and checks.**
+  - Note: the separate job that warns about dead links is still missing.
   - Needs: S4, D2
   - Done when: `npm run check` accepts the three records and rejects one bad example
     per rule.
