@@ -17,7 +17,14 @@
   "update_months": 0,
   "quote": null,
   "factors": ["economy"],
-  "claims": [],
+  "trends": [],
+  "claims": [
+    {
+      "id": "same-doctor-costs-extra",
+      "effect": "supports",
+      "why": "Clinics that charge a yearly fee for easier access are growing fast."
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,

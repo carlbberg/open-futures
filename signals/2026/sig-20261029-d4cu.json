@@ -17,13 +17,25 @@
   "update_months": 3,
   "quote": "Q3’s worldwide market share for these companies was 26%, 19%, and 16%, respectively.",
   "factors": ["geopolitics", "ai"],
-  "claims": [
+  "trends": [
     {
       "id": "cloud-three-largest",
       "effect": "supports",
       "directness": "direct",
-      "covers_whole_claim": true,
+      "covers_whole_trend": true,
       "why": "It measures this share, one point above the line. The sum of the three is ours."
+    }
+  ],
+  "claims": [
+    {
+      "id": "one-fault-many-hospitals",
+      "effect": "supports",
+      "why": "When three firms hold most of the market, one fault reaches more people."
+    },
+    {
+      "id": "three-companies-health-records",
+      "effect": "supports",
+      "why": "Three firms already hold most of the market for storage and computing."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

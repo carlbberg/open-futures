@@ -1,0 +1,32 @@
+{
+  "id": "sig-20261216-afua",
+  "status": "proposed",
+  "title": "The world gained 122 million people aged 65 or over in five years",
+  "summary": "World Bank figures show 733 million in 2020 and 855 million in 2025. They are based on United Nations estimates.",
+  "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.65UP.TO?format=json&date=2000:2025",
+  "source": "world-bank",
+  "published": "2026-12-16",
+  "opened_on": "2026-12-26",
+  "population_studied": ["WORLD"],
+  "regions": ["World"],
+  "income_groups": ["all"],
+  "language": "en",
+  "evidence_type": "official_series",
+  "origin_id": "un-world-population-prospects",
+  "data_until": "2025-12-31",
+  "update_months": 12,
+  "quote": null,
+  "factors": ["demography"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "many-more-older-people",
+      "effect": "supports",
+      "why": "The number is already rising fast."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

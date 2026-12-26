@@ -17,15 +17,16 @@
   "update_months": 12,
   "quote": "the labour share declined",
   "factors": ["economy"],
-  "claims": [
+  "trends": [
     {
       "id": "labour-income-share",
       "effect": "supports",
       "directness": "direct",
-      "covers_whole_claim": true,
+      "covers_whole_trend": true,
       "why": "It is the official series, for the same years."
     }
   ],
+  "claims": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,

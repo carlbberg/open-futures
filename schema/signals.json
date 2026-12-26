@@ -23,6 +23,7 @@
     "update_months",
     "quote",
     "factors",
+    "trends",
     "claims",
     "added_by",
     "used_ai",
@@ -88,14 +89,8 @@
       "minLength": 1
     },
     "evidence_type": {
-      "enum": [
-        "official_series",
-        "study",
-        "survey",
-        "event",
-        "opinion",
-        "forecast"
-      ]
+      "enum": ["official_series", "study", "survey", "event"],
+      "description": "Facts only. What someone expects goes in statements/."
     },
     "origin_id": {
       "type": "string",
@@ -128,10 +123,11 @@
     },
     "claims": {
       "type": "array",
+      "description": "What it suggests about the future. Read by src/level.ts.",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "effect", "directness", "covers_whole_claim", "why"],
+        "required": ["id", "effect", "why"],
         "properties": {
           "id": {
             "type": "string",
@@ -139,12 +135,6 @@
           },
           "effect": {
             "enum": ["supports", "weakens", "context"]
-          },
-          "directness": {
-            "enum": ["direct", "indirect"]
-          },
-          "covers_whole_claim": {
-            "type": "boolean"
           },
           "why": {
             "type": "string",
@@ -173,6 +163,34 @@
       "type": "string",
       "minLength": 1,
       "description": "Only when the publication date is unclear or means something else."
+    },
+    "trends": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "effect", "directness", "covers_whole_trend", "why"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "effect": {
+            "enum": ["supports", "weakens", "context"]
+          },
+          "directness": {
+            "enum": ["direct", "indirect"]
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          },
+          "covers_whole_trend": {
+            "type": "boolean"
+          }
+        }
+      },
+      "description": "What it measures about today. Read by src/strength.ts."
     }
   }
 }

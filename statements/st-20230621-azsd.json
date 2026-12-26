@@ -1,0 +1,20 @@
+{
+  "id": "st-20230621-azsd",
+  "url": "https://www.pewresearch.org/internet/2023/06/21/as-ai-spreads-experts-predict-the-best-and-worst-changes-in-digital-life-by-2035/",
+  "source": "pew-research-center",
+  "published": "2023-06-21",
+  "opened_on": "2026-12-26",
+  "language": "en",
+  "quote": "increasingly sophisticated AI is likely to lead to the loss of jobs, resulting in a rise in poverty",
+  "says": "By 2035, better AI will cost people their jobs and make more of them poor.",
+  "kind": "opinion",
+  "by": 2035,
+  "about": ["WORLD"],
+  "origin_id": "pew-elon-canvass-2023",
+  "claim": "fewer-jobs-overall",
+  "why": "Same change. These experts answered an open question, so nobody counted them.",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

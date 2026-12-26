@@ -1,0 +1,32 @@
+{
+  "id": "sig-20260608-h8eu",
+  "status": "proposed",
+  "title": "England pays 3,390 workers to connect patients with local activities",
+  "summary": "Family doctors in England can send patients to a worker who finds them a club, a walk or practical help. Poorer areas got fewer offers.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13245770/",
+  "source": "plos",
+  "published": "2026-06-08",
+  "opened_on": "2026-12-26",
+  "population_studied": ["GB"],
+  "regions": ["Europe"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "official_series",
+  "origin_id": "nhs-link-workers",
+  "data_until": "2025-06-30",
+  "update_months": 12,
+  "quote": "over 3,390 full-time equivalent link workers in post by June 2025",
+  "factors": ["demography"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "doctors-prescribe-company",
+      "effect": "supports",
+      "why": "One country already pays for it nationwide."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

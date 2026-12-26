@@ -17,7 +17,14 @@
   "update_months": 12,
   "quote": "bringing the total to 79 (or 40%)",
   "factors": ["politics-trust"],
-  "claims": [],
+  "trends": [],
+  "claims": [
+    {
+      "id": "school-phone-bans",
+      "effect": "supports",
+      "why": "An earlier count of the same bans. It comes from the same source, so it counts once."
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,

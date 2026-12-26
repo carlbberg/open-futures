@@ -1,0 +1,33 @@
+{
+  "id": "rural-areas-without-doctor",
+  "status": "draft",
+  "area": "health",
+  "factors": ["demography", "economy"],
+  "statement": {
+    "en": "By 2040, in at least ten OECD countries, one in four rural towns has no family doctor.",
+    "pt-BR": "Até 2040, em pelo menos dez países da OCDE, uma em cada quatro cidades rurais não tem médico de família."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than ten OECD countries report that a quarter of their rural towns have no family doctor.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "part_of",
+      "claim": "health-worker-shortage",
+      "why": "It is the same shortage, seen in the countryside."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

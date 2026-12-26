@@ -1,0 +1,20 @@
+{
+  "id": "st-20260311-5gu5",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12978478/",
+  "source": "plos",
+  "published": "2026-03-11",
+  "opened_on": "2026-12-26",
+  "language": "en",
+  "quote": "AI electricity consumption could reach up to 30% of global demand by 2050",
+  "says": "By 2050, AI could use almost a third of the world's electricity, if nothing changes.",
+  "kind": "forecast",
+  "by": 2050,
+  "about": ["WORLD"],
+  "origin_id": "ai-energy-scenarios-2026",
+  "claim": "ai-tenth-of-electricity",
+  "why": "Same direction. The claim sets a lower line for an earlier year.",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

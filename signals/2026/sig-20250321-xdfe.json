@@ -1,0 +1,32 @@
+{
+  "id": "sig-20250321-xdfe",
+  "status": "proposed",
+  "title": "More than 100 US projects tested regular cash without conditions",
+  "summary": "They reached more than 38,000 people by 2022. Most were for people on low incomes, not for everyone.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11983277/",
+  "source": "oxford-university-press",
+  "published": "2025-03-21",
+  "opened_on": "2026-12-26",
+  "population_studied": ["US"],
+  "regions": ["Americas"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "us-guaranteed-income-pilots",
+  "data_until": "2022-12-31",
+  "update_months": 0,
+  "quote": "as of 2022, there were more than 100 pilot projects in US cities in 30 states",
+  "factors": ["economy"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "basic-income",
+      "effect": "supports",
+      "why": "Cash without conditions is being tried, although only for some people."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

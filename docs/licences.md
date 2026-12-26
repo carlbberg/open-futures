@@ -10,5 +10,7 @@ and becomes **store** only after someone has read the licence itself.
 | CSIR           | 2026-12-26 | All rights reserved                                                       | Cite       |
 | Amazon         | 2026-12-26 | All rights reserved                                                       | Cite       |
 
+Journals publish articles under different licences, so each article needs its own reading.
+
 **Still to read:** all the others, World Bank and Ember first, because their figures would
 update by themselves.

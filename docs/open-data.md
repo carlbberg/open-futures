@@ -10,7 +10,7 @@ signals about how life and work could change. Nothing to do with trading."
 ## What it is
 
 A public, open source collection of **signals of change** and **the claims they
-support or weaken**, about how work and daily life could change by 2040. Anyone
+support or weaken**, linked to each other like a map of ideas, about how work and daily life could change by 2040. Anyone
 can read it, reuse it, add to it or argue with it. Every number leads back to
 where it came from.
 
@@ -42,22 +42,24 @@ place for opinions without a source.
 
 ## What a record looks like
 
-Five kinds, one small file each, so two people rarely edit the same file.
+Seven kinds, one small file each, so two people rarely edit the same file.
 
-| Record          | Plain meaning                                  | Main fields                                                                                                                           |
-| --------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| **Source**      | Who says it                                    | Publisher, publisher country, licence and credit line, how we may use it, what they gain                                              |
-| **Signal**      | One dated thing that happened or was published | What happened in our own words, link and archive copy, date, who or where was studied, factors, who added it, who opened the original |
-| **Claim**       | One statement that could turn out wrong        | Statement, what is measured, for whom, over which period, the threshold, what would make it wrong, direction, strength, last checked  |
-| **Measurement** | A number that updates                          | Value, unit, period, place, source, licence, credit, whether we changed it, date fetched                                              |
-| **Forecast**    | A dated prediction by someone                  | Who, when, the exact quantity, due date, the source that will settle it, the outcome                                                  |
+| Record          | Plain meaning                                       | Main fields                                                                                                                           |
+| --------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Source**      | Who says it                                         | Publisher, publisher country, licence and credit line, how we may use it, what they gain                                              |
+| **Signal**      | One dated thing that happened or was published      | What happened in our own words, link and archive copy, date, who or where was studied, factors, who added it, who opened the original |
+| **Claim**       | One thing that could happen by 2040                 | Statement, year, what would make it wrong, level, links to other claims, search log, a person's approval                              |
+| **Statement**   | What one source says about the future               | Exact words, link, kind, year, the claim it was merged into and why                                                                   |
+| **Trend**       | One statement about today that could turn out wrong | Statement, what is measured, for whom, over which period, the threshold, what would make it wrong, direction, strength, last checked  |
+| **Measurement** | A number that updates                               | Value, unit, period, place, source, licence, credit, whether we changed it, date fetched                                              |
+| **Forecast**    | A dated prediction by someone                       | Who, when, the exact quantity, due date, the source that will settle it, the outcome                                                  |
 
-- **The signal holds the link to a claim:** supports, weakens or context, whether it
-  is direct or indirect, and one sentence on why. The claim's own list is
+- **The signal holds the link to a claim or a trend:** supports, weakens or context, whether it
+  is direct or indirect, and one sentence on why. Their own list is
   generated, so the two can never disagree.
 - **`origin_id`** names the study or dataset an item rests on. Ten articles about
   one study share one origin.
-- **A signal that fits no claim is kept** and published as "unlinked". Those are
+- **A signal that fits no claim and no trend is kept** and published as "unlinked". Those are
   often the most interesting. The share of unlinked signals appears in every
   release: near zero would mean we only confirm what we already think.
 - **Forecasts never count as evidence** about what is happening now. No track record
@@ -84,11 +86,11 @@ Example, invented to show the shape:
   "factors": ["ai", "economy"],
   "evidence_type": "event",
   "origin_id": "hospital-outage-2026-11",
+  "trends": [],
   "claims": [
     {
-      "id": "critical-services-single-supplier",
+      "id": "one-fault-many-hospitals",
       "effect": "supports",
-      "directness": "indirect",
       "why": "Care stopped because one supplier failed."
     }
   ],
@@ -101,28 +103,31 @@ Example, invented to show the shape:
 
 ### What does the evidence say?
 
-A script applies the rule, so nobody can argue a claim upwards. It gives two
+This part is about **trends**, which are statements about today. How a **claim** about 2040
+goes from speculative to likely is in [levels.md](levels.md).
+
+A script applies the rule, so nobody can argue a trend upwards. It gives two
 answers: a direction and a strength.
 
-**Direction:** supported, against, mixed, or not enough evidence. A claim can lose.
+**Direction:** supported, against, mixed, or not enough evidence. A trend can lose.
 
 | Strength      | Rule, first version                                                                                                       |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | **Weak**      | One direct original                                                                                                       |
-| **Medium**    | Two independent direct originals, or one official series that covers the whole claim                                      |
+| **Medium**    | Two independent direct originals, or one official series that covers the whole trend                                      |
 | **Strong**    | Three independent direct originals using at least two methods, or an official series plus one independent direct original |
 | **Contested** | At least one direct original on each side. Shown beside the strength, never hidden                                        |
 
-- Only official series, studies and surveys that measure the claim directly count.
+- Only official series, studies and surveys that measure the trend directly count.
   Events, opinions, forecasts and indirect items are shown but never counted.
 - "Independent" means a different `origin_id`.
-- A claim about the whole world needs evidence from at least two world regions and
+- A trend about the whole world needs evidence from at least two world regions and
   two income groups to be strong.
-- Data older than its usual update cycle plus one year makes a claim **stale**. So
+- Data older than its usual update cycle plus one year makes a trend **stale**. So
   does six months without a check.
 - When new evidence changes a direction or strength, the change waits for a person.
 - The rule can be challenged. A change to it is announced and applied to every
-  claim at once.
+  trend at once.
 
 Each claim also has a **search log:** where we looked, what for and against, and
 what was left out. Finding nothing against a claim is a valid result, and is
@@ -143,7 +148,9 @@ their own lens without touching the evidence.
 ```
 sources/        one file per source
 signals/2026/   one file per signal
-claims/         one file per claim, with text per language
+claims/         one file per claim about the future, with text per language
+statements/     one file per thing a source says about the future
+trends/         one file per statement about today
 measurements/   one file per series
 forecasts/      one file per forecast
 lenses/         interpretations, starting with four-futures
@@ -226,8 +233,9 @@ waiting, the form closes itself and says we are catching up.
   GitHub account has no read-only reviewer role, so they get no write access.
 - When a second person needs to merge, decide whether to move to an organisation.
 - If Carlos is silent for six months, the README says the project is paused.
-- A change to a claim's meaning or to the strength rule needs a public discussion
-  open for at least seven days.
+- A change to a claim's meaning, to the levels or to the strength rule needs a public
+  discussion open for at least seven days. Carlos chose the four levels on 2026-12-26,
+  before there was anyone else to ask.
 - Decisions and reasons go in a public log.
 - Everyone follows the
   [Contributor Covenant](https://www.contributor-covenant.org/). It needs a contact
@@ -315,9 +323,9 @@ confirms that releases still come out.
 
 ## The first data ingestion
 
-**Goal:** prove the whole path on a small set, by hand where needed. 12 claims, two
+**Goal:** prove the whole path on a small set, by hand where needed. 12 trends, two
 per factor, about 36 signals, at least three automatic
-series. The first public version of the game needs only these. The other claims, up to 40, come
+series. The first public version of the game needs only these. The other trends, up to 40, come
 after this works.
 
 ### Sources, with what we know about licences
@@ -342,7 +350,7 @@ be opened from the build environment. **Open each licence page before importing.
 
 Not at first: Metaculus, YouTube, podcasts, news archives and named individuals.
 
-### The first 12 claims
+### The first 12 trends
 
 These are **statements to test, not findings**. Each names what would make it wrong.
 Some may turn out wrong, and that is a good result. The wording is a draft: step 2
@@ -364,7 +372,7 @@ can flip an answer.
 | Geopolitics        | The three largest firms hold at least 60% of world cloud infrastructure revenue                                                                               | To be found. The 60% is a placeholder                           |
 | Geopolitics        | The average number of active US medicine shortages was higher in 2024 to 2026 than in 2017 to 2019                                                            | ASHP                                                            |
 
-**This first set leans towards strain.** The next claims should balance it: rising
+**This first set leans towards strain.** The next trends should balance it: rising
 productivity, new forms of shared ownership, the share of advanced chips made by
 one firm, medicine shortages in Brazil, and whether firms that adopt AI hire fewer
 juniors than similar firms that do not.
@@ -377,21 +385,21 @@ each original.
 The tasks, in order and with checks, are in [roadmap.md](roadmap.md). In short:
 
 1. Record every licence.
-2. Write three records by hand and freeze the 12 claims.
+2. Write three records by hand and freeze the 12 trends.
 3. Build the format, the checks and the strength rule.
 4. Connect automatic sources, World Bank first. BLS and IBGE wait for a clear
    licence and hold nothing up.
-5. Collect evidence for and against each claim, with a search log.
+5. Collect evidence for and against each trend, with a search log.
 6. Carlos writes down his own judgement on all 12 **before** seeing the script's. The
-   rule changes only for a reason that would hold for any claim.
+   rule changes only for a reason that would hold for any trend.
 7. First release, `v0.1`, not announced.
 
 ### Done when
 
 - Every number leads to its original in two clicks.
 - Two builds from the same files are identical.
-- Every claim has a logged search for evidence against it.
-- At least four claims have direct country-level evidence from outside the US, three
+- Every trend has a logged search for evidence against it.
+- At least four trends have direct country-level evidence from outside the US, three
   of them from low or middle income countries and two from Brazil. World totals do
   not count.
 - Every source has a recorded permission.
@@ -407,10 +415,10 @@ The tasks, in order and with checks, are in [roadmap.md](roadmap.md). In short:
 | Step                    | Result                                                                  | Question it answers                              |
 | ----------------------- | ----------------------------------------------------------------------- | ------------------------------------------------ |
 | A. Skeleton             | Repository, record format, checks, three records                        | Is the format simple enough?                     |
-| B. First ingestion      | `v0.1` with 12 claims                                                   | Can we trace and defend every claim?             |
+| B. First ingestion      | `v0.1` with 12 trends                                                   | Can we trace and defend every trend?             |
 | C. Invited contributors | A stranger adds a signal in under five minutes, then five people add 15 | Will people add good signals?                    |
 | D. Shadow run           | AI suggestions for four weeks, not published                            | Are its suggestions good enough to help?         |
-| E. Open                 | Announcement, weekly releases, about 40 claims, game connected          | Does it grow without wearing out its maintainer? |
+| E. Open                 | Announcement, weekly releases, about 40 trends, game connected          | Does it grow without wearing out its maintainer? |
 
 The repository is public from the start, with licences and a clear "early draft" note.
 It stays closed to contributions until it has a contact address, safe checks and tested

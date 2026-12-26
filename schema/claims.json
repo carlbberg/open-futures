@@ -1,23 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "claims",
-  "description": "One statement that could turn out wrong.",
+  "description": "One thing that could happen by 2040, and could turn out wrong.",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "id",
-    "status",
-    "factor",
-    "statement",
-    "measured",
-    "population",
-    "world",
-    "period",
-    "threshold",
-    "wrong_if",
-    "last_checked",
-    "search_log"
-  ],
   "properties": {
     "id": {
       "type": "string",
@@ -26,15 +12,21 @@
     "status": {
       "enum": ["draft", "frozen", "withdrawn"]
     },
-    "factor": {
-      "enum": [
-        "ai",
-        "economy",
-        "energy-climate",
-        "demography",
-        "politics-trust",
-        "geopolitics"
-      ]
+    "area": {
+      "enum": ["health", "technology", "education", "everyday-life"]
+    },
+    "factors": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "ai",
+          "economy",
+          "energy-climate",
+          "demography",
+          "politics-trust",
+          "geopolitics"
+        ]
+      }
     },
     "statement": {
       "type": "object",
@@ -51,29 +43,56 @@
         }
       }
     },
-    "measured": {
-      "type": "string",
-      "minLength": 1
-    },
-    "population": {
-      "type": "string",
-      "minLength": 1
-    },
-    "world": {
-      "type": "boolean",
-      "description": "True when the claim is about the whole world."
-    },
-    "period": {
-      "type": "string",
-      "minLength": 1
-    },
-    "threshold": {
-      "type": "string",
-      "minLength": 1
+    "by": {
+      "type": "integer",
+      "minimum": 2027,
+      "maximum": 2040
     },
     "wrong_if": {
       "type": "string",
       "minLength": 1
+    },
+    "idea": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Where the idea came from, when no source says it."
+    },
+    "trends": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true,
+      "description": "What is already measured about it today."
+    },
+    "relations": {
+      "type": "array",
+      "description": "Written once, in either claim. The release shows it in both.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "claim", "why"],
+        "properties": {
+          "type": {
+            "enum": [
+              "part_of",
+              "leads_to",
+              "works_against",
+              "contradicts",
+              "related"
+            ]
+          },
+          "claim": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     },
     "last_checked": {
       "type": "string",
@@ -85,11 +104,14 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["on", "where", "found"],
+        "required": ["on", "looked_for", "where", "found"],
         "properties": {
           "on": {
             "type": "string",
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "looked_for": {
+            "enum": ["for", "against"]
           },
           "where": {
             "type": "string",
@@ -101,6 +123,39 @@
           }
         }
       }
+    },
+    "added_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "used_ai": {
+      "type": "boolean"
+    },
+    "approved_by": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "A person who agrees that it is likely. Never an assistant."
+    },
+    "approved_on": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
     }
-  }
+  },
+  "required": [
+    "id",
+    "status",
+    "area",
+    "factors",
+    "statement",
+    "by",
+    "wrong_if",
+    "trends",
+    "relations",
+    "last_checked",
+    "search_log",
+    "added_by",
+    "used_ai",
+    "approved_by",
+    "approved_on"
+  ]
 }

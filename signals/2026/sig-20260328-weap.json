@@ -1,0 +1,32 @@
+{
+  "id": "sig-20260328-weap",
+  "status": "proposed",
+  "title": "Reports of missing medicines in France grew tenfold in ten years",
+  "summary": "The French medicines agency counted 441 reports of shortages, or risks of shortage, in 2014 and 4,925 in 2023. Reporting rules also changed, which explains part of the rise.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032890/",
+  "source": "oxford-university-press",
+  "published": "2026-03-28",
+  "opened_on": "2026-12-26",
+  "population_studied": ["FR"],
+  "regions": ["Europe"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "official_series",
+  "origin_id": "ansm-shortage-reports",
+  "data_until": "2023-12-31",
+  "update_months": 12,
+  "quote": "A total of 17 505 reports were reported in France between the 1 January 2014 and the 31 December 2023",
+  "factors": ["geopolitics", "economy"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "medicine-gaps",
+      "effect": "supports",
+      "why": "Official counts of missing medicines rose for ten years."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

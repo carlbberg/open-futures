@@ -1,0 +1,34 @@
+{
+  "id": "devices-without-maker",
+  "status": "draft",
+  "area": "health",
+  "factors": ["economy"],
+  "statement": {
+    "en": "By 2040, at least 10,000 people live with an implant whose maker no longer exists or no longer supports it.",
+    "pt-BR": "Até 2040, pelo menos 10 mil pessoas vivem com um implante cujo fabricante não existe mais ou parou de dar suporte."
+  },
+  "by": 2040,
+  "wrong_if": "All known cases of implants without support add up to fewer than 10,000 people.",
+  "idea": "It started with patients whose eye implants lost support in 2020, and asks what happens when far more people have implants.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "related",
+      "claim": "ten-year-phones",
+      "why": "Both ask how long a maker must look after what it sold."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

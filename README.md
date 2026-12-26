@@ -2,14 +2,21 @@
 
 Open signals about how life and work could change. **Nothing to do with trading.**
 
-> **Early draft.** The first 12 claims and 23 signals are here, collected by an AI
-> assistant. **No person has checked them yet**, so don't quote them. We aren't taking
+> **Early draft.** The first 47 claims, 35 statements, 12 trends and 54 signals are here,
+> collected by an AI assistant. **No person has checked them yet**, so don't quote them. We aren't taking
 > contributions yet.
 
-A **signal** is one dated thing that happened or was published. A **claim** is one
-statement about today that could turn out to be wrong. Each signal says which claim it
-supports or weakens, and links to where it came from. Anyone will be able to read the
-collection, reuse it, add to it or argue with it.
+| Record        | What it is                                                        |
+| ------------- | ----------------------------------------------------------------- |
+| **Claim**     | One thing that could happen by 2040, and could turn out wrong     |
+| **Statement** | What one source says about the future, in its own words           |
+| **Signal**    | One dated thing that already happened or was measured             |
+| **Trend**     | One statement about today that figures can support or prove wrong |
+
+Statements that say the same are merged into one claim. Claims are linked to each other:
+one can be part of another, lead to it, work against it or contradict it. Each signal says
+which claims it supports or weakens. Anyone will be able to read the collection, reuse it,
+add to it or argue with it.
 
 What makes it different, if it works:
 
@@ -18,18 +25,21 @@ What makes it different, if it works:
 - **Popularity does not count.** Ten articles about one study count once.
 - **Facts and interpretation live apart.** What happened goes in one place, what it might
   mean for the future in another.
-- **It does not predict anything.** There is no score for any future.
+- **Repeating is not proof.** A claim goes from speculative to likely only through things
+  that already happened, never through how many people predict it.
+- **No single future wins.** Each claim has a level. No whole future has a score.
 
 ## Where things are
 
-| File                                               | What it is                                                 |
-| -------------------------------------------------- | ---------------------------------------------------------- |
-| [docs/open-data.md](docs/open-data.md)             | How it works: records, rules for evidence, licences, risks |
-| [docs/roadmap.md](docs/roadmap.md)                 | The steps to a first release, with checks                  |
-| [docs/first-look.md](docs/first-look.md)           | What the first records say, and what is still missing      |
-| [docs/evidence-rule.md](docs/evidence-rule.md)     | How a claim gets its answer, in plain words                |
-| `claims/`, `signals/`, `sources/`, `measurements/` | The records, one small file each                           |
-| [AGENTS.md](AGENTS.md)                             | How to run it, and rules for assistants                    |
+| File                                                                         | What it is                                                 |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| [docs/open-data.md](docs/open-data.md)                                       | How it works: records, rules for evidence, licences, risks |
+| [docs/roadmap.md](docs/roadmap.md)                                           | The steps to a first release, with checks                  |
+| [docs/first-look.md](docs/first-look.md)                                     | What the first records say, and what is still missing      |
+| [docs/evidence-rule.md](docs/evidence-rule.md)                               | How a trend gets its answer, in plain words                |
+| [docs/levels.md](docs/levels.md)                                             | From sources to claims, and from speculative to likely     |
+| `claims/`, `statements/`, `signals/`, `trends/`, `sources/`, `measurements/` | The records, one small file each                           |
+| [AGENTS.md](AGENTS.md)                                                       | How to run it, and rules for assistants                    |
 
 ## Running it
 

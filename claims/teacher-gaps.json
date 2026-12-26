@@ -1,0 +1,34 @@
+{
+  "id": "teacher-gaps",
+  "status": "draft",
+  "area": "education",
+  "factors": ["demography", "economy"],
+  "statement": {
+    "en": "In 2040, at least 50 countries still can't fill all their teaching jobs.",
+    "pt-BR": "Em 2040, pelo menos 50 países ainda não conseguem preencher todas as vagas de professor."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than 50 countries report teaching jobs that stay empty in 2040.",
+  "idea": "It started with US schools that struggle to hire.",
+  "trends": ["shrinking-working-age"],
+  "relations": [
+    {
+      "type": "leads_to",
+      "claim": "ai-teaches-people-cost-extra",
+      "why": "Schools without enough teachers have a reason to use AI."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

@@ -1,0 +1,21 @@
+{
+  "id": "st-20190807-3gte",
+  "url": "https://www.who.int/health-topics/health-workforce",
+  "source": "who",
+  "published": "2019-08-07",
+  "date_note": "The page is updated without a date. The day shown is in its code.",
+  "opened_on": "2026-12-26",
+  "language": "en",
+  "quote": "WHO estimates a projected shortfall of 11 million health workers by 2030, mostly in low- and lower-middle income countries",
+  "says": "In 2030, the world will be short of 11 million health workers.",
+  "kind": "forecast",
+  "by": 2030,
+  "about": ["WORLD"],
+  "origin_id": "who-health-workforce-projection",
+  "claim": "health-worker-shortage",
+  "why": "Same shortage, ten years earlier.",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

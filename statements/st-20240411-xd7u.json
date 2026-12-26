@@ -1,0 +1,21 @@
+{
+  "id": "st-20240411-xd7u",
+  "url": "https://www.techradar.com/pro/most-programmers-will-be-using-ai-coders-by-2028",
+  "source": "techradar",
+  "published": "2024-04-11",
+  "date_note": "Read in the news. The original from Gartner was not opened.",
+  "opened_on": "2026-12-26",
+  "language": "en",
+  "quote": "by 2028, as many as three in four enterprise software engineers will harness the power of AI code assistants",
+  "says": "By 2028, three in four programmers in large companies will use AI.",
+  "kind": "forecast",
+  "by": 2028,
+  "about": ["WORLD"],
+  "origin_id": "gartner-code-assistants-2024",
+  "claim": "programmers-use-ai",
+  "why": "Same change, share and year.",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

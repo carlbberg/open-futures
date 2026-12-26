@@ -1,0 +1,21 @@
+{
+  "id": "st-20251024-2dka",
+  "url": "https://www.pewresearch.org/short-reads/2025/10/24/what-we-know-about-energy-use-at-us-data-centers-amid-the-ai-boom/",
+  "source": "pew-research-center",
+  "published": "2025-10-24",
+  "date_note": "Read at Pew. The original is from the International Energy Agency.",
+  "opened_on": "2026-12-26",
+  "language": "en",
+  "quote": "By 2030, this figure is projected to grow by 133% to 426 TWh",
+  "says": "By 2030, US data centres will use more than twice as much electricity as in 2024.",
+  "kind": "forecast",
+  "by": 2030,
+  "about": ["US"],
+  "origin_id": "iea-energy-and-ai-2025",
+  "claim": "us-data-centres-double",
+  "why": "Same change and the same year.",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

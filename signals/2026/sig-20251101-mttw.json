@@ -1,0 +1,33 @@
+{
+  "id": "sig-20251101-mttw",
+  "status": "proposed",
+  "title": "Hundreds of people had implants that their makers stopped supporting",
+  "summary": "A maker of eye implants stopped helping more than 350 patients when it ran short of money in 2020. More than 200 people with another implant had lost support in the same way. Others later took over part of the work.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684831/",
+  "source": "ieee",
+  "published": "2025-11-01",
+  "date_note": "Published in November 2025. The day is unknown.",
+  "opened_on": "2026-12-26",
+  "population_studied": ["US"],
+  "regions": ["Americas"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "implants-without-support",
+  "data_until": "2025-04-30",
+  "update_months": 0,
+  "quote": "After restoring some vision in over 350 patients, support for the Argus II retinal implant system",
+  "factors": ["economy"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "devices-without-maker",
+      "effect": "supports",
+      "why": "It has already happened to hundreds of people."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

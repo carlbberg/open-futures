@@ -1,0 +1,33 @@
+{
+  "id": "small-hospitals-close",
+  "status": "draft",
+  "area": "health",
+  "factors": ["economy", "demography"],
+  "statement": {
+    "en": "By 2040, at least five European countries have half as many small hospitals as in 2025.",
+    "pt-BR": "Até 2040, pelo menos cinco países da Europa têm metade dos hospitais pequenos que tinham em 2025."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than five European countries have lost half of their small hospitals since 2025.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "related",
+      "claim": "rural-areas-without-doctor",
+      "why": "Both leave people outside cities further from care."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

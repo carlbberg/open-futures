@@ -1,0 +1,20 @@
+{
+  "id": "st-20260930-webe",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13661954/",
+  "source": "frontiers",
+  "published": "2026-09-30",
+  "opened_on": "2026-12-26",
+  "language": "en",
+  "quote": "Overall job-loss expectations were low to moderate",
+  "says": "People who work with schools and AI don't expect many teachers to lose their jobs within ten years.",
+  "kind": "opinion",
+  "by": 2036,
+  "about": ["WORLD"],
+  "origin_id": "georgiou-teachers-2026",
+  "claim": "teachers-stay-with-ai",
+  "why": "Same statement, from 300 people who were asked.",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

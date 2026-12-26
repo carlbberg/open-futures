@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { Records } from "./records.js";
 import { load, problems, sameLink } from "./records.js";
-import { release } from "./release.js";
+import { clashes, linksOf, release } from "./release.js";
 
 let real: Records;
 beforeAll(() => {
@@ -21,7 +21,7 @@ describe("the records", () => {
   it("all pass, and say honestly that no person has checked them", () => {
     expect(problems(real)).toEqual([]);
     expect(release(real).draft).toBe(
-      real.signals.some((s) => s.checked_by === null),
+      [...real.signals, ...real.statements].some((s) => s.checked_by === null),
     );
   });
 
@@ -71,6 +71,70 @@ describe("the records", () => {
         first(s.claims).id = "nothing";
       },
       /unknown claim/,
+    ],
+    [
+      "an unknown trend",
+      (r) => {
+        const s = first(r.signals.filter((x) => x.trends.length > 0));
+        first(s.trends).id = "nothing";
+      },
+      /unknown trend/,
+    ],
+    [
+      "a statement merged into no claim",
+      (r) => {
+        first(r.statements).claim = "nothing";
+      },
+      /unknown claim/,
+    ],
+    [
+      "the same quote twice",
+      (r) => {
+        r.statements.push({ ...first(r.statements), id: "other" });
+      },
+      /share this quote/,
+    ],
+    [
+      "a claim that came from nowhere",
+      (r) => {
+        delete first(r.claims.filter((c) => c.idea !== undefined)).idea;
+        r.statements = [];
+      },
+      /whose idea it is/,
+    ],
+    [
+      "an approval without a date",
+      (r) => {
+        first(r.claims).approved_by = "someone";
+      },
+      /an approval needs/,
+    ],
+    [
+      "a claim related to itself",
+      (r) => {
+        const c = first(r.claims);
+        c.relations = [{ type: "related", claim: c.id, why: "x" }];
+      },
+      /related to itself/,
+    ],
+    [
+      "two claims related twice",
+      (r) => {
+        const c = first(r.claims.filter((x) => x.relations.length > 0));
+        c.relations.push({ ...first(c.relations), type: "related" });
+      },
+      /related twice/,
+    ],
+    [
+      "claims that lead to each other in a circle",
+      (r) => {
+        const [a, b, c] = r.claims;
+        if (!a || !b || !c) throw new Error("too few claims");
+        a.relations = [{ type: "leads_to", claim: b.id, why: "x" }];
+        b.relations = [{ type: "leads_to", claim: c.id, why: "x" }];
+        c.relations = [{ type: "leads_to", claim: a.id, why: "x" }];
+      },
+      /in a circle/,
     ],
     [
       "opened before it was published",
@@ -149,6 +213,14 @@ describe("the records", () => {
       /credit/,
     ],
     [
+      "a prediction filed as a signal",
+      "signals",
+      (s) => {
+        s.evidence_type = "forecast";
+      },
+      /evidence_type/,
+    ],
+    [
       "a claim that cannot be wrong",
       "claims",
       (c) => {
@@ -158,7 +230,15 @@ describe("the records", () => {
     ],
   ])("refuse the file: %s", (_, kind, spoil, want) => {
     const dir = mkdtempSync(join(tmpdir(), "open-futures-"));
-    for (const d of ["schema", "sources", "signals", "claims", "measurements"])
+    for (const d of [
+      "schema",
+      "sources",
+      "signals",
+      "trends",
+      "statements",
+      "claims",
+      "measurements",
+    ])
       cpSync(d, join(dir, d), { recursive: true });
     const id = first<{ id: string }>(real[kind as keyof Records]).id;
     const file =
@@ -172,6 +252,28 @@ describe("the records", () => {
     spoil(data);
     writeFileSync(file, JSON.stringify(data));
     expect(() => load(dir)).toThrow(want);
+  });
+
+  it("show a relation from both ends", () => {
+    const c = first(real.claims.filter((x) => x.relations.length > 0));
+    const link = first(c.relations);
+    expect(linksOf(link.claim, real.claims)).toContainEqual(
+      expect.objectContaining({ claim: c.id, why: link.why }),
+    );
+  });
+
+  it("never let two claims that contradict each other both be likely", () => {
+    const a = {
+      id: "a",
+      level: "likely",
+      relations: [{ type: "contradicts" as const, claim: "b", why: "x" }],
+    };
+    expect(
+      clashes([a, { id: "b", level: "plausible", relations: [] }]),
+    ).toEqual([]);
+    expect(
+      clashes([a, { id: "b", level: "likely", relations: [] }]),
+    ).toHaveLength(1);
   });
 
   it("see the same page behind different links", () => {

@@ -1,0 +1,33 @@
+{
+  "id": "medicine-gaps",
+  "status": "draft",
+  "area": "health",
+  "factors": ["geopolitics", "economy"],
+  "statement": {
+    "en": "In 2040, at least 20 countries still run short of common antibiotics every year.",
+    "pt-BR": "Em 2040, pelo menos 20 países ainda ficam sem antibióticos comuns todos os anos."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than 20 countries report a shortage of a common antibiotic in 2040.",
+  "trends": ["us-medicine-shortages"],
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    },
+    {
+      "on": "2026-12-26",
+      "looked_for": "against",
+      "where": "Web search",
+      "found": "Found a mention that US shortages fell from their record in 2024. The page could not be opened, so it is not counted."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

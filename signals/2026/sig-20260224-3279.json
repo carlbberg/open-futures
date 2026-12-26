@@ -17,7 +17,19 @@
   "update_months": 12,
   "quote": "One-in-ten teens say they do all or most of their schoolwork with chatbots’ help.",
   "factors": ["ai"],
-  "claims": [],
+  "trends": [],
+  "claims": [
+    {
+      "id": "ai-teaches-people-cost-extra",
+      "effect": "supports",
+      "why": "Many students already learn with a chatbot."
+    },
+    {
+      "id": "tests-in-person-for-diplomas",
+      "effect": "supports",
+      "why": "Schools can no longer be sure who did the homework."
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,

@@ -18,7 +18,14 @@
   "update_months": 0,
   "quote": null,
   "factors": ["energy-climate"],
-  "claims": [],
+  "trends": [],
+  "claims": [
+    {
+      "id": "ten-year-phones",
+      "effect": "supports",
+      "why": "The first rules on how long a phone must last are in force."
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,

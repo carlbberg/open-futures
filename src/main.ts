@@ -10,9 +10,11 @@ try {
     `${JSON.stringify(out, null, 2)}\n`,
   );
   console.log(`dist/data/open-futures.json, as of ${out.as_of}`);
+  for (const [name, n] of Object.entries(out.counts))
+    console.log(`  ${name.replaceAll("_", " ")}: ${String(n)}`);
   for (const c of out.claims)
     console.log(
-      `  ${c.id}: ${c.direction}${c.strength === "none" ? "" : `, ${c.strength}`}`,
+      `  ${c.id}: ${c.level}${c.contested ? ", contested" : ""}${c.missing.length > 0 ? ` (needs ${c.missing.join(", ")})` : ""}`,
     );
 } catch (e) {
   console.error(e instanceof Error ? e.message : e);

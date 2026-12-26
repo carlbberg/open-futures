@@ -1,0 +1,33 @@
+{
+  "id": "antibiotic-use-grows",
+  "status": "draft",
+  "area": "health",
+  "factors": ["demography", "economy"],
+  "statement": {
+    "en": "By 2030, the world uses at least 50% more antibiotics than in 2023.",
+    "pt-BR": "Até 2030, o mundo usa pelo menos 50% mais antibióticos do que em 2023."
+  },
+  "by": 2030,
+  "wrong_if": "World antibiotic use in 2030 is less than 50% above 2023.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "leads_to",
+      "claim": "medicine-gaps",
+      "why": "When more people need them, a stop in one factory leaves more people without."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

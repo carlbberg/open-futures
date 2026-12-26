@@ -1,0 +1,33 @@
+{
+  "id": "sig-20261215-6kk6",
+  "status": "proposed",
+  "title": "One in three US adults asked a chatbot about their health",
+  "summary": "In a survey of 1,343 adults in early 2026, 32% had used a chatbot for health advice in the past year. Most of those who asked about physical health later spoke to a professional.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13872953/",
+  "source": "jmir",
+  "published": "2026-12-15",
+  "date_note": "Read in a later article. The original KFF poll was not opened.",
+  "opened_on": "2026-12-26",
+  "population_studied": ["US"],
+  "regions": ["Americas"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "survey",
+  "origin_id": "kff-ai-health-2026",
+  "data_until": "2026-03-31",
+  "update_months": 12,
+  "quote": "32% had used AI chatbots for physical or mental health information or advice in the previous year",
+  "factors": ["ai"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "visits-without-doctor",
+      "effect": "supports",
+      "why": "Many people already start with AI."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

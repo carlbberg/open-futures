@@ -1,0 +1,28 @@
+{
+  "id": "poorest-still-offline",
+  "status": "draft",
+  "area": "education",
+  "factors": ["economy", "politics-trust"],
+  "statement": {
+    "en": "In 2040, fewer than half of the people in the poorest countries use the internet.",
+    "pt-BR": "Em 2040, menos da metade das pessoas dos países mais pobres usa a internet."
+  },
+  "by": 2040,
+  "wrong_if": "World Bank figures show that half or more of the people in low-income countries are online.",
+  "idea": "It started with children who had no internet at home when schools closed in 2020.",
+  "trends": [],
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

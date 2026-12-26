@@ -1,0 +1,20 @@
+{
+  "id": "st-20250512-bnbw",
+  "url": "https://www.who.int/news/item/12-05-2025-nursing-workforce-grows--but-inequities-threaten-global-health-goals",
+  "source": "who",
+  "published": "2025-05-12",
+  "opened_on": "2026-12-26",
+  "language": "en",
+  "quote": "with a projection to decline to 4.1 million by 2030",
+  "says": "In 2030, the world will still be short of 4.1 million nurses, fewer than today.",
+  "kind": "forecast",
+  "by": 2030,
+  "about": ["WORLD"],
+  "origin_id": "state-of-worlds-nursing-2025",
+  "claim": "health-worker-shortage",
+  "why": "Same shortage, for nurses only. It says that the gap gets smaller.",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

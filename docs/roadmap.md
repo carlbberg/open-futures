@@ -40,12 +40,12 @@ will use this data. Nothing here waits for it.
   - Needs: S3
   - Done when: `docs/licences.md` has the exact wording, version, credit line, link and
     date for each, and marks it store, cite or link.
-- [ ] **D2. Three records by hand.** Check. One source, one signal, one claim.
+- [ ] **D2. Three records by hand.** Check. One source, one signal, one trend.
   - Note: written on 2026-12-26, with more than three. Nobody has read them yet.
   - Needs: S3
   - Done when: someone who has not read `open-data.md` can explain all three.
   - For assistants: fields are in `open-data.md`. Paths are `sources/<id>.json`,
-    `signals/2026/<id>.json`, `claims/<id>.json`.
+    `signals/2026/<id>.json`, `trends/<id>.json`.
 - [x] **D3. Record format and checks.**
   - Note: the separate job that warns about dead links is still missing.
   - Needs: S4, D2
@@ -98,12 +98,12 @@ will use this data. Nothing here waits for it.
 
 ### First ingestion
 
-- [ ] **D12. Freeze the 12 claims before collecting anything.** Check.
+- [ ] **D12. Freeze the 12 trends before collecting anything.** Check.
   - Note: some evidence was read first, on 2026-12-26, to test the format. The wording is
     still the original draft. Whoever freezes it should not look at `docs/first-look.md`.
   - Needs: D2
   - Done when: two assistants, without seeing each other's answer, say what would make
-    each claim wrong, and agree. Each claim has a fixed id.
+    each trend wrong, and agree. Each trend has a fixed id.
 - [ ] **D13. Automatic sources.** One pull request each. A source starts only if D1
       marked it "store".
   - Needs: D1, D3
@@ -121,7 +121,7 @@ will use this data. Nothing here waits for it.
 - [ ] **D14. Collect the evidence.** Check. Network. One pull request per factor, for
       and against.
   - Needs: D1, D3, D12
-  - Done when: each claim has a search log, and for each signal the pull request shows
+  - Done when: each trend has a search log, and for each signal the pull request shows
     the link, the date opened and the exact passage. A second assistant opened
     each link too. `checked_by` stays empty until a person has done it.
   - [ ] D14a AI
@@ -142,6 +142,13 @@ will use this data. Nothing here waits for it.
     CSV cells that start with `=`, `+`, `-` or `@`, except numbers.
   - Note: until D19 this is a draft release, marked "not yet checked by a person". The
     playable version uses it.
+- [ ] **D16b. Claims about the future.** Carlos. Read the first 47 and say which to keep,
+      change or drop.
+  - Note: written on 2026-12-26 with 35 statements. Only seven had a search for evidence
+    against them. Carlos asked for the four levels and for the links between claims.
+  - Needs: D3
+  - Done when: each claim that stays has been read by a person, and has a logged search
+    for and against it.
 - [ ] **D17. Four-futures lens.** Check. One sentence per claim for each of the four.
   - Needs: D14
   - Done when: no claim is tied to a single future, and a second person has challenged
@@ -153,7 +160,7 @@ will use this data. Nothing here waits for it.
   - Needs: D7, D11, D15, D16, D17, D18
   - Done when: the "Done when" list in `open-data.md` is met, and Carlos has opened the
     original behind every signal.
-  - If not: release with fewer claims. Never lower the evidence rule.
+  - If not: release with fewer trends. Never lower the evidence rule.
 - [ ] **D20. Weekly release that runs alone.** No AI.
   - Needs: D19
   - Done when: two releases go out with nobody touching them, a broken source leaves
@@ -171,12 +178,12 @@ will use this data. Nothing here waits for it.
   - Done when: they come from at least three countries, and the time to review each
     signal is written down.
   - If not: if a review takes over three minutes, change the form before growing.
-- [ ] **D23. Grow to 40 claims.** Check. Network. Start with the balancing claims in
+- [ ] **D23. Grow to 40 trends.** Check. Network. Start with the balancing trends in
       `open-data.md`.
   - Needs: D19
   - Done when: all 40 meet the D12 and D14 standard, at least five per factor, and the
     share per region is published.
-- [ ] **D24. Release `v0.2` with 40 claims.** Check.
+- [ ] **D24. Release `v0.2` with 40 trends.** Check.
   - Needs: D20, D23
   - Done when: it is out and the game's sample check still passes.
 

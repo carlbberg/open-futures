@@ -1,0 +1,43 @@
+{
+  "id": "us-data-centres-double",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai", "energy-climate"],
+  "statement": {
+    "en": "By 2030, data centres in the United States use twice as much electricity as in 2024.",
+    "pt-BR": "Até 2030, os data centers dos Estados Unidos usam o dobro da eletricidade que usavam em 2024."
+  },
+  "by": 2030,
+  "wrong_if": "US data centres use less than 366 terawatt-hours in 2030.",
+  "trends": ["data-centre-electricity"],
+  "relations": [
+    {
+      "type": "leads_to",
+      "claim": "data-centres-raise-bills",
+      "why": "New power stations and lines cost money, and customers pay part of it."
+    },
+    {
+      "type": "leads_to",
+      "claim": "data-centre-limits",
+      "why": "When the grid is full, governments start to choose who gets connected."
+    },
+    {
+      "type": "part_of",
+      "claim": "ai-tenth-of-electricity",
+      "why": "The United States has more data centres than any other country."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

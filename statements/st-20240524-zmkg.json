@@ -1,0 +1,20 @@
+{
+  "id": "st-20240524-zmkg",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11126550/",
+  "source": "springer-nature",
+  "published": "2024-05-24",
+  "opened_on": "2026-12-26",
+  "language": "en",
+  "quote": "In Denmark, retirement age will increase from 67, set in 2022, to 70 in 2040",
+  "says": "In 2040, people in Denmark will retire at 70.",
+  "kind": "plan",
+  "by": 2040,
+  "about": ["DK"],
+  "origin_id": "denmark-pension-age",
+  "claim": "pension-age-70",
+  "why": "Same change in one country. The claim asks for five.",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

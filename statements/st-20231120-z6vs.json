@@ -1,0 +1,20 @@
+{
+  "id": "st-20231120-z6vs",
+  "url": "https://autonomy.work/portfolio/gpt-4-day-week-gb-edition/",
+  "source": "autonomy",
+  "published": "2023-11-20",
+  "opened_on": "2026-12-26",
+  "language": "en",
+  "quote": "could be achieved within a decade for 8.8 million workers (28% of the workforce in Great Britain)",
+  "says": "By 2033, AI could give 28% of British workers a four-day week with the same pay.",
+  "kind": "forecast",
+  "by": 2033,
+  "about": ["GB"],
+  "origin_id": "autonomy-gpt-4-day-week",
+  "claim": "uk-four-day-week",
+  "why": "Same change and year. The authors say that it could happen, and they support it.",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

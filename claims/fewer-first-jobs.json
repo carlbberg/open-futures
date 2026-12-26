@@ -1,0 +1,33 @@
+{
+  "id": "fewer-first-jobs",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "By 2035, in at least five rich countries, companies hire half as many beginners for office jobs as in 2022.",
+    "pt-BR": "Até 2035, em pelo menos cinco países ricos, as empresas contratam metade dos iniciantes que contratavam em 2022 para trabalho de escritório."
+  },
+  "by": 2035,
+  "wrong_if": "Fewer than five rich countries show a fall of half in the hiring of beginners for office jobs.",
+  "trends": ["young-workers-ai-exposed-jobs"],
+  "relations": [
+    {
+      "type": "leads_to",
+      "claim": "experts-run-short",
+      "why": "People who never start can't become experts."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

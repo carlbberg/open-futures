@@ -17,7 +17,19 @@
   "update_months": 0,
   "quote": "at least 54 have confirmed that they are still operating the policy one year later (89%)",
   "factors": ["economy"],
-  "claims": [],
+  "trends": [],
+  "claims": [
+    {
+      "id": "shorter-week",
+      "effect": "supports",
+      "why": "Most companies that tried a shorter week kept it."
+    },
+    {
+      "id": "uk-four-day-week",
+      "effect": "supports",
+      "why": "The companies are British. They volunteered, so they are not typical."
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,

@@ -1,0 +1,20 @@
+{
+  "id": "st-20241118-qe6e",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11572004/",
+  "source": "springer-nature",
+  "published": "2024-11-18",
+  "opened_on": "2026-12-26",
+  "language": "en",
+  "quote": "growing staff shortages and rising case numbers will lead to even longer waiting times and inadequate care in hospitals",
+  "says": "By 2027, hospitals will have too few staff and longer waits.",
+  "kind": "forecast",
+  "by": 2027,
+  "about": ["DE"],
+  "origin_id": "smart-hospitals-delphi-2024",
+  "claim": "health-worker-shortage",
+  "why": "Same shortage, seen in one country and much sooner.",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

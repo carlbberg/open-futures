@@ -1,0 +1,38 @@
+{
+  "id": "sig-20241213-k8b9",
+  "status": "proposed",
+  "title": "Most US public schools struggled to hire teachers",
+  "summary": "In the 2023-24 school year, 86% said that it was hard to hire. The figure is from the US education statistics office.",
+  "url": "https://world-education-blog.org/2024/12/13/crisis-in-the-classroom-tackling-the-global-teacher-shortage/",
+  "source": "unesco-gem",
+  "published": "2024-12-13",
+  "date_note": "Read in a later article. The original survey was not opened.",
+  "opened_on": "2026-12-26",
+  "population_studied": ["US"],
+  "regions": ["Americas"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "survey",
+  "origin_id": "nces-school-pulse-2023",
+  "data_until": "2024-06-30",
+  "update_months": 12,
+  "quote": "86% of public schools had trouble hiring teachers",
+  "factors": ["demography", "economy"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "teacher-gaps",
+      "effect": "supports",
+      "why": "A rich country struggles to fill teaching jobs."
+    },
+    {
+      "id": "ai-teaches-people-cost-extra",
+      "effect": "supports",
+      "why": "Missing teachers are one cause that could push schools to use AI."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

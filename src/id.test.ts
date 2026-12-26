@@ -7,6 +7,9 @@ describe("record ids", () => {
     expect(id).toMatch(/^sig-20261103-/);
     expect(isId(id)).toBe(true);
   });
+  it("works for statements too", () => {
+    expect(isId(newId("st", new Date()))).toBe(true);
+  });
   it("refuses letters that look like numbers, and anything longer", () => {
     for (const bad of ["sig-20261103-k0l1", "sig-20261103-abcde", "x"])
       expect(isId(bad)).toBe(false);

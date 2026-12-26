@@ -1,0 +1,27 @@
+{
+  "id": "basic-income",
+  "status": "draft",
+  "area": "everyday-life",
+  "factors": ["economy", "politics-trust"],
+  "statement": {
+    "en": "By 2040, at least three countries pay every adult a monthly income, with no conditions.",
+    "pt-BR": "Até 2040, pelo menos três países pagam a cada adulto uma renda mensal, sem condições."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than three countries pay every adult such an income.",
+  "trends": ["public-debt-g20", "labour-income-share"],
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

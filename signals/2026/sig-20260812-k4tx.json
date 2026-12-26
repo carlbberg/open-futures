@@ -17,13 +17,25 @@
   "update_months": 12,
   "quote": "Experienced workers show no comparable gap.",
   "factors": ["ai", "economy"],
-  "claims": [
+  "trends": [
     {
       "id": "young-workers-ai-exposed-jobs",
       "effect": "supports",
       "directness": "indirect",
-      "covers_whole_claim": false,
+      "covers_whole_trend": false,
       "why": "It covers one country. The claim needs three of five."
+    }
+  ],
+  "claims": [
+    {
+      "id": "fewer-first-jobs",
+      "effect": "supports",
+      "why": "Young workers lose ground in the jobs most exposed to AI."
+    },
+    {
+      "id": "experts-run-short",
+      "effect": "context",
+      "why": "Fewer beginners today could mean fewer experts later. Nobody has measured that yet."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",
