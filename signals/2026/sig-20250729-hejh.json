@@ -18,7 +18,14 @@
   "update_months": 12,
   "quote": "51% of professional developers use AI tools daily",
   "factors": ["ai"],
-  "claims": [],
+  "trends": [],
+  "claims": [
+    {
+      "id": "ai-writes-all-code",
+      "effect": "supports",
+      "why": "Programmers already work with AI every day."
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,

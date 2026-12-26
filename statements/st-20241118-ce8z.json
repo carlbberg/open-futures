@@ -1,0 +1,20 @@
+{
+  "id": "st-20241118-ce8z",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11572004/",
+  "source": "springer-nature",
+  "published": "2024-11-18",
+  "opened_on": "2026-12-26",
+  "language": "en",
+  "quote": "direct doctor-patient communication will no longer be necessary for preliminary discussions and standard diagnoses",
+  "says": "By 2032, people will not need to talk to a doctor for a first conversation or a common diagnosis.",
+  "kind": "forecast",
+  "by": 2032,
+  "about": ["DE"],
+  "origin_id": "smart-hospitals-delphi-2024",
+  "claim": "visits-without-doctor",
+  "why": "Same change. The panel has trained staff take over, and not AI alone. The panel leaned towards yes.",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

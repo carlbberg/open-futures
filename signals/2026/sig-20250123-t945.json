@@ -17,7 +17,14 @@
   "update_months": 12,
   "quote": "bringing the total to 79 (or 40%)",
   "factors": ["politics-trust"],
-  "claims": [],
+  "trends": [],
+  "claims": [
+    {
+      "id": "school-bans-on-ai-devices",
+      "effect": "context",
+      "why": "It is about phones. It shows how fast such rules can spread."
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,

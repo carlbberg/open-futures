@@ -1,0 +1,32 @@
+{
+  "id": "sig-20240524-86wx",
+  "status": "proposed",
+  "title": "Denmark is on course for a pension age of 70 in 2040",
+  "summary": "The age follows how long people live. It was 67 in 2022 and can rise by one year every five years, if parliament agrees.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11126550/",
+  "source": "springer-nature",
+  "published": "2024-05-24",
+  "opened_on": "2026-12-26",
+  "population_studied": ["DK"],
+  "regions": ["Europe"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "event",
+  "origin_id": "denmark-pension-age",
+  "data_until": "2024-05-24",
+  "update_months": 0,
+  "quote": "with approval from parliament, statutory retirement age is set to rise in steps to age 70 in 2040",
+  "factors": ["demography", "economy"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "pension-age-70",
+      "effect": "supports",
+      "why": "One country already has the rule in its law."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

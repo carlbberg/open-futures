@@ -1,0 +1,20 @@
+{
+  "id": "st-20230621-mcc2",
+  "url": "https://www.pewresearch.org/internet/2023/06/21/as-ai-spreads-experts-predict-the-best-and-worst-changes-in-digital-life-by-2035/",
+  "source": "pew-research-center",
+  "published": "2023-06-21",
+  "opened_on": "2026-12-26",
+  "language": "en",
+  "quote": "I’m wagering that 50% of higher education in the United States will be forced to close down",
+  "says": "One expert bets that half of US colleges and universities will close by 2035.",
+  "kind": "opinion",
+  "by": 2035,
+  "about": ["US"],
+  "origin_id": "pew-elon-canvass-2023-one-expert",
+  "claim": "half-us-colleges-close",
+  "why": "Same change, share and year. It is one person's bet.",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

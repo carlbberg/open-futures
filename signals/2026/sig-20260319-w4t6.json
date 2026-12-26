@@ -1,0 +1,37 @@
+{
+  "id": "sig-20260319-w4t6",
+  "status": "proposed",
+  "title": "More than half of countries now ban phones at school",
+  "summary": "UNESCO counted 114 education systems with a national ban in March 2026. In June 2023, it was fewer than one in four countries.",
+  "url": "https://world-education-blog.org/2026/03/19/phone-bans-in-schools-are-spreading-worldwide-as-the-policy-debate-rages-on/",
+  "source": "unesco-gem",
+  "published": "2026-03-19",
+  "opened_on": "2026-12-26",
+  "population_studied": ["WORLD"],
+  "regions": ["World"],
+  "income_groups": ["all"],
+  "language": "en",
+  "evidence_type": "official_series",
+  "origin_id": "unesco-peer-phones",
+  "data_until": "2026-03-19",
+  "update_months": 12,
+  "quote": "114 education systems now have a national ban on mobile phones in schools, representing 58% of countries worldwide",
+  "factors": ["politics-trust"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "school-bans-on-ai-devices",
+      "effect": "context",
+      "why": "It is about phones. It shows how fast such rules can spread."
+    },
+    {
+      "id": "no-social-media-under-15",
+      "effect": "context",
+      "why": "It is about school, not about social media at home."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

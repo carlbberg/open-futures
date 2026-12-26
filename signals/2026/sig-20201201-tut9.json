@@ -17,7 +17,14 @@
   "update_months": 0,
   "quote": "1.3 billion children aged 3 to 17 years old",
   "factors": ["politics-trust"],
-  "claims": [],
+  "trends": [],
+  "claims": [
+    {
+      "id": "nine-in-ten-online",
+      "effect": "context",
+      "why": "It shows how many children were left out in 2020."
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,

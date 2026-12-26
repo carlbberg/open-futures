@@ -1,0 +1,32 @@
+{
+  "id": "sig-20260507-r5py",
+  "status": "proposed",
+  "title": "Talking robots and chatbots ease low mood in older people, but not loneliness",
+  "summary": "A review of eight trials with 611 older people found fewer signs of depression among those who used an AI companion. It found no clear effect on loneliness.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13321516/",
+  "source": "springer-nature",
+  "published": "2026-05-07",
+  "opened_on": "2026-12-26",
+  "population_studied": ["WORLD"],
+  "regions": ["World"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "ai-companions-meta-2026",
+  "data_until": "2025-11-15",
+  "update_months": 0,
+  "quote": "Eight RCTs comprising 611 participants met the inclusion criteria",
+  "factors": ["demography", "ai"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "companion-robots",
+      "effect": "context",
+      "why": "It cuts both ways: better mood, but no clear effect on loneliness."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

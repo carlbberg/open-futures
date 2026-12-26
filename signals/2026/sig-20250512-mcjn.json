@@ -1,0 +1,32 @@
+{
+  "id": "sig-20250512-mcjn",
+  "status": "proposed",
+  "title": "The world was short of 5.8 million nurses in 2023",
+  "summary": "The World Health Organization says that the shortage fell from 6.2 million in 2020. Most of the world's nurses work in countries with half of its people.",
+  "url": "https://www.who.int/news/item/12-05-2025-nursing-workforce-grows--but-inequities-threaten-global-health-goals",
+  "source": "who",
+  "published": "2025-05-12",
+  "opened_on": "2026-12-26",
+  "population_studied": ["WORLD"],
+  "regions": ["World"],
+  "income_groups": ["all"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "state-of-worlds-nursing-2025",
+  "data_until": "2023-12-31",
+  "update_months": 60,
+  "quote": "reducing the nursing workforce shortage from 6.2 million in 2020 to 5.8 million in 2023",
+  "factors": ["demography", "economy"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "ai-ends-health-worker-shortage",
+      "effect": "context",
+      "why": "It shows how large the gap is today."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

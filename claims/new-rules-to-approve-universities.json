@@ -1,0 +1,33 @@
+{
+  "id": "new-rules-to-approve-universities",
+  "status": "draft",
+  "area": "education",
+  "factors": ["ai", "politics-trust"],
+  "statement": {
+    "en": "By 2035, at least 20 countries have new rules for approving universities, written because of AI.",
+    "pt-BR": "Até 2035, pelo menos 20 países têm novas regras para aprovar universidades, criadas por causa da IA."
+  },
+  "by": 2035,
+  "wrong_if": "Fewer than 20 countries have such rules.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "related",
+      "claim": "tests-in-person-for-diplomas",
+      "why": "Both are about whether a diploma can still be trusted."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

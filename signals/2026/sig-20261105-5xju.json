@@ -1,0 +1,33 @@
+{
+  "id": "sig-20261105-5xju",
+  "status": "proposed",
+  "title": "One faulty update hit services at a third of US hospitals studied",
+  "summary": "On 19 July 2024, a security company sent out a bad update. Researchers saw 759 of 2,232 hospitals lose at least one online service. Some of those services watched over patients.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13747825/",
+  "source": "dove",
+  "published": "2026-11-05",
+  "date_note": "Read in a later article. The original study is Tully and others, 2025.",
+  "opened_on": "2026-12-26",
+  "population_studied": ["US"],
+  "regions": ["Americas"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "crowdstrike-2024",
+  "data_until": "2024-07-19",
+  "update_months": 0,
+  "quote": "759 (34.0%) of 2232 hospitals in the United States stopped responding to internet scanning",
+  "factors": ["ai", "geopolitics"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "one-fault-many-hospitals",
+      "effect": "supports",
+      "why": "One company's mistake reached hundreds of hospitals on the same day."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

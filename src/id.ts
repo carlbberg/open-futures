@@ -1,6 +1,7 @@
 import { randomInt } from "node:crypto";
 
-export type Kind = "sig";
+/** A signal or a statement. */
+export type Kind = "sig" | "st";
 
 const LETTERS = "abcdefghjkmnpqrstuvwxyz23456789";
 
@@ -14,4 +15,4 @@ export function newId(kind: Kind, date: Date): string {
 }
 
 export const isId = (text: string): boolean =>
-  /^sig-\d{8}-[a-hjkmnp-z2-9]{4}$/.test(text);
+  /^(sig|st)-\d{8}-[a-hjkmnp-z2-9]{4}$/.test(text);

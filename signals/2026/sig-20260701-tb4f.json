@@ -1,0 +1,32 @@
+{
+  "id": "sig-20260701-tb4f",
+  "status": "proposed",
+  "title": "Most US adults support a social media ban for under-16s",
+  "summary": "In a survey from mid-2026, 56% were for it, 21% against and 23% not sure.",
+  "url": "https://www.pewresearch.org/short-reads/2026/07/01/majority-of-americans-support-banning-social-media-for-kids-under-16/",
+  "source": "pew-research-center",
+  "published": "2026-07-01",
+  "opened_on": "2026-12-26",
+  "population_studied": ["US"],
+  "regions": ["Americas"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "survey",
+  "origin_id": "pew-under-16-ban-2026",
+  "data_until": "2026-06-01",
+  "update_months": 0,
+  "quote": "Nearly 6 in 10 Americans support a social media ban for those under 16",
+  "factors": ["politics-trust"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "no-social-media-under-15",
+      "effect": "supports",
+      "why": "Voters in a third country want it."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

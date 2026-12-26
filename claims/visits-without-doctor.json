@@ -1,0 +1,43 @@
+{
+  "id": "visits-without-doctor",
+  "status": "draft",
+  "area": "health",
+  "factors": ["ai"],
+  "statement": {
+    "en": "By 2040, in at least three countries, most first visits for common illnesses happen with AI and without a doctor.",
+    "pt-BR": "Até 2040, em pelo menos três países, a maioria das primeiras consultas de doenças comuns acontece com IA e sem médico."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than three countries report that more than half of first visits for common illnesses had no doctor.",
+  "trends": ["worry-about-ai"],
+  "relations": [
+    {
+      "type": "leads_to",
+      "claim": "ai-replaces-doctors",
+      "why": "If the first visit works without a doctor, more of the job may follow."
+    },
+    {
+      "type": "leads_to",
+      "claim": "same-doctor-costs-extra",
+      "why": "When AI is the normal start, time with one doctor can become something to pay for."
+    },
+    {
+      "type": "leads_to",
+      "claim": "ai-ends-health-worker-shortage",
+      "why": "If AI takes the first visits, the same doctors can see more people."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

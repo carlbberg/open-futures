@@ -1,0 +1,32 @@
+{
+  "id": "sig-20260701-amx2",
+  "status": "proposed",
+  "title": "Portugal released its own open AI model",
+  "summary": "Portugal released Amália, a national AI model for European Portuguese. The model, its data and its code are free for governments, universities and companies.",
+  "url": "https://thenextweb.com/news/portugal-open-source-ai-model-amalia",
+  "source": "the-next-web",
+  "published": "2026-07-01",
+  "opened_on": "2026-12-26",
+  "population_studied": ["PT"],
+  "regions": ["Europe"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "event",
+  "origin_id": "portugal-amalia-2026",
+  "data_until": "2026-07-01",
+  "update_months": 0,
+  "quote": "all open, free for governments, universities and companies to take and build on",
+  "factors": ["ai", "geopolitics"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "governments-run-own-ai",
+      "effect": "supports",
+      "why": "A government now has an open model that it can run itself."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

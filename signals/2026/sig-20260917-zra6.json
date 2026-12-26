@@ -17,13 +17,20 @@
   "update_months": 12,
   "quote": null,
   "factors": ["ai", "politics-trust"],
-  "claims": [
+  "trends": [
     {
       "id": "worry-about-ai",
       "effect": "supports",
       "directness": "direct",
-      "covers_whole_claim": true,
+      "covers_whole_trend": true,
       "why": "It asks this question, in 37 places."
+    }
+  ],
+  "claims": [
+    {
+      "id": "visits-without-doctor",
+      "effect": "context",
+      "why": "It is about AI in general, not about health."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

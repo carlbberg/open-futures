@@ -17,13 +17,20 @@
   "update_months": 6,
   "quote": "time horizons are doubling roughly every 3.6 months",
   "factors": ["ai"],
-  "claims": [
+  "trends": [
     {
       "id": "ai-task-length",
       "effect": "supports",
       "directness": "indirect",
-      "covers_whole_claim": false,
+      "covers_whole_trend": false,
       "why": "Same organisation and partly the same tasks, so it is not a second original."
+    }
+  ],
+  "claims": [
+    {
+      "id": "ai-writes-all-code",
+      "effect": "supports",
+      "why": "Harder tests show the same growth. It comes from the same study, so it counts once."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

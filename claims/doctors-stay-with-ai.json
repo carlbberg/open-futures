@@ -1,0 +1,27 @@
+{
+  "id": "doctors-stay-with-ai",
+  "status": "draft",
+  "area": "health",
+  "factors": ["ai"],
+  "statement": {
+    "en": "In 2040, every OECD country has at least as many doctors per person as in 2025, although AI helps in most visits.",
+    "pt-BR": "Em 2040, todos os países da OCDE têm pelo menos tantos médicos por habitante quanto em 2025, embora a IA ajude na maioria das consultas."
+  },
+  "by": 2040,
+  "wrong_if": "Any OECD country has fewer doctors per person in 2040 than in 2025.",
+  "trends": [],
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

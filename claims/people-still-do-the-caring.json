@@ -1,0 +1,33 @@
+{
+  "id": "people-still-do-the-caring",
+  "status": "draft",
+  "area": "health",
+  "factors": ["ai", "demography"],
+  "statement": {
+    "en": "In 2040, people still give most of the hands-on care that older people get, in every OECD country.",
+    "pt-BR": "Em 2040, em todos os países da OCDE, ainda são pessoas que fazem a maior parte dos cuidados físicos com idosos."
+  },
+  "by": 2040,
+  "wrong_if": "In at least one OECD country, machines give more hours of hands-on care to older people than people do.",
+  "trends": ["care-workers-and-over-80s"],
+  "relations": [
+    {
+      "type": "works_against",
+      "claim": "ai-ends-health-worker-shortage",
+      "why": "If people still do most of the care, AI saves less work."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

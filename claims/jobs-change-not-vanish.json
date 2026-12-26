@@ -1,0 +1,27 @@
+{
+  "id": "jobs-change-not-vanish",
+  "status": "draft",
+  "area": "everyday-life",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "In 2040, the share of adults with a job is as high as in 2025 in most rich countries, but the tasks are different.",
+    "pt-BR": "Em 2040, na maioria dos países ricos, a parcela de adultos com emprego é tão alta quanto em 2025, mas as tarefas são outras."
+  },
+  "by": 2040,
+  "wrong_if": "In most rich countries, the share of adults with a job in 2040 is lower than in 2025.",
+  "trends": ["young-workers-ai-exposed-jobs"],
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

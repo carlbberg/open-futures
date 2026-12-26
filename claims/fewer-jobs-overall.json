@@ -1,0 +1,38 @@
+{
+  "id": "fewer-jobs-overall",
+  "status": "draft",
+  "area": "everyday-life",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "In 2040, a smaller share of adults has a job than in 2025 in most rich countries, and AI is a main reason.",
+    "pt-BR": "Em 2040, na maioria dos países ricos, uma parcela menor dos adultos tem emprego do que em 2025, e a IA é um dos principais motivos."
+  },
+  "by": 2040,
+  "wrong_if": "In most rich countries, the share of adults with a job in 2040 is the same as in 2025 or higher.",
+  "trends": ["young-workers-ai-exposed-jobs", "labour-income-share"],
+  "relations": [
+    {
+      "type": "contradicts",
+      "claim": "jobs-change-not-vanish",
+      "why": "One says that there is less work for people. The other says that the work changes."
+    },
+    {
+      "type": "leads_to",
+      "claim": "basic-income",
+      "why": "With fewer jobs, people need another source of income."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

@@ -1,0 +1,28 @@
+{
+  "id": "tests-in-person-for-diplomas",
+  "status": "draft",
+  "area": "education",
+  "factors": ["ai", "politics-trust"],
+  "statement": {
+    "en": "By 2035, most universities in rich countries give a diploma only after tests done in person, without AI.",
+    "pt-BR": "Até 2035, a maioria das universidades dos países ricos só dá o diploma depois de provas presenciais, sem IA."
+  },
+  "by": 2035,
+  "wrong_if": "Surveys in 2035 find that most universities in rich countries still give diplomas without such tests.",
+  "idea": "It started with students who use chatbots for schoolwork.",
+  "trends": [],
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

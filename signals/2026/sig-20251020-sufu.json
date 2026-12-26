@@ -18,7 +18,14 @@
   "update_months": 0,
   "quote": null,
   "factors": ["geopolitics"],
-  "claims": [],
+  "trends": [],
+  "claims": [
+    {
+      "id": "one-fault-many-hospitals",
+      "effect": "supports",
+      "why": "One fault at one company stopped services in many places."
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,

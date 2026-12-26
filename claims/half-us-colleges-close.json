@@ -1,0 +1,27 @@
+{
+  "id": "half-us-colleges-close",
+  "status": "draft",
+  "area": "education",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "By 2035, half of the colleges and universities open in the United States in 2023 have closed.",
+    "pt-BR": "Até 2035, metade das faculdades e universidades que existiam nos Estados Unidos em 2023 fechou."
+  },
+  "by": 2035,
+  "wrong_if": "More than half of those colleges and universities are still open in 2035.",
+  "trends": [],
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

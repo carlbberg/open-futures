@@ -1,0 +1,40 @@
+{
+  "id": "ai-ends-health-worker-shortage",
+  "status": "draft",
+  "area": "health",
+  "factors": ["ai", "demography", "economy"],
+  "statement": {
+    "en": "By 2040, the world is no longer short of health workers, because AI and robots do part of the work.",
+    "pt-BR": "Até 2040, não faltam mais profissionais de saúde no mundo, porque IA e robôs fazem parte do trabalho."
+  },
+  "by": 2040,
+  "wrong_if": "The World Health Organization still counts a shortage in 2040, or it ended for another reason.",
+  "idea": "It asks whether AI could close the gap that the World Health Organization describes.",
+  "trends": ["care-workers-and-over-80s"],
+  "relations": [
+    {
+      "type": "works_against",
+      "claim": "small-hospitals-close",
+      "why": "A small hospital can stay open when it needs fewer people."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Web search, then the pages themselves",
+      "found": "No signal yet that AI makes the shortage smaller."
+    },
+    {
+      "on": "2026-12-26",
+      "looked_for": "against",
+      "where": "Web search",
+      "found": "The World Health Organization expects the world to be short of 11 million health workers in 2030. That is a forecast, so it is not counted."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

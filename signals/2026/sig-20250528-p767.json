@@ -17,15 +17,16 @@
   "update_months": 12,
   "quote": null,
   "factors": ["economy"],
-  "claims": [
+  "trends": [
     {
       "id": "labour-income-share",
       "effect": "supports",
       "directness": "indirect",
-      "covers_whole_claim": false,
+      "covers_whole_trend": false,
       "why": "Same series, but it starts in 2014 instead of 2004."
     }
   ],
+  "claims": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,

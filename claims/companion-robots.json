@@ -1,0 +1,50 @@
+{
+  "id": "companion-robots",
+  "status": "draft",
+  "area": "health",
+  "factors": ["ai", "demography"],
+  "statement": {
+    "en": "By 2040, public health services in at least ten countries pay for robots that keep older people company at home.",
+    "pt-BR": "Até 2040, os serviços públicos de saúde de pelo menos dez países pagam por robôs que fazem companhia a idosos em casa."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than ten countries pay for such robots with public health money.",
+  "idea": "It started with public projects in New York and South Korea that already give such robots to older people.",
+  "trends": ["care-workers-and-over-80s"],
+  "relations": [
+    {
+      "type": "related",
+      "claim": "people-still-do-the-caring",
+      "why": "Both can be true: a robot for company and a person for care."
+    },
+    {
+      "type": "related",
+      "claim": "doctors-prescribe-company",
+      "why": "Two different answers to the same loneliness."
+    },
+    {
+      "type": "leads_to",
+      "claim": "ai-ends-health-worker-shortage",
+      "why": "Robots could cover hours that nobody is free to cover."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    },
+    {
+      "on": "2026-12-26",
+      "looked_for": "against",
+      "where": "Web search limited to PMC",
+      "found": "A review of eight trials found no clear effect on loneliness."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

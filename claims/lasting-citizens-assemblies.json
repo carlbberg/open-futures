@@ -1,0 +1,27 @@
+{
+  "id": "lasting-citizens-assemblies",
+  "status": "draft",
+  "area": "everyday-life",
+  "factors": ["politics-trust"],
+  "statement": {
+    "en": "By 2040, at least ten countries have a permanent citizens' assembly, chosen by lottery, that helps decide on public money.",
+    "pt-BR": "Até 2040, pelo menos dez países têm uma assembleia permanente de cidadãos, escolhidos por sorteio, que ajuda a decidir sobre o dinheiro público."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than ten countries have a permanent assembly with a say on public money.",
+  "trends": ["trust-in-government"],
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

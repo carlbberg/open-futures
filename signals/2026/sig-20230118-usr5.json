@@ -1,0 +1,33 @@
+{
+  "id": "sig-20230118-usr5",
+  "status": "proposed",
+  "title": "A robot did ultrasound exams on an island while the doctor was far away",
+  "summary": "In China, 63 patients on a rural island were examined both by a doctor in the room and by a robot that a distant doctor controlled. The pictures were about as good, and the robot took about three minutes longer.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9913989/",
+  "source": "mdpi",
+  "published": "2023-01-18",
+  "date_note": "Read in the open copy of the article at PubMed Central.",
+  "opened_on": "2026-12-26",
+  "population_studied": ["CN"],
+  "regions": ["Asia"],
+  "income_groups": ["upper-middle"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "5g-breast-ultrasound-2023",
+  "data_until": "2021-05-31",
+  "update_months": 0,
+  "quote": "feasible for providing effective breast examinations in rural and remote areas",
+  "factors": ["ai", "demography"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "ai-clinics-for-rural-areas",
+      "effect": "supports",
+      "why": "People in a remote place were examined without a specialist there."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

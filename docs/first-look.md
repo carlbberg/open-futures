@@ -3,12 +3,12 @@
 2026-12-26. Collected by an AI assistant in one sitting to test the format. **No person has
 checked any of it.**
 
-> **Spoilers.** Stop here if you will freeze the wording of the claims (D12), or if you are
+> **Spoilers.** Stop here if you will freeze the wording of the trends (D12), or if you are
 > Carlos and have not written your own 12 judgements yet (D15).
 
-## The 12 claims
+## The 12 trends
 
-| Claim                                                  | Answer today        | In one line                                                                                   |
+| Trend                                                  | Answer today        | In one line                                                                                   |
 | ------------------------------------------------------ | ------------------- | --------------------------------------------------------------------------------------------- |
 | AI finishes much longer tasks each year                | Supported, weak     | More than doubled every year since 2023, in one organisation's tests                          |
 | Young people lose ground in AI-exposed jobs            | Not enough evidence | True in the US figures. Other countries not read yet, and the five countries were never named |
@@ -25,13 +25,13 @@ checked any of it.**
 
 ## What this taught us
 
-1. **Four claims need new wording.** Name the five countries. Pick a start year that has
+1. **Four trends need new wording.** Name the five countries. Pick a start year that has
    data for data centres. Use 65 and over for care workers. Say what to do with projections
-   in the population claim.
-2. **One claim lost.** That is what the rule is for.
+   in the population trend.
+2. **One trend lost.** That is what the rule is for.
 3. **Nothing is strong.** Every answer rests on one original. A second, independent one is
    worth more than another ten signals.
-4. **Twelve of the 23 signals fit no claim.** Phone bans at school, the four-day week and
+4. **Twelve of the 23 signals fit no trend.** Phone bans at school, the four-day week and
    clinics with a membership fee could each become one.
 5. **It is mostly rich countries and world totals.** Only one signal is about a single
    country that is not rich: the end of South Africa's power cuts.

@@ -1,0 +1,44 @@
+{
+  "id": "data-centres-double",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai", "energy-climate"],
+  "statement": {
+    "en": "By 2030, the world's data centres use twice as much electricity as in 2024.",
+    "pt-BR": "Até 2030, os data centers do mundo usam o dobro da eletricidade que usavam em 2024."
+  },
+  "by": 2030,
+  "wrong_if": "The world's data centres use less than 830 terawatt-hours in 2030.",
+  "idea": "It started with the same forecast for the United States.",
+  "trends": ["data-centre-electricity"],
+  "relations": [
+    {
+      "type": "leads_to",
+      "claim": "data-centres-raise-bills",
+      "why": "New power stations and lines cost money, and customers pay part of it."
+    },
+    {
+      "type": "leads_to",
+      "claim": "data-centre-limits",
+      "why": "When the grid is full, governments start to choose who gets connected."
+    },
+    {
+      "type": "leads_to",
+      "claim": "ai-tenth-of-electricity",
+      "why": "AI is a main reason for new data centres."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Web search, then the pages themselves",
+      "found": "A forecast by the International Energy Agency, read in a journal article."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

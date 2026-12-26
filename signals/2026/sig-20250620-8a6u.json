@@ -18,7 +18,14 @@
   "update_months": 0,
   "quote": null,
   "factors": ["energy-climate"],
-  "claims": [],
+  "trends": [],
+  "claims": [
+    {
+      "id": "devices-without-maker",
+      "effect": "context",
+      "why": "Another way to keep devices working: the maker has to support them for longer."
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,

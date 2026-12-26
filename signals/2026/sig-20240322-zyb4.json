@@ -17,7 +17,14 @@
   "update_months": 0,
   "quote": "some 96 percent of commercial programs include some code created, tinkered with, or distributed for free",
   "factors": ["economy"],
-  "claims": [],
+  "trends": [],
+  "claims": [
+    {
+      "id": "governments-run-own-ai",
+      "effect": "context",
+      "why": "It is about free programs. It isn't about AI models."
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,

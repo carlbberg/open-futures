@@ -1,0 +1,27 @@
+{
+  "id": "teachers-stay-with-ai",
+  "status": "draft",
+  "area": "education",
+  "factors": ["ai"],
+  "statement": {
+    "en": "In 2040, no country has cut its number of teachers per student by more than 5% because of AI.",
+    "pt-BR": "Em 2040, nenhum país cortou mais de 5% dos professores por aluno por causa da IA."
+  },
+  "by": 2040,
+  "wrong_if": "At least one country has cut teachers per student by more than 5% and says that AI is the reason.",
+  "trends": [],
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

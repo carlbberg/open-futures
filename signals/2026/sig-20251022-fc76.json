@@ -17,7 +17,14 @@
   "update_months": 0,
   "quote": "would be great if my bed wasn't stuck in an inclined position due to an AWS outage",
   "factors": ["geopolitics"],
-  "claims": [],
+  "trends": [],
+  "claims": [
+    {
+      "id": "devices-without-maker",
+      "effect": "context",
+      "why": "The bed failed because of a fault, not because the maker closed."
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,

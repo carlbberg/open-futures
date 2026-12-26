@@ -1,0 +1,32 @@
+{
+  "id": "sig-20260107-ukr6",
+  "status": "proposed",
+  "title": "Ukraine is building a national AI model that will belong to the state",
+  "summary": "A telephone company pays for the model and builds it on Google's open Gemma. It goes to the state when it is finished. A first test version was planned for spring 2026.",
+  "url": "https://digitalstate.gov.ua/news/govtech/ukraine-moves-toward-a-sovereign-ai-model-national-llm-to-enter-beta-in-2026",
+  "source": "digital-state-ua",
+  "published": "2026-01-07",
+  "opened_on": "2026-12-26",
+  "population_studied": ["UA"],
+  "regions": ["Europe"],
+  "income_groups": ["upper-middle"],
+  "language": "en",
+  "evidence_type": "event",
+  "origin_id": "ukraine-national-llm",
+  "data_until": "2026-01-07",
+  "update_months": 0,
+  "quote": "Upon completion, the model will be transferred to the state",
+  "factors": ["ai", "geopolitics"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "governments-run-own-ai",
+      "effect": "supports",
+      "why": "A government is getting a model of its own."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

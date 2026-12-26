@@ -1,0 +1,33 @@
+{
+  "id": "ai-tenth-of-electricity",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai", "energy-climate"],
+  "statement": {
+    "en": "By 2040, AI uses more than 10% of the world's electricity.",
+    "pt-BR": "Até 2040, a IA usa mais de 10% da eletricidade do mundo."
+  },
+  "by": 2040,
+  "wrong_if": "The International Energy Agency puts the share of AI at 10% or less in 2040.",
+  "trends": ["data-centre-electricity", "clean-electricity-growth"],
+  "relations": [
+    {
+      "type": "leads_to",
+      "claim": "home-electricity-limits",
+      "why": "A grid with little to spare has to ask someone to use less."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of statements and signals",
+      "found": "See the linked records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

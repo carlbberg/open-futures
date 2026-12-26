@@ -18,7 +18,14 @@
   "update_months": 12,
   "quote": "eliminated loadshedding from April 2024 onwards",
   "factors": ["energy-climate"],
-  "claims": [],
+  "trends": [],
+  "claims": [
+    {
+      "id": "home-electricity-limits",
+      "effect": "weakens",
+      "why": "The country with the best-known power cuts ended them."
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,

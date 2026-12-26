@@ -1,0 +1,32 @@
+{
+  "id": "sig-20260606-n8d5",
+  "status": "proposed",
+  "title": "Doctors in Germany and Austria say common antibiotics were the hardest to find",
+  "summary": "Of 20 common medicines, 895 doctors named two forms of penicillin as the most affected from late 2022 to early 2024. The doctors chose to take part, so they may not be typical.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13503409/",
+  "source": "springer-nature",
+  "published": "2026-06-06",
+  "opened_on": "2026-12-26",
+  "population_studied": ["DE", "AT"],
+  "regions": ["Europe"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "survey",
+  "origin_id": "rotter-seifert-physicians-2024",
+  "data_until": "2024-01-31",
+  "update_months": 0,
+  "quote": "A survey was conducted with 895 physicians from Germany and Austria using a purposive sampling method",
+  "factors": ["geopolitics", "economy"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "ai-finds-new-antibiotics",
+      "effect": "context",
+      "why": "It shows the need. A new medicine doesn't bring back a missing one."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}
