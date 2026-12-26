@@ -9,7 +9,7 @@
   },
   "by": 2035,
   "wrong_if": "Fewer than 50 countries have such a rule in force.",
-  "idea": "It started with European rules for AI that can cause serious harm, and with a call for a national law in the United States. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.",
+  "idea": "It started with European rules for AI that can cause serious harm, and with a call for a national law in the United States. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.",
   "trends": [],
   "relations": [
     {
@@ -23,8 +23,8 @@
     {
       "on": "2026-12-26",
       "looked_for": "for",
-      "where": "The list of predictions only",
-      "found": "Nobody has looked for signals yet."
+      "where": "The list of predictions, and the pages opened from it",
+      "found": "What sources predict, but no signals yet."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

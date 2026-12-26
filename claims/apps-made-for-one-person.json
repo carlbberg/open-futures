@@ -9,7 +9,7 @@
   },
   "by": 2040,
   "wrong_if": "Surveys in 2040 find that fewer than half of them do.",
-  "idea": "It started with the idea that AI turns an idea into a product almost at once. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.",
+  "idea": "It started with the idea that people with no training use AI to make exactly what they have in mind. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.",
   "trends": [],
   "relations": [
     {
@@ -28,8 +28,8 @@
     {
       "on": "2026-12-26",
       "looked_for": "for",
-      "where": "The list of predictions only",
-      "found": "Nobody has looked for signals yet."
+      "where": "The list of predictions, and the pages opened from it",
+      "found": "What sources predict, but no signals yet."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

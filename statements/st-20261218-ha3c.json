@@ -1,0 +1,20 @@
+{
+  "id": "st-20261218-ha3c",
+  "url": "https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts",
+  "source": "stanford-hai",
+  "published": "2026-12-18",
+  "opened_on": "2026-12-26",
+  "language": "en",
+  "quote": "general acceptance that AI has impacts on early-career jobs",
+  "says": "Most people will accept in 2027 that AI affects jobs for people who are starting out.",
+  "kind": "forecast",
+  "by": 2027,
+  "about": ["WORLD"],
+  "origin_id": "stanford-hai-predictions-2027",
+  "claim": "fewer-first-jobs",
+  "why": "The source is about what people accept. The claim is about the number of jobs.",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

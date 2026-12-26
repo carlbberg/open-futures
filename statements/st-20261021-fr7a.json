@@ -1,0 +1,20 @@
+{
+  "id": "st-20261021-fr7a",
+  "url": "https://www.forrester.com/press-newsroom/forresters-2027-technology-and-security-predictions-ai-will-account-for-20-of-all-business-technology-spend/",
+  "source": "forrester",
+  "published": "2026-10-21",
+  "opened_on": "2026-12-26",
+  "language": "en",
+  "quote": "An AI-generated bug or regression will cause a global outage across multiple industries.",
+  "says": "A fault in code made by AI will cause a failure in several industries around the world in 2027.",
+  "kind": "forecast",
+  "by": 2027,
+  "about": ["WORLD"],
+  "origin_id": "forrester-predictions-2027",
+  "claim": "ai-bug-stops-many-countries",
+  "why": "Same event. The claim adds a number of countries and gives it until 2030.",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,20 @@
+{
+  "id": "st-20261218-ha4d",
+  "url": "https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts",
+  "source": "stanford-hai",
+  "published": "2026-12-18",
+  "opened_on": "2026-12-26",
+  "language": "en",
+  "quote": "AI is going to need genuinely neutral auditors with independent funding",
+  "says": "AI needs independent people to check it.",
+  "kind": "opinion",
+  "by": 2027,
+  "about": ["WORLD"],
+  "origin_id": "stanford-hai-predictions-2027",
+  "claim": "ai-tested-before-use",
+  "why": "The source asks for independent checks. The claim says that countries will require a test.",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}
