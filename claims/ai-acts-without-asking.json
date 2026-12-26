@@ -1,0 +1,34 @@
+{
+  "id": "ai-acts-without-asking",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "By 2030, most large companies let AI act in several systems without asking a person.",
+    "pt-BR": "Até 2030, a maioria das grandes empresas deixa a IA agir em vários sistemas sem perguntar a uma pessoa."
+  },
+  "by": 2030,
+  "wrong_if": "Surveys of large companies show that fewer than half allow it.",
+  "idea": "It started with a prediction that very few companies will allow it in 2027. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "leads_to",
+      "claim": "company-without-people",
+      "why": "A company can only run without people if its AI may act alone."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Nowhere yet",
+      "found": "Nobody has looked for signals yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

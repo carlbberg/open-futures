@@ -1,0 +1,34 @@
+{
+  "id": "every-adult-owns-a-share",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["ai", "economy", "politics-trust"],
+  "statement": {
+    "en": "By 2040, in at least three countries, every adult owns part of a public fund that invests in AI.",
+    "pt-BR": "Até 2040, em pelo menos três países, todo adulto é dono de parte de um fundo público que investe em IA."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than three countries have such a fund that pays or belongs to every adult.",
+  "idea": "It started with the idea that people should own part of the machines, and not only receive money from the state. An AI assistant wrote it for discussion. Nobody has looked for signals yet.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "related",
+      "claim": "basic-income",
+      "why": "Both give money to every adult. Here it comes from owning something."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Nowhere yet",
+      "found": "Nobody has looked for signals yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

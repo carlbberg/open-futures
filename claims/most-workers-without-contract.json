@@ -1,0 +1,28 @@
+{
+  "id": "most-workers-without-contract",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["economy", "demography"],
+  "statement": {
+    "en": "In 2040, more than half of the world's workers still have no contract or protection.",
+    "pt-BR": "Em 2040, mais da metade dos trabalhadores do mundo continua sem contrato nem proteção."
+  },
+  "by": 2040,
+  "wrong_if": "Figures from the International Labour Organization show half or less in informal jobs.",
+  "idea": "It started with the fact that most talk about AI and jobs is about offices, and most workers aren't in one. An AI assistant wrote it for discussion. Nobody has looked for signals yet.",
+  "trends": [],
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Nowhere yet",
+      "found": "Nobody has looked for signals yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

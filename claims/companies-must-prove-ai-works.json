@@ -1,0 +1,34 @@
+{
+  "id": "companies-must-prove-ai-works",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["ai", "politics-trust"],
+  "statement": {
+    "en": "By 2035, at least ten countries make companies prove what they say about their AI.",
+    "pt-BR": "Até 2035, pelo menos dez países obrigam as empresas a provar o que dizem sobre a sua IA."
+  },
+  "by": 2035,
+  "wrong_if": "Fewer than ten countries have such a rule in force.",
+  "idea": "It started with the idea that buyers can't check what companies say about their AI. An AI assistant wrote it for discussion. Nobody has looked for signals yet.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "related",
+      "claim": "ai-tested-before-use",
+      "why": "Both ask for proof before people trust an AI."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Nowhere yet",
+      "found": "Nobody has looked for signals yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}
