@@ -21,11 +21,6 @@
   "trends": [],
   "claims": [
     {
-      "id": "teacher-gaps",
-      "effect": "supports",
-      "why": "A rich country struggles to fill teaching jobs."
-    },
-    {
       "id": "ai-teaches-people-cost-extra",
       "effect": "supports",
       "why": "Missing teachers are one cause that could push schools to use AI."

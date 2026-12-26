@@ -21,12 +21,7 @@
   "trends": [],
   "claims": [
     {
-      "id": "programmers-use-ai",
-      "effect": "supports",
-      "why": "Use of these tools is already high and rising."
-    },
-    {
-      "id": "ai-writes-most-code",
+      "id": "ai-writes-all-code",
       "effect": "supports",
       "why": "Programmers already work with AI every day."
     }

@@ -1,0 +1,40 @@
+{
+  "id": "school-bans-on-ai-devices",
+  "status": "draft",
+  "area": "education",
+  "factors": ["ai", "politics-trust"],
+  "statement": {
+    "en": "By 2040, at least 20 countries ban AI glasses, AI implants and similar devices at school.",
+    "pt-BR": "Até 2040, pelo menos 20 países proíbem na escola óculos com IA, implantes com IA e aparelhos parecidos."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than 20 countries have a national rule against AI devices that students wear or have implanted.",
+  "idea": "It started with phone bans at school, and asks what comes after phones.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "related",
+      "claim": "no-social-media-under-15",
+      "why": "Both limit what children can use, one at school and one everywhere."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Web search, then the pages themselves",
+      "found": "Bans on smart glasses in Australian states and in Utah. Nothing yet about implants."
+    },
+    {
+      "on": "2026-12-26",
+      "looked_for": "against",
+      "where": "Web search",
+      "found": "We found no government that took back such a ban."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

@@ -29,7 +29,7 @@
   ],
   "claims": [
     {
-      "id": "ai-writes-most-code",
+      "id": "ai-writes-all-code",
       "effect": "supports",
       "why": "AI finishes longer pieces of software work each year."
     }

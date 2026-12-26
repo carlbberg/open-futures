@@ -2,29 +2,23 @@
   "id": "devices-without-maker",
   "status": "draft",
   "area": "health",
-  "factors": ["economy"],
+  "factors": ["economy", "ai"],
   "statement": {
-    "en": "By 2040, at least 10,000 people live with an implant whose maker no longer exists or no longer supports it.",
-    "pt-BR": "Até 2040, pelo menos 10 mil pessoas vivem com um implante cujo fabricante não existe mais ou parou de dar suporte."
+    "en": "By 2040, AI keeps at least 10,000 medical implants working after their makers stopped supporting them.",
+    "pt-BR": "Até 2040, a IA mantém funcionando pelo menos 10 mil implantes médicos que os fabricantes deixaram de atender."
   },
   "by": 2040,
-  "wrong_if": "All known cases of implants without support add up to fewer than 10,000 people.",
-  "idea": "It started with patients whose eye implants lost support in 2020, and asks what happens when far more people have implants.",
+  "wrong_if": "Fewer than 10,000 implants without support were kept working with software or parts that AI helped to work out.",
+  "idea": "It started with patients whose eye implants lost support in 2020. It asks what happens when AI can work out how a device was made and repair it without its maker.",
   "trends": [],
-  "relations": [
-    {
-      "type": "related",
-      "claim": "ten-year-phones",
-      "why": "Both ask how long a maker must look after what it sold."
-    }
-  ],
+  "relations": [],
   "last_checked": "2026-12-26",
   "search_log": [
     {
       "on": "2026-12-26",
       "looked_for": "for",
-      "where": "The pages opened for the first batch of statements and signals",
-      "found": "See the linked records."
+      "where": "Web search, then the pages themselves",
+      "found": "One study in which AI helped to recover how an abandoned device works. Nothing yet about implants."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

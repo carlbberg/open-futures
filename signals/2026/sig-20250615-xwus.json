@@ -20,9 +20,9 @@
   "trends": [],
   "claims": [
     {
-      "id": "governments-use-free-software",
-      "effect": "supports",
-      "why": "One ministry has started. The article also names a city that gave up."
+      "id": "governments-run-own-ai",
+      "effect": "context",
+      "why": "It is about free programs. It isn't about AI models."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

@@ -21,6 +21,11 @@
       "type": "related",
       "claim": "doctors-prescribe-company",
       "why": "Two different answers to the same loneliness."
+    },
+    {
+      "type": "leads_to",
+      "claim": "ai-ends-health-worker-shortage",
+      "why": "Robots could cover hours that nobody is free to cover."
     }
   ],
   "last_checked": "2026-12-26",

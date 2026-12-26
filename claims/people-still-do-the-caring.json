@@ -10,7 +10,13 @@
   "by": 2040,
   "wrong_if": "In at least one OECD country, machines give more hours of hands-on care to older people than people do.",
   "trends": ["care-workers-and-over-80s"],
-  "relations": [],
+  "relations": [
+    {
+      "type": "works_against",
+      "claim": "ai-ends-health-worker-shortage",
+      "why": "If people still do most of the care, AI saves less work."
+    }
+  ],
   "last_checked": "2026-12-26",
   "search_log": [
     {

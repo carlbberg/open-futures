@@ -21,9 +21,9 @@
   "trends": [],
   "claims": [
     {
-      "id": "ten-year-phones",
-      "effect": "supports",
-      "why": "The first rules on how long a phone must last are in force."
+      "id": "devices-without-maker",
+      "effect": "context",
+      "why": "Another way to keep devices working: the maker has to support them for longer."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

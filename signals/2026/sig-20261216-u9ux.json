@@ -6,13 +6,14 @@
   "url": "https://api.worldbank.org/v2/country/LIC/indicator/IT.NET.USER.ZS?format=json&date=2010:2026",
   "source": "world-bank",
   "published": "2026-12-16",
+  "date_note": "The World Bank takes these figures from the International Telecommunication Union.",
   "opened_on": "2026-12-26",
   "population_studied": ["WORLD"],
   "regions": ["World"],
   "income_groups": ["low"],
   "language": "en",
   "evidence_type": "official_series",
-  "origin_id": "world-bank-internet-users",
+  "origin_id": "itu-internet-users",
   "data_until": "2025-12-31",
   "update_months": 12,
   "quote": null,
@@ -20,9 +21,9 @@
   "trends": [],
   "claims": [
     {
-      "id": "poorest-still-offline",
-      "effect": "weakens",
-      "why": "More people get online every year."
+      "id": "nine-in-ten-online",
+      "effect": "supports",
+      "why": "More people get online every year, also in the poorest countries."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

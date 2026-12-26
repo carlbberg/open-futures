@@ -28,7 +28,7 @@
   ],
   "claims": [
     {
-      "id": "ai-writes-most-code",
+      "id": "ai-writes-all-code",
       "effect": "supports",
       "why": "Harder tests show the same growth. It comes from the same study, so it counts once."
     }

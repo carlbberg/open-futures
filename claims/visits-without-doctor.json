@@ -20,6 +20,11 @@
       "type": "leads_to",
       "claim": "same-doctor-costs-extra",
       "why": "When AI is the normal start, time with one doctor can become something to pay for."
+    },
+    {
+      "type": "leads_to",
+      "claim": "ai-ends-health-worker-shortage",
+      "why": "If AI takes the first visits, the same doctors can see more people."
     }
   ],
   "last_checked": "2026-12-26",

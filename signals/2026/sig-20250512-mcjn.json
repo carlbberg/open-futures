@@ -20,9 +20,9 @@
   "trends": [],
   "claims": [
     {
-      "id": "health-worker-shortage",
-      "effect": "supports",
-      "why": "The shortage is large, although it is falling."
+      "id": "ai-ends-health-worker-shortage",
+      "effect": "context",
+      "why": "It shows how large the gap is today."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

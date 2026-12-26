@@ -20,9 +20,9 @@
   "trends": [],
   "claims": [
     {
-      "id": "poorest-still-offline",
-      "effect": "supports",
-      "why": "Most children in the poorest countries had no internet at home."
+      "id": "nine-in-ten-online",
+      "effect": "context",
+      "why": "It shows how many children were left out in 2020."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

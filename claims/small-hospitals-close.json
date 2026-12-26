@@ -10,13 +10,7 @@
   "by": 2040,
   "wrong_if": "Fewer than five European countries have lost half of their small hospitals since 2025.",
   "trends": [],
-  "relations": [
-    {
-      "type": "related",
-      "claim": "rural-areas-without-doctor",
-      "why": "Both leave people outside cities further from care."
-    }
-  ],
+  "relations": [],
   "last_checked": "2026-12-26",
   "search_log": [
     {

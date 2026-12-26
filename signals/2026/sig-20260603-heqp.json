@@ -21,9 +21,9 @@
   "trends": [],
   "claims": [
     {
-      "id": "medicine-gaps",
-      "effect": "supports",
-      "why": "The same antibiotics run out in several countries at the same time."
+      "id": "ai-finds-new-antibiotics",
+      "effect": "context",
+      "why": "It shows the need. A new medicine doesn't bring back a missing one."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

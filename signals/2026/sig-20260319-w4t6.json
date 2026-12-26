@@ -20,9 +20,9 @@
   "trends": [],
   "claims": [
     {
-      "id": "school-phone-bans",
-      "effect": "supports",
-      "why": "The number of bans more than doubled in three years."
+      "id": "school-bans-on-ai-devices",
+      "effect": "context",
+      "why": "It is about phones. It shows how fast such rules can spread."
     },
     {
       "id": "no-social-media-under-15",

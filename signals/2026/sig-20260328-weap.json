@@ -20,9 +20,9 @@
   "trends": [],
   "claims": [
     {
-      "id": "medicine-gaps",
-      "effect": "supports",
-      "why": "Official counts of missing medicines rose for ten years."
+      "id": "ai-finds-new-antibiotics",
+      "effect": "context",
+      "why": "It shows the need. A new medicine doesn't bring back a missing one."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

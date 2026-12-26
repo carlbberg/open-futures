@@ -20,9 +20,9 @@
   "trends": [],
   "claims": [
     {
-      "id": "governments-use-free-software",
+      "id": "governments-run-own-ai",
       "effect": "context",
-      "why": "It is about code inside business software, not about governments."
+      "why": "It is about free programs. It isn't about AI models."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

@@ -10,13 +10,7 @@
   "by": 2035,
   "wrong_if": "More than half of those colleges and universities are still open in 2035.",
   "trends": [],
-  "relations": [
-    {
-      "type": "leads_to",
-      "claim": "study-any-age",
-      "why": "With fewer places for long courses, short ones could take over."
-    }
-  ],
+  "relations": [],
   "last_checked": "2026-12-26",
   "search_log": [
     {

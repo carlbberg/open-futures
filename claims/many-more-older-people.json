@@ -12,9 +12,9 @@
   "trends": ["care-workers-and-over-80s", "shrinking-working-age"],
   "relations": [
     {
-      "type": "leads_to",
-      "claim": "health-worker-shortage",
-      "why": "Older people need more care."
+      "type": "works_against",
+      "claim": "ai-ends-health-worker-shortage",
+      "why": "Older people need more care, so the gap gets harder to close."
     },
     {
       "type": "leads_to",
