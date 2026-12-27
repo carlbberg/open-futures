@@ -1,0 +1,45 @@
+{
+  "id": "ai-time-limits",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai", "politics-trust"],
+  "statement": {
+    "en": "By 2040, at least 20 countries or large cities ask adults to keep to a daily time limit for AI.",
+    "pt-BR": "Até 2040, pelo menos 20 países ou cidades grandes pedem que adultos respeitem um limite diário de tempo com IA."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than 20 countries or cities with over 500,000 people have a rule or official advice that gives adults a daily number of minutes or hours for AI.",
+  "idea": "It asks what happens if AI works well, and people decide that they use it too much.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "related",
+      "claim": "no-social-media-under-15",
+      "why": "Both limit something popular, one for children and one for adults."
+    },
+    {
+      "type": "related",
+      "claim": "school-bans-on-ai-devices",
+      "why": "Both limit AI by choice, one at school and one at home."
+    }
+  ],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search. We read the results, but did not open the pages",
+      "found": "Toyoake, a Japanese city, asked all residents in 2025 to limit free time on screens to two hours a day. It isn't about AI, and nobody checks."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "Web search. We read the results, but did not open the pages",
+      "found": "We found no daily limit on AI for adults. The rules we found remind people to take a break, or limit children only."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}
