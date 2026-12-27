@@ -1,0 +1,32 @@
+{
+  "id": "sig-20221108-ngrv",
+  "status": "proposed",
+  "title": "Two companies went from 38% to 72% of US hospital beds in nine years",
+  "summary": "The study counts whose software keeps the health records, from 2012 to 2021. Epic grew from 20.6% to 46.5% of beds, and Cerner from 17.7% to 25.3%.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10212829/",
+  "source": "springer-nature",
+  "published": "2022-11-08",
+  "opened_on": "2026-12-27",
+  "population_studied": ["US"],
+  "regions": ["Americas"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "holmgren-ehr-concentration",
+  "data_until": "2021-12-31",
+  "update_months": 0,
+  "quote": "these two vendors now covering 71.7% of hospital beds",
+  "factors": ["economy"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "three-companies-health-records",
+      "effect": "supports",
+      "why": "Health records moved quickly to very few companies in one large country."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

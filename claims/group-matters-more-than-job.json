@@ -9,7 +9,7 @@
   },
   "by": 2040,
   "wrong_if": "Surveys show that most still name their job first.",
-  "idea": "It started with the idea that people look for respect in other places when jobs give less of it. An AI assistant wrote it for discussion. Nobody has looked for signals yet.",
+  "idea": "It started with the idea that people look for respect in other places when jobs give less of it. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [
     {
@@ -18,13 +18,13 @@
       "why": "One says that work keeps its place in people's lives. The other says that it loses it."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
-      "on": "2026-12-26",
+      "on": "2026-12-27",
       "looked_for": "for",
-      "where": "Nowhere yet",
-      "found": "Nobody has looked for signals yet."
+      "where": "Web search",
+      "found": "One US survey asks how much a job says about people. It doesn't compare a job with a group or hobby, and its page didn't open."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

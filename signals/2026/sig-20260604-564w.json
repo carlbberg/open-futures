@@ -1,0 +1,38 @@
+{
+  "id": "sig-20260604-564w",
+  "status": "proposed",
+  "title": "43% of company leaders say they are cutting junior jobs",
+  "summary": "Oliver Wyman Forum and the New York Stock Exchange asked 415 chief executives. A year before, the figure was 17%. Companies that earn the most from AI hired more juniors than the others.",
+  "url": "https://www.techtarget.com/searchcio/feature/Survey-finds-CEOs-cutting-junior-roles",
+  "source": "techtarget",
+  "published": "2026-06-04",
+  "opened_on": "2026-12-27",
+  "population_studied": ["WORLD"],
+  "regions": ["World"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "survey",
+  "origin_id": "oliver-wyman-ceo-2026",
+  "data_until": "2026-06-04",
+  "update_months": 12,
+  "quote": "43% of companies are cutting junior roles, up from 17% in 2025",
+  "factors": ["ai", "economy"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "experts-run-short",
+      "effect": "supports",
+      "why": "Fewer beginners is the cause that the claim names, and it is getting stronger. It doesn't show a lack of experts yet."
+    },
+    {
+      "id": "fewer-first-jobs",
+      "effect": "supports",
+      "why": "More companies cut the jobs where people start."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null,
+  "date_note": "The survey came out earlier. This is the date of the article."
+}

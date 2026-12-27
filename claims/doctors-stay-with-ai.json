@@ -11,13 +11,25 @@
   "wrong_if": "Any OECD country has fewer doctors per person in 2040 than in 2025.",
   "trends": [],
   "relations": [],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The pages opened for the first batch of statements and signals",
       "found": "See the linked records."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "World Bank figures for 38 rich countries",
+      "found": "Doctors per person rose in 36 of them since 2010."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "The same figures",
+      "found": "France and Ireland had slightly fewer doctors per person at the end. One country is enough to prove the claim wrong."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

@@ -9,7 +9,7 @@
   },
   "by": 2035,
   "wrong_if": "Fewer than ten companies with one worker have been sold, or valued by investors, at that price.",
-  "idea": "It started with the idea that AI lets one person do the work of a whole company. An AI assistant wrote it for discussion. Nobody has looked for signals yet.",
+  "idea": "It started with the idea that AI lets one person do the work of a whole company. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [
     {
@@ -18,13 +18,13 @@
       "why": "In both, one person can do more alone."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
-      "on": "2026-12-26",
+      "on": "2026-12-27",
       "looked_for": "for",
-      "where": "Nowhere yet",
-      "found": "Nobody has looked for signals yet."
+      "where": "Web search",
+      "found": "We found small companies sold for tens of millions. We found none with one worker and a value of a billion."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

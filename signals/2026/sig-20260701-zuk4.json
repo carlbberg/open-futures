@@ -1,0 +1,32 @@
+{
+  "id": "sig-20260701-zuk4",
+  "status": "proposed",
+  "title": "Mongolia's citizens can see their part of the fund, but can't use it until 2030",
+  "summary": "Global SWF, which follows state investors, counts 3.6 million accounts with about 49 dollars each in December 2025. The whole fund had 2.3 billion dollars.",
+  "url": "https://globalswf.com/news/gsr-scoreboard-2026-special-feature-chinggis-khaan-swf",
+  "source": "global-swf",
+  "published": "2026-07-01",
+  "opened_on": "2026-12-27",
+  "population_studied": ["MN"],
+  "regions": ["Asia"],
+  "income_groups": ["upper-middle"],
+  "language": "en",
+  "evidence_type": "event",
+  "origin_id": "mongolia-citizen-savings-accounts",
+  "data_until": "2025-12-31",
+  "update_months": 12,
+  "quote": "The savings account will not allow citizens to touch their accounts until 2030",
+  "factors": ["economy"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "every-adult-owns-a-share",
+      "effect": "supports",
+      "why": "A second source for the same accounts, so the two count once. The amounts are still small."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

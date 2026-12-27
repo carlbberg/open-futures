@@ -1,0 +1,32 @@
+{
+  "id": "sig-20261127-42zq",
+  "status": "proposed",
+  "title": "Switzerland confirms the first attacks by AI agents on basic services",
+  "summary": "Its cyber security centre knows of five cases. Three were against companies that run basic services, and two of those worked. There were no large failures.",
+  "url": "https://thenextweb.com/news/switzerland-ai-agent-cyberattacks-critical-infrastructure",
+  "source": "the-next-web",
+  "published": "2026-11-27",
+  "opened_on": "2026-12-27",
+  "population_studied": ["CH"],
+  "regions": ["Europe"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "event",
+  "origin_id": "switzerland-ai-attacks-2026",
+  "data_until": "2026-11-26",
+  "update_months": 1,
+  "quote": "Schütz said there were no major outages.",
+  "factors": ["ai"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "ai-fault-or-attack-stops-services",
+      "effect": "context",
+      "why": "AI got into these systems, but no service stopped."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

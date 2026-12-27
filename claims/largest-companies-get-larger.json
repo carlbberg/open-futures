@@ -9,7 +9,7 @@
   },
   "by": 2040,
   "wrong_if": "Their share of the value of all listed companies is the same as in 2025 or smaller.",
-  "idea": "It started with the idea that the owners of AI gain the most. An AI assistant wrote it for discussion. Nobody has looked for signals yet.",
+  "idea": "It started with the idea that the owners of AI gain the most. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [
     {
@@ -23,13 +23,13 @@
       "why": "A crash would make the largest companies smaller, at least for a time."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
-      "on": "2026-12-26",
+      "on": "2026-12-27",
       "looked_for": "for",
-      "where": "Nowhere yet",
-      "found": "Nobody has looked for signals yet."
+      "where": "Web search, then the originals that opened",
+      "found": "Ten shares were 22% of the world's stock markets at the end of 2025. Other index companies show growth since 2011, but we haven't opened their pages."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

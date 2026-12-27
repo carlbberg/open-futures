@@ -1,0 +1,32 @@
+{
+  "id": "sig-20250828-umeu",
+  "status": "proposed",
+  "title": "Every citizen of Mongolia has a share account paid from mining",
+  "summary": "A Mongolian law of 2024 gives every citizen an account in a national fund. It receives part of the profits of mining companies that the state owns. In 2024, 3,565,966 people got 138,900 tugrik each. The money is meant for health, education and housing.",
+  "url": "https://mlsp.gov.mn/eng/content/detail/1956",
+  "source": "mongolia-labour-ministry",
+  "published": "2025-08-28",
+  "opened_on": "2026-12-27",
+  "population_studied": ["MN"],
+  "regions": ["Asia"],
+  "income_groups": ["upper-middle"],
+  "language": "en",
+  "evidence_type": "event",
+  "origin_id": "mongolia-citizen-savings-accounts",
+  "data_until": "2025-08-27",
+  "update_months": 12,
+  "quote": "This amount was distributed to the individual savings accounts of 3,565,966 Mongolian citizens",
+  "factors": ["economy", "politics-trust"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "every-adult-owns-a-share",
+      "effect": "supports",
+      "why": "In one country, every citizen already has a part of a public fund. The money comes from mining, and the page says nothing about AI."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

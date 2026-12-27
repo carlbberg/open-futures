@@ -1,0 +1,32 @@
+{
+  "id": "sig-20261214-a2ay",
+  "status": "proposed",
+  "title": "One in five AI agent sessions at work runs without asking a person",
+  "summary": "Bloom, a security company, measured more than 10,000 work computers of its customers in 2026. Among people outside technical teams it was nearly one in three.",
+  "url": "https://thenextweb.com/news/bloom-atlas-report-ai-agents-enterprise-endpoints",
+  "source": "the-next-web",
+  "published": "2026-12-14",
+  "opened_on": "2026-12-27",
+  "population_studied": ["WORLD"],
+  "regions": ["World"],
+  "income_groups": ["all"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "bloom-atlas-2026",
+  "data_until": "2026-12-14",
+  "update_months": 12,
+  "quote": "one agent session in five runs with permission prompts switched off",
+  "factors": ["ai"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "ai-acts-without-asking",
+      "effect": "supports",
+      "why": "It already happens at many companies. It counts sessions, and not the companies that allow it."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

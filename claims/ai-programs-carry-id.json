@@ -18,13 +18,19 @@
       "why": "A shop needs to know who pays when an AI buys."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The list of predictions, and the pages opened from it",
       "found": "What sources predict, but no signals yet."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "We found projects in the United States and Estonia, and a paper that compares rules. We found no country with this rule in force."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

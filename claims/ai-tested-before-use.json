@@ -18,13 +18,25 @@
       "why": "Tests take time, and some AI won't pass."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The list of predictions, and the pages opened from it",
       "found": "What sources predict, but no signals yet."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "South Korea has a law for AI with a high impact since January 2026. We couldn't confirm that it asks for a safety test."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "Web search",
+      "found": "Search results say that the European Union moved its rules for high-risk AI to December 2027. We couldn't open the page."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

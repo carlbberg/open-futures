@@ -1,0 +1,32 @@
+{
+  "id": "sig-20260615-pvq3",
+  "status": "proposed",
+  "title": "The United States decided who could use two of the strongest AI models",
+  "summary": "The government told Anthropic to keep people from other countries out. The company switched both models off for everyone. Later reports say that access came back on 1 July.",
+  "url": "https://thenextweb.com/news/anthropic-foreign-access-block-us-reversal",
+  "source": "the-next-web",
+  "published": "2026-06-15",
+  "opened_on": "2026-12-27",
+  "population_studied": ["US"],
+  "regions": ["Americas"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "event",
+  "origin_id": "us-anthropic-directive-2026",
+  "data_until": "2026-06-15",
+  "update_months": 6,
+  "quote": "The US government has ordered Anthropic to bar foreign nationals from its two most capable AI models",
+  "factors": ["ai", "geopolitics"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "strongest-ai-kept-back",
+      "effect": "supports",
+      "why": "One government has done this, for a few weeks. The claim needs 50 with a rule in force."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

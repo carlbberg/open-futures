@@ -26,7 +26,13 @@
       "why": "Same series, but it starts in 2014 instead of 2004."
     }
   ],
-  "claims": [],
+  "claims": [
+    {
+      "id": "wages-smaller-share",
+      "effect": "supports",
+      "why": "The fall continues in later figures from the same series, so the two count once."
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,

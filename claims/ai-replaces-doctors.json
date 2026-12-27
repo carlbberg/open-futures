@@ -17,13 +17,25 @@
       "why": "One says that AI takes the place of doctors. The other says that doctors stay."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The pages opened for the first batch of statements and signals",
       "found": "See the linked records."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search",
+      "found": "One US state tests AI that renews prescriptions. We found no country that needs fewer family doctors because of AI."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "World Bank figures for 38 rich countries",
+      "found": "Doctors per person rose in 36 of them. The figures don't separate family doctors."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

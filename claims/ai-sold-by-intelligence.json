@@ -23,13 +23,25 @@
       "why": "If better AI costs more, families would pay for how good the lessons are."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "Web search, then the pages themselves",
       "found": "Surveys about paying by use or by result, on pages that we have not opened. None describes a unit of intelligence."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "We found no unit for intelligence."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "Web search, then the originals that opened",
+      "found": "Of 80 companies that sell AI agents, 95% mix a subscription with a charge for use."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

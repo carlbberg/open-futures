@@ -18,13 +18,19 @@
       "why": "When more hospitals use the same company, one fault reaches more of them."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The pages opened for the first batch of statements and signals",
       "found": "See the linked records."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "In the United States, two companies already cover most hospital beds. We found no figure for all rich countries."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",
