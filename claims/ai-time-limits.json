@@ -28,14 +28,14 @@
     {
       "on": "2026-12-27",
       "looked_for": "for",
-      "where": "Web search. We read the results, but did not open the pages",
-      "found": "Toyoake, a Japanese city, asked all residents in 2025 to limit free time on screens to two hours a day. It isn't about AI, and nobody checks."
+      "where": "Web search, then an article and a second news report",
+      "found": "Toyoake, a Japanese city, asks all residents to keep free time on screens to two hours a day. It isn't about AI. The city's own page no longer opens."
     },
     {
       "on": "2026-12-27",
       "looked_for": "against",
-      "where": "Web search. We read the results, but did not open the pages",
-      "found": "We found no daily limit on AI for adults. The rules we found remind people to take a break, or limit children only."
+      "where": "Web search, then New York's page about its law",
+      "found": "We found no daily limit on AI for adults. New York's law only makes AI companions remind people every three hours."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",
