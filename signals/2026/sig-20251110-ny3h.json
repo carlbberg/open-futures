@@ -1,0 +1,32 @@
+{
+  "id": "sig-20251110-ny3h",
+  "status": "proposed",
+  "title": "New York makes AI companions interrupt people every three hours",
+  "summary": "AI programs that act as a friend or partner must remind people, every three hours, that they are not talking to a human. The law started on 5 November 2025.",
+  "url": "https://www.governor.ny.gov/news/governor-hochul-pens-letter-ai-companion-companies-notifying-them-safeguard-requirements-are",
+  "source": "new-york-state",
+  "published": "2025-11-10",
+  "opened_on": "2026-12-27",
+  "population_studied": ["US"],
+  "regions": ["Americas"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "event",
+  "origin_id": "new-york-ai-companion-law",
+  "data_until": "2025-11-10",
+  "update_months": 0,
+  "quote": "every three hours of continued use",
+  "factors": ["ai", "politics-trust"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "ai-time-limits",
+      "effect": "context",
+      "why": "It interrupts long use of AI by adults too, but sets no daily limit."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}
