@@ -9,7 +9,7 @@
   },
   "by": 2035,
   "wrong_if": "Fewer than five countries have rules for such a label.",
-  "idea": "It started with the idea that work done by people becomes rare, and costs more. An AI assistant wrote it for discussion. Nobody has looked for signals yet.",
+  "idea": "It started with the idea that work done by people becomes rare, and costs more. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [
     {
@@ -18,13 +18,13 @@
       "why": "In both, people pay more for a person."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
-      "on": "2026-12-26",
+      "on": "2026-12-27",
       "looked_for": "for",
-      "where": "Nowhere yet",
-      "found": "Nobody has looked for signals yet."
+      "where": "Web search, then the originals that opened",
+      "found": "At least eight groups are making a label. We found no country that protects one."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

@@ -9,7 +9,7 @@
   },
   "by": 2040,
   "wrong_if": "Fewer than 50 of them do.",
-  "idea": "It started with the idea that employing many people becomes a sign of success when nobody needs to. An AI assistant wrote it for discussion. Nobody has looked for signals yet.",
+  "idea": "It started with the idea that employing many people becomes a sign of success when nobody needs to. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [
     {
@@ -18,13 +18,13 @@
       "why": "In both, people become a reason to buy."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
-      "on": "2026-12-26",
+      "on": "2026-12-27",
       "looked_for": "for",
-      "where": "Nowhere yet",
-      "found": "Nobody has looked for signals yet."
+      "where": "Web search",
+      "found": "Some brands say in adverts that people made them. We found none that uses its number of workers."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

@@ -26,7 +26,13 @@
       "why": "It is the official series, for the same years."
     }
   ],
-  "claims": [],
+  "claims": [
+    {
+      "id": "wages-smaller-share",
+      "effect": "supports",
+      "why": "The part that goes to workers is falling. It fell by 1.6 points in twenty years, and the claim needs three in fifteen."
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,

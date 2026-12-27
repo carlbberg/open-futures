@@ -23,13 +23,19 @@
       "why": "In both, a thing is made for one person and not for a market."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The list of predictions, and the pages opened from it",
       "found": "What sources predict, but no signals yet."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "Two in three small companies that use AI built a tool of their own. One survey says that 13% of Americans tried to make a program. Its page didn't open."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

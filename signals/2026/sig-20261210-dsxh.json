@@ -1,0 +1,37 @@
+{
+  "id": "sig-20261210-dsxh",
+  "status": "proposed",
+  "title": "A record share of adults in the European Union has a job",
+  "summary": "In 2025, 76.1% of people aged 20 to 64 had a job. It was 66.9% in 2012 and 73.0% in 2021.",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_emp_a?format=JSON&lang=en&geo=EU27_2020&sex=T&age=Y20-64&indic_em=EMP_LFS&unit=PC_POP",
+  "source": "eurostat",
+  "published": "2026-12-10",
+  "opened_on": "2026-12-27",
+  "population_studied": ["EU"],
+  "regions": ["Europe"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "official_series",
+  "origin_id": "eurostat-lfs",
+  "data_until": "2025-12-31",
+  "update_months": 12,
+  "quote": null,
+  "factors": ["economy", "ai"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "jobs-change-not-vanish",
+      "effect": "supports",
+      "why": "The share with a job kept rising while AI spread. It doesn't show how the tasks changed."
+    },
+    {
+      "id": "fewer-jobs-overall",
+      "effect": "weakens",
+      "why": "The share is going up, and not down."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -12,13 +12,19 @@
   "idea": "It started with two predictions that disagree. One says it becomes normal for small questions, the other says it leads to wrong decisions. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.",
   "trends": [],
   "relations": [],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The list of predictions only",
       "found": "Nobody has looked for signals yet."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "69% of market researchers in a survey had used answers made by AI. We found no share of all surveys."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

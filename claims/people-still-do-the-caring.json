@@ -17,13 +17,25 @@
       "why": "If people still do most of the care, AI saves less work."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The pages opened for the first batch of statements and signals",
       "found": "See the linked records."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "In Japan, 26.7% of care providers had any robot, in surveys that are some years old."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "Web search, then the originals that opened",
+      "found": "We found no country where machines do most of the hands-on care."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

@@ -1,0 +1,32 @@
+{
+  "id": "sig-20260204-dhem",
+  "status": "proposed",
+  "title": "One AI visit for every 31 by people on publishers' websites",
+  "summary": "TollBit measures visits to the sites of its customers. Early in 2025 it counted one AI visit for every 200 by people. By the end of the year, it was one for every 31.",
+  "url": "https://www.theregister.com/2026/02/04/ai_bot_traffic_web_browsers/",
+  "source": "the-register",
+  "published": "2026-02-04",
+  "opened_on": "2026-12-27",
+  "population_studied": ["WORLD"],
+  "regions": ["World"],
+  "income_groups": ["all"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "tollbit-state-of-the-bots",
+  "data_until": "2025-12-31",
+  "update_months": 3,
+  "quote": "there was roughly one AI bot visit for every 31 human visits to a site",
+  "factors": ["ai"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "most-web-visits-by-ai",
+      "effect": "supports",
+      "why": "Visits by AI grew about six times in one year. People still make far more."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

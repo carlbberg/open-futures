@@ -1,0 +1,32 @@
+{
+  "id": "sig-20260825-enxq",
+  "status": "proposed",
+  "title": "South Korea now has a permanent national citizens' assembly on climate",
+  "summary": "A German organization lists permanent assemblies chosen by lottery in Europe, Asia, Oceania and South America. Almost all are in cities or regions. In Konstanz, one advised on part of the city budget.",
+  "url": "https://www.mehr-demokratie.de/en/mehr-wissen/citizens-assemblies/news/details-view/when-sortition-becomes-an-institution/permanent-citizens-assemblies-worldwide",
+  "source": "mehr-demokratie",
+  "published": "2026-08-25",
+  "opened_on": "2026-12-27",
+  "population_studied": ["KR", "BE", "FR", "DE"],
+  "regions": ["Asia", "Europe", "Oceania", "Americas"],
+  "income_groups": ["high", "upper-middle"],
+  "language": "en",
+  "evidence_type": "event",
+  "origin_id": "permanent-citizens-assemblies-list",
+  "data_until": "2026-08-25",
+  "update_months": 12,
+  "quote": "South Korea legally established and launched a national Climate Citizens’ Assembly in 2026",
+  "factors": ["politics-trust"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "lasting-citizens-assemblies",
+      "effect": "supports",
+      "why": "Permanent assemblies already exist in several countries. Few of them have a say on public money."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

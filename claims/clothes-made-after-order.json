@@ -18,13 +18,19 @@
       "why": "In both, a thing is made for one person and not for a market."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The list of predictions, and the pages opened from it",
       "found": "What sources predict, but no signals yet."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search",
+      "found": "We found only pages that sell market reports. Their figures don't agree, so we recorded none."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

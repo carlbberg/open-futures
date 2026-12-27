@@ -1,0 +1,32 @@
+{
+  "id": "sig-20260818-v7kx",
+  "status": "proposed",
+  "title": "Most UK universities still used online exams from home in 2024",
+  "summary": "Researchers asked 120 universities for the facts under freedom of information law. 78% relied on remote online exams for marks that count. Only 10% watched students online in all of them.",
+  "url": "https://www.timeshighereducation.com/news/ban-all-remote-unsupervised-tests-immediately-urges-report",
+  "source": "times-higher-education",
+  "published": "2026-08-18",
+  "opened_on": "2026-12-27",
+  "population_studied": ["GB"],
+  "regions": ["Europe"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "policy-exchange-assessment-2026",
+  "data_until": "2024-12-31",
+  "update_months": 12,
+  "quote": "with 78 per cent of them relying on online, remote exams for summative assessment",
+  "factors": ["ai"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "tests-in-person-for-diplomas",
+      "effect": "weakens",
+      "why": "Most universities in one rich country still gave marks for tests done from home."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -17,13 +17,25 @@
       "why": "Fewer relatives nearby leave more hours alone."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The pages opened for the first batch of statements and signals",
       "found": "See the linked records."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Eurostat population tables",
+      "found": "The number fell from 7.2 in 2001 to 4.5 in 2025."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "The same tables",
+      "found": "It hasn't risen in any of the years we compared."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

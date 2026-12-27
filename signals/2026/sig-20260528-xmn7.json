@@ -1,0 +1,32 @@
+{
+  "id": "sig-20260528-xmn7",
+  "status": "proposed",
+  "title": "German grids can control the heat pumps and car chargers of homes",
+  "summary": "The rules protect local grids when too much runs at once. Homes pay less for the grid in return. The regulator warned two companies that they were late with the lower prices.",
+  "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2026/20260528_14a.html",
+  "source": "bundesnetzagentur",
+  "published": "2026-05-28",
+  "opened_on": "2026-12-27",
+  "population_studied": ["DE"],
+  "regions": ["Europe"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "event",
+  "origin_id": "germany-14a-controllable-devices",
+  "data_until": "2026-05-28",
+  "update_months": 12,
+  "quote": "The aim is to protect low-voltage networks from overloading",
+  "factors": ["energy-climate"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "home-electricity-limits",
+      "effect": "supports",
+      "why": "One rich country can already control part of what a home uses. It covers a few large devices, and not the whole home."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

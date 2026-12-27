@@ -18,13 +18,19 @@
       "why": "Both move people away from the largest networks."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The list of predictions, and the pages opened from it",
       "found": "What sources predict, but no signals yet."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search",
+      "found": "We found articles that say this, and no survey that measures time in small groups."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

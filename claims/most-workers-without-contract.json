@@ -9,16 +9,22 @@
   },
   "by": 2040,
   "wrong_if": "Figures from the International Labour Organization show half or less in informal jobs.",
-  "idea": "It started with the fact that most talk about AI and jobs is about offices, and most workers aren't in one. An AI assistant wrote it for discussion. Nobody has looked for signals yet.",
+  "idea": "It started with the fact that most talk about AI and jobs is about offices, and most workers aren't in one. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
-      "on": "2026-12-26",
+      "on": "2026-12-27",
       "looked_for": "for",
-      "where": "Nowhere yet",
-      "found": "Nobody has looked for signals yet."
+      "where": "The page of the United Nations about work in 2026",
+      "found": "57.9% of the world's workers had informal jobs in 2025."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "The same page",
+      "found": "The share has barely changed since 2015, so it isn't heading below half."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

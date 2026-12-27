@@ -9,7 +9,7 @@
   },
   "by": 2035,
   "wrong_if": "Fewer than ten countries have such a rule in force.",
-  "idea": "It started with the idea that buyers can't check what companies say about their AI. An AI assistant wrote it for discussion. Nobody has looked for signals yet.",
+  "idea": "It started with the idea that buyers can't check what companies say about their AI. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [
     {
@@ -18,13 +18,13 @@
       "why": "Both ask for proof before people trust an AI."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
-      "on": "2026-12-26",
+      "on": "2026-12-27",
       "looked_for": "for",
-      "where": "Nowhere yet",
-      "found": "Nobody has looked for signals yet."
+      "where": "Web search",
+      "found": "The United States and Italy have acted against companies that promised too much. The pages about these cases didn't open."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

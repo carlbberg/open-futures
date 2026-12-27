@@ -9,7 +9,7 @@
   },
   "by": 2040,
   "wrong_if": "The share that goes to workers, as counted by the International Labour Organization, falls by less than three percentage points.",
-  "idea": "It started with the idea that owners of AI gain more than people who live on a salary. An AI assistant wrote it for discussion. Nobody has looked for signals yet.",
+  "idea": "It started with the idea that owners of AI gain more than people who live on a salary. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [
     {
@@ -23,13 +23,13 @@
       "why": "If salaries bring less, countries look for another way to share the money."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
-      "on": "2026-12-26",
+      "on": "2026-12-27",
       "looked_for": "for",
-      "where": "Nowhere yet",
-      "found": "Nobody has looked for signals yet."
+      "where": "Reports of the International Labour Organization that we already had",
+      "found": "The part of world income that goes to workers fell by 1.6 points in twenty years."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

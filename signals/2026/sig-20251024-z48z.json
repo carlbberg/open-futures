@@ -24,6 +24,16 @@
       "id": "data-centre-limits",
       "effect": "context",
       "why": "It shows how much data centres use. It isn't a limit."
+    },
+    {
+      "id": "data-centres-double",
+      "effect": "context",
+      "why": "It gives the use of one country for one year."
+    },
+    {
+      "id": "ai-tenth-of-electricity",
+      "effect": "context",
+      "why": "It counts all data centres in one country, and not AI alone."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

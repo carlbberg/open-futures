@@ -9,7 +9,7 @@
   },
   "by": 2040,
   "wrong_if": "Fewer than three countries have such a fund that pays or belongs to every adult.",
-  "idea": "It started with the idea that people should own part of the machines, and not only receive money from the state. An AI assistant wrote it for discussion. Nobody has looked for signals yet.",
+  "idea": "It started with the idea that people should own part of the machines, and not only receive money from the state. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [
     {
@@ -18,13 +18,19 @@
       "why": "Both give money to every adult. Here it comes from owning something."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
-      "on": "2026-12-26",
+      "on": "2026-12-27",
       "looked_for": "for",
-      "where": "Nowhere yet",
-      "found": "Nobody has looked for signals yet."
+      "where": "Web search, then pages from Mongolia, South Korea and the United States",
+      "found": "Mongolia already gives every citizen an account in a public fund, but the money comes from mining. South Korea has a state fund that invests in AI, but people have to buy a part. No country does both."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "Web search, then the originals that opened",
+      "found": "Fewer people wanted the second offer of the Korean fund. Search results say that voters in Missouri rejected a state fund in November 2026. We couldn't open that page, so we didn't record it."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

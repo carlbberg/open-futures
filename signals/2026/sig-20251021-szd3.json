@@ -1,0 +1,32 @@
+{
+  "id": "sig-20251021-szd3",
+  "status": "proposed",
+  "title": "Software sets the working hours of 24% of workers in the European Union",
+  "summary": "The European Commission's research centre asked 70,316 workers in all 27 countries in 2024 and 2025. The software often decides which task comes first, too.",
+  "url": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/impact-digitalisation-30-eu-workers-use-ai-2025-10-21_en",
+  "source": "european-commission",
+  "published": "2025-10-21",
+  "opened_on": "2026-12-27",
+  "population_studied": ["EU"],
+  "regions": ["Europe"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "survey",
+  "origin_id": "jrc-aim-work",
+  "data_until": "2025-06-30",
+  "update_months": 0,
+  "quote": "Survey results indicate that 24% of EU workers have their working time allocated automatically.",
+  "factors": ["ai"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "daily-orders-from-ai",
+      "effect": "supports",
+      "why": "Software already sets hours for many workers. It isn't always AI, and hours aren't the same as orders."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,37 @@
+{
+  "id": "sig-20261216-gacq",
+  "status": "proposed",
+  "title": "Primary schools have more teachers per pupil than in 2005",
+  "summary": "The world had 25.2 pupils per primary teacher in 2005 and 23.0 in 2025. In the European Union the figure fell from 13.3 to 12.1. World figures include estimates.",
+  "url": "https://api.worldbank.org/v2/country/WLD;EUU;USA;LMY/indicator/SE.PRM.ENRL.TC.ZS?format=json&per_page=400&date=2005:2025",
+  "source": "world-bank",
+  "published": "2026-12-16",
+  "opened_on": "2026-12-27",
+  "population_studied": ["WORLD"],
+  "regions": ["World"],
+  "income_groups": ["all"],
+  "language": "en",
+  "evidence_type": "official_series",
+  "origin_id": "unesco-pupils-per-teacher",
+  "data_until": "2025-12-31",
+  "update_months": 12,
+  "quote": null,
+  "factors": ["demography", "economy"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "teachers-stay-with-ai",
+      "effect": "supports",
+      "why": "Schools have more teachers per pupil, and not fewer. Most of these years came before AI in schools."
+    },
+    {
+      "id": "fewer-teachers-because-of-ai",
+      "effect": "weakens",
+      "why": "The number of teachers per pupil moves the other way."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

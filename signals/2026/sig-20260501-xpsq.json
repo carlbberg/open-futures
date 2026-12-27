@@ -1,0 +1,33 @@
+{
+  "id": "sig-20260501-xpsq",
+  "status": "proposed",
+  "title": "A study paid for by data centre companies finds no proof that homes pay for them",
+  "summary": "The company E3 reviewed studies of US prices up to now. States where use grew most had the smallest price rises. It says that few studies exist, and that the risk isn't zero.",
+  "url": "https://www.ethree.com/wp-content/uploads/2026/05/Understanding-the-Drivers-of-Rising-Electricity-Rates-and-the-Role-of-Data-Centers_E3-2026.pdf",
+  "source": "e3",
+  "published": "2026-05-01",
+  "opened_on": "2026-12-27",
+  "population_studied": ["US"],
+  "regions": ["Americas"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "e3-data-center-rates-2026",
+  "data_until": "2026-05-01",
+  "update_months": 12,
+  "quote": null,
+  "factors": ["energy-climate", "ai"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "data-centres-raise-bills",
+      "effect": "weakens",
+      "why": "It finds many other reasons for higher prices. The companies it studied paid for it."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null,
+  "date_note": "The report shows the month, but not the day."
+}

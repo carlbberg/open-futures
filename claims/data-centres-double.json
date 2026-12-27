@@ -28,13 +28,19 @@
       "why": "AI is a main reason for new data centres."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "Web search, then the pages themselves",
       "found": "A forecast by the International Energy Agency, read in a journal article."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search",
+      "found": "Several papers quote growth of 17% in 2025, from the International Energy Agency. Its own page didn't open, so we didn't record it."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

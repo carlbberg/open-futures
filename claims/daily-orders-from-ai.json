@@ -9,7 +9,7 @@
   },
   "by": 2035,
   "wrong_if": "Surveys in large countries show that less than one in five does.",
-  "idea": "It started with delivery apps, where a program already tells people what to do next. An AI assistant wrote it for discussion. Nobody has looked for signals yet.",
+  "idea": "It started with delivery apps, where a program already tells people what to do next. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [
     {
@@ -18,13 +18,13 @@
       "why": "In one, AI manages people. In the other, people manage AI."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
-      "on": "2026-12-26",
+      "on": "2026-12-27",
       "looked_for": "for",
-      "where": "Nowhere yet",
-      "found": "Nobody has looked for signals yet."
+      "where": "Web search, then the originals that opened",
+      "found": "Software sets the hours of 24% of workers in the European Union. We found no figure for daily orders from AI alone."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

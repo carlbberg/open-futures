@@ -18,13 +18,25 @@
       "why": "Hospitals depend on the same programs as everyone else."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The list of predictions, and the pages opened from it",
       "found": "What sources predict, but no signals yet."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "In late 2026, attacks with AI tools stopped services at one software company and at banks in one country."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "Web search, then the originals that opened",
+      "found": "Switzerland saw attacks by AI but no large failure. Amazon says that AI wasn't the cause of its own failure."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

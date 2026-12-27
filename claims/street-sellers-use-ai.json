@@ -9,7 +9,7 @@
   },
   "by": 2035,
   "wrong_if": "Surveys show that fewer than half do in all but four countries.",
-  "idea": "It started with the question of what AI changes for people who sell in the street. An AI assistant wrote it for discussion. Nobody has looked for signals yet.",
+  "idea": "It started with the question of what AI changes for people who sell in the street. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [
     {
@@ -18,13 +18,13 @@
       "why": "Most street sellers work without a contract."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "search_log": [
     {
-      "on": "2026-12-26",
+      "on": "2026-12-27",
       "looked_for": "for",
-      "where": "Nowhere yet",
-      "found": "Nobody has looked for signals yet."
+      "where": "Web search, then the originals that opened",
+      "found": "Many small businesses in poorer countries say that they use AI. We found nothing about street sellers."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",
