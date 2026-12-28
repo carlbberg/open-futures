@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Fewer than 20 national governments use such models in their main public services.",
-  "trends": ["cloud-three-largest"],
   "relations": [
     {
       "type": "works_against",

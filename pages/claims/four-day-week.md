@@ -13,10 +13,6 @@
   _In the source:_ "at least 54 have confirmed that they are still operating the policy one year later (89%)"\
   _Why it's here:_ The companies are British. They volunteered, so they are not typical.
 
-## Trends to compare it with
-
-- The share of world income going to workers is at least one point lower in the latest year than in 2004.
-
 ## Connected claims
 
 - **Leads to:** [Shorter week](<shorter-week.md>). A four-day week is one way to get to fewer hours.

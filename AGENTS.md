@@ -11,6 +11,7 @@ npm run build
 - Read `docs/open-data.md` first, then take the first free task in `docs/roadmap.md`.
 - Never invent a source, quote or figure. If you cannot open the original, stop and say so.
   Search summaries do not count.
+- A signal's `type` says if it is a fact or a view. Never file what someone expects as a fact.
 - The quote must hold the main point of the summary, and every fact in the summary must be on the
   linked page. After adding or changing a source, run `npm run sources` and read what it lists.
 - In a claim, `not_found` holds gaps only ("We found no ..."). A finding that isn't a signal goes in

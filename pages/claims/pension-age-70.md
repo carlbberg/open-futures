@@ -22,13 +22,9 @@
 
 ## What others say about the future
 
-- **[Springer Nature](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11126550/>)** (commercial publisher of journals), 2024-05-24, plan. In 2040, people in Denmark will retire at 70.\
-  "In Denmark, retirement age will increase from 67, set in 2022, to 70 in 2040"
-
-## Trends to compare it with
-
-- Public debt as a share of the economy rose from 2019 to the latest year in more than half of the G20 countries.
-- More countries had a shrinking population aged 15 to 64 in 2020 to 2025 than in 2010 to 2015.
+- **[In 2040, people in Denmark will retire at 70](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11126550/>)**\
+  Springer Nature (commercial publisher of journals), 2024-05-24, plan.\
+  _In the source:_ "In Denmark, retirement age will increase from 67, set in 2022, to 70 in 2040"
 
 ## Connected claims
 

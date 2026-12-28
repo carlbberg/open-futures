@@ -15,12 +15,9 @@
 
 ## What others say about the future
 
-- **[Springer Nature](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12254036/>)** (commercial publisher of journals), 2025-07-11, opinion. People will keep caring for older people, with robots beside them.\
-  "for the foreseeable future, human caregivers will remain integral to older adults’ care, working alongside SARs in both formal and informal settings"
-
-## Trends to compare it with
-
-- From 2015 to the latest year, people aged 80 and over grew faster in number than paid care workers in at least half of the countries with data.
+- **[People will keep caring for older people, with robots beside them](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12254036/>)**\
+  Springer Nature (commercial publisher of journals), 2025-07-11, opinion.\
+  _In the source:_ "for the foreseeable future, human caregivers will remain integral to older adults’ care, working alongside SARs in both formal and informal settings"
 
 ## Connected claims
 

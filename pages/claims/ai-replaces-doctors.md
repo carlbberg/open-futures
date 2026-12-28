@@ -15,8 +15,9 @@
 
 ## What others say about the future
 
-- **[Frontiers](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9086957/>)** (commercial publisher. Authors pay to publish), 2022-04-26, opinion. New technology and other health workers could make the family doctor unnecessary.\
-  "may render the primary care physician obsolete"
+- **[New technology and other health workers could make the family doctor unnecessary](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9086957/>)**\
+  Frontiers (commercial publisher. Authors pay to publish), 2022-04-26, opinion.\
+  _In the source:_ "may render the primary care physician obsolete"
 
 ## Connected claims
 

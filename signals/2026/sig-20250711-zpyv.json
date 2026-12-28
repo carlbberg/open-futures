@@ -1,0 +1,26 @@
+{
+  "id": "sig-20250711-zpyv",
+  "status": "proposed",
+  "title": "People will keep caring for older people, with robots beside them",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12254036/",
+  "source": "springer-nature",
+  "published": "2025-07-11",
+  "opened_on": "2026-12-26",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "robots-meaningful-work-2025",
+  "by": null,
+  "quote": "for the foreseeable future, human caregivers will remain integral to older adults’ care, working alongside SARs in both formal and informal settings",
+  "claims": [
+    {
+      "id": "people-still-do-the-caring",
+      "effect": "expects",
+      "why": "It says the same. SARs are robots made to keep people company."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

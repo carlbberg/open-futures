@@ -22,12 +22,9 @@
 
 ## What others say about the future
 
-- **[Pew Research Center](<https://www.pewresearch.org/short-reads/2025/10/24/what-we-know-about-energy-use-at-us-data-centers-amid-the-ai-boom/>)** (non-profit polling organisation that takes no policy positions), 2025-10-24, forecast. Data centres and digital currencies could raise the average US electricity bill by 8% by 2030.\
-  "could lead to an 8% increase in the average U.S. electricity bill by 2030"
-
-## Trends to compare it with
-
-- Data centres' share of world electricity use rose by at least half a point from 2020 to the latest year.
+- **[Data centres and digital currencies could raise the average US electricity bill by 8% by 2030](<https://www.pewresearch.org/short-reads/2025/10/24/what-we-know-about-energy-use-at-us-data-centers-amid-the-ai-boom/>)**\
+  Pew Research Center (non-profit polling organisation that takes no policy positions), 2025-10-24, forecast.\
+  _In the source:_ "could lead to an 8% increase in the average U.S. electricity bill by 2030"
 
 ## Connected claims
 

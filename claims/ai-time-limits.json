@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Fewer than 20 countries or cities with over 500,000 people have a rule or official advice that gives adults a daily number of minutes or hours for AI.",
-  "trends": [],
   "relations": [
     {
       "type": "related",

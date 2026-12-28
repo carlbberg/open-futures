@@ -9,7 +9,6 @@
   },
   "by": 2030,
   "wrong_if": "The largest AI companies on the stock market never fall by half within a year, or world growth doesn't fall with them.",
-  "trends": [],
   "relations": [
     {
       "type": "works_against",

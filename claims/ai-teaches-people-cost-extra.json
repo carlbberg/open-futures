@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Fewer than three countries have public schools where AI gives most lessons.",
-  "trends": [],
   "relations": [
     {
       "type": "leads_to",
@@ -27,7 +26,7 @@
     {
       "on": "2026-12-26",
       "looked_for": "for",
-      "where": "The pages opened for the first batch of statements and signals",
+      "where": "The pages opened for the first batch of signals",
       "found": "See the linked records.",
       "searched": false
     }

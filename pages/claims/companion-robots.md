@@ -28,10 +28,6 @@
   _In the source:_ "1 in 6 people worldwide is affected by loneliness"\
   _Why it's here:_ It shows the problem, not that robots are the answer.
 
-## Trends to compare it with
-
-- From 2015 to the latest year, people aged 80 and over grew faster in number than paid care workers in at least half of the countries with data.
-
 ## Connected claims
 
 - **Leads to:** [AI ends health worker shortage](<ai-ends-health-worker-shortage.md>). Robots could cover hours that nobody is free to cover.

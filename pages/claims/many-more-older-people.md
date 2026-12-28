@@ -15,15 +15,12 @@
 
 ## What others say about the future
 
-- **[World Health Organization](<https://www.who.int/health-topics/ageing>)** (United Nations agency for health), 2020-02-05, forecast. The number of people aged 60 or over will grow to 1.4 billion by 2030 and 2.1 billion by 2050.\
-  "This number will increase to 1.4 billion by 2030 and 2.1 billion by 2050"
-- **[Springer Nature](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12254036/>)** (commercial publisher of journals), 2025-07-11, forecast. By 2050, there will be twice as many people aged 65 or over as in 2021.\
-  "By 2050, the global population aged 65 and above will double relative to its 2021 figures"
-
-## Trends to compare it with
-
-- From 2015 to the latest year, people aged 80 and over grew faster in number than paid care workers in at least half of the countries with data.
-- More countries had a shrinking population aged 15 to 64 in 2020 to 2025 than in 2010 to 2015.
+- **[The number of people aged 60 or over will grow to 1.4 billion by 2030 and 2.1 billion by 2050](<https://www.who.int/health-topics/ageing>)**\
+  World Health Organization (United Nations agency for health), 2020-02-05, forecast.\
+  _In the source:_ "This number will increase to 1.4 billion by 2030 and 2.1 billion by 2050"
+- **[By 2050, there will be twice as many people aged 65 or over as in 2021](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12254036/>)**\
+  Springer Nature (commercial publisher of journals), 2025-07-11, forecast.\
+  _In the source:_ "By 2050, the global population aged 65 and above will double relative to its 2021 figures"
 
 ## Connected claims
 

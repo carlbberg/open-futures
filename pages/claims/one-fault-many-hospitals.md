@@ -21,10 +21,6 @@
   _In the source:_ "The incident was triggered by a latent defect within the service’s automated DNS management system"\
   _Why it's here:_ One fault at one company stopped services in many places.
 
-## Trends to compare it with
-
-- The three largest firms hold at least 60% of world cloud infrastructure revenue.
-
 ## Connected claims
 
 - **Follows from:** [AI fault or attack stops services](<ai-fault-or-attack-stops-services.md>). Hospitals depend on the same programs as everyone else.

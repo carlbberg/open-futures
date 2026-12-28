@@ -8,12 +8,9 @@
 
 ## What others say about the future
 
-- **[Pew Research Center](<https://www.pewresearch.org/internet/2025/04/03/how-the-us-public-and-ai-experts-view-artificial-intelligence/>)** (non-profit polling organisation that takes no policy positions), 2025-04-03, opinion. About half of US adults, and of AI experts, expect AI to leave fewer jobs for programmers within 20 years.\
-  "About half or more also say this for journalists, software engineers and factory workers"
-
-## Trends to compare it with
-
-- Since late 2022, employment of 22 to 25 year olds fell in the most AI-exposed jobs compared with the least exposed, in at least three of five named countries.
+- **[About half of US adults, and of AI experts, expect AI to leave fewer jobs for programmers within 20 years](<https://www.pewresearch.org/internet/2025/04/03/how-the-us-public-and-ai-experts-view-artificial-intelligence/>)**\
+  Pew Research Center (non-profit polling organisation that takes no policy positions), 2025-04-03, opinion.\
+  _In the source:_ "About half or more also say this for journalists, software engineers and factory workers"
 
 ## Connected claims
 

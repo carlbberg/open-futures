@@ -15,8 +15,9 @@
 
 ## What others say about the future
 
-- **[Open Research Europe](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12438950/>)** (publishing platform of the European Commission for research it funds), 2025-08-22, opinion. Within ten years, countries will have to rethink how they approve universities.\
-  "the integration of AI in higher education will likely necessitate a re-evaluation of institutional accreditation processes"
+- **[Within ten years, countries will have to rethink how they approve universities](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12438950/>)**\
+  Open Research Europe (publishing platform of the European Commission for research it funds), 2025-08-22, opinion.\
+  _In the source:_ "the integration of AI in higher education will likely necessitate a re-evaluation of institutional accreditation processes"
 
 ## Connected claims
 

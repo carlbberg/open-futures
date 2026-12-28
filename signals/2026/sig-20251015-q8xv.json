@@ -7,25 +7,13 @@
   "source": "pew-research-center",
   "published": "2025-10-15",
   "opened_on": "2026-12-26",
-  "population_studied": ["WORLD"],
-  "regions": ["Africa", "Americas", "Asia", "Europe", "Oceania"],
-  "income_groups": ["lower-middle", "upper-middle", "high"],
+  "places": ["WORLD"],
   "language": "en",
-  "evidence_type": "survey",
+  "type": "survey",
   "origin_id": "pew-global-attitudes-ai",
   "data_until": "2025-06-30",
-  "update_months": 12,
   "quote": "In no country surveyed is the largest share more excited than concerned about the increasing use of AI in daily life.",
   "factors": ["ai", "politics-trust"],
-  "trends": [
-    {
-      "id": "worry-about-ai",
-      "effect": "supports",
-      "directness": "direct",
-      "covers_whole_trend": false,
-      "why": "The same survey one year earlier, so it is not a second original."
-    }
-  ],
   "claims": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,

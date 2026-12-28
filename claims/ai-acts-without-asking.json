@@ -9,7 +9,6 @@
   },
   "by": 2030,
   "wrong_if": "Surveys of large companies show that fewer than half allow it.",
-  "trends": [],
   "relations": [
     {
       "type": "leads_to",

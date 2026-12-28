@@ -19,14 +19,12 @@
 
 ## What others say about the future
 
-- **[Wiley](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13491148/>)** (commercial publisher of journals), 2026-08-20, opinion. AI will leave less work for beginners.\
-  "automation will reduce the need for medical physics trainees and entry‐level workforce"
-- **[Stanford Institute for Human-Centered AI](<https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts>)** (university institute that studies AI and speaks up for more oversight of it), 2026-12-18, forecast. Most people will accept in 2027 that AI affects jobs for people who are starting out.\
-  "general acceptance that AI has impacts on early-career jobs"
-
-## Trends to compare it with
-
-- Since late 2022, employment of 22 to 25 year olds fell in the most AI-exposed jobs compared with the least exposed, in at least three of five named countries.
+- **[AI will leave less work for beginners](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13491148/>)**\
+  Wiley (commercial publisher of journals), 2026-08-20, opinion.\
+  _In the source:_ "automation will reduce the need for medical physics trainees and entry‐level workforce"
+- **[Most people will accept in 2027 that AI affects jobs for people who are starting out](<https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts>)**\
+  Stanford Institute for Human-Centered AI (university institute that studies AI and speaks up for more oversight of it), 2026-12-18, forecast.\
+  _In the source:_ "general acceptance that AI has impacts on early-career jobs"
 
 ## Connected claims
 

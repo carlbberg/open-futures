@@ -15,10 +15,12 @@
 
 ## What others say about the future
 
-- **[Springer Nature](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9791964/>)** (commercial publisher of journals), 2022-12-26, scenario. In one imagined future, there are no teachers and companies sell lessons by AI.\
-  "The teaching profession has vanished, and privately-owned technological resources provide learning services"
-- **[Pew Research Center](<https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/>)** (non-profit polling organisation that takes no policy positions), 2025-04-03, opinion. Less than half of US adults, and a third of AI experts, expect AI to leave fewer jobs for teachers.\
-  "43% of adults overall say AI will lead to fewer teacher jobs in the next 20 years, compared with 31% of experts"
+- **[In one imagined future, there are no teachers and companies sell lessons by AI](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9791964/>)**\
+  Springer Nature (commercial publisher of journals), 2022-12-26, scenario.\
+  _In the source:_ "The teaching profession has vanished, and privately-owned technological resources provide learning services"
+- **[Less than half of US adults, and a third of AI experts, expect AI to leave fewer jobs for teachers](<https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/>)**\
+  Pew Research Center (non-profit polling organisation that takes no policy positions), 2025-04-03, opinion.\
+  _In the source:_ "43% of adults overall say AI will lead to fewer teacher jobs in the next 20 years, compared with 31% of experts"
 
 ## Connected claims
 

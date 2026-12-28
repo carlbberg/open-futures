@@ -15,14 +15,12 @@
 
 ## What others say about the future
 
-- **[Oxford University Press](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8344681/>)** (university publisher of journals), 2021-07-14, proposal. Good laws can keep everyone in work, whatever machines do.\
-  "this article shows why the law can achieve full employment with fair incomes, and holidays with pay"
-- **[International Labour Organization](<https://www.ilo.org/resource/news/one-four-jobs-risk-being-transformed-genai-new-ilo%E2%80%93nask-global-index-shows>)** (United Nations agency for labour. Its members are governments, employers and workers), 2025-05-19, opinion. AI will change jobs more often than it ends them.\
-  "GenAI’s effect is more likely to transform jobs than eliminate them"
-
-## Trends to compare it with
-
-- Since late 2022, employment of 22 to 25 year olds fell in the most AI-exposed jobs compared with the least exposed, in at least three of five named countries.
+- **[Good laws can keep everyone in work, whatever machines do](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8344681/>)**\
+  Oxford University Press (university publisher of journals), 2021-07-14, proposal.\
+  _In the source:_ "this article shows why the law can achieve full employment with fair incomes, and holidays with pay"
+- **[AI will change jobs more often than it ends them](<https://www.ilo.org/resource/news/one-four-jobs-risk-being-transformed-genai-new-ilo%E2%80%93nask-global-index-shows>)**\
+  International Labour Organization (United Nations agency for labour. Its members are governments, employers and workers), 2025-05-19, opinion.\
+  _In the source:_ "GenAI’s effect is more likely to transform jobs than eliminate them"
 
 ## Connected claims
 

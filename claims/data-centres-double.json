@@ -9,7 +9,6 @@
   },
   "by": 2030,
   "wrong_if": "The world's data centres use less than 830 terawatt-hours in 2030.",
-  "trends": ["data-centre-electricity"],
   "relations": [
     {
       "type": "leads_to",

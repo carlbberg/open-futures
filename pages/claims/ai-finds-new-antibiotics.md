@@ -28,10 +28,6 @@
   _In the source:_ "the total number of reports, which increased from 441 in 2014 to 4 925 in 2023"\
   _Why it's here:_ It shows the need. A new medicine doesn't bring back a missing one.
 
-## Trends to compare it with
-
-- The average number of active US medicine shortages was higher in 2024 to 2026 than in 2017 to 2019.
-
 ## Connected claims
 
 - **Related:** [Medicine made for one person](<medicine-made-for-one-person.md>). In both, computers do part of the work of designing a medicine.

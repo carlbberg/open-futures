@@ -26,12 +26,9 @@
 
 ## What others say about the future
 
-- **[Open Research Europe](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13087570/>)** (publishing platform of the European Commission for research it funds), 2026-06-04, scenario. In one imagined 2050, people work 32 hours a week for the same pay.\
-  "reduced the working week from 40 to 32 hours with full wage compensation"
-
-## Trends to compare it with
-
-- The share of world income going to workers is at least one point lower in the latest year than in 2004.
+- **[In one imagined 2050, people work 32 hours a week for the same pay](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13087570/>)**\
+  Open Research Europe (publishing platform of the European Commission for research it funds), 2026-06-04, scenario.\
+  _In the source:_ "reduced the working week from 40 to 32 hours with full wage compensation"
 
 ## Connected claims
 

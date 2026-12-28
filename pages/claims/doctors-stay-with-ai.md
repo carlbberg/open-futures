@@ -15,8 +15,9 @@
 
 ## What others say about the future
 
-- **[MDPI](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12897247/>)** (commercial publisher. Authors pay to publish), 2026-01-26, opinion. AI will help doctors and will not replace them.\
-  "In the foreseeable future, AI will augment rather than replace physicians"
+- **[AI will help doctors and will not replace them](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12897247/>)**\
+  MDPI (commercial publisher. Authors pay to publish), 2026-01-26, opinion.\
+  _In the source:_ "In the foreseeable future, AI will augment rather than replace physicians"
 
 ## Connected claims
 

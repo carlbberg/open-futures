@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "United Nations figures for 2040 show 1.6 billion people aged 60 or over, or fewer.",
-  "trends": ["care-workers-and-over-80s", "shrinking-working-age"],
   "relations": [
     {
       "type": "works_against",
@@ -32,7 +31,7 @@
     {
       "on": "2026-12-26",
       "looked_for": "for",
-      "where": "The pages opened for the first batch of statements and signals",
+      "where": "The pages opened for the first batch of signals",
       "found": "See the linked records.",
       "searched": false
     }

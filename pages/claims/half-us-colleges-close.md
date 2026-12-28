@@ -22,8 +22,9 @@
 
 ## What others say about the future
 
-- **[Pew Research Center](<https://www.pewresearch.org/internet/2023/06/21/as-ai-spreads-experts-predict-the-best-and-worst-changes-in-digital-life-by-2035/>)** (non-profit polling organisation that takes no policy positions), 2023-06-21, opinion. One expert bets that half of US colleges and universities will close by 2035.\
-  "I’m wagering that 50% of higher education in the United States will be forced to close down"
+- **[One expert bets that half of US colleges and universities will close by 2035](<https://www.pewresearch.org/internet/2023/06/21/as-ai-spreads-experts-predict-the-best-and-worst-changes-in-digital-life-by-2035/>)**\
+  Pew Research Center (non-profit polling organisation that takes no policy positions), 2023-06-21, opinion.\
+  _In the source:_ "I’m wagering that 50% of higher education in the United States will be forced to close down"
 
 **Last search for evidence:** for it, 2026-12-27; against it, 2026-12-27.
 

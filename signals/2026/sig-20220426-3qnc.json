@@ -1,0 +1,26 @@
+{
+  "id": "sig-20220426-3qnc",
+  "status": "proposed",
+  "title": "New technology and other health workers could make the family doctor unnecessary",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9086957/",
+  "source": "frontiers",
+  "published": "2022-04-26",
+  "opened_on": "2026-12-26",
+  "places": ["US"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "mainous-primary-care-2022",
+  "by": null,
+  "quote": "may render the primary care physician obsolete",
+  "claims": [
+    {
+      "id": "ai-replaces-doctors",
+      "effect": "expects",
+      "why": "Same change. The author names other health workers as well as AI."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

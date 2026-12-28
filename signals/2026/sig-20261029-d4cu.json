@@ -7,25 +7,13 @@
   "source": "synergy-research-group",
   "published": "2026-10-29",
   "opened_on": "2026-12-28",
-  "population_studied": ["WORLD"],
-  "regions": ["World"],
-  "income_groups": ["all"],
+  "places": ["WORLD"],
   "language": "en",
-  "evidence_type": "study",
+  "type": "study",
   "origin_id": "synergy-cloud-share",
   "data_until": "2026-09-30",
-  "update_months": 3,
   "quote": "Q3’s worldwide market share for these companies was 26%, 19%, and 16%, respectively.",
   "factors": ["geopolitics", "ai"],
-  "trends": [
-    {
-      "id": "cloud-three-largest",
-      "effect": "supports",
-      "directness": "direct",
-      "covers_whole_trend": true,
-      "why": "It measures this share, one point above the line. The sum of the three is ours."
-    }
-  ],
   "claims": [
     {
       "id": "one-fault-many-hospitals",

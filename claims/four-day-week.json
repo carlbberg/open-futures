@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Official figures show that fewer than one in ten full-time workers have it.",
-  "trends": ["labour-income-share"],
   "relations": [
     {
       "type": "leads_to",

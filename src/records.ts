@@ -2,7 +2,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import type { ValidateFunction } from "ajv";
-import type { Effect, Evidence, EvidenceType } from "./strength.js";
+import type { Effect, SignalType } from "./level.js";
+import { isFact } from "./level.js";
 
 export interface Source {
   id: string;
@@ -14,59 +15,33 @@ export interface Source {
   credit: string;
   interest: string;
 }
+/** One dated thing: a fact, or a view about the future. The type says which. */
 export interface Signal {
   id: string;
   status: "proposed" | "accepted" | "corrected" | "withdrawn";
   title: string;
-  summary: string;
+  /** A view may do without one: its title says it all. */
+  summary?: string;
   url: string;
   source: string;
   published: string;
   /** Only when the publication date is unclear or means something else. */
   date_note?: string;
   opened_on: string;
-  population_studied: string[];
-  regions: string[];
-  income_groups: string[];
+  places: string[];
   language: string;
-  evidence_type: EvidenceType;
+  type: SignalType;
   origin_id: string;
-  data_until: string;
-  update_months: number;
+  /** Only when official figures show a change over time. */
+  data_from?: string;
+  /** Facts only. */
+  data_until?: string;
+  /** Views only: the year it gives. */
+  by?: number | null;
   quote: string | null;
-  factors: string[];
-  /** What it measures about today. */
-  trends: {
-    id: string;
-    effect: Effect;
-    directness: "direct" | "indirect";
-    covers_whole_trend: boolean;
-    why: string;
-  }[];
-  /** What it suggests about the future. */
+  factors?: string[];
+  /** What it says about a claim. A view only expects it. */
   claims: { id: string; effect: Effect; why: string }[];
-  added_by: string;
-  used_ai: boolean;
-  checked_by: string | null;
-  checked_on: string | null;
-}
-/** What one source says about the future, before it is merged into a claim. */
-export interface Statement {
-  id: string;
-  url: string;
-  source: string;
-  published: string;
-  date_note?: string;
-  opened_on: string;
-  language: string;
-  quote: string;
-  says: string;
-  kind: "forecast" | "plan" | "opinion" | "proposal" | "scenario";
-  by: number | null;
-  about: string[];
-  origin_id: string;
-  claim: string;
-  why: string;
   added_by: string;
   used_ai: boolean;
   checked_by: string | null;
@@ -86,7 +61,6 @@ export interface Claim {
   statement: { en: string; "pt-BR": string };
   by: number;
   wrong_if: string;
-  trends: string[];
   relations: Relation[];
   last_checked: string;
   search_log: {
@@ -112,50 +86,13 @@ export interface Claim {
   approved_by: string | null;
   approved_on: string | null;
 }
-export interface Trend {
-  id: string;
-  status: "draft" | "frozen" | "withdrawn";
-  factor: string;
-  statement: { en: string; "pt-BR": string };
-  measured: string;
-  population: string;
-  world: boolean;
-  period: string;
-  threshold: string;
-  wrong_if: string;
-  last_checked: string;
-  search_log: { on: string; where: string; found: string }[];
-}
-export interface Measurement {
-  id: string;
-  source: string;
-  title: string;
-  url: string;
-  unit: string;
-  place: string;
-  licence: string;
-  credit: string;
-  changed: string | null;
-  fetched_on: string;
-  points: { date: string; value: number; note?: string }[];
-}
 export interface Records {
   sources: Source[];
   signals: Signal[];
-  trends: Trend[];
-  statements: Statement[];
   claims: Claim[];
-  measurements: Measurement[];
 }
 
-const KINDS = [
-  "sources",
-  "signals",
-  "trends",
-  "statements",
-  "claims",
-  "measurements",
-] as const;
+const KINDS = ["sources", "signals", "claims"] as const;
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
 
 /** Every record of one kind, in the order of the file names, so two builds are the same. */
@@ -214,12 +151,9 @@ function loops(claims: Claim[], type: Relation["type"], from: string): boolean {
 function claimProblems(r: Records): string[] {
   const bad: string[] = [];
   const claims = new Set(r.claims.map((c) => c.id));
-  const trends = new Set(r.trends.map((t) => t.id));
   for (const c of r.claims) {
     if ((c.approved_by === null) !== (c.approved_on === null))
       bad.push(`${c.id}: an approval needs both a person and a date`);
-    for (const t of c.trends)
-      if (!trends.has(t)) bad.push(`${c.id}: unknown trend ${t}`);
     for (const l of c.relations) {
       if (!claims.has(l.claim)) bad.push(`${c.id}: unknown claim ${l.claim}`);
       if (l.claim === c.id) bad.push(`${c.id}: related to itself`);
@@ -240,14 +174,18 @@ export function problems(r: Records): string[] {
   const bad: string[] = [];
   const sources = new Map(r.sources.map((s) => [s.id, s]));
   const claims = new Set(r.claims.map((c) => c.id));
-  const trends = new Set(r.trends.map((t) => t.id));
   for (const id of repeated(KINDS.flatMap((k) => r[k].map((x) => x.id))))
     bad.push(`${id}: this id is used twice`);
-  for (const link of repeated(r.signals.map((s) => sameLink(s.url))))
-    bad.push(`${link}: two signals share this link`);
-  for (const s of repeated(r.statements.map((x) => sameLink(x.url) + x.quote)))
-    bad.push(`${s}: two statements share this quote`);
-  for (const s of [...r.signals, ...r.statements]) {
+  // One page can hold a fact and several views, but the same fact or quote goes in once.
+  for (const link of repeated(
+    r.signals.filter((s) => isFact(s.type)).map((s) => sameLink(s.url)),
+  ))
+    bad.push(`${link}: two facts share this link`);
+  for (const s of repeated(
+    r.signals.flatMap((x) => (x.quote ? [sameLink(x.url) + x.quote] : [])),
+  ))
+    bad.push(`${s}: two signals share this quote`);
+  for (const s of r.signals) {
     if (!sources.has(s.source)) bad.push(`${s.id}: unknown source ${s.source}`);
     if (s.quote && words(s.quote) > 25)
       bad.push(`${s.id}: the quote is over 25 words`);
@@ -257,24 +195,12 @@ export function problems(r: Records): string[] {
       bad.push(`${s.id}: opened before it was published`);
     if ((s.checked_by === null) !== (s.checked_on === null))
       bad.push(`${s.id}: a check needs both a person and a date`);
-  }
-  for (const s of r.signals) {
     if (s.status === "accepted" && s.checked_by === null)
       bad.push(`${s.id}: accepted, but no person has checked it`);
     for (const c of s.claims)
       if (!claims.has(c.id)) bad.push(`${s.id}: unknown claim ${c.id}`);
-    for (const t of s.trends)
-      if (!trends.has(t.id)) bad.push(`${s.id}: unknown trend ${t.id}`);
   }
-  for (const s of r.statements)
-    if (!claims.has(s.claim)) bad.push(`${s.id}: unknown claim ${s.claim}`);
   bad.push(...claimProblems(r));
-  for (const m of r.measurements) {
-    const s = sources.get(m.source);
-    if (!s) bad.push(`${m.id}: unknown source ${m.source}`);
-    else if (s.permission !== "store")
-      bad.push(`${m.id}: ${s.id} does not let us store figures`);
-  }
   return bad;
 }
 
@@ -298,22 +224,3 @@ export function load(root: string): Records {
   if (bad.length > 0) throw new Error(bad.join("\n"));
   return out as unknown as Records;
 }
-
-export const evidenceFor = (trend: string, signals: Signal[]): Evidence[] =>
-  signals
-    .filter((s) => s.status !== "withdrawn")
-    .flatMap((s) =>
-      s.trends
-        .filter((c) => c.id === trend)
-        .map((c) => ({
-          type: s.evidence_type,
-          effect: c.effect,
-          directness: c.directness,
-          origin: s.origin_id,
-          whole: c.covers_whole_trend,
-          regions: s.regions,
-          incomeGroups: s.income_groups,
-          dataUntil: s.data_until,
-          updateMonths: s.update_months,
-        })),
-    );

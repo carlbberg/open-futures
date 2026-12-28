@@ -8,25 +8,14 @@
   "published": "2026-12-16",
   "date_note": "The day the World Bank last updated the figures.",
   "opened_on": "2026-12-26",
-  "population_studied": ["WORLD"],
-  "regions": ["World"],
-  "income_groups": ["all"],
+  "places": ["WORLD"],
   "language": "en",
-  "evidence_type": "official_series",
+  "type": "official_series",
   "origin_id": "un-world-population-prospects",
+  "data_from": "2010-12-31",
   "data_until": "2025-12-31",
-  "update_months": 12,
   "quote": null,
   "factors": ["demography"],
-  "trends": [
-    {
-      "id": "shrinking-working-age",
-      "effect": "weakens",
-      "directness": "direct",
-      "covers_whole_trend": false,
-      "why": "The number went down by one instead of up. The latest years may be projections, which the claim does not accept."
-    }
-  ],
   "claims": [
     {
       "id": "pension-age-70",

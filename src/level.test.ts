@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ClaimEvidence, Sign } from "./level.js";
-import { rate } from "./level.js";
+import { isFact, rate } from "./level.js";
 
 const sign = (n: number, more: Partial<Sign> = {}): Sign => ({
   type: "event",
@@ -12,7 +12,6 @@ const sign = (n: number, more: Partial<Sign> = {}): Sign => ({
 const claim = (more: Partial<ClaimEvidence> = {}): ClaimEvidence => ({
   signals: [],
   lookedAgainst: false,
-  trends: [],
   forecasts: [],
   approved: false,
   ...more,
@@ -22,16 +21,11 @@ const three = [
   sign(2, { places: ["DE"] }),
   sign(3),
 ];
-const trend = {
-  direction: "supported",
-  strength: "medium",
-  contested: false,
-  stale: false,
-} as const;
+const series = (years: number): Sign =>
+  sign(1, { type: "official_series", years });
 const likely = claim({
-  signals: three,
+  signals: [series(5), ...three.slice(1)],
   lookedAgainst: true,
-  trends: [trend],
   forecasts: ["a", "b"],
   approved: true,
 });
@@ -51,9 +45,13 @@ describe("how far a claim has moved from speculation", () => {
       "speculative",
     ],
     [
-      "opinions and forecasts filed as signals",
+      "views, whatever they say about the claim",
       claim({
-        signals: [sign(1, { type: "opinion" }), sign(2, { type: "forecast" })],
+        signals: (
+          ["forecast", "plan", "opinion", "proposal", "scenario"] as const
+        ).map((type, i) => sign(i, { type })),
+        lookedAgainst: true,
+        approved: true,
       }),
       "speculative",
     ],
@@ -92,17 +90,22 @@ describe("how far a claim has moved from speculation", () => {
       "plausible",
     ],
     [
-      "a weak trend",
-      { ...likely, trends: [{ ...trend, strength: "weak" }] },
+      "official figures over four years",
+      { ...likely, signals: [series(4), ...three.slice(1)] },
       "plausible",
     ],
     [
-      "a trend nobody looked at lately",
-      { ...likely, trends: [{ ...trend, stale: true }] },
+      "official figures for one moment",
+      { ...likely, signals: [series(0), ...three.slice(1)] },
       "plausible",
     ],
   ])("%s", (_, evidence, level) => {
     expect(rate(evidence).level).toBe(level);
+  });
+
+  it("tells facts from views", () => {
+    expect(isFact("event")).toBe(true);
+    expect(isFact("forecast")).toBe(false);
   });
 
   it("goes down when a signal points the other way, and says so", () => {

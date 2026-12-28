@@ -15,8 +15,9 @@
 
 ## What others say about the future
 
-- **[Andreessen Horowitz](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)** (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, forecast. Devices will start purchases before a person asks for anything.\
-  "A fridge reorders groceries as they run out."
+- **[Devices will start purchases before a person asks for anything](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)**\
+  Andreessen Horowitz (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, forecast.\
+  _In the source:_ "A fridge reorders groceries as they run out."
 
 ## Connected claims
 
