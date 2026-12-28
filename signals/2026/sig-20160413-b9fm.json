@@ -1,0 +1,33 @@
+{
+  "id": "sig-20160413-b9fm",
+  "status": "proposed",
+  "title": "Airline pilots who fly by hand less do it worse",
+  "summary": "A test with 126 airline pilots found that long-haul pilots flew less precisely by hand. Recent practice mattered more than total experience.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27076096/",
+  "source": "sage",
+  "published": "2016-04-13",
+  "opened_on": "2026-12-28",
+  "population_studied": ["DE"],
+  "regions": ["Europe"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "haslbeck-manual-flying-2016",
+  "data_until": "2016-04-13",
+  "update_months": 0,
+  "quote": "Manual flying skills are subject to erosion due to a lack of practice on long-haul fleets",
+  "factors": ["ai"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "skills-lost-to-ai",
+      "effect": "context",
+      "why": "It shows how a skill fades without practice. It is about the autopilot, and not about AI."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null,
+  "date_note": "We opened the abstract on PubMed. It doesn't name the country of the pilots, so the country is that of the authors."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "sig-20121212-t6yk",
+  "status": "proposed",
+  "title": "Work sharing saved jobs in the crisis, but not for long",
+  "summary": "The OECD studied 23 countries from 2004 to 2010. Paying companies to cut hours saved many jobs during the crisis. By the end of 2010, the total effect was close to zero.",
+  "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2012/12/the-role-of-short-time-working-schemes-during-the-global-financial-crisis-and-early-recovery_g17a2210/5k8x7gvx7247-en.pdf",
+  "source": "oecd",
+  "published": "2012-12-12",
+  "opened_on": "2026-12-28",
+  "population_studied": ["WORLD"],
+  "regions": ["World"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "oecd-short-time-work-2012",
+  "data_until": "2010-12-31",
+  "update_months": 0,
+  "quote": "By the end of 2010, the net effect of STW on employment was negligible or may even have become negative.",
+  "factors": ["economy"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "work-shared-by-law",
+      "effect": "context",
+      "why": "It points both ways: jobs were saved in the crisis, and the effect faded later."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

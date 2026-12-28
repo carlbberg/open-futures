@@ -1,0 +1,33 @@
+{
+  "id": "sig-20250812-k7pd",
+  "status": "proposed",
+  "title": "Doctors found fewer growths without AI after working with it",
+  "summary": "Four centres in Poland compared exams without AI before and after AI arrived. Doctors found growths in 28.4% of patients before, and in 22.4% after. The study looked back at records, so something else may explain part of the fall.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/40816301/",
+  "source": "elsevier",
+  "published": "2025-08-12",
+  "opened_on": "2026-12-28",
+  "population_studied": ["PL"],
+  "regions": ["Europe"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "poland-colonoscopy-ai-2025",
+  "data_until": "2022-03-09",
+  "update_months": 0,
+  "quote": "Continuous exposure to AI might reduce the ADR of standard non-AI assisted colonoscopy, suggesting a negative effect on endoscopist behaviour.",
+  "factors": ["ai"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "skills-lost-to-ai",
+      "effect": "supports",
+      "why": "Experienced doctors did worse without AI than doctors at the same centres did before it."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null,
+  "date_note": "We opened the abstract on PubMed. A correction from November 2025 was not opened."
+}
