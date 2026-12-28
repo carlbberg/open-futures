@@ -17,10 +17,6 @@
   _In the source:_ "reducing the nursing workforce shortage from 6.2 million in 2020 to 5.8 million in 2023"\
   _Why it's here:_ It shows how large the gap is today.
 
-## Trends to compare it with
-
-- From 2015 to the latest year, people aged 80 and over grew faster in number than paid care workers in at least half of the countries with data.
-
 ## Connected claims
 
 - **Includes:** [AI clinics for rural areas](<ai-clinics-for-rural-areas.md>). It is one way to need fewer people in one place.

@@ -9,7 +9,6 @@
   },
   "by": 2035,
   "wrong_if": "Fewer than 50 governments have such a rule in force.",
-  "trends": [],
   "relations": [
     {
       "type": "leads_to",

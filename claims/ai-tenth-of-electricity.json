@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "The International Energy Agency puts the share of AI at 10% or less in 2040.",
-  "trends": ["data-centre-electricity", "clean-electricity-growth"],
   "relations": [
     {
       "type": "leads_to",
@@ -22,7 +21,7 @@
     {
       "on": "2026-12-26",
       "looked_for": "for",
-      "where": "The pages opened for the first batch of statements and signals",
+      "where": "The pages opened for the first batch of signals",
       "found": "See the linked records.",
       "searched": false
     },

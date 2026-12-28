@@ -15,15 +15,12 @@
 
 ## What others say about the future
 
-- **[Pew Research Center](<https://www.pewresearch.org/internet/2023/06/21/as-ai-spreads-experts-predict-the-best-and-worst-changes-in-digital-life-by-2035/>)** (non-profit polling organisation that takes no policy positions), 2023-06-21, opinion. By 2035, better AI will cost people their jobs and make more of them poor.\
-  "increasingly sophisticated AI is likely to lead to the loss of jobs, resulting in a rise in poverty"
-- **[Pew Research Center](<https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/>)** (non-profit polling organisation that takes no policy positions), 2025-04-03, opinion. Most US adults expect AI to leave fewer jobs within 20 years. Among AI experts, 39% do.\
-  "64% of U.S. adults say that over the next 20 years, AI will lead to fewer jobs in the U.S."
-
-## Trends to compare it with
-
-- The share of world income going to workers is at least one point lower in the latest year than in 2004.
-- Since late 2022, employment of 22 to 25 year olds fell in the most AI-exposed jobs compared with the least exposed, in at least three of five named countries.
+- **[By 2035, better AI will cost people their jobs and make more of them poor](<https://www.pewresearch.org/internet/2023/06/21/as-ai-spreads-experts-predict-the-best-and-worst-changes-in-digital-life-by-2035/>)**\
+  Pew Research Center (non-profit polling organisation that takes no policy positions), 2023-06-21, opinion.\
+  _In the source:_ "increasingly sophisticated AI is likely to lead to the loss of jobs, resulting in a rise in poverty"
+- **[Most US adults expect AI to leave fewer jobs within 20 years](<https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/>)**\
+  Pew Research Center (non-profit polling organisation that takes no policy positions), 2025-04-03, opinion. Among AI experts, 39% do.\
+  _In the source:_ "64% of U.S. adults say that over the next 20 years, AI will lead to fewer jobs in the U.S."
 
 ## Connected claims
 

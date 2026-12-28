@@ -15,8 +15,9 @@
 
 ## What others say about the future
 
-- **[Stanford Institute for Human-Centered AI](<https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts>)** (university institute that studies AI and speaks up for more oversight of it), 2026-12-18, opinion. AI needs independent people to check it.\
-  "AI is going to need genuinely neutral auditors with independent funding"
+- **[AI needs independent people to check it](<https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts>)**\
+  Stanford Institute for Human-Centered AI (university institute that studies AI and speaks up for more oversight of it), 2026-12-18, opinion.\
+  _In the source:_ "AI is going to need genuinely neutral auditors with independent funding"
 
 ## Connected claims
 

@@ -9,7 +9,6 @@
   },
   "by": 2035,
   "wrong_if": "Shoppers still approve most grocery orders one by one in all but two countries.",
-  "trends": [],
   "relations": [
     {
       "type": "leads_to",

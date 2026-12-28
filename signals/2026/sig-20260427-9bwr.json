@@ -8,25 +8,13 @@
   "published": "2026-04-27",
   "date_note": "The last data update listed in its change log.",
   "opened_on": "2026-12-26",
-  "population_studied": ["WORLD"],
-  "regions": ["World"],
-  "income_groups": ["all"],
+  "places": ["WORLD"],
   "language": "en",
-  "evidence_type": "study",
+  "type": "study",
   "origin_id": "ember-yearly-electricity",
   "data_until": "2025-12-31",
-  "update_months": 12,
   "quote": null,
   "factors": ["energy-climate"],
-  "trends": [
-    {
-      "id": "clean-electricity-growth",
-      "effect": "supports",
-      "directness": "direct",
-      "covers_whole_trend": true,
-      "why": "Four of the six years from 2020 to 2025 fit the claim. The latest one does not."
-    }
-  ],
   "claims": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,

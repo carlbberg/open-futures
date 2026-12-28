@@ -7,25 +7,14 @@
   "source": "ilo",
   "published": "2025-05-28",
   "opened_on": "2026-12-28",
-  "population_studied": ["WORLD"],
-  "regions": ["World"],
-  "income_groups": ["all"],
+  "places": ["WORLD"],
   "language": "en",
-  "evidence_type": "official_series",
+  "type": "official_series",
   "origin_id": "ilo-labour-income-share",
+  "data_from": "2014-12-31",
   "data_until": "2024-12-31",
-  "update_months": 12,
   "quote": "the global share of labour income has declined from 53 per cent in 2014 to 52.4 per cent in 2024",
   "factors": ["economy"],
-  "trends": [
-    {
-      "id": "labour-income-share",
-      "effect": "supports",
-      "directness": "indirect",
-      "covers_whole_trend": false,
-      "why": "Same series, but it starts in 2014 instead of 2004."
-    }
-  ],
   "claims": [
     {
       "id": "wages-smaller-share",

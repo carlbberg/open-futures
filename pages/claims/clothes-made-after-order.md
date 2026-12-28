@@ -8,8 +8,9 @@
 
 ## What others say about the future
 
-- **[Andreessen Horowitz](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)** (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, forecast. People will design clothes and things for the home with AI, and a factory will make just that one.\
-  "route your idea to the right factory to get it made and shipped to you quickly"
+- **[People will design clothes and things for the home with AI, and a factory will make just that one](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)**\
+  Andreessen Horowitz (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, forecast.\
+  _In the source:_ "route your idea to the right factory to get it made and shipped to you quickly"
 
 ## Connected claims
 

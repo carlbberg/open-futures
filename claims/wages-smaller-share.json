@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "The share that goes to workers, as counted by the International Labour Organization, falls by less than three percentage points.",
-  "trends": [],
   "relations": [
     {
       "type": "leads_to",

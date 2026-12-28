@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Their share of the value of all listed companies is the same as in 2025 or smaller.",
-  "trends": [],
   "relations": [
     {
       "type": "works_against",

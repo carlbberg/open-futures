@@ -15,8 +15,9 @@
 
 ## What others say about the future
 
-- **[Frontiers](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13661954/>)** (commercial publisher. Authors pay to publish), 2026-09-30, opinion. People who work with schools and AI don't expect many teachers to lose their jobs within ten years.\
-  "Overall job-loss expectations were low to moderate"
+- **[People who work with schools and AI don't expect many teachers to lose their jobs within ten years](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13661954/>)**\
+  Frontiers (commercial publisher. Authors pay to publish), 2026-09-30, opinion.\
+  _In the source:_ "Overall job-loss expectations were low to moderate"
 
 ## Connected claims
 

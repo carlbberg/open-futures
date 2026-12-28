@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Fewer than ten OECD countries have such clinics in most of their rural towns.",
-  "trends": [],
   "relations": [
     {
       "type": "part_of",

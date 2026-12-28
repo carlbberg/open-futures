@@ -28,10 +28,6 @@
   _In the source:_ "U.S. data centers consumed 183 terawatt-hours (TWh) of electricity in 2024, according to IEA estimates"\
   _Why it's here:_ It shows how much data centres use. It isn't a limit.
 
-## Trends to compare it with
-
-- Data centres' share of world electricity use rose by at least half a point from 2020 to the latest year.
-
 ## Connected claims
 
 - **Follows from:** [Data centres double](<data-centres-double.md>). When the grid is full, governments start to choose who gets connected.

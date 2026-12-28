@@ -15,8 +15,9 @@
 
 ## What others say about the future
 
-- **[Springer Nature](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11572004/>)** (commercial publisher of journals), 2024-11-18, forecast. By 2042, most small hospitals will be gone.\
-  "the number of hospitals has steadily decreased, so that predominantly only maximum care hospitals and specialist or private hospitals remain"
+- **[By 2042, most small hospitals will be gone](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11572004/>)**\
+  Springer Nature (commercial publisher of journals), 2024-11-18, forecast.\
+  _In the source:_ "the number of hospitals has steadily decreased, so that predominantly only maximum care hospitals and specialist or private hospitals remain"
 
 ## Connected claims
 

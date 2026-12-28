@@ -9,7 +9,6 @@
   },
   "by": 2030,
   "wrong_if": "No official report by the end of 2030 names either one as the cause of such a failure.",
-  "trends": [],
   "relations": [
     {
       "type": "leads_to",

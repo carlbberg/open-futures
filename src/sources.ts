@@ -55,10 +55,7 @@ async function open(url: string, file: string): Promise<string | null> {
 }
 
 const records = load(".");
-const items = [
-  ...records.signals.filter((s) => s.status !== "withdrawn"),
-  ...records.statements,
-];
+const items = records.signals.filter((s) => s.status !== "withdrawn");
 const sites = new Map<string, typeof items>();
 for (const s of items) {
   const { host } = new URL(address(s.url));

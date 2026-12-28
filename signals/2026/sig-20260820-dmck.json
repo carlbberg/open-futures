@@ -1,0 +1,26 @@
+{
+  "id": "sig-20260820-dmck",
+  "status": "proposed",
+  "title": "AI will leave less work for beginners",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13491148/",
+  "source": "wiley",
+  "published": "2026-08-20",
+  "opened_on": "2026-12-26",
+  "places": ["US"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "medical-physics-debate-2026",
+  "by": null,
+  "quote": "automation will reduce the need for medical physics trainees and entry‐level workforce",
+  "claims": [
+    {
+      "id": "fewer-first-jobs",
+      "effect": "expects",
+      "why": "Same change in one profession. It is one side of a debate, so another author argues against it."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

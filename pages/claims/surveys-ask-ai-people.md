@@ -15,8 +15,9 @@
 
 ## What others say about the future
 
-- **[Research Live](<https://www.research-live.com/article/news/researchers-predict-synthetic-responses-will-dominate-in-coming-years/id/5131923>)** (belongs to a professional body for market researchers), 2024-10-24, opinion. Most market researchers in a survey expect AI to answer most of their questions by 2027.\
-  "71% of participants agree that the ‘majority of market research’ will be done using synthetic responses within three years"
+- **[Most market researchers in a survey expect AI to answer most of their questions by 2027](<https://www.research-live.com/article/news/researchers-predict-synthetic-responses-will-dominate-in-coming-years/id/5131923>)**\
+  Research Live (belongs to a professional body for market researchers), 2024-10-24, opinion.\
+  _In the source:_ "71% of participants agree that the ‘majority of market research’ will be done using synthetic responses within three years"
 
 ## What we didn't find
 

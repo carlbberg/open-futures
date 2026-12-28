@@ -105,20 +105,16 @@ function signalsOf(c: Claim, r: Release): string[] {
         .filter((m) => m.effect === effect)
         .map(
           ({ s, why }) =>
-            `- **${link(s.title, s.url)}**\\\n  ${publisherOf(s.source, r)}, ${s.published}. ${text(s.summary)}\\\n  ${s.quote === null ? "_No quote:_ the link opens a table of figures." : `_In the source:_ "${text(s.quote)}"`}\\\n  _Why it's here:_ ${text(why)}`,
+            `- **${link(s.title, s.url)}**\\\n  ${publisherOf(s.source, r)}, ${s.published}. ${text(s.summary ?? "")}\\\n  ${s.quote === null ? "_No quote:_ the link opens a table of figures." : `_In the source:_ "${text(s.quote)}"`}\\\n  _Why it's here:_ ${text(why)}`,
         ),
     ),
   );
 }
 
 function claimPage(c: Claim, r: Release): string {
-  const publisher = new Map(r.sources.map((s) => [s.id, s.publisher]));
-  const interest = new Map(r.sources.map((s) => [s.id, gain(s.interest)]));
-  const said = r.statements.filter((s) => s.claim === c.id);
   const signals = r.signals.filter((s) => s.claims.some((l) => l.id === c.id));
-  const checked = [...signals, ...said].filter((s) => s.checked_by !== null);
-  const trends = r.trends.filter((t) => c.trends.includes(t.id));
-  // The results of the trends stay out until step D15 of the roadmap is done.
+  const views = signals.filter((s) => c.views.includes(s.id));
+  const checked = signals.filter((s) => s.checked_by !== null);
   const next =
     c.level === "speculative" || c.level === "early signs"
       ? ` To go up a level it needs ${c.missing.map(text).join(", and ")}.`
@@ -132,14 +128,10 @@ function claimPage(c: Claim, r: Release): string {
     ...signalsOf(c, r),
     ...section(
       "What others say about the future",
-      said.map(
+      views.map(
         (s) =>
-          `- **${link(publisher.get(s.source) ?? s.source, s.url)}** (${text(interest.get(s.source) ?? "")}), ${s.published}, ${s.kind}. ${text(s.says)}\\\n  "${text(s.quote)}"`,
+          `- **${link(s.title, s.url)}**\\\n  ${publisherOf(s.source, r)}, ${s.published}, ${s.type}.${s.summary ? ` ${text(s.summary)}` : ""}\\\n  _In the source:_ "${text(s.quote ?? "")}"`,
       ),
-    ),
-    ...section(
-      "Trends to compare it with",
-      trends.map((t) => `- ${text(t.statement.en)}`),
     ),
     ...section(
       "Connected claims",
@@ -165,7 +157,7 @@ function claimPage(c: Claim, r: Release): string {
     ),
     `**Last search for evidence:** for it, ${lastSearch(c, "for")}; against it, ${lastSearch(c, "against")}.`,
     "---",
-    `${checked.length === 0 ? "An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one." : `A person has checked ${String(checked.length)} of ${plural(signals.length + said.length, "source record")}.`} Last looked at on ${c.last_checked}.`,
+    `${checked.length === 0 ? "An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one." : `A person has checked ${String(checked.length)} of ${plural(signals.length, "source record")}.`} Last looked at on ${c.last_checked}.`,
     `[All claims](../README.md) · [The data behind this page](../../claims/${c.id}.json)`,
   ].join("\n\n");
 }

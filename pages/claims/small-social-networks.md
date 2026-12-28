@@ -8,8 +8,9 @@
 
 ## What others say about the future
 
-- **[Andreessen Horowitz](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)** (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, forecast. People will use new apps made for a few close friends.\
-  "a new wave of social products built around the handful of people who matter most to you"
+- **[People will use new apps made for a few close friends](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)**\
+  Andreessen Horowitz (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, forecast.\
+  _In the source:_ "a new wave of social products built around the handful of people who matter most to you"
 
 ## Connected claims
 

@@ -58,15 +58,6 @@
       "type": "string",
       "minLength": 1
     },
-    "trends": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-      },
-      "uniqueItems": true,
-      "description": "What is already measured about it today."
-    },
     "relations": {
       "type": "array",
       "description": "Written once, in either claim. The release shows it in both.",
@@ -193,7 +184,6 @@
     "statement",
     "by",
     "wrong_if",
-    "trends",
     "relations",
     "last_checked",
     "search_log",

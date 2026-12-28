@@ -22,12 +22,9 @@
 
 ## What others say about the future
 
-- **[MDPI](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8775661/>)** (commercial publisher. Authors pay to publish), 2021-12-22, forecast. In Europe, there will be two people aged 45 to 64 for each person aged 80 or over in 2050. There were six in 2011.\
-  "The estimated CSR is expected to progressively decline from 6:1 (2011) to 2:1 (2050) for all countries"
-
-## Trends to compare it with
-
-- From 2015 to the latest year, people aged 80 and over grew faster in number than paid care workers in at least half of the countries with data.
+- **[In Europe, there will be two people aged 45 to 64 for each person aged 80 or over in 2050](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8775661/>)**\
+  MDPI (commercial publisher. Authors pay to publish), 2021-12-22, forecast. There were six in 2011.\
+  _In the source:_ "The estimated CSR is expected to progressively decline from 6:1 (2011) to 2:1 (2050) for all countries"
 
 ## Connected claims
 

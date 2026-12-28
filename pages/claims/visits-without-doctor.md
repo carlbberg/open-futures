@@ -30,12 +30,9 @@
 
 ## What others say about the future
 
-- **[Springer Nature](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11572004/>)** (commercial publisher of journals), 2024-11-18, forecast. One idea put to hospital experts: by 2032, nobody needs to talk to a doctor for a first conversation or a common diagnosis. They leaned towards yes, but did not agree.\
-  "direct doctor-patient communication will no longer be necessary for preliminary discussions and standard diagnoses"
-
-## Trends to compare it with
-
-- In more than half of the countries surveyed, more adults are mainly concerned than mainly excited about AI.
+- **[One idea put to hospital experts: by 2032, nobody needs to talk to a doctor for a first conversation or a common diagnosis](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11572004/>)**\
+  Springer Nature (commercial publisher of journals), 2024-11-18, forecast. They leaned towards yes, but did not agree.\
+  _In the source:_ "direct doctor-patient communication will no longer be necessary for preliminary discussions and standard diagnoses"
 
 ## Connected claims
 

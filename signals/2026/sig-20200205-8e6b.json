@@ -1,0 +1,27 @@
+{
+  "id": "sig-20200205-8e6b",
+  "status": "proposed",
+  "title": "The number of people aged 60 or over will grow to 1.4 billion by 2030 and 2.1 billion by 2050",
+  "url": "https://www.who.int/health-topics/ageing",
+  "source": "who",
+  "published": "2020-02-05",
+  "date_note": "The page is updated without a date. It names no source for the figures, so they are treated as the UN projection.",
+  "opened_on": "2026-12-26",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "un-world-population-prospects",
+  "by": 2050,
+  "quote": "This number will increase to 1.4 billion by 2030 and 2.1 billion by 2050",
+  "claims": [
+    {
+      "id": "many-more-older-people",
+      "effect": "expects",
+      "why": "Same change. The claim sits between its two figures."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

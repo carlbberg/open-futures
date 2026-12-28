@@ -15,13 +15,9 @@
 
 ## What others say about the future
 
-- **[PLOS](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12978478/>)** (non-profit publisher. Authors pay to publish), 2026-03-11, forecast. By 2050, AI could use almost a third of the world's electricity, if nothing changes.\
-  "AI electricity consumption could reach up to 30% of global demand by 2050"
-
-## Trends to compare it with
-
-- From 2020 to the latest year, clean electricity grew less than demand in at least half of the years.
-- Data centres' share of world electricity use rose by at least half a point from 2020 to the latest year.
+- **[By 2050, AI could use almost a third of the world's electricity, if nothing changes](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12978478/>)**\
+  PLOS (non-profit publisher. Authors pay to publish), 2026-03-11, forecast.\
+  _In the source:_ "AI electricity consumption could reach up to 30% of global demand by 2050"
 
 ## Connected claims
 

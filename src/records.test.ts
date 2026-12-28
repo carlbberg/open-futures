@@ -21,7 +21,7 @@ describe("the records", () => {
   it("all pass, and say honestly that no person has checked them", () => {
     expect(problems(real)).toEqual([]);
     expect(release(real).draft).toBe(
-      [...real.signals, ...real.statements].some((s) => s.checked_by === null),
+      real.signals.some((s) => s.checked_by === null),
     );
   });
 
@@ -52,7 +52,7 @@ describe("the records", () => {
     [
       "a repeated link",
       (r) => {
-        const s = first(r.signals);
+        const s = first(r.signals.filter((x) => x.type === "event"));
         r.signals.push({ ...s, id: "other", url: `${s.url}?utm_source=x` });
       },
       /share this link/,
@@ -73,24 +73,10 @@ describe("the records", () => {
       /unknown claim/,
     ],
     [
-      "an unknown trend",
-      (r) => {
-        const s = first(r.signals.filter((x) => x.trends.length > 0));
-        first(s.trends).id = "nothing";
-      },
-      /unknown trend/,
-    ],
-    [
-      "a statement merged into no claim",
-      (r) => {
-        first(r.statements).claim = "nothing";
-      },
-      /unknown claim/,
-    ],
-    [
       "the same quote twice",
       (r) => {
-        r.statements.push({ ...first(r.statements), id: "other" });
+        const view = first(r.signals.filter((x) => x.type === "opinion"));
+        r.signals.push({ ...view, id: "other" });
       },
       /share this quote/,
     ],
@@ -150,14 +136,6 @@ describe("the records", () => {
       /both a person and a date/,
     ],
     [
-      "stored figures from a cite-only source",
-      (r) => {
-        const m = first(r.measurements);
-        first(r.sources.filter((s) => s.id === m.source)).permission = "cite";
-      },
-      /does not let us store/,
-    ],
-    [
       "a quote from a link-only source",
       (r) => {
         const s = first(r.signals.filter((x) => x.quote));
@@ -189,28 +167,20 @@ describe("the records", () => {
       /additional properties/,
     ],
     [
-      "a measurement without a licence",
-      "measurements",
-      (m) => {
-        delete m.licence;
-      },
-      /licence/,
-    ],
-    [
-      "a measurement without a credit",
-      "measurements",
-      (m) => {
-        m.credit = "";
-      },
-      /credit/,
-    ],
-    [
-      "a prediction filed as a signal",
+      "a prediction that supports a claim",
       "signals",
       (s) => {
-        s.evidence_type = "forecast";
+        s.type = "forecast";
       },
-      /evidence_type/,
+      /effect/,
+    ],
+    [
+      "a fact without a summary",
+      "signals",
+      (s) => {
+        delete s.summary;
+      },
+      /summary/,
     ],
     [
       "a claim that cannot be wrong",
@@ -222,21 +192,15 @@ describe("the records", () => {
     ],
   ])("refuse the file: %s", (_, kind, spoil, want) => {
     const dir = mkdtempSync(join(tmpdir(), "open-futures-"));
-    for (const d of [
-      "schema",
-      "sources",
-      "signals",
-      "trends",
-      "statements",
-      "claims",
-      "measurements",
-    ])
+    for (const d of ["schema", "sources", "signals", "claims"])
       cpSync(d, join(dir, d), { recursive: true });
-    const id = first<{ id: string }>(real[kind as keyof Records]).id;
+    const signal = first(
+      real.signals.filter((s) => s.type === "event" && s.claims.length > 0),
+    );
     const file =
       kind === "signals"
-        ? join(dir, kind, "2026", `${id}.json`)
-        : join(dir, kind, `${id}.json`);
+        ? join(dir, kind, "2026", `${signal.id}.json`)
+        : join(dir, kind, `${first(real.claims).id}.json`);
     const data = JSON.parse(readFileSync(file, "utf8")) as Record<
       string,
       unknown

@@ -15,13 +15,9 @@
 
 ## What others say about the future
 
-- **[BMJ Publishing Group](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13151498/>)** (publisher owned by the British Medical Association, which represents doctors), 2026-01-16, proposal. Governments should pay everyone a basic income.\
-  "a good society should be built upon a UBI, paid by the government to citizens"
-
-## Trends to compare it with
-
-- The share of world income going to workers is at least one point lower in the latest year than in 2004.
-- Public debt as a share of the economy rose from 2019 to the latest year in more than half of the G20 countries.
+- **[Governments should pay everyone a basic income](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13151498/>)**\
+  BMJ Publishing Group (publisher owned by the British Medical Association, which represents doctors), 2026-01-16, proposal.\
+  _In the source:_ "a good society should be built upon a UBI, paid by the government to citizens"
 
 ## Connected claims
 

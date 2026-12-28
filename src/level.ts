@@ -1,19 +1,29 @@
-import type { Effect, EvidenceType, Verdict } from "./strength.js";
+/** Something that happened or was measured. */
+const FACTS = ["official_series", "study", "survey", "event"] as const;
+export type Fact = (typeof FACTS)[number];
+/** What somebody expects or wants. It never counts as evidence. */
+export type View = "forecast" | "plan" | "opinion" | "proposal" | "scenario";
+export type SignalType = Fact | View;
+export type Effect = "supports" | "weakens" | "context" | "expects";
+
+export const isFact = (t: SignalType): t is Fact =>
+  (FACTS as readonly string[]).includes(t);
 
 export type Level = "speculative" | "early signs" | "plausible" | "likely";
 
 export interface Sign {
-  type: EvidenceType;
+  type: SignalType;
   effect: Effect;
   /** The study, dataset or event it rests on. Ten articles about one share it. */
   origin: string;
   /** Country codes, or WORLD or EU, which count as more than one place. */
   places: string[];
+  /** How many years of change official figures show. */
+  years?: number;
 }
 export interface ClaimEvidence {
   signals: Sign[];
   lookedAgainst: boolean;
-  trends: Verdict[];
   /** The origins of the forecasts that say the same. Opinions and scenarios are left out. */
   forecasts: string[];
   approved: boolean;
@@ -28,15 +38,16 @@ export interface Rating {
   missing: string[];
 }
 
-const FACTS: EvidenceType[] = ["official_series", "study", "survey", "event"];
-const MEASURED: EvidenceType[] = ["official_series", "study", "survey"];
+const MEASURED: SignalType[] = ["official_series", "study", "survey"];
+/** A change over fewer years can be a blip. */
+const LASTING = 5;
 
 /**
  * How far a claim has moved from pure speculation. docs/levels.md says the same in plain
  * words. How many sources repeat a claim never raises it.
  */
 export function rate(e: ClaimEvidence): Rating {
-  const facts = e.signals.filter((s) => FACTS.includes(s.type));
+  const facts = e.signals.filter((s) => isFact(s.type));
   const pro = facts.filter((s) => s.effect === "supports");
   const origins = (items: Sign[]): number =>
     new Set(items.map((s) => s.origin)).size;
@@ -70,11 +81,10 @@ export function rate(e: ClaimEvidence): Rating {
       "likely",
       [
         [
-          e.trends.some(
-            (t) =>
-              t.direction === "supported" && t.strength !== "weak" && !t.stale,
+          pro.some(
+            (s) => s.type === "official_series" && (s.years ?? 0) >= LASTING,
           ),
-          "a measured trend with at least medium evidence",
+          `official figures over at least ${String(LASTING)} years`,
         ],
         [new Set(e.forecasts).size > 1, "two independent forecasts that agree"],
         [e.approved, "a person's approval"],

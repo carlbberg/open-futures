@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Surveys in 2040 find that people still write some of the new code in most large companies.",
-  "trends": ["ai-task-length"],
   "relations": [
     {
       "type": "leads_to",

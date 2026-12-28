@@ -28,10 +28,6 @@
   _In the source:_ "some 96 percent of commercial programs include some code created, tinkered with, or distributed for free"\
   _Why it's here:_ It is about free programs. It isn't about AI models.
 
-## Trends to compare it with
-
-- The three largest firms hold at least 60% of world cloud infrastructure revenue.
-
 ## Connected claims
 
 - **Follows from:** [Strongest AI kept back](<strongest-ai-kept-back.md>). A country that can't get the strongest AI has a reason to run its own.

@@ -7,25 +7,13 @@
   "source": "stanford-digital-economy-lab",
   "published": "2026-08-12",
   "opened_on": "2026-12-26",
-  "population_studied": ["US"],
-  "regions": ["Americas"],
-  "income_groups": ["high"],
+  "places": ["US"],
   "language": "en",
-  "evidence_type": "study",
+  "type": "study",
   "origin_id": "stanford-canaries",
   "data_until": "2026-06-30",
-  "update_months": 12,
   "quote": "Experienced workers show no comparable gap.",
   "factors": ["ai", "economy"],
-  "trends": [
-    {
-      "id": "young-workers-ai-exposed-jobs",
-      "effect": "supports",
-      "directness": "indirect",
-      "covers_whole_trend": false,
-      "why": "It covers one country. The claim needs three of five."
-    }
-  ],
   "claims": [
     {
       "id": "fewer-first-jobs",

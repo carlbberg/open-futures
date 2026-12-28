@@ -24,10 +24,6 @@
   _In the source:_ "Q3’s worldwide market share for these companies was 26%, 19%, and 16%, respectively."\
   _Why it's here:_ It's about cloud computing in general. It says nothing about health records.
 
-## Trends to compare it with
-
-- The three largest firms hold at least 60% of world cloud infrastructure revenue.
-
 ## Connected claims
 
 - **Leads to:** [One fault many hospitals](<one-fault-many-hospitals.md>). When more hospitals use the same company, one fault reaches more of them.

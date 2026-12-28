@@ -2,12 +2,14 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { isFact } from "./level.js";
 import { outdated, pages, titleOf, writePages } from "./pages.js";
 import { load } from "./records.js";
 import { release } from "./release.js";
 
 const records = load(".");
 const made = pages(release(records));
+const titleText = (s: string): string => `**[${s}]`;
 const page = (id: string): string => made.get(`pages/claims/${id}.md`) ?? "";
 
 describe("the pages", () => {
@@ -48,11 +50,15 @@ describe("the pages", () => {
         expect([file, made.has(join(file, "..", to))]).toEqual([file, true]);
   });
 
-  it("never show the result of a trend, which Carlos judges first (D15)", () => {
-    for (const body of made.values()) {
-      expect(body).not.toMatch(/a measured trend with/);
-      expect(body).not.toMatch(/\b(medium|strong|weak) evidence\b/);
-    }
+  it("keep views apart from facts, and never show one as evidence", () => {
+    for (const s of records.signals.filter((x) => !isFact(x.type)))
+      for (const l of s.claims) {
+        const [facts = "", views = ""] = page(l.id).split(
+          "## What others say about the future",
+        );
+        expect(views).toContain(`(<${s.url}>)`);
+        expect(facts).not.toContain(titleText(s.title));
+      }
   });
 
   it("keep text from a record as text", () => {

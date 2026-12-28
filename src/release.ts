@@ -1,20 +1,12 @@
-import { rate } from "./level.js";
-import type { Claim, Records, Relation } from "./records.js";
-import { evidenceFor } from "./records.js";
-import { verdict } from "./strength.js";
+import { isFact, rate } from "./level.js";
+import type { Claim, Records, Relation, Signal } from "./records.js";
 
 /** Goes up by one when something is removed, renamed or changes meaning. See docs/release-file.md. */
-export const FORMAT = 2;
+export const FORMAT = 3;
 
 /** The newest day any record was looked at. Used as "today", so two builds are the same. */
 export const asOf = (r: Records): string =>
-  [
-    ...r.signals.map((s) => s.opened_on),
-    ...r.statements.map((s) => s.opened_on),
-    ...r.trends.map((t) => t.last_checked),
-    ...r.claims.map((c) => c.last_checked),
-    ...r.measurements.map((m) => m.fetched_on),
-  ]
+  [...r.signals.map((s) => s.opened_on), ...r.claims.map((c) => c.last_checked)]
     .sort()
     .at(-1) ?? "1970-01-01";
 
@@ -43,50 +35,41 @@ export const linksOf = (id: string, claims: Claim[]): Link[] => [
   ),
 ];
 
-function trendsOf(r: Records, today: string) {
-  return r.trends.map((t) => ({
-    ...t,
-    ...verdict(
-      evidenceFor(t.id, r.signals),
-      { world: t.world, lastChecked: t.last_checked },
-      today,
-    ),
-    signals: r.signals
-      .filter((s) => s.status !== "withdrawn")
-      .filter((s) => s.trends.some((l) => l.id === t.id))
-      .map((s) => s.id),
-  }));
-}
+const yearsOf = (s: Signal): number =>
+  s.data_from && s.data_until
+    ? Number(s.data_until.slice(0, 4)) - Number(s.data_from.slice(0, 4))
+    : 0;
 
-function claimsOf(r: Records, trends: ReturnType<typeof trendsOf>) {
+function claimsOf(r: Records) {
   const signals = r.signals.filter((s) => s.status !== "withdrawn");
   return r.claims.map((c) => {
-    const said = r.statements.filter((s) => s.claim === c.id);
     const linked = signals.flatMap((s) =>
       s.claims
         .filter((l) => l.id === c.id)
         .map((l) => ({
           id: s.id,
-          type: s.evidence_type,
+          type: s.type,
           effect: l.effect,
           origin: s.origin_id,
-          places: s.population_studied,
+          places: s.places,
+          years: yearsOf(s),
         })),
     );
+    const facts = linked.filter((s) => isFact(s.type));
+    const views = linked.filter((s) => !isFact(s.type));
     return {
       ...c,
       ...rate({
-        signals: linked,
+        signals: facts,
         lookedAgainst: c.search_log.some((l) => l.looked_for === "against"),
-        trends: trends.filter((t) => c.trends.includes(t.id)),
-        forecasts: said
-          .filter((s) => s.kind === "forecast")
-          .map((s) => s.origin_id),
+        forecasts: views
+          .filter((s) => s.type === "forecast")
+          .map((s) => s.origin),
         approved: c.approved_by !== null,
       }),
-      started_from: said.length > 0 ? "sources" : "an idea",
-      statements: said.map((s) => s.id),
-      signals: linked.map((s) => s.id),
+      started_from: views.length > 0 ? "sources" : "an idea",
+      facts: facts.map((s) => s.id),
+      views: views.map((s) => s.id),
       relations: linksOf(c.id, r.claims),
     };
   });
@@ -111,38 +94,32 @@ export function clashes(
 export function release(r: Records, today = asOf(r)) {
   const signals = r.signals.filter((s) => s.status !== "withdrawn");
   const checked = signals.filter((s) => s.checked_by !== null).length;
-  const trends = trendsOf(r, today);
-  const claims = claimsOf(r, trends);
+  const facts = signals.filter((s) => isFact(s.type)).length;
+  const claims = claimsOf(r);
   const wrong = clashes(claims);
   if (wrong.length > 0) throw new Error(wrong.join("\n"));
-  const draft =
-    checked < signals.length || r.statements.some((s) => s.checked_by === null);
+  const draft = checked < signals.length;
   return {
     format: FORMAT,
     as_of: today,
     draft,
     notice: draft
       ? "Draft. Not every record has been checked by a person."
-      : "Every signal and statement has been checked by a person.",
+      : "Every signal has been checked by a person.",
     licence: "CC BY 4.0 for our own text. Sources keep their own terms.",
     credit: "Open Futures, https://github.com/carlbberg/open-futures",
     counts: {
       claims: claims.length,
       claims_from_an_idea: claims.filter((c) => c.started_from === "an idea")
         .length,
-      statements: r.statements.length,
-      trends: trends.length,
       signals: signals.length,
+      facts,
+      views: signals.length - facts,
       signals_checked_by_a_person: checked,
-      unlinked_signals: signals.filter(
-        (s) => s.trends.length === 0 && s.claims.length === 0,
-      ).length,
+      unlinked_signals: signals.filter((s) => s.claims.length === 0).length,
     },
     claims,
-    statements: r.statements,
-    trends,
     signals,
     sources: r.sources,
-    measurements: r.measurements,
   };
 }

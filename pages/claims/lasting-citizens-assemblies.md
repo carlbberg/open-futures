@@ -26,14 +26,12 @@
 
 ## What others say about the future
 
-- **[BMJ Publishing Group](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13151498/>)** (publisher owned by the British Medical Association, which represents doctors), 2026-01-16, opinion. Citizens chosen by lottery could shape how the European Union spends its money.\
-  "This assembly has the potential to influence the priorities and spending of a budget of more than €1 trillion between 2028 and 2035"
-- **[Open Research Europe](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13087570/>)** (publishing platform of the European Commission for research it funds), 2026-06-04, scenario. In one imagined 2050, people get four holidays a year to take part in politics.\
-  "Four additional annual public holidays, so-called Democracy Days, were introduced."
-
-## Trends to compare it with
-
-- Trust in national government fell between the two latest comparable surveys in more than half of the countries covered.
+- **[Citizens chosen by lottery could shape how the European Union spends its money](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13151498/>)**\
+  BMJ Publishing Group (publisher owned by the British Medical Association, which represents doctors), 2026-01-16, opinion.\
+  _In the source:_ "This assembly has the potential to influence the priorities and spending of a budget of more than €1 trillion between 2028 and 2035"
+- **[In one imagined 2050, people get four holidays a year to take part in politics](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13087570/>)**\
+  Open Research Europe (publishing platform of the European Commission for research it funds), 2026-06-04, scenario.\
+  _In the source:_ "Four additional annual public holidays, so-called Democracy Days, were introduced."
 
 ## Seen, but not counted
 

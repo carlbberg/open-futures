@@ -15,8 +15,9 @@
 
 ## What others say about the future
 
-- **[Andreessen Horowitz](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)** (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, opinion. With AI, students can start a company without working somewhere else first.\
-  "You no longer need years of professional experience to create a successful company."
+- **[With AI, students can start a company without working somewhere else first](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)**\
+  Andreessen Horowitz (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, opinion.\
+  _In the source:_ "You no longer need years of professional experience to create a successful company."
 
 ## Connected claims
 

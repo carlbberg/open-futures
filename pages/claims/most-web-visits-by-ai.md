@@ -19,8 +19,9 @@
 
 ## What others say about the future
 
-- **[The Register](<https://www.theregister.com/2026/02/04/ai_bot_traffic_web_browsers/>)** (technology news site paid for by advertising), 2026-02-04, opinion. A company that measures AI visits expects AI to read more of the web than people do.\
-  "Ultimately, AI will become the primary reader of the Internet."
+- **[A company that measures AI visits expects AI to read more of the web than people do](<https://www.theregister.com/2026/02/04/ai_bot_traffic_web_browsers/>)**\
+  The Register (technology news site paid for by advertising), 2026-02-04, opinion.\
+  _In the source:_ "Ultimately, AI will become the primary reader of the Internet."
 
 ## Connected claims
 

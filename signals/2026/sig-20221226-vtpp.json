@@ -1,0 +1,26 @@
+{
+  "id": "sig-20221226-vtpp",
+  "status": "proposed",
+  "title": "In one imagined future, there are no teachers and companies sell lessons by AI",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9791964/",
+  "source": "springer-nature",
+  "published": "2022-12-26",
+  "opened_on": "2026-12-26",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "scenario",
+  "origin_id": "schooling-scenarios-2022",
+  "by": null,
+  "quote": "The teaching profession has vanished, and privately-owned technological resources provide learning services",
+  "claims": [
+    {
+      "id": "fewer-teachers-because-of-ai",
+      "effect": "expects",
+      "why": "The extreme version of the same change. The authors imagine it and do not predict it."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -9,14 +9,13 @@
   },
   "by": 2035,
   "wrong_if": "Fewer than 20 countries have such a law in force in 2035.",
-  "trends": ["trust-in-government"],
   "relations": [],
   "last_checked": "2026-12-26",
   "search_log": [
     {
       "on": "2026-12-26",
       "looked_for": "for",
-      "where": "The pages opened for the first batch of statements and signals",
+      "where": "The pages opened for the first batch of signals",
       "found": "See the linked records.",
       "searched": false
     },

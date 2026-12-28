@@ -15,8 +15,9 @@
 
 ## What others say about the future
 
-- **[Forrester](<https://www.forrester.com/blogs/predictions-2027-the-outcome-economy-hits-enterprise-software-and-reality-hits-back/>)** (sells research and advice about technology to companies), 2026-10-28, forecast. In 2027, very few companies will let AI act alone in several programs.\
-  "Fewer than 10% of enterprises will use autonomous agents across apps"
+- **[In 2027, very few companies will let AI act alone in several programs](<https://www.forrester.com/blogs/predictions-2027-the-outcome-economy-hits-enterprise-software-and-reality-hits-back/>)**\
+  Forrester (sells research and advice about technology to companies), 2026-10-28, forecast.\
+  _In the source:_ "Fewer than 10% of enterprises will use autonomous agents across apps"
 
 ## Connected claims
 

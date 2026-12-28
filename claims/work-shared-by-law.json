@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Fewer than three countries have such a law, or their official texts give another main reason, such as health or rest.",
-  "trends": [],
   "relations": [
     {
       "type": "leads_to",

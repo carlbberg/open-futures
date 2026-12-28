@@ -30,8 +30,9 @@
 
 ## What others say about the future
 
-- **[Forrester](<https://www.forrester.com/press-newsroom/forresters-2027-technology-and-security-predictions-ai-will-account-for-20-of-all-business-technology-spend/>)** (sells research and advice about technology to companies), 2026-10-21, forecast. A fault in code made by AI will cause a failure in several industries around the world in 2027.\
-  "An AI-generated bug or regression will cause a global outage across multiple industries."
+- **[A fault in code made by AI will cause a failure in several industries around the world in 2027](<https://www.forrester.com/press-newsroom/forresters-2027-technology-and-security-predictions-ai-will-account-for-20-of-all-business-technology-spend/>)**\
+  Forrester (sells research and advice about technology to companies), 2026-10-21, forecast.\
+  _In the source:_ "An AI-generated bug or regression will cause a global outage across multiple industries."
 
 ## Connected claims
 
