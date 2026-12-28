@@ -13,10 +13,6 @@
   _In the source:_ "This can be analysed as \$80.7tn (78% of the total) excluding the top 10 stocks and \$22.9tn (22%) for the top 10 stocks."\
   _Why it's here:_ This is the starting point for the claim. One date doesn't show a change.
 
-## Where the idea came from
-
-It started with the idea that the owners of AI gain the most. An AI assistant wrote it for discussion.
-
 ## Connected claims
 
 - **Works against:** [One person billion](<one-person-billion.md>). If a few companies own the AI, it's harder for a small one to grow.

@@ -20,10 +20,6 @@
   _In the source:_ "eliminated loadshedding from April 2024 onwards"\
   _Why it's here:_ The claim is about rich countries, and South Africa isn't one of them.
 
-## Where the idea came from
-
-Our own idea. It asks what happens if demand grows faster than the grid.
-
 ## Trends to compare it with
 
 - Data centres' share of world electricity use rose by at least half a point from 2020 to the latest year.

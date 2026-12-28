@@ -13,10 +13,6 @@
   _In the source:_ "The stock is down 46% over those seven weeks, about \$2.6tn in market value."\
   _Why it's here:_ The largest AI company almost lost half its value. The claim needs several companies, and a slower world economy.
 
-## Where the idea came from
-
-It started with a scenario in which investment in AI collapses. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.
-
 ## Connected claims
 
 - **Works against:** [Data centres double](<data-centres-double.md>). Less money for AI means fewer new data centres.

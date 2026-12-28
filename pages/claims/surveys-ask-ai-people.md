@@ -18,10 +18,6 @@
 - **[Research Live](<https://www.research-live.com/article/news/researchers-predict-synthetic-responses-will-dominate-in-coming-years/id/5131923>)** (belongs to a professional body for market researchers), 2024-10-24, opinion. Most market researchers in a survey expect AI to answer most of their questions by 2027.\
   "71% of participants agree that the ‘majority of market research’ will be done using synthetic responses within three years"
 
-## Where the idea came from
-
-It started with two predictions that disagree. One says it becomes normal for small questions, the other says it leads to wrong decisions. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.
-
 ## What we didn't find
 
 - We found no figure for all market surveys.

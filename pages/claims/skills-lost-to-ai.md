@@ -39,10 +39,6 @@
   _In the source:_ "Manual flying skills are subject to erosion due to a lack of practice on long-haul fleets"\
   _Why it's here:_ It shows how a skill fades without practice. It is about the autopilot, and not about AI.
 
-## Where the idea came from
-
-It started with a story about a country that let AI do the work, and forgot how to do it. An AI assistant wrote it for discussion.
-
 ## Connected claims
 
 - **Related:** [Experts run short](<experts-run-short.md>). In one, experts lose their skills. In the other, new experts are never trained.

@@ -18,10 +18,6 @@
 - **[Andreessen Horowitz](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)** (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, forecast. Devices will start purchases before a person asks for anything.\
   "A fridge reorders groceries as they run out."
 
-## Where the idea came from
-
-It started with the idea that AI programs buy things before people ask. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.
-
 ## Connected claims
 
 - **Leads to:** [Most web visits by AI](<most-web-visits-by-ai.md>). If AI does the shopping, it visits the shops' pages too.

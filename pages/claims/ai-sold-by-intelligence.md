@@ -13,10 +13,6 @@
   _In the source:_ "95% used hybrid pricing, typically combining subscription and usage charges, while only 3.8% used outcome-based pricing"\
   _Why it's here:_ Companies still charge in the ways we know. No new unit appears.
 
-## Where the idea came from
-
-An idea by Carlos Rosemberg. We have looked for what companies charge for today, and found no such unit.
-
 ## Connected claims
 
 - **Related:** [Data centres raise bills](<data-centres-raise-bills.md>). In both, the cost of AI becomes a bill that people can see.

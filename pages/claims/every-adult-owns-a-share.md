@@ -33,10 +33,6 @@
 - **[Office of Senator Bernie Sanders](<https://www.sanders.senate.gov/press-releases/news-sanders-introduces-legislation-to-create-7-trillion-ai-sovereign-wealth-fund/>)** (promotes his own bill), 2026-06-18, proposal. A US senator wants a public fund with half of the shares of the largest AI companies.\
   "give the public a 50% ownership in the largest artificial intelligence (AI) companies in our country"
 
-## Where the idea came from
-
-It started with the idea that people should own part of the machines, and not only receive money from the state. An AI assistant wrote it for discussion.
-
 ## Connected claims
 
 - **Follows from:** [Wages smaller share](<wages-smaller-share.md>). If salaries bring less, countries look for another way to share the money.

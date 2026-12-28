@@ -27,10 +27,6 @@
   _In the source:_ "86% of public schools had trouble hiring teachers"\
   _Why it's here:_ Missing teachers are a possible cause. It says nothing about lessons with AI.
 
-## Where the idea came from
-
-It started with the many students who already learn with a chatbot, and with schools that can't find teachers.
-
 ## Connected claims
 
 - **Leads to:** [Fewer teachers because of AI](<fewer-teachers-because-of-ai.md>). If AI gives most lessons, public schools need fewer teachers.

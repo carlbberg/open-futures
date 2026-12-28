@@ -13,10 +13,6 @@
   _In the source:_ "82% of women entrepreneurs report using AI tools in their businesses"\
   _Why it's here:_ It covers all kinds of businesses, and not street sellers.
 
-## Where the idea came from
-
-It started with the question of what AI changes for people who sell in the street. An AI assistant wrote it for discussion.
-
 ## Connected claims
 
 - **Related:** [Most workers without contract](<most-workers-without-contract.md>). Most street sellers work without a contract.

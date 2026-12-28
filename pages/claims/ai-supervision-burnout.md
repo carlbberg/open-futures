@@ -13,10 +13,6 @@
   _In the source:_ "14 percent (around 208) agreed that they had experienced AI brain fry as defined in the study"\
   _Why it's here:_ People already report the problem. We found no country that lists it.
 
-## Where the idea came from
-
-It started with the idea that people who check AI all day get tired of making decisions. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.
-
 ## Connected claims
 
 - **Related:** [Jobs change not vanish](<jobs-change-not-vanish.md>). If jobs turn into checking AI, more people face this.

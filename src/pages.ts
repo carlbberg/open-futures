@@ -137,7 +137,6 @@ function claimPage(c: Claim, r: Release): string {
           `- **${link(publisher.get(s.source) ?? s.source, s.url)}** (${text(interest.get(s.source) ?? "")}), ${s.published}, ${s.kind}. ${text(s.says)}\\\n  "${text(s.quote)}"`,
       ),
     ),
-    ...section("Where the idea came from", c.idea ? [text(c.idea)] : []),
     ...section(
       "Trends to compare it with",
       trends.map((t) => `- ${text(t.statement.en)}`),

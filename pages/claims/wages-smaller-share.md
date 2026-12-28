@@ -17,10 +17,6 @@
   _In the source:_ "observed decline (1.6 percentage points between 2004 and 2024)"\
   _Why it's here:_ The part that goes to workers is falling. It fell by 1.6 points in twenty years, and the claim needs three in fifteen.
 
-## Where the idea came from
-
-It started with the idea that owners of AI gain more than people who live on a salary. An AI assistant wrote it for discussion.
-
 ## Connected claims
 
 - **Leads to:** [Tax on AI work](<tax-on-ai-work.md>). Countries that collect tax from salaries need another source.

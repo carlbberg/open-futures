@@ -28,10 +28,6 @@
   _In the source:_ "some 96 percent of commercial programs include some code created, tinkered with, or distributed for free"\
   _Why it's here:_ It is about free programs. It isn't about AI models.
 
-## Where the idea came from
-
-It started with a ministry that left Microsoft's programs, and asks whether the same happens with AI models.
-
 ## Trends to compare it with
 
 - The three largest firms hold at least 60% of world cloud infrastructure revenue.

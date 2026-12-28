@@ -13,10 +13,6 @@
   _In the source:_ "Survey results indicate that 24% of EU workers have their working time allocated automatically."\
   _Why it's here:_ Software already sets hours for many workers. It isn't always AI, and hours aren't the same as orders.
 
-## Where the idea came from
-
-It started with delivery apps, where a program already tells people what to do next. An AI assistant wrote it for discussion.
-
 ## Connected claims
 
 - **Related:** [AI supervision burnout](<ai-supervision-burnout.md>). In one, AI manages people. In the other, people manage AI.

@@ -22,10 +22,6 @@
 - **[Springer Nature](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13503725/>)** (commercial publisher of journals), 2026-08-24, forecast. By 2030, the world's data centres will use more than twice as much electricity as today.\
   "By 2030, DC electricity use is projected to more than double, reaching approximately 945 TWh"
 
-## Where the idea came from
-
-It started with the same forecast for the United States.
-
 ## Trends to compare it with
 
 - Data centres' share of world electricity use rose by at least half a point from 2020 to the latest year.

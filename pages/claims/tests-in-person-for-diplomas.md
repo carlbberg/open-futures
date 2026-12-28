@@ -35,10 +35,6 @@
   _In the source:_ "when access is subsequently taken away, students actually perform worse than those who never had access (17% reduction in grades"\
   _Why it's here:_ It's about school students. It says nothing about university exams.
 
-## Where the idea came from
-
-It started with students who use chatbots for schoolwork.
-
 ## Connected claims
 
 - **Related:** [New rules to approve universities](<new-rules-to-approve-universities.md>). Both are about whether a diploma can still be trusted.

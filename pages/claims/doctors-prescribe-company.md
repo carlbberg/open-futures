@@ -20,10 +20,6 @@
   _In the source:_ "1 in 6 people worldwide is affected by loneliness"\
   _Why it's here:_ It shows the problem, not that doctors will prescribe company.
 
-## Where the idea came from
-
-It started with the workers who do this in England.
-
 ## Connected claims
 
 - **Related:** [Companion robots](<companion-robots.md>). Two different answers to the same loneliness.

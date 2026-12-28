@@ -13,10 +13,6 @@
   _In the source:_ "at least 54 have confirmed that they are still operating the policy one year later (89%)"\
   _Why it's here:_ The companies are British. They volunteered, so they are not typical.
 
-## Where the idea came from
-
-It started with a study about Great Britain, which says AI could give 28% of workers there a four-day week by 2033.
-
 ## Trends to compare it with
 
 - The share of world income going to workers is at least one point lower in the latest year than in 2004.

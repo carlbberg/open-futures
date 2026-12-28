@@ -28,10 +28,6 @@
   _In the source:_ "batteries which can withstand at least 800 charge and discharge cycles while retaining at least 80% of their initial capacity"\
   _Why it's here:_ Another way to keep devices working: the maker has to support them for longer.
 
-## Where the idea came from
-
-It started with patients whose eye implants lost support in 2020. It asks what happens when AI can work out how a device was made and repair it without its maker.
-
 ## What we didn't find
 
 - We found no implant that AI keeps working.

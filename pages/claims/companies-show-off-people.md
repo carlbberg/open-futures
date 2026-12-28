@@ -6,10 +6,6 @@
 
 **It's wrong if:** Fewer than 50 of them do.
 
-## Where the idea came from
-
-It started with the idea that employing many people becomes a sign of success when nobody needs to. An AI assistant wrote it for discussion.
-
 ## Connected claims
 
 - **Related:** [Made by people label](<made-by-people-label.md>). In both, people become a reason to buy.

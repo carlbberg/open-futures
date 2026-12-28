@@ -18,10 +18,6 @@
 - **[Forrester](<https://www.forrester.com/blogs/predictions-2027-the-outcome-economy-hits-enterprise-software-and-reality-hits-back/>)** (sells research and advice about technology to companies), 2026-10-28, forecast. In 2027, very few companies will let AI act alone in several programs.\
   "Fewer than 10% of enterprises will use autonomous agents across apps"
 
-## Where the idea came from
-
-It started with a prediction that very few companies will allow it in 2027. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.
-
 ## Connected claims
 
 - **Leads to:** [Company without people](<company-without-people.md>). A company can only run without people if its AI may act alone.

@@ -20,10 +20,6 @@
   _In the source:_ "88.4% reported a provider would better help them understand their care plan than a chatbot"\
   _Why it's here:_ It shows that people value a person, not that they would pay.
 
-## Where the idea came from
-
-It started with US clinics that charge a yearly fee, and asks what happens if this becomes normal.
-
 ## Connected claims
 
 - **Follows from:** [Visits without doctor](<visits-without-doctor.md>). When AI is the normal start, time with one doctor can become something to pay for.

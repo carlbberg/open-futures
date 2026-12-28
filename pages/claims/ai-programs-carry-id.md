@@ -11,10 +11,6 @@
 - **[Stanford Institute for Human-Centered AI](<https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts>)** (university institute that studies AI and speaks up for more oversight of it), 2026-12-18, opinion. People need to know who is responsible for an AI program that acts for someone.\
   "We need to know who is behind the agent"
 
-## Where the idea came from
-
-It started with the idea that people won't trust AI with money or health if nobody can check who sent it. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.
-
 ## Connected claims
 
 - **Related:** [AI buys for you](<ai-buys-for-you.md>). A shop needs to know who pays when an AI buys.

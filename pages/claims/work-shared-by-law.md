@@ -35,10 +35,6 @@
   _In the source:_ "By the end of 2010, the net effect of STW on employment was negligible or may even have become negative."\
   _Why it's here:_ It points both ways: jobs were saved in the crisis, and the effect faded later.
 
-## Where the idea came from
-
-It started with a story about a country where work is shared, because people want to feel useful. An AI assistant wrote it for discussion.
-
 ## Connected claims
 
 - **Leads to:** [Shorter week](<shorter-week.md>). A law that shares the hours makes the normal week shorter.

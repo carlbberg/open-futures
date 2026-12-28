@@ -28,10 +28,6 @@
   _In the source:_ "1 in 6 people worldwide is affected by loneliness"\
   _Why it's here:_ It shows the problem, not that robots are the answer.
 
-## Where the idea came from
-
-It started with public projects in New York and South Korea that already give such robots to older people.
-
 ## Trends to compare it with
 
 - From 2015 to the latest year, people aged 80 and over grew faster in number than paid care workers in at least half of the countries with data.

@@ -13,10 +13,6 @@
   _In the source:_ "feasible for providing effective breast examinations in rural and remote areas"\
   _Why it's here:_ People in a remote place were examined without a specialist there.
 
-## Where the idea came from
-
-It started with a study that expects fewer family doctors in the countryside, and asks what robots and AI change.
-
 ## Connected claims
 
 - **Part of:** [AI ends health worker shortage](<ai-ends-health-worker-shortage.md>). It is one way to need fewer people in one place.

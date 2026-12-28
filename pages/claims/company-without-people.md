@@ -13,10 +13,6 @@
   _In the source:_ "let a company trade with no person in charge of it, and it has sent Congress a bill to make that legal"\
   _Why it's here:_ A government wants to make such companies legal. It's a bill, not a law.
 
-## Where the idea came from
-
-It started with the question of what is left of a company when AI does all the work. An AI assistant wrote it for discussion.
-
 ## Connected claims
 
 - **Follows from:** [AI acts without asking](<ai-acts-without-asking.md>). A company can only run without people if its AI may act alone.

@@ -18,10 +18,6 @@
 - **[Stanford Institute for Human-Centered AI](<https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts>)** (university institute that studies AI and speaks up for more oversight of it), 2026-12-18, opinion. AI needs independent people to check it.\
   "AI is going to need genuinely neutral auditors with independent funding"
 
-## Where the idea came from
-
-It started with European rules for AI that can cause serious harm, and with a call for a national law in the United States. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.
-
 ## Connected claims
 
 - **Works against:** [AI replaces doctors](<ai-replaces-doctors.md>). Tests take time, and some AI won't pass.

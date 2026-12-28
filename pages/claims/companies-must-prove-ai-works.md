@@ -6,10 +6,6 @@
 
 **It's wrong if:** Fewer than ten countries have such a rule in force.
 
-## Where the idea came from
-
-It started with the idea that buyers can't check what companies say about their AI. An AI assistant wrote it for discussion.
-
 ## Connected claims
 
 - **Related:** [AI tested before use](<ai-tested-before-use.md>). Both ask for proof before people trust an AI.

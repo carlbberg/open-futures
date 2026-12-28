@@ -13,10 +13,6 @@
   _In the source:_ "accounted for 57.9 per cent of employment globally in 2025 and has barely changed since 2015"\
   _Why it's here:_ It is already more than half, and it has barely moved in ten years.
 
-## Where the idea came from
-
-It started with the fact that most talk about AI and jobs is about offices, and most workers aren't in one. An AI assistant wrote it for discussion.
-
 ## Connected claims
 
 - **Related:** [Street sellers use AI](<street-sellers-use-ai.md>). Most street sellers work without a contract.

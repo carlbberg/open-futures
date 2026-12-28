@@ -13,10 +13,6 @@
   _In the source:_ "the vast majority of people choose to continue working after their windfall (consistently 85%–89% across studies)"\
   _Why it's here:_ People who suddenly have money mostly keep their job. But everyone around them still works, and that may matter.
 
-## Where the idea came from
-
-It started with the idea that a job gives people a place in a group, and not only money. An AI assistant wrote it for discussion.
-
 ## Connected claims
 
 - **Contradicts:** [Group matters more than job](<group-matters-more-than-job.md>). One says that work keeps its place in people's lives. The other says that it loses it.

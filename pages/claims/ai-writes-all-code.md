@@ -37,10 +37,6 @@
 - **[Andreessen Horowitz](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)** (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, forecast. AI will write the steps of a program, and people will describe what it should do.\
   "This will allow humans to leave the imperative realm of algorithms to AI"
 
-## Where the idea came from
-
-Some companies already say that AI writes more than half of their new code. This asks how far it goes.
-
 ## Trends to compare it with
 
 - The longest software task a leading AI model completes half the time at least doubled in each year from 2023 to 2026.

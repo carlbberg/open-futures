@@ -28,10 +28,6 @@
   _In the source:_ "bringing the total to 79 (or 40%)"\
   _Why it's here:_ It is about phones. It shows how fast such rules can spread.
 
-## Where the idea came from
-
-It started with phone bans at school, and asks what comes after phones.
-
 ## Connected claims
 
 - **Related:** [No social media under 15](<no-social-media-under-15.md>). Both limit what children can use, one at school and one everywhere.

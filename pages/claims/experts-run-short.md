@@ -24,10 +24,6 @@
   _In the source:_ "There is a 4.15 point difference between the means of the treatment and control groups"\
   _Why it's here:_ Beginners who learn less may not become experts. The claim is about companies that stop hiring them.
 
-## Where the idea came from
-
-It follows from the claim about first jobs: every expert was once a beginner.
-
 ## Connected claims
 
 - **Follows from:** [AI writes all code](<ai-writes-all-code.md>). People who never write code may not learn to judge it.

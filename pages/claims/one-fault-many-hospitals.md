@@ -21,10 +21,6 @@
   _In the source:_ "The incident was triggered by a latent defect within the service’s automated DNS management system"\
   _Why it's here:_ One fault at one company stopped services in many places.
 
-## Where the idea came from
-
-It started with a faulty update in 2024 that hit 759 US hospitals.
-
 ## Trends to compare it with
 
 - The three largest firms hold at least 60% of world cloud infrastructure revenue.

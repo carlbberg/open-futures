@@ -13,10 +13,6 @@
   _In the source:_ "BBC News has counted at least eight different initiatives trying to come up with a label"\
   _Why it's here:_ The labels exist and there are more of them. We found no country that protects one by law.
 
-## Where the idea came from
-
-It started with the idea that work done by people becomes rare, and costs more. An AI assistant wrote it for discussion.
-
 ## Connected claims
 
 - **Related:** [Same doctor costs extra](<same-doctor-costs-extra.md>). In both, people pay more for a person.

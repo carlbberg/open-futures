@@ -11,10 +11,6 @@
 - **[Andreessen Horowitz](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)** (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, forecast. People will design clothes and things for the home with AI, and a factory will make just that one.\
   "route your idea to the right factory to get it made and shipped to you quickly"
 
-## Where the idea came from
-
-It started with a prediction that AI turns a person's idea into a real product almost at once. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.
-
 ## Connected claims
 
 - **Related:** [Apps made for one person](<apps-made-for-one-person.md>). In both, a thing is made for one person and not for a market.

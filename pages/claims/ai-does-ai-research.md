@@ -13,10 +13,6 @@
   _In the source:_ "the share of AI R&amp;D work at AL4 had risen to about half, up from under 1% in February and 26% in August"\
   _Why it's here:_ It's close to most of the work at one large company. The company measured itself.
 
-## Where the idea came from
-
-It started with the idea that AI may help to build better versions of itself. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.
-
 ## Connected claims
 
 - **Leads to:** [AI writes all code](<ai-writes-all-code.md>). Better AI would write more of the code.

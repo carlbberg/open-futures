@@ -33,10 +33,6 @@
 - **[Forrester](<https://www.forrester.com/press-newsroom/forresters-2027-technology-and-security-predictions-ai-will-account-for-20-of-all-business-technology-spend/>)** (sells research and advice about technology to companies), 2026-10-21, forecast. A fault in code made by AI will cause a failure in several industries around the world in 2027.\
   "An AI-generated bug or regression will cause a global outage across multiple industries."
 
-## Where the idea came from
-
-It started with the idea that AI writes code faster than people can test it. Attacks run by AI were added later. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.
-
 ## Connected claims
 
 - **Leads to:** [One fault many hospitals](<one-fault-many-hospitals.md>). Hospitals depend on the same programs as everyone else.

@@ -24,10 +24,6 @@
   _In the source:_ "1.3 billion children aged 3 to 17 years old"\
   _Why it's here:_ It shows how many children were left out in 2020.
 
-## Where the idea came from
-
-It started with children who had no internet at home in 2020, and asks what happens if the growth goes on.
-
 **Last search for evidence:** for it, 2026-12-26; against it, 2026-12-26.
 
 ---

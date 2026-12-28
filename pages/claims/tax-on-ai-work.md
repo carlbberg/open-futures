@@ -6,10 +6,6 @@
 
 **It's wrong if:** Fewer than ten countries have such a tax in force.
 
-## Where the idea came from
-
-It started with the idea that countries lose money when fewer people pay tax on a salary. An AI assistant wrote it for discussion.
-
 ## Connected claims
 
 - **Follows from:** [Wages smaller share](<wages-smaller-share.md>). Countries that collect tax from salaries need another source.

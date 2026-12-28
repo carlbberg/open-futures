@@ -6,10 +6,6 @@
 
 **It's wrong if:** Fewer than five countries have such a rule in force.
 
-## Where the idea came from
-
-It started with the question of who owns what a worker knows. An AI assistant wrote it for discussion.
-
 ## What we didn't find
 
 - We found no country that makes companies pay workers when AI learns from their work.

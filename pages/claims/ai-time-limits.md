@@ -17,10 +17,6 @@
   _In the source:_ "symbolically limits recreational use of smartphones to just two hours each day"\
   _Why it's here:_ It gives adults a daily limit, but for screens and not for AI, and the city is too small to count.
 
-## Where the idea came from
-
-It asks what happens if AI works well, and people decide that they use it too much.
-
 ## Connected claims
 
 - **Related:** [No social media under 15](<no-social-media-under-15.md>). Both limit something popular, one for children and one for adults.

@@ -6,10 +6,6 @@
 
 **It's wrong if:** Surveys in 2040 find that most still go mainly to share news or decide things.
 
-## Where the idea came from
-
-It started with the idea that meetings become something to look forward to. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.
-
 ## Connected claims
 
 - **Related:** [Doctors prescribe company](<doctors-prescribe-company.md>). In both, being with people becomes something to arrange.

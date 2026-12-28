@@ -28,10 +28,6 @@
   _In the source:_ "114 education systems now have a national ban on mobile phones in schools, representing 58% of countries worldwide"\
   _Why it's here:_ It is about school, not about social media at home.
 
-## Where the idea came from
-
-It started with the law in Australia.
-
 ## Trends to compare it with
 
 - Trust in national government fell between the two latest comparable surveys in more than half of the countries covered.

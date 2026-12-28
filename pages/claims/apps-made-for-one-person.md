@@ -13,10 +13,6 @@
   _In the source:_ "Of the businesses that use AI, 67% have built at least one AI solution that is now in regular use."\
   _Why it's here:_ These are tools for companies, and not for one person.
 
-## Where the idea came from
-
-It started with the idea that people with no training use AI to make exactly what they have in mind. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.
-
 ## Connected claims
 
 - **Related:** [AI writes all code](<ai-writes-all-code.md>). In both, people say what they want and AI writes the program.

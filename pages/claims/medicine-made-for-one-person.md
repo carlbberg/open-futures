@@ -13,10 +13,6 @@
   _In the source:_ "became the world’s first person to receive a personalized CRISPR-based gene editing therapy"\
   _Why it's here:_ A medicine was made for one patient and used.
 
-## Where the idea came from
-
-It started with missing medicines, and asks what changes when a medicine can be designed for one patient.
-
 ## Connected claims
 
 - **Related:** [AI finds new antibiotics](<ai-finds-new-antibiotics.md>). In both, computers do part of the work of designing a medicine.

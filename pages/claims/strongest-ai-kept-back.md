@@ -13,10 +13,6 @@
   _In the source:_ "The US government has ordered Anthropic to bar foreign nationals from its two most capable AI models"\
   _Why it's here:_ One government has done this, for a few weeks. The claim needs 50 with a rule in force.
 
-## Where the idea came from
-
-It started with the idea that the newest AI stays closed to most people. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.
-
 ## Connected claims
 
 - **Leads to:** [Governments run own AI](<governments-run-own-ai.md>). A country that can't get the strongest AI has a reason to run its own.

@@ -6,10 +6,6 @@
 
 **It's wrong if:** Surveys show that most still name their job first.
 
-## Where the idea came from
-
-It started with the idea that people look for respect in other places when jobs give less of it. An AI assistant wrote it for discussion.
-
 ## Connected claims
 
 - **Contradicts:** [Work without needing money](<work-without-needing-money.md>). One says that work keeps its place in people's lives. The other says that it loses it.
