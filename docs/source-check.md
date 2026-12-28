@@ -4,8 +4,8 @@ A program opened every link on 2026-12-28 and looked for our quote, word for wor
 
 | Result | Records |
 | --- | --- |
-| The page opened and has the quote | 145 |
-| The page opened. It is a table of figures, so there is no quote | 12 |
+| The page opened and has the quote | 150 |
+| The page opened. It is a table of figures, so there is no quote | 13 |
 | The page opened, but the quote isn't there | 0 |
 | The page, or all of it, didn't open for a program | 7 |
 
@@ -24,6 +24,7 @@ This finds dead links and invented quotes. It can't tell whether a summary is fa
 ## Tables of figures
 
 - `sig-20260427-9bwr`: <https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv>
+- `sig-20260630-suau`: <https://ourworldindata.org/grapher/data-centers-share-electricity-demand.csv>
 - `sig-20260713-f9eb`: <https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_bds1?format=JSON&lang=en&geo=EU27_2020&unit=P_HTHAB&facility=HBEDT>
 - `sig-20260917-zra6`: <https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/pg_2026.09.17_global-views-of-ai_topline.pdf>
 - `sig-20261210-6tes`: <https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_egaps?format=JSON&lang=en&sex=T&age=Y15-24&wstatus=EMP&wstatus=SELF&sinceTimePeriod=2010>
