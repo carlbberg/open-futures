@@ -6,6 +6,8 @@ Open signals about how life and work could change. **Nothing to do with trading.
 > collected by an AI assistant. **No person has checked them yet**, so don't quote them. We aren't taking
 > contributions yet.
 
+![A subway map with one route branching into several possible futures.](docs/images/open-futures.webp)
+
 | Record        | What it is                                                        |
 | ------------- | ----------------------------------------------------------------- |
 | **Claim**     | One thing that could happen by 2040, and could turn out wrong     |
