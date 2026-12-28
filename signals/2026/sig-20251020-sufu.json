@@ -7,7 +7,7 @@
   "source": "aws",
   "published": "2025-10-20",
   "date_note": "The page shows no date. This is the day the failure ended.",
-  "opened_on": "2026-12-26",
+  "opened_on": "2026-12-28",
   "population_studied": ["WORLD"],
   "regions": ["World"],
   "income_groups": ["all"],
@@ -16,7 +16,7 @@
   "origin_id": "aws-failure-2025-10",
   "data_until": "2025-10-20",
   "update_months": 0,
-  "quote": null,
+  "quote": "The incident was triggered by a latent defect within the service’s automated DNS management system",
   "factors": ["geopolitics"],
   "trends": [],
   "claims": [

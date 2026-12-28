@@ -6,7 +6,7 @@
   "url": "https://www.eenews.net/articles/data-centers-drive-76-surge-in-pjm-power-prices/",
   "source": "ee-news",
   "published": "2026-05-15",
-  "opened_on": "2026-12-27",
+  "opened_on": "2026-12-28",
   "population_studied": ["US"],
   "regions": ["Americas"],
   "income_groups": ["high"],
@@ -15,7 +15,7 @@
   "origin_id": "pjm-market-monitor-2026-q1",
   "data_until": "2026-03-31",
   "update_months": 3,
-  "quote": "The price impacts on customers have been very large and are not reversible",
+  "quote": "Power prices in the nation’s largest grid market jumped almost 76 percent in the first quarter year-over-year",
   "factors": ["energy-climate", "ai"],
   "trends": [],
   "claims": [

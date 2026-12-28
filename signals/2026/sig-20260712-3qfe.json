@@ -6,7 +6,7 @@
   "url": "https://thenextweb.com/news/most-americans-now-say-the-public-should-own-half-of-the-big-ai-companies",
   "source": "the-next-web",
   "published": "2026-07-12",
-  "opened_on": "2026-12-27",
+  "opened_on": "2026-12-28",
   "population_studied": ["US"],
   "regions": ["Americas"],
   "income_groups": ["high"],
@@ -15,7 +15,7 @@
   "origin_id": "verasight-ai-fund-2026",
   "data_until": "2026-06-30",
   "update_months": 12,
-  "quote": null,
+  "quote": "Nearly seven in ten Americans support forcing AI companies to transfer half their stock to a public sovereign wealth fund",
   "factors": ["ai", "politics-trust"],
   "trends": [],
   "claims": [

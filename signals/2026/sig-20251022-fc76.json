@@ -6,7 +6,7 @@
   "url": "https://www.techradar.com/home/smart-home/smart-bed-owners-experience-aws-nightmare-as-outage-leaves-them-sweating-and-stuck-in-upright-position",
   "source": "techradar",
   "published": "2025-10-22",
-  "opened_on": "2026-12-26",
+  "opened_on": "2026-12-28",
   "population_studied": ["US"],
   "regions": ["Americas"],
   "income_groups": ["high"],
@@ -15,7 +15,7 @@
   "origin_id": "aws-failure-2025-10",
   "data_until": "2025-10-22",
   "update_months": 0,
-  "quote": "would be great if my bed wasn't stuck in an inclined position due to an AWS outage",
+  "quote": "left their smart beds overheating and even stuck in an upright position",
   "factors": ["geopolitics"],
   "trends": [],
   "claims": [

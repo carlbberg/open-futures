@@ -7,7 +7,7 @@
   "source": "european-commission",
   "published": "2025-06-20",
   "date_note": "The day the rules started to apply.",
-  "opened_on": "2026-12-26",
+  "opened_on": "2026-12-28",
   "population_studied": ["EU"],
   "regions": ["Europe"],
   "income_groups": ["high"],
@@ -16,7 +16,7 @@
   "origin_id": "eu-regulation-2023-1670",
   "data_until": "2025-06-20",
   "update_months": 0,
-  "quote": null,
+  "quote": "batteries which can withstand at least 800 charge and discharge cycles while retaining at least 80% of their initial capacity",
   "factors": ["energy-climate"],
   "trends": [],
   "claims": [

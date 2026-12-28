@@ -6,7 +6,7 @@
   "url": "https://thenextweb.com/news/switzerland-ai-agent-cyberattacks-critical-infrastructure",
   "source": "the-next-web",
   "published": "2026-11-27",
-  "opened_on": "2026-12-27",
+  "opened_on": "2026-12-28",
   "population_studied": ["CH"],
   "regions": ["Europe"],
   "income_groups": ["high"],
@@ -15,7 +15,7 @@
   "origin_id": "switzerland-ai-attacks-2026",
   "data_until": "2026-11-26",
   "update_months": 1,
-  "quote": "Schütz said there were no major outages.",
+  "quote": "Three of five AI agent cyberattacks in Switzerland targeted infrastructure operators, and two succeeded.",
   "factors": ["ai"],
   "trends": [],
   "claims": [
