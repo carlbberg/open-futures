@@ -9,7 +9,6 @@
   },
   "by": 2035,
   "wrong_if": "Fewer than five countries have such a rule in force.",
-  "idea": "It started with the question of who owns what a worker knows. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [],
   "last_checked": "2026-12-27",
@@ -19,6 +18,18 @@
       "looked_for": "for",
       "where": "Web search",
       "found": "Some US states protect a performer's voice and face. We found no country that makes companies pay workers when AI learns from their work."
+    }
+  ],
+  "not_found": [
+    "We found no country that makes companies pay workers when AI learns from their work."
+  ],
+  "not_counted": [
+    {
+      "says": "Tennessee, in the United States, protects a person's voice from copies made with AI.",
+      "publisher": "Davis Wright Tremaine",
+      "url": "https://www.dwt.com/blogs/artificial-intelligence-law-advisor/2024/04/tennessee-elvis-act-ai-voice-replica",
+      "opened": false,
+      "on": "2026-12-28"
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

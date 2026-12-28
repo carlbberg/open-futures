@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Official figures from those places show that fewer than half of the adults of working age work.",
-  "idea": "It started with the idea that a job gives people a place in a group, and not only money. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [
     {
@@ -24,9 +23,12 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "A paper by Google DeepMind",
-      "found": "Most lottery winners in the United States and Sweden kept working, but many worked less. Nobody has looked for evidence against this claim yet."
+      "found": "Most lottery winners in the United States and Sweden kept working, but many worked less. Nobody has looked for evidence against this claim yet.",
+      "searched": false
     }
   ],
+  "not_found": [],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

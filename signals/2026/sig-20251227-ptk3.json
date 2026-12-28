@@ -7,7 +7,7 @@
   "source": "mdpi",
   "published": "2025-12-27",
   "date_note": "The end of the data is an estimate. The article gives no clear date.",
-  "opened_on": "2026-12-26",
+  "opened_on": "2026-12-28",
   "population_studied": ["KR"],
   "regions": ["Asia"],
   "income_groups": ["high"],
@@ -16,7 +16,7 @@
   "origin_id": "hyodol-underserved-2025",
   "data_until": "2025-06-30",
   "update_months": 0,
-  "quote": "A total of 278 participants were assessed for depressive symptoms, loneliness, medication adherence, and user acceptance",
+  "quote": "significant reductions in overall depressive symptoms, with a 45% decrease in the proportion of individuals at high risk of depression",
   "factors": ["demography", "ai"],
   "trends": [],
   "claims": [

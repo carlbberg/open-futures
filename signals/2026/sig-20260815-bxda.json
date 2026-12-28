@@ -6,7 +6,7 @@
   "url": "https://arxiv.org/html/2608.15417v1",
   "source": "arxiv",
   "published": "2026-08-15",
-  "opened_on": "2026-12-27",
+  "opened_on": "2026-12-28",
   "population_studied": ["KR"],
   "regions": ["Asia"],
   "income_groups": ["high"],
@@ -15,7 +15,7 @@
   "origin_id": "national-ai-regulation-framework",
   "data_until": "2026-08-15",
   "update_months": 12,
-  "quote": null,
+  "quote": "The AI Basic Act took effect on January 22, 2026, and distinguishes high-impact AI",
   "factors": ["ai", "politics-trust"],
   "trends": [],
   "claims": [

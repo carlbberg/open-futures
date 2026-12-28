@@ -17,7 +17,8 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The pages opened for the first batch of statements and signals",
-      "found": "See the linked records."
+      "found": "See the linked records.",
+      "searched": false
     },
     {
       "on": "2026-12-27",
@@ -32,6 +33,8 @@
       "found": "We found forecasts of lost jobs, but no fall in the total so far."
     }
   ],
+  "not_found": ["We found no fall so far in the share of adults with a job."],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

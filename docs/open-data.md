@@ -131,7 +131,8 @@ answers: a direction and a strength.
 
 Each claim also has a **search log:** where we looked, what for and against, and
 what was left out. Finding nothing against a claim is a valid result, and is
-stated.
+stated. The log stays in the JSON. The page of a claim shows only what we didn't find, what we
+saw but didn't count, and the day of the last search.
 
 ### Interpretation: lenses
 

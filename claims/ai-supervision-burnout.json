@@ -9,7 +9,6 @@
   },
   "by": 2035,
   "wrong_if": "Fewer than five countries name it in their official rules or lists.",
-  "idea": "It started with the idea that people who check AI all day get tired of making decisions. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.",
   "trends": [],
   "relations": [
     {
@@ -24,7 +23,8 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The list of predictions only",
-      "found": "Nobody has looked for signals yet."
+      "found": "Nobody has looked for signals yet.",
+      "searched": false
     },
     {
       "on": "2026-12-27",
@@ -33,6 +33,8 @@
       "found": "One in seven workers in a US survey felt it. We found no country that lists it as a health problem."
     }
   ],
+  "not_found": ["We found no country that lists it as a health problem."],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

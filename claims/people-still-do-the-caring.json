@@ -23,7 +23,8 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The pages opened for the first batch of statements and signals",
-      "found": "See the linked records."
+      "found": "See the linked records.",
+      "searched": false
     },
     {
       "on": "2026-12-27",
@@ -38,6 +39,10 @@
       "found": "We found no country where machines do most of the hands-on care."
     }
   ],
+  "not_found": [
+    "We found no country where machines do most of the hands-on care."
+  ],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

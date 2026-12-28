@@ -8,6 +8,8 @@ Open signals about how life and work could change. **Nothing to do with trading.
 
 ![A subway map with one route branching into several possible futures.](docs/images/open-futures.webp)
 
+**[Read all the claims](pages/README.md)**, one page each, with what points towards it and against it.
+
 | Record        | What it is                                                        |
 | ------------- | ----------------------------------------------------------------- |
 | **Claim**     | One thing that could happen by 2040, and could turn out wrong     |
@@ -41,6 +43,8 @@ What makes it different, if it works:
 | [docs/evidence-rule.md](docs/evidence-rule.md)                               | How a trend gets its answer, in plain words                |
 | [docs/levels.md](docs/levels.md)                                             | From sources to claims, and from speculative to likely     |
 | `claims/`, `statements/`, `signals/`, `trends/`, `sources/`, `measurements/` | The records, one small file each                           |
+| `pages/`                                                                     | The same records as pages to read. The build writes them   |
+| [docs/source-check.md](docs/source-check.md)                                 | Which links open, and whether our quotes are really there  |
 | [AGENTS.md](AGENTS.md)                                                       | How to run it, and rules for assistants                    |
 
 ## Running it
@@ -48,7 +52,8 @@ What makes it different, if it works:
 ```bash
 npm ci
 npm run check   # types, style, formatting and tests
-npm run build   # writes dist/data/open-futures.json
+npm run sources # opens every link and looks for our quotes
+npm run build   # writes dist/data/open-futures.json and pages/
 ```
 
 Node 22 or newer.

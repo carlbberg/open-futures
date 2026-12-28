@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Fewer than three approved antibiotics were found or designed with AI.",
-  "idea": "It started with missing medicines. New antibiotics would help against resistant infections. They would not fix a factory that stops.",
   "trends": ["us-medicine-shortages"],
   "relations": [
     {
@@ -27,6 +26,10 @@
       "found": "Antibiotics designed with AI that worked in mice. We found none tested in people."
     }
   ],
+  "not_found": [
+    "We found no antibiotic designed with AI that was tested in people."
+  ],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

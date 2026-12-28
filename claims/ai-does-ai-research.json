@@ -9,7 +9,6 @@
   },
   "by": 2027,
   "wrong_if": "By the end of 2027, fewer than three of them report it, or independent checks show that people still do most of it.",
-  "idea": "It started with the idea that AI may help to build better versions of itself. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have not opened the original yet.",
   "trends": [],
   "relations": [
     {
@@ -27,6 +26,10 @@
       "found": "One company says that AI does most of the task in about half of its research work."
     }
   ],
+  "not_found": [
+    "We found no figures from a second AI company. We made only one search."
+  ],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Fewer than ten OECD countries have such clinics in most of their rural towns.",
-  "idea": "It started with a study that expects fewer family doctors in the countryside, and asks what robots and AI change.",
   "trends": [],
   "relations": [
     {
@@ -32,6 +31,8 @@
       "found": "Exams done by a robot with the doctor far away. We found none done without any person."
     }
   ],
+  "not_found": ["We found no exam done without any person."],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

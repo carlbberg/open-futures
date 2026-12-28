@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Fewer than 20 countries or cities with over 500,000 people have a rule or official advice that gives adults a daily number of minutes or hours for AI.",
-  "idea": "It asks what happens if AI works well, and people decide that they use it too much.",
   "trends": [],
   "relations": [
     {
@@ -38,6 +37,8 @@
       "found": "We found no daily limit on AI for adults. New York's law only makes AI companions remind people every three hours."
     }
   ],
+  "not_found": ["We found no daily limit on AI for adults."],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

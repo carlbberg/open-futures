@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "The share that goes to workers, as counted by the International Labour Organization, falls by less than three percentage points.",
-  "idea": "It started with the idea that owners of AI gain more than people who live on a salary. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [
     {
@@ -32,6 +31,8 @@
       "found": "The part of world income that goes to workers fell by 1.6 points in twenty years."
     }
   ],
+  "not_found": [],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

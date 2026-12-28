@@ -86,8 +86,6 @@ export interface Claim {
   statement: { en: string; "pt-BR": string };
   by: number;
   wrong_if: string;
-  /** Where the idea came from, when no source says it. */
-  idea?: string;
   trends: string[];
   relations: Relation[];
   last_checked: string;
@@ -96,6 +94,18 @@ export interface Claim {
     looked_for: "for" | "against";
     where: string;
     found: string;
+    /** False when nobody searched yet. */
+    searched?: false;
+  }[];
+  /** Gaps only. */
+  not_found: string[];
+  /** Findings that are not signals, each with its link. */
+  not_counted: {
+    says: string;
+    publisher: string;
+    url: string;
+    opened: boolean;
+    on: string;
   }[];
   added_by: string;
   used_ai: boolean;
@@ -205,10 +215,7 @@ function claimProblems(r: Records): string[] {
   const bad: string[] = [];
   const claims = new Set(r.claims.map((c) => c.id));
   const trends = new Set(r.trends.map((t) => t.id));
-  const said = new Set(r.statements.map((s) => s.claim));
   for (const c of r.claims) {
-    if (!said.has(c.id) && c.idea === undefined)
-      bad.push(`${c.id}: no source says it, so it must say whose idea it is`);
     if ((c.approved_by === null) !== (c.approved_on === null))
       bad.push(`${c.id}: an approval needs both a person and a date`);
     for (const t of c.trends)

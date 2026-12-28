@@ -6,7 +6,7 @@
   "url": "https://thenextweb.com/news/ivanti-itsm-cloud-offline-ai-attack-response-firms",
   "source": "the-next-web",
   "published": "2026-12-22",
-  "opened_on": "2026-12-27",
+  "opened_on": "2026-12-28",
   "population_studied": ["WORLD"],
   "regions": ["World"],
   "income_groups": ["all"],
@@ -15,7 +15,7 @@
   "origin_id": "ivanti-artex-2026",
   "data_until": "2026-12-22",
   "update_months": 1,
-  "quote": "The attack came from automated AI tooling, “including at least ARTEX,” Ivanti said in its security advisory.",
+  "quote": "Ivanti has shut down its entire cloud-hosted IT service management platform after an AI-driven attack.",
   "factors": ["ai"],
   "trends": [],
   "claims": [

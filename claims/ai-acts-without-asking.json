@@ -9,7 +9,6 @@
   },
   "by": 2030,
   "wrong_if": "Surveys of large companies show that fewer than half allow it.",
-  "idea": "It started with a prediction that very few companies will allow it in 2027. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.",
   "trends": [],
   "relations": [
     {
@@ -31,6 +30,16 @@
       "looked_for": "against",
       "where": "Web search",
       "found": "One study says that only one in ten companies lets AI decide alone. Its page didn't open, so we didn't record it."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "In a study, only 10% of large companies let AI decide without a person across several areas of work.",
+      "publisher": "YourStory",
+      "url": "https://yourstory.com/ai-story/ai-agents-only-10-percent-enterprises-act-autonomously-tcs",
+      "opened": true,
+      "on": "2026-12-28"
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

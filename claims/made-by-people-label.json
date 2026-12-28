@@ -9,7 +9,6 @@
   },
   "by": 2035,
   "wrong_if": "Fewer than five countries have rules for such a label.",
-  "idea": "It started with the idea that work done by people becomes rare, and costs more. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [
     {
@@ -27,6 +26,8 @@
       "found": "At least eight groups are making a label. We found no country that protects one."
     }
   ],
+  "not_found": ["We found no country that protects such a label."],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

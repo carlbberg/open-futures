@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "In 2040, the largest AI providers still charge by subscription, by use or by result.",
-  "idea": "An idea by Carlos Rosemberg. We have looked for what companies charge for today, and found no such unit.",
   "trends": [],
   "relations": [
     {
@@ -44,6 +43,8 @@
       "found": "Of 80 companies that sell AI agents, 95% mix a subscription with a charge for use."
     }
   ],
+  "not_found": ["We found no unit that measures intelligence."],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

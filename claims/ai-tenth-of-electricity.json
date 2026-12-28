@@ -23,13 +23,24 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The pages opened for the first batch of statements and signals",
-      "found": "See the linked records."
+      "found": "See the linked records.",
+      "searched": false
     },
     {
       "on": "2026-12-27",
       "looked_for": "for",
       "where": "Web search",
       "found": "The International Energy Agency has figures for all data centres, but its site didn't let us open them."
+    }
+  ],
+  "not_found": ["We found no figure for AI alone that we could open."],
+  "not_counted": [
+    {
+      "says": "The world's data centres used 17% more electricity in 2025 than in 2024. That includes more than AI.",
+      "publisher": "International Energy Agency",
+      "url": "https://www.iea.org/reports/global-energy-review-2026/electricity-demand",
+      "opened": false,
+      "on": "2026-12-28"
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

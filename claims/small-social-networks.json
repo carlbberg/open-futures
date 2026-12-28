@@ -9,7 +9,6 @@
   },
   "by": 2035,
   "wrong_if": "Surveys of time online still show more time on the public pages of the largest networks.",
-  "idea": "It started with the idea that new apps are made for a few close friends. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.",
   "trends": [],
   "relations": [
     {
@@ -24,7 +23,8 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The list of predictions, and the pages opened from it",
-      "found": "What sources predict, but no signals yet."
+      "found": "What sources predict, but no signals yet.",
+      "searched": false
     },
     {
       "on": "2026-12-27",
@@ -33,6 +33,10 @@
       "found": "We found articles that say this, and no survey that measures time in small groups."
     }
   ],
+  "not_found": [
+    "We found no survey that measures time in small online groups."
+  ],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

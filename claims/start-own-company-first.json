@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Official figures show less than one in four in all but four countries.",
-  "idea": "It started with the idea that a business of your own becomes a common first job. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.",
   "trends": [],
   "relations": [],
   "last_checked": "2026-12-27",
@@ -18,7 +17,8 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The list of predictions, and the pages opened from it",
-      "found": "What sources predict, but no signals yet."
+      "found": "What sources predict, but no signals yet.",
+      "searched": false
     },
     {
       "on": "2026-12-27",
@@ -33,6 +33,10 @@
       "found": "3.8% of the youngest workers are self-employed, a little less than in 2010."
     }
   ],
+  "not_found": [
+    "We found no country in the European figures close to one in four."
+  ],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

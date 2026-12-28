@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Fewer than ten countries have such a tax in force.",
-  "idea": "It started with the idea that countries lose money when fewer people pay tax on a salary. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [],
   "last_checked": "2026-12-27",
@@ -19,6 +18,16 @@
       "looked_for": "for",
       "where": "Web search",
       "found": "We found proposals in the United States. We found no country with such a tax."
+    }
+  ],
+  "not_found": ["We found no country with such a tax."],
+  "not_counted": [
+    {
+      "says": "A bill in the United States would tax the use of AI. It is not a law.",
+      "publisher": "Fortune",
+      "url": "https://fortune.com/2026/09/01/bill-tax-ai-tokens-fund-jobs-technology-unemployment/",
+      "opened": false,
+      "on": "2026-12-28"
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

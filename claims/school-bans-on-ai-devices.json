@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Fewer than 20 countries have a national rule against AI devices that students wear or have implanted.",
-  "idea": "It started with phone bans at school, and asks what comes after phones.",
   "trends": [],
   "relations": [
     {
@@ -33,6 +32,11 @@
       "found": "We found no government that took back such a ban."
     }
   ],
+  "not_found": [
+    "We found no ban on implants at school.",
+    "We found no government that took back such a ban."
+  ],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

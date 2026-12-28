@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Fewer than ten countries pay for such robots with public health money.",
-  "idea": "It started with public projects in New York and South Korea that already give such robots to older people.",
   "trends": ["care-workers-and-over-80s"],
   "relations": [
     {
@@ -34,7 +33,8 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The pages opened for the first batch of statements and signals",
-      "found": "See the linked records."
+      "found": "See the linked records.",
+      "searched": false
     },
     {
       "on": "2026-12-26",
@@ -43,6 +43,8 @@
       "found": "A review of eight trials found no clear effect on loneliness."
     }
   ],
+  "not_found": [],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

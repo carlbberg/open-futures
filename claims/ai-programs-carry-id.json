@@ -9,7 +9,6 @@
   },
   "by": 2035,
   "wrong_if": "Fewer than ten countries have such a rule in force.",
-  "idea": "It started with the idea that people won't trust AI with money or health if nobody can check who sent it. It comes from a list of predictions for 2027 that Carlos Rosemberg collected. We have opened the original page.",
   "trends": [],
   "relations": [
     {
@@ -24,13 +23,31 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The list of predictions, and the pages opened from it",
-      "found": "What sources predict, but no signals yet."
+      "found": "What sources predict, but no signals yet.",
+      "searched": false
     },
     {
       "on": "2026-12-27",
       "looked_for": "for",
       "where": "Web search, then the originals that opened",
       "found": "We found projects in the United States and Estonia, and a paper that compares rules. We found no country with this rule in force."
+    }
+  ],
+  "not_found": ["We found no country with this rule in force."],
+  "not_counted": [
+    {
+      "says": "Estonia wants to give AI programs their own ID number. There is no start date yet.",
+      "publisher": "The Next Web",
+      "url": "https://thenextweb.com/news/estonia-ai-agents-personal-id-numbers",
+      "opened": true,
+      "on": "2026-12-28"
+    },
+    {
+      "says": "A US agency has a project about how AI programs show who they are.",
+      "publisher": "NIST",
+      "url": "https://www.nccoe.nist.gov/projects/software-and-ai-agent-identity-and-authorization",
+      "opened": false,
+      "on": "2026-12-28"
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

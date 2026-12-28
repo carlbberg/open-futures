@@ -9,7 +9,6 @@
   },
   "by": 2035,
   "wrong_if": "Surveys of large companies show that most new workers came through open applications.",
-  "idea": "It started with the idea that companies stop trusting applications when AI can write a perfect one. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [],
   "last_checked": "2026-12-27",
@@ -19,6 +18,16 @@
       "looked_for": "for",
       "where": "Web search",
       "found": "Search results say that about a third of new workers in the United States come through someone they know. The page wasn't open to us."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "In one set of US data for 2016, workers' tips led to more than 30% of new hires.",
+      "publisher": "SHRM",
+      "url": "https://www.shrm.org/topics-tools/news/talent-acquisition/employee-referrals-remain-top-source-hires",
+      "opened": true,
+      "on": "2026-12-28"
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

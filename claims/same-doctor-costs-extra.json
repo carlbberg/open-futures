@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Fewer than five countries have one in five adults paying such a fee.",
-  "idea": "It started with US clinics that charge a yearly fee, and asks what happens if this becomes normal.",
   "trends": [],
   "relations": [],
   "last_checked": "2026-12-26",
@@ -18,9 +17,12 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The pages opened for the first batch of statements and signals",
-      "found": "See the linked records."
+      "found": "See the linked records.",
+      "searched": false
     }
   ],
+  "not_found": [],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

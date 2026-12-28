@@ -20,7 +20,7 @@ checked any of it.**
 | Over-80s grow faster in number than care workers       | Not enough evidence | The figures found use 65 and over                                                             |
 | Trust in government fell                               | Not enough evidence | The OECD page refused the visit                                                               |
 | More people worry about AI than are excited            | Supported, weak     | 31 of 37 places                                                                               |
-| Three firms hold 60% of the cloud                      | Supported, weak     | 61%, down from 62% a year before                                                              |
+| Three firms hold 60% of the cloud                      | Supported, weak     | 61% in the third quarter of 2026                                                              |
 | More medicine shortages in the US                      | Not enough evidence | The source refused the visit                                                                  |
 
 ## What this taught us

@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Fewer than three countries have such a fund that pays or belongs to every adult.",
-  "idea": "It started with the idea that people should own part of the machines, and not only receive money from the state. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [
     {
@@ -31,6 +30,18 @@
       "looked_for": "against",
       "where": "Web search, then the originals that opened",
       "found": "Fewer people wanted the second offer of the Korean fund. Search results say that voters in Missouri rejected a state fund in November 2026. We couldn't open that page, so we didn't record it."
+    }
+  ],
+  "not_found": [
+    "We found no country where every adult has a share and the fund invests in AI."
+  ],
+  "not_counted": [
+    {
+      "says": "Voters in Missouri, in the United States, rejected a state investment fund in November 2026.",
+      "publisher": "Missouri Independent",
+      "url": "https://missouriindependent.com/2026/11/03/missouri-voters-reject-proposal-to-create-sovereign-wealth-fund/",
+      "opened": true,
+      "on": "2026-12-28"
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

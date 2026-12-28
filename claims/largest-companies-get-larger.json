@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Their share of the value of all listed companies is the same as in 2025 or smaller.",
-  "idea": "It started with the idea that the owners of AI gain the most. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [
     {
@@ -30,6 +29,16 @@
       "looked_for": "for",
       "where": "Web search, then the originals that opened",
       "found": "Ten shares were 22% of the world's stock markets at the end of 2025. Other index companies show growth since 2011, but we haven't opened their pages."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "The ten largest companies are over a quarter of an index of rich countries. That share grew four times in 15 years.",
+      "publisher": "MSCI",
+      "url": "https://www.msci.com/research-and-insights/blog-post/markets-in-focus-concentrating-on-diversification",
+      "opened": false,
+      "on": "2026-12-28"
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

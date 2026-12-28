@@ -17,7 +17,8 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The pages opened for the first batch of statements and signals",
-      "found": "See the linked records."
+      "found": "See the linked records.",
+      "searched": false
     },
     {
       "on": "2026-12-27",
@@ -26,6 +27,8 @@
       "found": "Beds per person fell by 13% since 2009. We found no figure for small hospitals in all of Europe."
     }
   ],
+  "not_found": ["We found no figure for small hospitals in all of Europe."],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

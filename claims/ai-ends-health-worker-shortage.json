@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "The World Health Organization still counts a shortage in 2040, or it ended for another reason.",
-  "idea": "It asks whether AI could close the gap that the World Health Organization describes.",
   "trends": ["care-workers-and-over-80s"],
   "relations": [
     {
@@ -43,6 +42,16 @@
       "looked_for": "against",
       "where": "Web search",
       "found": "Search results say that the World Health Organization now expects a larger shortage in 2030 than before. We haven't opened that report."
+    }
+  ],
+  "not_found": ["We found no country where AI ended a shortage."],
+  "not_counted": [
+    {
+      "says": "The world may be short of 11 million health workers in 2030. That is a forecast.",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/teams/health-workforce/hwf_governance/health-workforce",
+      "opened": true,
+      "on": "2026-12-28"
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

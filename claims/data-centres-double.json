@@ -9,7 +9,6 @@
   },
   "by": 2030,
   "wrong_if": "The world's data centres use less than 830 terawatt-hours in 2030.",
-  "idea": "It started with the same forecast for the United States.",
   "trends": ["data-centre-electricity"],
   "relations": [
     {
@@ -41,6 +40,16 @@
       "looked_for": "for",
       "where": "Web search",
       "found": "Several papers quote growth of 17% in 2025, from the International Energy Agency. Its own page didn't open, so we didn't record it."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "The world's data centres used 17% more electricity in 2025 than in 2024.",
+      "publisher": "International Energy Agency",
+      "url": "https://www.iea.org/reports/global-energy-review-2026/electricity-demand",
+      "opened": false,
+      "on": "2026-12-28"
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

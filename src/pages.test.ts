@@ -1,0 +1,84 @@
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { outdated, pages, titleOf, writePages } from "./pages.js";
+import { load } from "./records.js";
+import { release } from "./release.js";
+
+const records = load(".");
+const made = pages(release(records));
+const page = (id: string): string => made.get(`pages/claims/${id}.md`) ?? "";
+
+describe("the pages", () => {
+  it("match the records (if not, run npm run build and commit pages/)", () => {
+    expect(outdated(".", made)).toEqual([]);
+  });
+
+  it("show every claim, its test and every signal about it", () => {
+    const index = made.get("pages/README.md") ?? "";
+    for (const c of records.claims) {
+      expect(index).toContain(`(<claims/${c.id}.md>)`);
+      expect(page(c.id)).toContain("**It's wrong if:**");
+    }
+    for (const s of records.signals.filter((x) => x.status !== "withdrawn"))
+      for (const l of s.claims) expect(page(l.id)).toContain(`(<${s.url}>)`);
+  });
+
+  it("give a link for every finding that isn't a signal, and say if it wasn't opened", () => {
+    for (const c of records.claims) {
+      const lines = page(c.id).split("\n");
+      for (const n of c.not_counted) {
+        const line = lines.find((l) => l.includes(`(<${n.url}>)`)) ?? "";
+        expect(line.includes("not opened")).toBe(!n.opened);
+      }
+      expect(page(c.id)).toContain("**Last search for evidence:**");
+    }
+  });
+
+  it("say what the publisher may gain beside each source", () => {
+    expect(page("work-shared-by-law")).toContain(
+      "SHRM (represents people who work in human resources), 2026-11-20",
+    );
+  });
+
+  it("only link to pages and records that exist", () => {
+    for (const [file, body] of made)
+      for (const [, to = ""] of body.matchAll(/\(<((?!https:)[^>]+)>\)/g))
+        expect([file, made.has(join(file, "..", to))]).toEqual([file, true]);
+  });
+
+  it("never show the result of a trend, which Carlos judges first (D15)", () => {
+    for (const body of made.values()) {
+      expect(body).not.toMatch(/a measured trend with/);
+      expect(body).not.toMatch(/\b(medium|strong|weak) evidence\b/);
+    }
+  });
+
+  it("keep text from a record as text", () => {
+    const r = structuredClone(records);
+    const [c] = r.claims;
+    if (!c) throw new Error("no claim to test with");
+    c.wrong_if = "<img src=x> [click](https://example.org) *now*\n# Big";
+    const out = pages(release(r)).get(`pages/claims/${c.id}.md`) ?? "";
+    expect(out).toContain(
+      "\\<img src=x\\> \\[click\\](https://example.org) \\*now\\* \\# Big",
+    );
+  });
+
+  it("are repaired by the build when changed, missing or left behind", () => {
+    const root = mkdtempSync(join(tmpdir(), "pages-"));
+    expect(writePages(root, made)).toHaveLength(made.size);
+    writeFileSync(join(root, "pages/README.md"), "changed by hand");
+    writeFileSync(join(root, "pages/claims/gone.md"), "old");
+    expect(writePages(root, made)).toEqual([
+      "pages/README.md",
+      "pages/claims/gone.md",
+    ]);
+    expect(outdated(root, made)).toEqual([]);
+  });
+
+  it("write names as words", () => {
+    expect(titleOf("ai-acts-without-asking")).toBe("AI acts without asking");
+  });
+});

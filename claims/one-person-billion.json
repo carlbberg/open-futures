@@ -9,7 +9,6 @@
   },
   "by": 2035,
   "wrong_if": "Fewer than ten companies with one worker have been sold, or valued by investors, at that price.",
-  "idea": "It started with the idea that AI lets one person do the work of a whole company. An AI assistant wrote it for discussion.",
   "trends": [],
   "relations": [
     {
@@ -25,6 +24,18 @@
       "looked_for": "for",
       "where": "Web search",
       "found": "We found small companies sold for tens of millions. We found none with one worker and a value of a billion."
+    }
+  ],
+  "not_found": [
+    "We found no company with one worker and a value of a billion dollars."
+  ],
+  "not_counted": [
+    {
+      "says": "Base44, owned by one person, was sold for 80 million dollars. It had eight workers.",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2025/06/18/6-month-old-solo-owned-vibe-coder-base44-sells-to-wix-for-80m-cash",
+      "opened": false,
+      "on": "2026-12-28"
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

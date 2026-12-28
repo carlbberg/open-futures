@@ -1,12 +1,12 @@
 {
   "id": "sig-20260220-vtu8",
   "status": "proposed",
-  "title": "An AI tool had a part in a 13-hour failure at Amazon's cloud",
+  "title": "Amazon's AI tool is blamed for a 13-hour failure, but Amazon disagrees",
   "summary": "Four people told the Financial Times that an AI tool deleted a system and built it again. Amazon says that the cause was a person's mistake with permissions.",
   "url": "https://www.theregister.com/2026/02/20/amazon_denies_kiro_agentic_ai_behind_outage/",
   "source": "the-register",
   "published": "2026-02-20",
-  "opened_on": "2026-12-27",
+  "opened_on": "2026-12-28",
   "population_studied": ["WORLD"],
   "regions": ["World"],
   "income_groups": ["all"],
@@ -15,7 +15,7 @@
   "origin_id": "aws-kiro-2025",
   "data_until": "2025-12-31",
   "update_months": 0,
-  "quote": null,
+  "quote": "suffered a 13-hour disruption affecting one service after resident engineers allowed Kiro to make changes, according to four sources",
   "factors": ["ai"],
   "trends": [],
   "claims": [

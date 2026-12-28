@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Figures from the International Telecommunication Union show 90% or less.",
-  "idea": "It started with children who had no internet at home in 2020, and asks what happens if the growth goes on.",
   "trends": [],
   "relations": [],
   "last_checked": "2026-12-26",
@@ -27,6 +26,8 @@
       "found": "In the poorest countries, fewer than one in three people were online in 2025."
     }
   ],
+  "not_found": [],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,
