@@ -8,7 +8,7 @@
 
 ## What others say about the future
 
-- **[Andreessen Horowitz](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)**, 2026-12-16, forecast. People will use new apps made for a few close friends.\
+- **[Andreessen Horowitz](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)** (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, forecast. People will use new apps made for a few close friends.\
   "a new wave of social products built around the handful of people who matter most to you"
 
 ## Where the idea came from
@@ -19,14 +19,11 @@ It started with the idea that new apps are made for a few close friends. It come
 
 - **Related:** [No social media under 15](<no-social-media-under-15.md>). Both move people away from the largest networks.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-26. The list of predictions, and the pages opened from it. What sources predict, but no signals yet.
-- **Evidence for it**, 2026-12-27. Web search. We found articles that say this, and no survey that measures time in small groups.
+- We found no survey that measures time in small online groups.
 
-## Who published the sources
-
-- **Andreessen Horowitz:** Invests in technology companies, many of them in AI, and earns money if they grow.
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

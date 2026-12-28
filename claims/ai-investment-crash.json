@@ -24,7 +24,8 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The list of predictions only",
-      "found": "Nobody has looked for signals yet."
+      "found": "Nobody has looked for signals yet.",
+      "searched": false
     },
     {
       "on": "2026-12-27",
@@ -33,6 +34,8 @@
       "found": "Nvidia lost 46% of its value in seven weeks, from October to November 2026. We found no proof that the world economy slowed down."
     }
   ],
+  "not_found": ["We found no proof that the world economy slowed down."],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

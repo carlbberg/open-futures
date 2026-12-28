@@ -27,6 +27,18 @@
       "found": "Some brands say in adverts that people made them. We found none that uses its number of workers."
     }
   ],
+  "not_found": [
+    "We found no company that uses its number of workers in adverts."
+  ],
+  "not_counted": [
+    {
+      "says": "Aerie, a clothes brand, promised to use no AI in its advert pictures.",
+      "publisher": "Marketing Brew",
+      "url": "https://www.marketingbrew.com/stories/2026/03/30/aerie-doubles-down-on-its-no-ai-pledge-in-its-latest-campaign",
+      "opened": false,
+      "on": "2026-12-28"
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

@@ -9,33 +9,23 @@
 ## Points against it
 
 - **[At least 486 US colleges closed between 2008 and October 2026](<https://hechingerreport.org/college-closure-tracker/>)**\
-  The Hechinger Report, 2026-12-23. More than 60% of them were run for profit. The Hechinger Report counts closures from federal files, and finds fewer each year than in 2016.\
+  The Hechinger Report (a non-profit newsroom that covers education), 2026-12-23. More than 60% of them were run for profit. The Hechinger Report counts closures from federal files, and finds fewer each year than in 2016.\
   _In the source:_ "at least 486 colleges and universities offering an associate degree or higher closed between 2008 and October 2026"\
   _Why it's here:_ Colleges close every year, but fewer than in 2016. Half of them by 2035 would need far more.
 
 ## Adds context, but doesn't count
 
 - **[The number of US colleges that get federal student aid fell by 1.7% in a year](<https://www.highereddive.com/news/colleges-decline-2024-nces-closures/724931/>)**\
-  Higher Ed Dive, 2024-08-21. There were 5,819 in the 2023-24 school year, about 100 fewer than the year before. The count includes colleges that merged or only lost the aid.\
+  Higher Ed Dive (earns money from adverts from companies that sell to universities), 2024-08-21. There were 5,819 in the 2023-24 school year, about 100 fewer than the year before. The count includes colleges that merged or only lost the aid.\
   _In the source:_ "That decline represents an overall loss of about 100 Title IV institutions"\
   _Why it's here:_ The number falls, but much more slowly than the claim needs.
 
 ## What others say about the future
 
-- **[Pew Research Center](<https://www.pewresearch.org/internet/2023/06/21/as-ai-spreads-experts-predict-the-best-and-worst-changes-in-digital-life-by-2035/>)**, 2023-06-21, opinion. One expert bets that half of US colleges and universities will close by 2035.\
+- **[Pew Research Center](<https://www.pewresearch.org/internet/2023/06/21/as-ai-spreads-experts-predict-the-best-and-worst-changes-in-digital-life-by-2035/>)** (non-profit polling organisation that takes no policy positions), 2023-06-21, opinion. One expert bets that half of US colleges and universities will close by 2035.\
   "I’m wagering that 50% of higher education in the United States will be forced to close down"
 
-## What we looked for
-
-- **Evidence for it**, 2026-12-26. The pages opened for the first batch of statements and signals. See the linked records.
-- **Evidence for it**, 2026-12-27. Web search, then the originals that opened. The number of colleges fell by 1.7% in one year. Half by 2035 would need a fall more than three times as fast.
-- **Evidence against it**, 2026-12-27. Web search, then the originals that opened. Fewer colleges close each year than in 2016.
-
-## Who published the sources
-
-- **The Hechinger Report:** A non-profit newsroom that covers education.
-- **Higher Ed Dive:** Earns money from adverts from companies that sell to universities.
-- **Pew Research Center:** Non-profit polling organisation that takes no policy positions.
+**Last search for evidence:** for it, 2026-12-27; against it, 2026-12-27.
 
 ---
 

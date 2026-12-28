@@ -9,7 +9,7 @@
 ## Points towards it
 
 - **[Nvidia lost 46% of its value in seven weeks](<https://thenextweb.com/news/sec-examines-nvidias-accounting-as-its-stock-suffers-worst-run-since-2008>)**\
-  The Next Web, 2026-11-21. The shares fell by about 2.6 trillion dollars, to roughly 3 trillion. The last fall came with news that a US regulator is looking at its accounts.\
+  The Next Web (earns money from adverts and events), 2026-11-21. The shares fell by about 2.6 trillion dollars, to roughly 3 trillion. The last fall came with news that a US regulator is looking at its accounts.\
   _In the source:_ "The stock is down 46% over those seven weeks, about \$2.6tn in market value."\
   _Why it's here:_ The largest AI company almost lost half its value. The claim needs several companies, and a slower world economy.
 
@@ -22,14 +22,11 @@ It started with a scenario in which investment in AI collapses. It comes from a 
 - **Works against:** [Data centres double](<data-centres-double.md>). Less money for AI means fewer new data centres.
 - **Related:** [Largest companies get larger](<largest-companies-get-larger.md>). A crash would make the largest companies smaller, at least for a time.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-26. The list of predictions only. Nobody has looked for signals yet.
-- **Evidence for it**, 2026-12-27. Web search, then the originals that opened. Nvidia lost 46% of its value in seven weeks, from October to November 2026. We found no proof that the world economy slowed down.
+- We found no proof that the world economy slowed down.
 
-## Who published the sources
-
-- **The Next Web:** Earns money from adverts and events.
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

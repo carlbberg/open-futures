@@ -9,13 +9,13 @@
 ## Points towards it
 
 - **[One in five AI agent sessions at work runs without asking a person](<https://thenextweb.com/news/bloom-atlas-report-ai-agents-enterprise-endpoints>)**\
-  The Next Web, 2026-12-14. Bloom, a security company, measured more than 10,000 work computers of its customers in 2026. Among people outside technical teams it was nearly one in three.\
+  The Next Web (earns money from adverts and events), 2026-12-14. Bloom, a security company, measured more than 10,000 work computers of its customers in 2026. Among people outside technical teams it was nearly one in three.\
   _In the source:_ "one agent session in five runs with permission prompts switched off"\
   _Why it's here:_ It already happens at many companies. It counts sessions, and not the companies that allow it.
 
 ## What others say about the future
 
-- **[Forrester](<https://www.forrester.com/blogs/predictions-2027-the-outcome-economy-hits-enterprise-software-and-reality-hits-back/>)**, 2026-10-28, forecast. In 2027, very few companies will let AI act alone in several programs.\
+- **[Forrester](<https://www.forrester.com/blogs/predictions-2027-the-outcome-economy-hits-enterprise-software-and-reality-hits-back/>)** (sells research and advice about technology to companies), 2026-10-28, forecast. In 2027, very few companies will let AI act alone in several programs.\
   "Fewer than 10% of enterprises will use autonomous agents across apps"
 
 ## Where the idea came from
@@ -26,15 +26,11 @@ It started with a prediction that very few companies will allow it in 2027. It c
 
 - **Leads to:** [Company without people](<company-without-people.md>). A company can only run without people if its AI may act alone.
 
-## What we looked for
+## Seen, but not counted
 
-- **Evidence for it**, 2026-12-27. Web search, then the originals that opened. A security company counted one in five AI sessions with no approval. Other surveys gave different shares, from 10% to 30%. We couldn't open them.
-- **Evidence against it**, 2026-12-27. Web search. One study says that only one in ten companies lets AI decide alone. Its page didn't open, so we didn't record it.
+- In a study, only 10% of large companies let AI decide without a person across several areas of work. [YourStory](<https://yourstory.com/ai-story/ai-agents-only-10-percent-enterprises-act-autonomously-tcs>)
 
-## Who published the sources
-
-- **Forrester:** Sells research and advice about technology to companies.
-- **The Next Web:** Earns money from adverts and events.
+**Last search for evidence:** for it, 2026-12-27; against it, 2026-12-27.
 
 ---
 

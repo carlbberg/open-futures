@@ -33,6 +33,11 @@
       "found": "We found no government that took back such a ban."
     }
   ],
+  "not_found": [
+    "We found no ban on implants at school.",
+    "We found no government that took back such a ban."
+  ],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

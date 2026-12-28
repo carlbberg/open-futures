@@ -25,6 +25,23 @@ describe("the pages", () => {
       for (const l of s.claims) expect(page(l.id)).toContain(`(<${s.url}>)`);
   });
 
+  it("give a link for every finding that isn't a signal, and say if it wasn't opened", () => {
+    for (const c of records.claims) {
+      const lines = page(c.id).split("\n");
+      for (const n of c.not_counted) {
+        const line = lines.find((l) => l.includes(`(<${n.url}>)`)) ?? "";
+        expect(line.includes("not opened")).toBe(!n.opened);
+      }
+      expect(page(c.id)).toContain("**Last search for evidence:**");
+    }
+  });
+
+  it("say what the publisher may gain beside each source", () => {
+    expect(page("work-shared-by-law")).toContain(
+      "SHRM (represents people who work in human resources), 2026-11-20",
+    );
+  });
+
   it("only link to pages and records that exist", () => {
     for (const [file, body] of made)
       for (const [, to = ""] of body.matchAll(/\(<((?!https:)[^>]+)>\)/g))

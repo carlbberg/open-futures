@@ -33,6 +33,18 @@
       "found": "Fewer people wanted the second offer of the Korean fund. Search results say that voters in Missouri rejected a state fund in November 2026. We couldn't open that page, so we didn't record it."
     }
   ],
+  "not_found": [
+    "We found no country where every adult has a share and the fund invests in AI."
+  ],
+  "not_counted": [
+    {
+      "says": "Voters in Missouri, in the United States, rejected a state investment fund in November 2026.",
+      "publisher": "Missouri Independent",
+      "url": "https://missouriindependent.com/2026/11/03/missouri-voters-reject-proposal-to-create-sovereign-wealth-fund/",
+      "opened": true,
+      "on": "2026-12-28"
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

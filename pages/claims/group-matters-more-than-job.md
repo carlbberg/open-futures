@@ -14,9 +14,15 @@ It started with the idea that people look for respect in other places when jobs 
 
 - **Contradicts:** [Work without needing money](<work-without-needing-money.md>). One says that work keeps its place in people's lives. The other says that it loses it.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-27. Web search. One US survey asks how much a job says about people. It doesn't compare a job with a group or hobby, and its page didn't open.
+- We found no survey that compares a job with a group or hobby.
+
+## Seen, but not counted
+
+- In a US survey, 39% of workers said their job is very important to who they are. [Pew Research Center](<https://www.pewresearch.org/social-trends/2023/03/30/how-americans-view-their-jobs/>)
+
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

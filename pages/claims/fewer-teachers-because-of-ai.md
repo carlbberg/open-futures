@@ -9,15 +9,15 @@
 ## Points against it
 
 - **[Primary schools have more teachers per pupil than in 2005](<https://api.worldbank.org/v2/country/WLD;EUU;USA;LMY/indicator/SE.PRM.ENRL.TC.ZS?format=json&per_page=400&date=2005:2025>)**\
-  World Bank, 2026-12-16. The world had 25.2 pupils per primary teacher in 2005 and 23.0 in 2025. In the European Union the figure fell from 13.3 to 12.1. World figures include estimates.\
+  World Bank (lends to governments, and publishes figures they report), 2026-12-16. The world had 25.2 pupils per primary teacher in 2005 and 23.0 in 2025. In the European Union the figure fell from 13.3 to 12.1. World figures include estimates.\
   _No quote:_ the link opens a table of figures.\
   _Why it's here:_ The number of teachers per pupil moves the other way.
 
 ## What others say about the future
 
-- **[Springer Nature](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9791964/>)**, 2022-12-26, scenario. In one imagined future, there are no teachers and companies sell lessons by AI.\
+- **[Springer Nature](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9791964/>)** (commercial publisher of journals), 2022-12-26, scenario. In one imagined future, there are no teachers and companies sell lessons by AI.\
   "The teaching profession has vanished, and privately-owned technological resources provide learning services"
-- **[Pew Research Center](<https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/>)**, 2025-04-03, opinion. Less than half of US adults, and a third of AI experts, expect AI to leave fewer jobs for teachers.\
+- **[Pew Research Center](<https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/>)** (non-profit polling organisation that takes no policy positions), 2025-04-03, opinion. Less than half of US adults, and a third of AI experts, expect AI to leave fewer jobs for teachers.\
   "43% of adults overall say AI will lead to fewer teacher jobs in the next 20 years, compared with 31% of experts"
 
 ## Connected claims
@@ -26,17 +26,15 @@
 - **Follows from:** [AI teaches people cost extra](<ai-teaches-people-cost-extra.md>). If AI gives most lessons, public schools need fewer teachers.
 - **Contradicts:** [Teachers stay with AI](<teachers-stay-with-ai.md>). One says that schools need fewer teachers. The other says that they keep them.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-26. The pages opened for the first batch of statements and signals. See the linked records.
-- **Evidence for it**, 2026-12-27. Web search, then the originals that opened. Some private US schools use AI for lessons. We found no country with fewer teachers per student because of it.
-- **Evidence against it**, 2026-12-27. World Bank figures. The world has more teachers per pupil than in 2005.
+- We found no country with fewer teachers per student because of AI.
 
-## Who published the sources
+## Seen, but not counted
 
-- **Pew Research Center:** Non-profit polling organisation that takes no policy positions.
-- **Springer Nature:** Commercial publisher of journals.
-- **World Bank:** Lends to governments, and publishes figures they report.
+- Alpha, a group of private US schools, teaches with AI. It planned about 50 schools for 2026. [Axios](<https://axios.com/2026/08/02/alpha-schools-ai-expansion-50-campuses>) _(not opened: we only saw this in search results)_
+
+**Last search for evidence:** for it, 2026-12-27; against it, 2026-12-27.
 
 ---
 

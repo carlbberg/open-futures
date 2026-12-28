@@ -38,6 +38,16 @@
       "found": "A review found that shorter hours didn't create jobs. Search results show studies of France and of five European countries that say the same, but their sites didn't let us open them, so they are not counted."
     }
   ],
+  "not_found": ["We found no new permanent law with this reason."],
+  "not_counted": [
+    {
+      "says": "France's 35-hour week didn't change the number of jobs. Without tax cuts for companies, jobs would have fallen by 4%.",
+      "publisher": "NBER",
+      "url": "https://www.nber.org/papers/w35917",
+      "opened": true,
+      "on": "2026-12-28"
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

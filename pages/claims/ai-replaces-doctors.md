@@ -9,13 +9,13 @@
 ## Adds context, but doesn't count
 
 - **[Doctors per person rose in 36 of 38 rich countries](<https://api.worldbank.org/v2/country/all/indicator/SH.MED.PHYS.ZS?format=json&per_page=8000&date=2010:2024>)**\
-  World Bank, 2026-12-16. We compared the first and last figures since 2010 for each OECD country. The last year is 2017 to 2023. Only France and Ireland had slightly fewer doctors per person at the end.\
+  World Bank (lends to governments, and publishes figures they report), 2026-12-16. We compared the first and last figures since 2010 for each OECD country. The last year is 2017 to 2023. Only France and Ireland had slightly fewer doctors per person at the end.\
   _No quote:_ the link opens a table of figures.\
   _Why it's here:_ It counts all doctors, and the claim is about family doctors.
 
 ## What others say about the future
 
-- **[Frontiers](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9086957/>)**, 2022-04-26, opinion. New technology and other health workers could make the family doctor unnecessary.\
+- **[Frontiers](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9086957/>)** (commercial publisher. Authors pay to publish), 2022-04-26, opinion. New technology and other health workers could make the family doctor unnecessary.\
   "may render the primary care physician obsolete"
 
 ## Connected claims
@@ -24,16 +24,12 @@
 - **Held back by:** [AI tested before use](<ai-tested-before-use.md>). Tests take time, and some AI won't pass.
 - **Contradicts:** [Doctors stay with AI](<doctors-stay-with-ai.md>). One says that AI takes the place of doctors. The other says that doctors stay.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-26. The pages opened for the first batch of statements and signals. See the linked records.
-- **Evidence for it**, 2026-12-27. Web search. One US state tests AI that renews prescriptions. We found no country that needs fewer family doctors because of AI.
-- **Evidence against it**, 2026-12-27. World Bank figures for 38 rich countries. Doctors per person rose in 36 of them. The figures don't separate family doctors.
+- We found no country that needs fewer family doctors because of AI.
+- We found no figures for family doctors alone.
 
-## Who published the sources
-
-- **Frontiers:** Commercial publisher. Authors pay to publish.
-- **World Bank:** Lends to governments, and publishes figures they report.
+**Last search for evidence:** for it, 2026-12-27; against it, 2026-12-27.
 
 ---
 

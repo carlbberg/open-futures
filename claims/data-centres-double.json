@@ -43,6 +43,16 @@
       "found": "Several papers quote growth of 17% in 2025, from the International Energy Agency. Its own page didn't open, so we didn't record it."
     }
   ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "The world's data centres used 17% more electricity in 2025 than in 2024.",
+      "publisher": "International Energy Agency",
+      "url": "https://www.iea.org/reports/global-energy-review-2026/electricity-demand",
+      "opened": false,
+      "on": "2026-12-28"
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

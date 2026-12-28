@@ -72,8 +72,27 @@ const plural = (n: number, one: string): string =>
 const levelOf = (c: Claim): string =>
   `${c.level}${c.contested ? ", contested" : ""}`;
 
+/** The interest as part of a sentence. */
+const gain = (interest: string): string =>
+  interest
+    .replace(/\.$/, "")
+    .replace(/^(?!United )[A-Z](?=[a-z-]* )/, (l) => l.toLowerCase());
+
+/** Who published it, and what they may gain from it. */
+function publisherOf(id: string, r: Release): string {
+  const s = r.sources.find((x) => x.id === id);
+  return s ? `${text(s.publisher)} (${text(gain(s.interest))})` : text(id);
+}
+
+/** The last day somebody searched for evidence on one side. */
+const lastSearch = (c: Claim, side: "for" | "against"): string =>
+  c.search_log
+    .filter((l) => l.looked_for === side && l.searched !== false)
+    .map((l) => l.on)
+    .sort()
+    .at(-1) ?? "not yet";
+
 function signalsOf(c: Claim, r: Release): string[] {
-  const publisher = new Map(r.sources.map((s) => [s.id, s.publisher]));
   const mine = r.signals
     .flatMap((s) =>
       s.claims.filter((l) => l.id === c.id).map((l) => ({ s, ...l })),
@@ -86,7 +105,7 @@ function signalsOf(c: Claim, r: Release): string[] {
         .filter((m) => m.effect === effect)
         .map(
           ({ s, why }) =>
-            `- **${link(s.title, s.url)}**\\\n  ${text(publisher.get(s.source) ?? s.source)}, ${s.published}. ${text(s.summary)}\\\n  ${s.quote === null ? "_No quote:_ the link opens a table of figures." : `_In the source:_ "${text(s.quote)}"`}\\\n  _Why it's here:_ ${text(why)}`,
+            `- **${link(s.title, s.url)}**\\\n  ${publisherOf(s.source, r)}, ${s.published}. ${text(s.summary)}\\\n  ${s.quote === null ? "_No quote:_ the link opens a table of figures." : `_In the source:_ "${text(s.quote)}"`}\\\n  _Why it's here:_ ${text(why)}`,
         ),
     ),
   );
@@ -94,9 +113,9 @@ function signalsOf(c: Claim, r: Release): string[] {
 
 function claimPage(c: Claim, r: Release): string {
   const publisher = new Map(r.sources.map((s) => [s.id, s.publisher]));
+  const interest = new Map(r.sources.map((s) => [s.id, gain(s.interest)]));
   const said = r.statements.filter((s) => s.claim === c.id);
   const signals = r.signals.filter((s) => s.claims.some((l) => l.id === c.id));
-  const used = new Set([...signals, ...said].map((s) => s.source));
   const checked = [...signals, ...said].filter((s) => s.checked_by !== null);
   const trends = r.trends.filter((t) => c.trends.includes(t.id));
   // The results of the trends stay out until step D15 of the roadmap is done.
@@ -115,7 +134,7 @@ function claimPage(c: Claim, r: Release): string {
       "What others say about the future",
       said.map(
         (s) =>
-          `- **${link(publisher.get(s.source) ?? s.source, s.url)}**, ${s.published}, ${s.kind}. ${text(s.says)}\\\n  "${text(s.quote)}"`,
+          `- **${link(publisher.get(s.source) ?? s.source, s.url)}** (${text(interest.get(s.source) ?? "")}), ${s.published}, ${s.kind}. ${text(s.says)}\\\n  "${text(s.quote)}"`,
       ),
     ),
     ...section("Where the idea came from", c.idea ? [text(c.idea)] : []),
@@ -135,18 +154,17 @@ function claimPage(c: Claim, r: Release): string {
       ),
     ),
     ...section(
-      "What we looked for",
-      c.search_log.map(
-        (l) =>
-          `- **Evidence ${l.looked_for} it**, ${l.on}. ${text(l.where)}. ${text(l.found)}`,
-      ),
+      "What we didn't find",
+      c.not_found.map((g) => `- ${text(g)}`),
     ),
     ...section(
-      "Who published the sources",
-      r.sources
-        .filter((s) => used.has(s.id))
-        .map((s) => `- **${text(s.publisher)}:** ${text(s.interest)}`),
+      "Seen, but not counted",
+      c.not_counted.map(
+        (n) =>
+          `- ${text(n.says)} ${link(n.publisher, n.url)}${n.opened ? "" : " _(not opened: we only saw this in search results)_"}`,
+      ),
     ),
+    `**Last search for evidence:** for it, ${lastSearch(c, "for")}; against it, ${lastSearch(c, "against")}.`,
     "---",
     `${checked.length === 0 ? "An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one." : `A person has checked ${String(checked.length)} of ${plural(signals.length + said.length, "source record")}.`} Last looked at on ${c.last_checked}.`,
     `[All claims](../README.md) · [The data behind this page](../../claims/${c.id}.json)`,

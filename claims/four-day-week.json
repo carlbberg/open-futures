@@ -27,6 +27,8 @@
       "found": "A trial in the United Kingdom. No figure yet for all OECD countries."
     }
   ],
+  "not_found": ["We found no figure for all OECD countries."],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

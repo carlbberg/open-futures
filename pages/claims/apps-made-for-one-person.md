@@ -9,7 +9,7 @@
 ## Adds context, but doesn't count
 
 - **[Two in three small companies that use AI built a tool of their own](<https://thenextweb.com/news/shadow-ai-small-businesses-pax8-survey>)**\
-  The Next Web, 2026-10-13. Pax8 asked 1,150 leaders of small and mid-sized companies in the United States, the United Kingdom, Germany and Sweden. Pax8 sells AI and cloud software.\
+  The Next Web (earns money from adverts and events), 2026-10-13. Pax8 asked 1,150 leaders of small and mid-sized companies in the United States, the United Kingdom, Germany and Sweden. Pax8 sells AI and cloud software.\
   _In the source:_ "Of the businesses that use AI, 67% have built at least one AI solution that is now in regular use."\
   _Why it's here:_ These are tools for companies, and not for one person.
 
@@ -23,14 +23,11 @@ It started with the idea that people with no training use AI to make exactly wha
 - **Related:** [Medicine made for one person](<medicine-made-for-one-person.md>). In both, a thing is made for one person and not for a market.
 - **Related:** [Clothes made after order](<clothes-made-after-order.md>). In both, a thing is made for one person and not for a market.
 
-## What we looked for
+## Seen, but not counted
 
-- **Evidence for it**, 2026-12-26. The list of predictions, and the pages opened from it. What sources predict, but no signals yet.
-- **Evidence for it**, 2026-12-27. Web search, then the originals that opened. Two in three small companies that use AI built a tool of their own. One survey says that 13% of Americans tried to make a program. Its page didn't open.
+- In a US survey, 13% of people had tried to make a program with AI. A company that sells such a tool paid for it. [All About Cookies](<https://allaboutcookies.org/vibe-coding-app-building-ai-survey>) _(not opened: we only saw this in search results)_
 
-## Who published the sources
-
-- **The Next Web:** Earns money from adverts and events.
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

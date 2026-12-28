@@ -10,9 +10,11 @@
 
 It started with the idea that companies stop trusting applications when AI can write a perfect one. An AI assistant wrote it for discussion.
 
-## What we looked for
+## Seen, but not counted
 
-- **Evidence for it**, 2026-12-27. Web search. Search results say that about a third of new workers in the United States come through someone they know. The page wasn't open to us.
+- In one set of US data for 2016, workers' tips led to more than 30% of new hires. [SHRM](<https://www.shrm.org/topics-tools/news/talent-acquisition/employee-referrals-remain-top-source-hires>)
+
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

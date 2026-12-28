@@ -8,7 +8,7 @@
 
 ## What others say about the future
 
-- **[Pew Research Center](<https://www.pewresearch.org/internet/2025/04/03/how-the-us-public-and-ai-experts-view-artificial-intelligence/>)**, 2025-04-03, opinion. About half of US adults, and of AI experts, expect AI to leave fewer jobs for programmers within 20 years.\
+- **[Pew Research Center](<https://www.pewresearch.org/internet/2025/04/03/how-the-us-public-and-ai-experts-view-artificial-intelligence/>)** (non-profit polling organisation that takes no policy positions), 2025-04-03, opinion. About half of US adults, and of AI experts, expect AI to leave fewer jobs for programmers within 20 years.\
   "About half or more also say this for journalists, software engineers and factory workers"
 
 ## Trends to compare it with
@@ -20,14 +20,11 @@
 - **Part of:** [Fewer jobs overall](<fewer-jobs-overall.md>). Programming is one of the jobs in the wider claim.
 - **Follows from:** [AI writes all code](<ai-writes-all-code.md>). If AI writes the code, companies may need fewer people to write it.
 
-## What we looked for
+## Seen, but not counted
 
-- **Evidence for it**, 2026-12-26. The pages opened for the first batch of statements and signals. See the linked records.
-- **Evidence for it**, 2026-12-27. Web search. Search results say that US programmer jobs are falling and that software developer jobs are growing. The official US site doesn't allow automatic reading, so a person has to check it.
+- The US government expects fewer programmers in ten years. That is a forecast. [US Bureau of Labor Statistics](<https://www.bls.gov/ooh/computer-and-information-technology/computer-programmers.htm>) _(not opened: we only saw this in search results)_
 
-## Who published the sources
-
-- **Pew Research Center:** Non-profit polling organisation that takes no policy positions.
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

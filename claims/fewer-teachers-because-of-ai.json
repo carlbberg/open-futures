@@ -28,7 +28,8 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The pages opened for the first batch of statements and signals",
-      "found": "See the linked records."
+      "found": "See the linked records.",
+      "searched": false
     },
     {
       "on": "2026-12-27",
@@ -41,6 +42,18 @@
       "looked_for": "against",
       "where": "World Bank figures",
       "found": "The world has more teachers per pupil than in 2005."
+    }
+  ],
+  "not_found": [
+    "We found no country with fewer teachers per student because of AI."
+  ],
+  "not_counted": [
+    {
+      "says": "Alpha, a group of private US schools, teaches with AI. It planned about 50 schools for 2026.",
+      "publisher": "Axios",
+      "url": "https://axios.com/2026/08/02/alpha-schools-ai-expansion-50-campuses",
+      "opened": false,
+      "on": "2026-12-28"
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

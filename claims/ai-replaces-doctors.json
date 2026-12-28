@@ -23,7 +23,8 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The pages opened for the first batch of statements and signals",
-      "found": "See the linked records."
+      "found": "See the linked records.",
+      "searched": false
     },
     {
       "on": "2026-12-27",
@@ -38,6 +39,11 @@
       "found": "Doctors per person rose in 36 of them. The figures don't separate family doctors."
     }
   ],
+  "not_found": [
+    "We found no country that needs fewer family doctors because of AI.",
+    "We found no figures for family doctors alone."
+  ],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

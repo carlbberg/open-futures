@@ -8,7 +8,7 @@
 
 ## What others say about the future
 
-- **[Andreessen Horowitz](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)**, 2026-12-16, forecast. People will design clothes and things for the home with AI, and a factory will make just that one.\
+- **[Andreessen Horowitz](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)** (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, forecast. People will design clothes and things for the home with AI, and a factory will make just that one.\
   "route your idea to the right factory to get it made and shipped to you quickly"
 
 ## Where the idea came from
@@ -19,14 +19,11 @@ It started with a prediction that AI turns a person's idea into a real product a
 
 - **Related:** [Apps made for one person](<apps-made-for-one-person.md>). In both, a thing is made for one person and not for a market.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-26. The list of predictions, and the pages opened from it. What sources predict, but no signals yet.
-- **Evidence for it**, 2026-12-27. Web search. We found only pages that sell market reports. Their figures don't agree, so we recorded none.
+- We found no figure that we can trust.
 
-## Who published the sources
-
-- **Andreessen Horowitz:** Invests in technology companies, many of them in AI, and earns money if they grow.
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

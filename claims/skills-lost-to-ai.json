@@ -33,6 +33,11 @@
       "found": "A study in Norway of the same medical exam found no lost skills. We found no study that follows workers for several years."
     }
   ],
+  "not_found": [
+    "We found no second real job where a study shows lost skills after AI.",
+    "We found no study that follows workers for several years."
+  ],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

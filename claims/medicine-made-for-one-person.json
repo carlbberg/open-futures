@@ -21,6 +21,16 @@
       "found": "The first patient treated with a gene therapy made only for him. We also found a new approval route in the United States, on a page that we have not opened."
     }
   ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "The United States proposed a new way to approve medicines made for one person.",
+      "publisher": "US Food and Drug Administration",
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-launches-framework-accelerating-development-individualized-therapies-ultra-rare-diseases",
+      "opened": false,
+      "on": "2026-12-28"
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

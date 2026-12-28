@@ -126,6 +126,49 @@
           "found": {
             "type": "string",
             "minLength": 1
+          },
+          "searched": {
+            "const": false,
+            "description": "Set when nobody searched yet: the entry only says where the claim or its first signals came from."
+          }
+        }
+      }
+    },
+    "not_found": {
+      "type": "array",
+      "description": "Gaps only. Anything that a page says goes in not_counted, with its link.",
+      "items": {
+        "type": "string",
+        "pattern": "^We found no "
+      }
+    },
+    "not_counted": {
+      "type": "array",
+      "description": "Findings that are not signals, so they don't change the level.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["says", "publisher", "url", "opened", "on"],
+        "properties": {
+          "says": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "opened": {
+            "type": "boolean",
+            "description": "False when we only saw it in search results."
+          },
+          "on": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
           }
         }
       }
@@ -159,6 +202,8 @@
     "relations",
     "last_checked",
     "search_log",
+    "not_found",
+    "not_counted",
     "added_by",
     "used_ai",
     "approved_by",

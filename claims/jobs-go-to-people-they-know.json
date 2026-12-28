@@ -21,6 +21,16 @@
       "found": "Search results say that about a third of new workers in the United States come through someone they know. The page wasn't open to us."
     }
   ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "In one set of US data for 2016, workers' tips led to more than 30% of new hires.",
+      "publisher": "SHRM",
+      "url": "https://www.shrm.org/topics-tools/news/talent-acquisition/employee-referrals-remain-top-source-hires",
+      "opened": true,
+      "on": "2026-12-28"
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

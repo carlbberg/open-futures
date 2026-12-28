@@ -9,15 +9,15 @@
 ## Points towards it
 
 - **[The world gained 122 million people aged 65 or over in five years](<https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.65UP.TO?format=json&date=2000:2025>)**\
-  World Bank, 2026-12-16. World Bank figures show 733 million in 2020 and 855 million in 2025. They are based on United Nations estimates.\
+  World Bank (lends to governments, and publishes figures they report), 2026-12-16. World Bank figures show 733 million in 2020 and 855 million in 2025. They are based on United Nations estimates.\
   _No quote:_ the link opens a table of figures.\
   _Why it's here:_ The number is already rising fast.
 
 ## What others say about the future
 
-- **[World Health Organization](<https://www.who.int/health-topics/ageing>)**, 2020-02-05, forecast. The number of people aged 60 or over will grow to 1.4 billion by 2030 and 2.1 billion by 2050.\
+- **[World Health Organization](<https://www.who.int/health-topics/ageing>)** (United Nations agency for health), 2020-02-05, forecast. The number of people aged 60 or over will grow to 1.4 billion by 2030 and 2.1 billion by 2050.\
   "This number will increase to 1.4 billion by 2030 and 2.1 billion by 2050"
-- **[Springer Nature](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12254036/>)**, 2025-07-11, forecast. By 2050, there will be twice as many people aged 65 or over as in 2021.\
+- **[Springer Nature](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12254036/>)** (commercial publisher of journals), 2025-07-11, forecast. By 2050, there will be twice as many people aged 65 or over as in 2021.\
   "By 2050, the global population aged 65 and above will double relative to its 2021 figures"
 
 ## Trends to compare it with
@@ -31,15 +31,7 @@
 - **Leads to:** [Few relatives to care](<few-relatives-to-care.md>). More people reach 80, while families are smaller.
 - **Works against:** [AI ends health worker shortage](<ai-ends-health-worker-shortage.md>). Older people need more care, so the gap gets harder to close.
 
-## What we looked for
-
-- **Evidence for it**, 2026-12-26. The pages opened for the first batch of statements and signals. See the linked records.
-
-## Who published the sources
-
-- **Springer Nature:** Commercial publisher of journals.
-- **World Health Organization:** United Nations agency for health.
-- **World Bank:** Lends to governments, and publishes figures they report.
+**Last search for evidence:** for it, not yet; against it, not yet.
 
 ---
 

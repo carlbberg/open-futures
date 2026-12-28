@@ -14,9 +14,15 @@ It started with the idea that countries lose money when fewer people pay tax on 
 
 - **Follows from:** [Wages smaller share](<wages-smaller-share.md>). Countries that collect tax from salaries need another source.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-27. Web search. We found proposals in the United States. We found no country with such a tax.
+- We found no country with such a tax.
+
+## Seen, but not counted
+
+- A bill in the United States would tax the use of AI. It is not a law. [Fortune](<https://fortune.com/2026/09/01/bill-tax-ai-tokens-fund-jobs-technology-unemployment/>) _(not opened: we only saw this in search results)_
+
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

@@ -21,6 +21,8 @@
       "found": "One study in which AI helped to recover how an abandoned device works. Nothing yet about implants."
     }
   ],
+  "not_found": ["We found no implant that AI keeps working."],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

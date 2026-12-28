@@ -9,7 +9,7 @@
 ## Points towards it
 
 - **[A child was the first to get a gene therapy made only for him](<https://www.chop.edu/news/childrens-hospital-philadelphia-marks-one-year-anniversary-worlds-first-personalized-crispr>)**\
-  Children's Hospital of Philadelphia, 2026-02-24. A hospital in Philadelphia treated a baby with a rare liver disease in February 2025. The therapy was designed for the change in his own genes.\
+  Children's Hospital of Philadelphia (the hospital that developed the treatment it writes about), 2026-02-24. A hospital in Philadelphia treated a baby with a rare liver disease in February 2025. The therapy was designed for the change in his own genes.\
   _In the source:_ "became the world’s first person to receive a personalized CRISPR-based gene editing therapy"\
   _Why it's here:_ A medicine was made for one patient and used.
 
@@ -22,13 +22,11 @@ It started with missing medicines, and asks what changes when a medicine can be 
 - **Related:** [AI finds new antibiotics](<ai-finds-new-antibiotics.md>). In both, computers do part of the work of designing a medicine.
 - **Related:** [Apps made for one person](<apps-made-for-one-person.md>). In both, a thing is made for one person and not for a market.
 
-## What we looked for
+## Seen, but not counted
 
-- **Evidence for it**, 2026-12-26. Web search, then the pages themselves. The first patient treated with a gene therapy made only for him. We also found a new approval route in the United States, on a page that we have not opened.
+- The United States proposed a new way to approve medicines made for one person. [US Food and Drug Administration](<https://www.fda.gov/news-events/press-announcements/fda-launches-framework-accelerating-development-individualized-therapies-ultra-rare-diseases>) _(not opened: we only saw this in search results)_
 
-## Who published the sources
-
-- **Children's Hospital of Philadelphia:** The hospital that developed the treatment it writes about.
+**Last search for evidence:** for it, 2026-12-26; against it, not yet.
 
 ---
 

@@ -9,13 +9,13 @@
 ## Adds context, but doesn't count
 
 - **[Data centres used more than 4% of US electricity in 2024](<https://www.pewresearch.org/short-reads/2025/10/24/what-we-know-about-energy-use-at-us-data-centers-amid-the-ai-boom/>)**\
-  Pew Research Center, 2025-10-24. The International Energy Agency puts it at 183 terawatt-hours, about as much as Pakistan uses in a year.\
+  Pew Research Center (non-profit polling organisation that takes no policy positions), 2025-10-24. The International Energy Agency puts it at 183 terawatt-hours, about as much as Pakistan uses in a year.\
   _In the source:_ "U.S. data centers consumed 183 terawatt-hours (TWh) of electricity in 2024, according to IEA estimates"\
   _Why it's here:_ It counts all data centres in one country, and not AI alone.
 
 ## What others say about the future
 
-- **[PLOS](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12978478/>)**, 2026-03-11, forecast. By 2050, AI could use almost a third of the world's electricity, if nothing changes.\
+- **[PLOS](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12978478/>)** (non-profit publisher. Authors pay to publish), 2026-03-11, forecast. By 2050, AI could use almost a third of the world's electricity, if nothing changes.\
   "AI electricity consumption could reach up to 30% of global demand by 2050"
 
 ## Trends to compare it with
@@ -29,15 +29,15 @@
 - **Follows from:** [Data centres double](<data-centres-double.md>). AI is a main reason for new data centres.
 - **Held back by:** [Data centre limits](<data-centre-limits.md>). Limits in enough countries would keep AI below that share.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-26. The pages opened for the first batch of statements and signals. See the linked records.
-- **Evidence for it**, 2026-12-27. Web search. The International Energy Agency has figures for all data centres, but its site didn't let us open them.
+- We found no figure for AI alone that we could open.
 
-## Who published the sources
+## Seen, but not counted
 
-- **Pew Research Center:** Non-profit polling organisation that takes no policy positions.
-- **PLOS:** Non-profit publisher. Authors pay to publish.
+- The world's data centres used 17% more electricity in 2025 than in 2024. That includes more than AI. [International Energy Agency](<https://www.iea.org/reports/global-energy-review-2026/electricity-demand>) _(not opened: we only saw this in search results)_
+
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

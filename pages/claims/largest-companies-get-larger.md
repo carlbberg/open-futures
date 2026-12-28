@@ -9,7 +9,7 @@
 ## Adds context, but doesn't count
 
 - **[The ten largest shares are 22% of the world's stock markets](<https://www.icaew.com/insights/viewpoints-on-the-news/2026/jan-2026/chart-of-the-week-global-stock-markets>)**\
-  Institute of Chartered Accountants in England and Wales, 2026-01-30. At the end of 2025, ten shares from nine companies were worth 22.9 trillion dollars, out of 103.6 trillion. Eight of the companies are from the United States.\
+  Institute of Chartered Accountants in England and Wales (represents accountants), 2026-01-30. At the end of 2025, ten shares from nine companies were worth 22.9 trillion dollars, out of 103.6 trillion. Eight of the companies are from the United States.\
   _In the source:_ "This can be analysed as \$80.7tn (78% of the total) excluding the top 10 stocks and \$22.9tn (22%) for the top 10 stocks."\
   _Why it's here:_ This is the starting point for the claim. One date doesn't show a change.
 
@@ -22,13 +22,11 @@ It started with the idea that the owners of AI gain the most. An AI assistant wr
 - **Works against:** [One person billion](<one-person-billion.md>). If a few companies own the AI, it's harder for a small one to grow.
 - **Related:** [AI investment crash](<ai-investment-crash.md>). A crash would make the largest companies smaller, at least for a time.
 
-## What we looked for
+## Seen, but not counted
 
-- **Evidence for it**, 2026-12-27. Web search, then the originals that opened. Ten shares were 22% of the world's stock markets at the end of 2025. Other index companies show growth since 2011, but we haven't opened their pages.
+- The ten largest companies are over a quarter of an index of rich countries. That share grew four times in 15 years. [MSCI](<https://www.msci.com/research-and-insights/blog-post/markets-in-focus-concentrating-on-diversification>) _(not opened: we only saw this in search results)_
 
-## Who published the sources
-
-- **Institute of Chartered Accountants in England and Wales:** Represents accountants.
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

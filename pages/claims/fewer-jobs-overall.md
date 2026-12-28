@@ -9,15 +9,15 @@
 ## Points against it
 
 - **[A record share of adults in the European Union has a job](<https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_emp_a?format=JSON&lang=en&geo=EU27_2020&sex=T&age=Y20-64&indic_em=EMP_LFS&unit=PC_POP>)**\
-  Eurostat, 2026-12-10. In 2025, 76.1% of people aged 20 to 64 had a job. It was 66.9% in 2012 and 73.0% in 2021.\
+  Eurostat (publishes figures that European countries report), 2026-12-10. In 2025, 76.1% of people aged 20 to 64 had a job. It was 66.9% in 2012 and 73.0% in 2021.\
   _No quote:_ the link opens a table of figures.\
   _Why it's here:_ The share is going up, and not down.
 
 ## What others say about the future
 
-- **[Pew Research Center](<https://www.pewresearch.org/internet/2023/06/21/as-ai-spreads-experts-predict-the-best-and-worst-changes-in-digital-life-by-2035/>)**, 2023-06-21, opinion. By 2035, better AI will cost people their jobs and make more of them poor.\
+- **[Pew Research Center](<https://www.pewresearch.org/internet/2023/06/21/as-ai-spreads-experts-predict-the-best-and-worst-changes-in-digital-life-by-2035/>)** (non-profit polling organisation that takes no policy positions), 2023-06-21, opinion. By 2035, better AI will cost people their jobs and make more of them poor.\
   "increasingly sophisticated AI is likely to lead to the loss of jobs, resulting in a rise in poverty"
-- **[Pew Research Center](<https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/>)**, 2025-04-03, opinion. Most US adults expect AI to leave fewer jobs within 20 years. Among AI experts, 39% do.\
+- **[Pew Research Center](<https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/>)** (non-profit polling organisation that takes no policy positions), 2025-04-03, opinion. Most US adults expect AI to leave fewer jobs within 20 years. Among AI experts, 39% do.\
   "64% of U.S. adults say that over the next 20 years, AI will lead to fewer jobs in the U.S."
 
 ## Trends to compare it with
@@ -33,16 +33,11 @@
 - **Leads to:** [Work shared by law](<work-shared-by-law.md>). With less work for people, sharing the hours becomes a way to keep more of them in a job.
 - **Contradicts:** [Jobs change not vanish](<jobs-change-not-vanish.md>). One says that there is less work for people. The other says that the work changes.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-26. The pages opened for the first batch of statements and signals. See the linked records.
-- **Evidence for it**, 2026-12-27. Web search. We found forecasts of lost jobs, but no rich country where AI lowered the share of adults with a job.
-- **Evidence against it**, 2026-12-27. Eurostat job figures. The share with a job in the European Union was at its highest in 2025, at 76.1%.
+- We found no rich country where AI lowered the share of adults with a job.
 
-## Who published the sources
-
-- **Eurostat:** Publishes figures that European countries report.
-- **Pew Research Center:** Non-profit polling organisation that takes no policy positions.
+**Last search for evidence:** for it, 2026-12-27; against it, 2026-12-27.
 
 ---
 

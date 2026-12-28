@@ -9,7 +9,7 @@
 ## Points towards it
 
 - **[Most lottery winners keep working](<https://arxiv.org/pdf/2609.11019>)**\
-  Google DeepMind, 2026-09-10. Researchers at Google DeepMind read older studies of lottery winners in the United States and Sweden. Between 85% and 89% kept working after they won. Many took time off or worked fewer hours.\
+  Google DeepMind (makes and sells AI. It gains if people worry less about AI and jobs), 2026-09-10. Researchers at Google DeepMind read older studies of lottery winners in the United States and Sweden. Between 85% and 89% kept working after they won. Many took time off or worked fewer hours.\
   _In the source:_ "the vast majority of people choose to continue working after their windfall (consistently 85%–89% across studies)"\
   _Why it's here:_ People who suddenly have money mostly keep their job. But everyone around them still works, and that may matter.
 
@@ -23,13 +23,7 @@ It started with the idea that a job gives people a place in a group, and not onl
 - **Related:** [Basic income](<basic-income.md>). It asks what people do once they have that income.
 - **Related:** [Work shared by law](<work-shared-by-law.md>). Both ask why people would work when they don't need the wage.
 
-## What we looked for
-
-- **Evidence for it**, 2026-12-26. A paper by Google DeepMind. Most lottery winners in the United States and Sweden kept working, but many worked less. Nobody has looked for evidence against this claim yet.
-
-## Who published the sources
-
-- **Google DeepMind:** Makes and sells AI. It gains if people worry less about AI and jobs.
+**Last search for evidence:** for it, not yet; against it, not yet.
 
 ---
 

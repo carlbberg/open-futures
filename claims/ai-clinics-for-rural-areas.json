@@ -32,6 +32,8 @@
       "found": "Exams done by a robot with the doctor far away. We found none done without any person."
     }
   ],
+  "not_found": ["We found no exam done without any person."],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

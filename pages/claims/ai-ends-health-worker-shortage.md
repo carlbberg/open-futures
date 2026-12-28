@@ -9,11 +9,11 @@
 ## Adds context, but doesn't count
 
 - **[Doctors per person rose in 36 of 38 rich countries](<https://api.worldbank.org/v2/country/all/indicator/SH.MED.PHYS.ZS?format=json&per_page=8000&date=2010:2024>)**\
-  World Bank, 2026-12-16. We compared the first and last figures since 2010 for each OECD country. The last year is 2017 to 2023. Only France and Ireland had slightly fewer doctors per person at the end.\
+  World Bank (lends to governments, and publishes figures they report), 2026-12-16. We compared the first and last figures since 2010 for each OECD country. The last year is 2017 to 2023. Only France and Ireland had slightly fewer doctors per person at the end.\
   _No quote:_ the link opens a table of figures.\
   _Why it's here:_ More doctors doesn't say if there are enough.
 - **[The world was short of 5.8 million nurses in 2023](<https://www.who.int/news/item/12-05-2025-nursing-workforce-grows--but-inequities-threaten-global-health-goals>)**\
-  World Health Organization, 2025-05-12. The World Health Organization says that the shortage fell from 6.2 million in 2020. Most of the world's nurses work in countries with half of its people.\
+  World Health Organization (United Nations agency for health), 2025-05-12. The World Health Organization says that the shortage fell from 6.2 million in 2020. Most of the world's nurses work in countries with half of its people.\
   _In the source:_ "reducing the nursing workforce shortage from 6.2 million in 2020 to 5.8 million in 2023"\
   _Why it's here:_ It shows how large the gap is today.
 
@@ -34,17 +34,15 @@ It asks whether AI could close the gap that the World Health Organization descri
 - **Held back by:** [Many more older people](<many-more-older-people.md>). Older people need more care, so the gap gets harder to close.
 - **Held back by:** [People still do the caring](<people-still-do-the-caring.md>). If people still do most of the care, AI saves less work.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-26. Web search, then the pages themselves. No signal yet that AI makes the shortage smaller.
-- **Evidence against it**, 2026-12-26. Web search. The World Health Organization expects the world to be short of 11 million health workers in 2030. That is a forecast, so it is not counted.
-- **Evidence for it**, 2026-12-27. Web search. We found no country where AI ended a shortage.
-- **Evidence against it**, 2026-12-27. Web search. Search results say that the World Health Organization now expects a larger shortage in 2030 than before. We haven't opened that report.
+- We found no country where AI ended a shortage.
 
-## Who published the sources
+## Seen, but not counted
 
-- **World Health Organization:** United Nations agency for health.
-- **World Bank:** Lends to governments, and publishes figures they report.
+- The world may be short of 11 million health workers in 2030. That is a forecast. [World Health Organization](<https://www.who.int/teams/health-workforce/hwf_governance/health-workforce>)
+
+**Last search for evidence:** for it, 2026-12-27; against it, 2026-12-27.
 
 ---
 

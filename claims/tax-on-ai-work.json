@@ -21,6 +21,16 @@
       "found": "We found proposals in the United States. We found no country with such a tax."
     }
   ],
+  "not_found": ["We found no country with such a tax."],
+  "not_counted": [
+    {
+      "says": "A bill in the United States would tax the use of AI. It is not a law.",
+      "publisher": "Fortune",
+      "url": "https://fortune.com/2026/09/01/bill-tax-ai-tokens-fund-jobs-technology-unemployment/",
+      "opened": false,
+      "on": "2026-12-28"
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

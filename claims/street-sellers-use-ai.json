@@ -27,6 +27,8 @@
       "found": "Many small businesses in poorer countries say that they use AI. We found nothing about street sellers."
     }
   ],
+  "not_found": ["We found no study about street sellers and AI."],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

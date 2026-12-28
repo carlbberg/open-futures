@@ -24,9 +24,12 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "A paper by Google DeepMind",
-      "found": "Most lottery winners in the United States and Sweden kept working, but many worked less. Nobody has looked for evidence against this claim yet."
+      "found": "Most lottery winners in the United States and Sweden kept working, but many worked less. Nobody has looked for evidence against this claim yet.",
+      "searched": false
     }
   ],
+  "not_found": [],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

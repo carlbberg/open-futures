@@ -27,6 +27,10 @@
       "found": "One company says that AI does most of the task in about half of its research work."
     }
   ],
+  "not_found": [
+    "We found no figures from a second AI company. We made only one search."
+  ],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

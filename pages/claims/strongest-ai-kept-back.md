@@ -9,7 +9,7 @@
 ## Points towards it
 
 - **[The United States decided who could use two of the strongest AI models](<https://thenextweb.com/news/anthropic-foreign-access-block-us-reversal>)**\
-  The Next Web, 2026-06-15. The government told Anthropic to keep people from other countries out. The company switched both models off for everyone. This is what was reported on 15 June 2026, and it changed later.\
+  The Next Web (earns money from adverts and events), 2026-06-15. The government told Anthropic to keep people from other countries out. The company switched both models off for everyone. This is what was reported on 15 June 2026, and it changed later.\
   _In the source:_ "The US government has ordered Anthropic to bar foreign nationals from its two most capable AI models"\
   _Why it's here:_ One government has done this, for a few weeks. The claim needs 50 with a rule in force.
 
@@ -21,15 +21,11 @@ It started with the idea that the newest AI stays closed to most people. It come
 
 - **Leads to:** [Governments run own AI](<governments-run-own-ai.md>). A country that can't get the strongest AI has a reason to run its own.
 
-## What we looked for
+## Seen, but not counted
 
-- **Evidence for it**, 2026-12-26. The list of predictions only. Nobody has looked for signals yet.
-- **Evidence for it**, 2026-12-27. Web search, then the originals that opened. The United States did it once, for a few weeks, in June 2026.
-- **Evidence against it**, 2026-12-27. Web search. Search results from Al Jazeera, Fortune and Bloomberg say that access came back from 1 July 2026. One model was for everyone, and the stronger one only for US organizations that the government approved. We didn't open those pages.
+- From 1 July 2026, one model was open to everyone again. The stronger one was only for approved US organizations. [Fortune](<https://fortune.com/2026/07/01/anthropic-fable-mythos-ai-models-restored-trump-administration-export-controls/>) _(not opened: we only saw this in search results)_
 
-## Who published the sources
-
-- **The Next Web:** Earns money from adverts and events.
+**Last search for evidence:** for it, 2026-12-27; against it, 2026-12-27.
 
 ---
 

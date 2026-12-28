@@ -9,13 +9,13 @@
 ## Points against it
 
 - **[Few young workers in Europe are self-employed](<https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_egaps?format=JSON&lang=en&sex=T&age=Y15-24&wstatus=EMP&wstatus=SELF&sinceTimePeriod=2010>)**\
-  Eurostat, 2026-12-10. In 2025, 3.8% of workers aged 15 to 24 in the European Union worked for themselves. In 2010 it was 4.0%. The highest share was in Slovakia, with 16.4%.\
+  Eurostat (publishes figures that European countries report), 2026-12-10. In 2025, 3.8% of workers aged 15 to 24 in the European Union worked for themselves. In 2010 it was 4.0%. The highest share was in Slovakia, with 16.4%.\
   _No quote:_ the link opens a table of figures.\
   _Why it's here:_ The share is far from one in four in every country with figures, and it isn't rising.
 
 ## What others say about the future
 
-- **[Andreessen Horowitz](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)**, 2026-12-16, opinion. With AI, students can start a company without working somewhere else first.\
+- **[Andreessen Horowitz](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)** (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, opinion. With AI, students can start a company without working somewhere else first.\
   "You no longer need years of professional experience to create a successful company."
 
 ## Where the idea came from
@@ -27,16 +27,11 @@ It started with the idea that a business of your own becomes a common first job.
 - **Follows from:** [Fewer first jobs](<fewer-first-jobs.md>). If companies hire fewer beginners, some start on their own.
 - **Related:** [One person billion](<one-person-billion.md>). In both, one person can do more alone.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-26. The list of predictions, and the pages opened from it. What sources predict, but no signals yet.
-- **Evidence for it**, 2026-12-27. Eurostat job figures. No country in the table is close to one in four.
-- **Evidence against it**, 2026-12-27. The same figures. 3.8% of the youngest workers are self-employed, a little less than in 2010.
+- We found no country in the European figures close to one in four.
 
-## Who published the sources
-
-- **Andreessen Horowitz:** Invests in technology companies, many of them in AI, and earns money if they grow.
-- **Eurostat:** Publishes figures that European countries report.
+**Last search for evidence:** for it, 2026-12-27; against it, 2026-12-27.
 
 ---
 

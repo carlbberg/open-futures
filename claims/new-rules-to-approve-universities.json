@@ -23,7 +23,8 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The pages opened for the first batch of statements and signals",
-      "found": "See the linked records."
+      "found": "See the linked records.",
+      "searched": false
     },
     {
       "on": "2026-12-27",
@@ -32,6 +33,10 @@
       "found": "England's regulator gave new advice about AI and exams. We found no new rule for approving universities."
     }
   ],
+  "not_found": [
+    "We found no new rule for approving universities because of AI."
+  ],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

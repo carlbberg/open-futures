@@ -38,6 +38,16 @@
       "found": "Early in 2026, the same survey company measured 27% on average. That is an earlier wave of data that we already count. A study from early 2025 found that AI made experienced programmers slower, and its follow-up in 2026 had no clear result."
     }
   ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "In early 2025, AI made experienced programmers about 19% slower. A later study had no clear result.",
+      "publisher": "METR",
+      "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+      "opened": true,
+      "on": "2026-12-28"
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

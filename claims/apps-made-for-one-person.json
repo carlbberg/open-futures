@@ -29,13 +29,24 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The list of predictions, and the pages opened from it",
-      "found": "What sources predict, but no signals yet."
+      "found": "What sources predict, but no signals yet.",
+      "searched": false
     },
     {
       "on": "2026-12-27",
       "looked_for": "for",
       "where": "Web search, then the originals that opened",
       "found": "Two in three small companies that use AI built a tool of their own. One survey says that 13% of Americans tried to make a program. Its page didn't open."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "In a US survey, 13% of people had tried to make a program with AI. A company that sells such a tool paid for it.",
+      "publisher": "All About Cookies",
+      "url": "https://allaboutcookies.org/vibe-coding-app-building-ai-survey",
+      "opened": false,
+      "on": "2026-12-28"
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

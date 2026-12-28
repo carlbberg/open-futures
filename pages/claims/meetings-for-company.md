@@ -14,10 +14,11 @@ It started with the idea that meetings become something to look forward to. It c
 
 - **Related:** [Doctors prescribe company](<doctors-prescribe-company.md>). In both, being with people becomes something to arrange.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-26. The list of predictions only. Nobody has looked for signals yet.
-- **Evidence for it**, 2026-12-27. Web search. We found surveys about how many meetings people have, but not about why they go.
+- We found no survey that asks why people go to meetings.
+
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

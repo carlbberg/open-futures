@@ -44,6 +44,8 @@
       "found": "Of 80 companies that sell AI agents, 95% mix a subscription with a charge for use."
     }
   ],
+  "not_found": ["We found no unit that measures intelligence."],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

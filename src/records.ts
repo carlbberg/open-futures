@@ -96,6 +96,18 @@ export interface Claim {
     looked_for: "for" | "against";
     where: string;
     found: string;
+    /** False when nobody searched yet. */
+    searched?: false;
+  }[];
+  /** Gaps only. */
+  not_found: string[];
+  /** Findings that are not signals, each with its link. */
+  not_counted: {
+    says: string;
+    publisher: string;
+    url: string;
+    opened: boolean;
+    on: string;
   }[];
   added_by: string;
   used_ai: boolean;

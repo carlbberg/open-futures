@@ -10,9 +10,15 @@
 
 It started with the question of who owns what a worker knows. An AI assistant wrote it for discussion.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-27. Web search. Some US states protect a performer's voice and face. We found no country that makes companies pay workers when AI learns from their work.
+- We found no country that makes companies pay workers when AI learns from their work.
+
+## Seen, but not counted
+
+- Tennessee, in the United States, protects a person's voice from copies made with AI. [Davis Wright Tremaine](<https://www.dwt.com/blogs/artificial-intelligence-law-advisor/2024/04/tennessee-elvis-act-ai-voice-replica>) _(not opened: we only saw this in search results)_
+
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

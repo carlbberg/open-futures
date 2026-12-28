@@ -32,6 +32,16 @@
       "found": "Ten shares were 22% of the world's stock markets at the end of 2025. Other index companies show growth since 2011, but we haven't opened their pages."
     }
   ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "The ten largest companies are over a quarter of an index of rich countries. That share grew four times in 15 years.",
+      "publisher": "MSCI",
+      "url": "https://www.msci.com/research-and-insights/blog-post/markets-in-focus-concentrating-on-diversification",
+      "opened": false,
+      "on": "2026-12-28"
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

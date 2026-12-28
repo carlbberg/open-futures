@@ -24,13 +24,24 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "Nowhere yet",
-      "found": "Nobody has looked for signals yet."
+      "found": "Nobody has looked for signals yet.",
+      "searched": false
     },
     {
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The Next Web and Postdigitalist",
       "found": "A bill in Argentina would allow such companies, with a person who represents each one. On 29 October 2026 it was still waiting in the Senate, and hadn't been voted on. Delaware, in the United States, is working on a draft of a similar law."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "Delaware, in the United States, has a draft of a law for companies run by AI.",
+      "publisher": "Columbia Law School",
+      "url": "https://clsbluesky.law.columbia.edu/2026/12/16/delaware-needs-to-make-a-better-case-for-ai-managed-companies/",
+      "opened": false,
+      "on": "2026-12-28"
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

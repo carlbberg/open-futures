@@ -29,13 +29,24 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The pages opened for the first batch of statements and signals",
-      "found": "See the linked records."
+      "found": "See the linked records.",
+      "searched": false
     },
     {
       "on": "2026-12-26",
       "looked_for": "against",
       "where": "Web search limited to TechRadar and Pew",
       "found": "The UK does the opposite, and it is counted against. Many US states offer money to attract data centres."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "Several US states gave tax breaks to new data centres. In 2026, some of them stopped.",
+      "publisher": "TechRadar",
+      "url": "https://www.techradar.com/nz/pro/torrent-of-states-repeal-data-center-tax-exemptions-but-it-could-increase-costs-by-upwards-of-7-percent",
+      "opened": true,
+      "on": "2026-12-28"
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

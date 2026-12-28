@@ -8,7 +8,7 @@
 
 ## What others say about the future
 
-- **[Stanford Institute for Human-Centered AI](<https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts>)**, 2026-12-18, opinion. People need to know who is responsible for an AI program that acts for someone.\
+- **[Stanford Institute for Human-Centered AI](<https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts>)** (university institute that studies AI and speaks up for more oversight of it), 2026-12-18, opinion. People need to know who is responsible for an AI program that acts for someone.\
   "We need to know who is behind the agent"
 
 ## Where the idea came from
@@ -20,14 +20,16 @@ It started with the idea that people won't trust AI with money or health if nobo
 - **Related:** [AI buys for you](<ai-buys-for-you.md>). A shop needs to know who pays when an AI buys.
 - **Related:** [Company without people](<company-without-people.md>). When AI runs a company, others need to know who is responsible for it.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-26. The list of predictions, and the pages opened from it. What sources predict, but no signals yet.
-- **Evidence for it**, 2026-12-27. Web search, then the originals that opened. We found projects in the United States and Estonia, and a paper that compares rules. We found no country with this rule in force.
+- We found no country with this rule in force.
 
-## Who published the sources
+## Seen, but not counted
 
-- **Stanford Institute for Human-Centered AI:** University institute that studies AI and speaks up for more oversight of it.
+- Estonia wants to give AI programs their own ID number. There is no start date yet. [The Next Web](<https://thenextweb.com/news/estonia-ai-agents-personal-id-numbers>)
+- A US agency has a project about how AI programs show who they are. [NIST](<https://www.nccoe.nist.gov/projects/software-and-ai-agent-identity-and-authorization>) _(not opened: we only saw this in search results)_
+
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

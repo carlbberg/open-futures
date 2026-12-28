@@ -15,9 +15,15 @@ It started with the idea that AI lets one person do the work of a whole company.
 - **Held back by:** [Largest companies get larger](<largest-companies-get-larger.md>). If a few companies own the AI, it's harder for a small one to grow.
 - **Related:** [Start own company first](<start-own-company-first.md>). In both, one person can do more alone.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-27. Web search. We found small companies sold for tens of millions. We found none with one worker and a value of a billion.
+- We found no company with one worker and a value of a billion dollars.
+
+## Seen, but not counted
+
+- Base44, owned by one person, was sold for 80 million dollars. It had eight workers. [TechCrunch](<https://techcrunch.com/2025/06/18/6-month-old-solo-owned-vibe-coder-base44-sells-to-wix-for-80m-cash>) _(not opened: we only saw this in search results)_
+
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

@@ -27,6 +27,8 @@
       "found": "Software sets the hours of 24% of workers in the European Union. We found no figure for daily orders from AI alone."
     }
   ],
+  "not_found": ["We found no figure for daily orders from AI alone."],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

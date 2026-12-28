@@ -9,7 +9,7 @@
 ## Points towards it
 
 - **[At least eight groups are making a label for things made by people](<https://www.aol.com/news/race-establish-globally-recognised-ai-003256290.html>)**\
-  BBC News, 2026-03-16. BBC News counted them in the United Kingdom, Australia and the United States. Some labels can be downloaded with no check at all. Experts say that shoppers get confused.\
+  BBC News (paid mainly by a licence fee in the United Kingdom), 2026-03-16. BBC News counted them in the United Kingdom, Australia and the United States. Some labels can be downloaded with no check at all. Experts say that shoppers get confused.\
   _In the source:_ "BBC News has counted at least eight different initiatives trying to come up with a label"\
   _Why it's here:_ The labels exist and there are more of them. We found no country that protects one by law.
 
@@ -22,13 +22,11 @@ It started with the idea that work done by people becomes rare, and costs more. 
 - **Related:** [Same doctor costs extra](<same-doctor-costs-extra.md>). In both, people pay more for a person.
 - **Related:** [Companies show off people](<companies-show-off-people.md>). In both, people become a reason to buy.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-27. Web search, then the originals that opened. At least eight groups are making a label. We found no country that protects one.
+- We found no country that protects such a label.
 
-## Who published the sources
-
-- **BBC News:** Paid mainly by a licence fee in the United Kingdom.
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

@@ -9,28 +9,24 @@
 ## Adds context, but doesn't count
 
 - **[England's regulator tells universities to consider exams in person](<https://www.timeshighereducation.com/news/return-person-exams-protect-sectors-reputation-ofs-says>)**\
-  Times Higher Education, 2026-11-11. The Office for Students published advice on tests in the age of AI. It suggests exams in person and spoken exams. It doesn't make tests without AI an obligation.\
+  Times Higher Education (earns money from subscriptions, adverts and services to universities), 2026-11-11. The Office for Students published advice on tests in the age of AI. It suggests exams in person and spoken exams. It doesn't make tests without AI an obligation.\
   _In the source:_ "Universities are being urged to consider returning to in-person and closed-book exams by the English regulator"\
   _Why it's here:_ It is new advice about AI from the body that registers universities. It isn't a new rule.
 
 ## What others say about the future
 
-- **[Open Research Europe](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12438950/>)**, 2025-08-22, opinion. Within ten years, countries will have to rethink how they approve universities.\
+- **[Open Research Europe](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12438950/>)** (publishing platform of the European Commission for research it funds), 2025-08-22, opinion. Within ten years, countries will have to rethink how they approve universities.\
   "the integration of AI in higher education will likely necessitate a re-evaluation of institutional accreditation processes"
 
 ## Connected claims
 
 - **Related:** [Tests in person for diplomas](<tests-in-person-for-diplomas.md>). Both are about whether a diploma can still be trusted.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-26. The pages opened for the first batch of statements and signals. See the linked records.
-- **Evidence for it**, 2026-12-27. Web search, then the originals that opened. England's regulator gave new advice about AI and exams. We found no new rule for approving universities.
+- We found no new rule for approving universities because of AI.
 
-## Who published the sources
-
-- **Open Research Europe:** Publishing platform of the European Commission for research it funds.
-- **Times Higher Education:** Earns money from subscriptions, adverts and services to universities.
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

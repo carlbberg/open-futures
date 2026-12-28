@@ -9,7 +9,7 @@
 ## Points towards it
 
 - **[Software sets the working hours of 24% of workers in the European Union](<https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/impact-digitalisation-30-eu-workers-use-ai-2025-10-21_en>)**\
-  European Commission, 2025-10-21. The European Commission's research centre asked 70,316 workers in all 27 countries in 2024 and 2025. The software often decides which task comes first, too.\
+  European Commission (it wrote the rules it describes), 2025-10-21. The European Commission's research centre asked 70,316 workers in all 27 countries in 2024 and 2025. The software often decides which task comes first, too.\
   _In the source:_ "Survey results indicate that 24% of EU workers have their working time allocated automatically."\
   _Why it's here:_ Software already sets hours for many workers. It isn't always AI, and hours aren't the same as orders.
 
@@ -21,13 +21,11 @@ It started with delivery apps, where a program already tells people what to do n
 
 - **Related:** [AI supervision burnout](<ai-supervision-burnout.md>). In one, AI manages people. In the other, people manage AI.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-27. Web search, then the originals that opened. Software sets the hours of 24% of workers in the European Union. We found no figure for daily orders from AI alone.
+- We found no figure for daily orders from AI alone.
 
-## Who published the sources
-
-- **European Commission:** It wrote the rules it describes.
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

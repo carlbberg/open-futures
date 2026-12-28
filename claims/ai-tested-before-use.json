@@ -24,7 +24,8 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The list of predictions, and the pages opened from it",
-      "found": "What sources predict, but no signals yet."
+      "found": "What sources predict, but no signals yet.",
+      "searched": false
     },
     {
       "on": "2026-12-27",
@@ -37,6 +38,18 @@
       "looked_for": "against",
       "where": "Web search",
       "found": "Search results say that the European Union moved its rules for high-risk AI to December 2027. We couldn't open the page."
+    }
+  ],
+  "not_found": [
+    "We found no proof that South Korea's law asks for a safety test."
+  ],
+  "not_counted": [
+    {
+      "says": "The European Union moved its rules for high-risk AI to December 2027.",
+      "publisher": "European Parliament",
+      "url": "https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai",
+      "opened": false,
+      "on": "2026-12-28"
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

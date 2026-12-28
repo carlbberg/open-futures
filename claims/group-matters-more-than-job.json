@@ -27,6 +27,18 @@
       "found": "One US survey asks how much a job says about people. It doesn't compare a job with a group or hobby, and its page didn't open."
     }
   ],
+  "not_found": [
+    "We found no survey that compares a job with a group or hobby."
+  ],
+  "not_counted": [
+    {
+      "says": "In a US survey, 39% of workers said their job is very important to who they are.",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/social-trends/2023/03/30/how-americans-view-their-jobs/",
+      "opened": true,
+      "on": "2026-12-28"
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

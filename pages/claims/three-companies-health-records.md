@@ -9,18 +9,18 @@
 ## Points towards it
 
 - **[One company's software covers 55% of US hospital beds](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13008087/>)**\
-  PLOS, 2026-03-24. Epic keeps the health records of 42.3% of US hospitals, with 54.9% of the beds. It won nearly 70% of new hospital contracts in 2024.\
+  PLOS (non-profit publisher. Authors pay to publish), 2026-03-24. Epic keeps the health records of 42.3% of US hospitals, with 54.9% of the beds. It won nearly 70% of new hospital contracts in 2024.\
   _In the source:_ "Epic Systems provides the electronic health record for 42.3% of acute care hospitals and controls over half (54.9%) of all acute care hospital beds"\
   _Why it's here:_ In one large country, one company already passes half of hospital beds. The claim is about people in all rich countries.
 - **[Two companies went from 38% to 72% of US hospital beds in nine years](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10212829/>)**\
-  Springer Nature, 2022-11-08. The study counts whose software keeps the health records, from 2012 to 2021. Epic grew from 20.6% to 46.5% of beds, and Cerner from 17.7% to 25.3%.\
+  Springer Nature (commercial publisher of journals), 2022-11-08. The study counts whose software keeps the health records, from 2012 to 2021. Epic grew from 20.6% to 46.5% of beds, and Cerner from 17.7% to 25.3%.\
   _In the source:_ "these two vendors now covering 71.7% of hospital beds"\
   _Why it's here:_ Health records moved quickly to very few companies in one large country.
 
 ## Adds context, but doesn't count
 
 - **[Three firms hold 61% of the world cloud market](<https://www.srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion>)**\
-  Synergy Research Group, part of TechInsights, 2026-10-29. Synergy puts Amazon at 26%, Microsoft at 19% and Google at 16% of what companies spent on cloud infrastructure in the third quarter of 2026. Smaller firms that rent out AI computers are growing fast.\
+  Synergy Research Group, part of TechInsights (sells market data. We have not seen its full method), 2026-10-29. Synergy puts Amazon at 26%, Microsoft at 19% and Google at 16% of what companies spent on cloud infrastructure in the third quarter of 2026. Smaller firms that rent out AI computers are growing fast.\
   _In the source:_ "Q3’s worldwide market share for these companies was 26%, 19%, and 16%, respectively."\
   _Why it's here:_ It's about cloud computing in general. It says nothing about health records.
 
@@ -37,16 +37,11 @@ It started with how much of the storage and computing market three companies alr
 - **Leads to:** [One fault many hospitals](<one-fault-many-hospitals.md>). When more hospitals use the same company, one fault reaches more of them.
 - **Held back by:** [Governments run own AI](<governments-run-own-ai.md>). Governments that leave the largest companies may move health records too.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-26. The pages opened for the first batch of statements and signals. See the linked records.
-- **Evidence for it**, 2026-12-27. Web search, then the originals that opened. In the United States, two companies already cover most hospital beds. We found no figure for all rich countries.
+- We found no figure for all rich countries.
 
-## Who published the sources
-
-- **PLOS:** Non-profit publisher. Authors pay to publish.
-- **Springer Nature:** Commercial publisher of journals.
-- **Synergy Research Group, part of TechInsights:** Sells market data. We have not seen its full method.
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

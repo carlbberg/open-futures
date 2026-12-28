@@ -14,9 +14,15 @@ It started with the idea that employing many people becomes a sign of success wh
 
 - **Related:** [Made by people label](<made-by-people-label.md>). In both, people become a reason to buy.
 
-## What we looked for
+## What we didn't find
 
-- **Evidence for it**, 2026-12-27. Web search. Some brands say in adverts that people made them. We found none that uses its number of workers.
+- We found no company that uses its number of workers in adverts.
+
+## Seen, but not counted
+
+- Aerie, a clothes brand, promised to use no AI in its advert pictures. [Marketing Brew](<https://www.marketingbrew.com/stories/2026/03/30/aerie-doubles-down-on-its-no-ai-pledge-in-its-latest-campaign>) _(not opened: we only saw this in search results)_
+
+**Last search for evidence:** for it, 2026-12-27; against it, not yet.
 
 ---
 

@@ -24,7 +24,8 @@
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "The list of predictions, and the pages opened from it",
-      "found": "What sources predict, but no signals yet."
+      "found": "What sources predict, but no signals yet.",
+      "searched": false
     },
     {
       "on": "2026-12-27",
@@ -39,6 +40,8 @@
       "found": "Switzerland saw attacks by AI but no large failure. Amazon says that AI wasn't the cause of its own failure."
     }
   ],
+  "not_found": ["We found no day when this stopped services in ten countries."],
+  "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

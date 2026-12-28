@@ -45,6 +45,16 @@
       "found": "Search results say that the World Health Organization now expects a larger shortage in 2030 than before. We haven't opened that report."
     }
   ],
+  "not_found": ["We found no country where AI ended a shortage."],
+  "not_counted": [
+    {
+      "says": "The world may be short of 11 million health workers in 2030. That is a forecast.",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/teams/health-workforce/hwf_governance/health-workforce",
+      "opened": true,
+      "on": "2026-12-28"
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,

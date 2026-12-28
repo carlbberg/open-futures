@@ -9,22 +9,22 @@
 ## Points towards it
 
 - **[Norway stops new data centres from joining the grid](<https://www.techradar.com/pro/we-want-data-centers-in-norway-but-we-cant-have-all-types-of-data-centers-norwegian-government-halts-new-grid-connections-as-it-looks-to-limit-ai-facility-construction-until-late-2027>)**\
-  TechRadar, 2026-11-10. The pause could last until late 2027, while the government writes new rules. It wants to put services such as health, police and defence first.\
+  TechRadar (earns money from adverts and shop links), 2026-11-10. The pause could last until late 2027, while the government writes new rules. It wants to put services such as health, police and defence first.\
   _In the source:_ "Norway has temporarily halted new data centers from connecting to its power grid"\
   _Why it's here:_ A second country limits them, and puts health and safety first.
 - **[Data centres use 23% of Ireland's electricity](<https://www.techradar.com/pro/irelands-data-center-electricity-consumption-rises-360-percent-in-ten-years-and-is-set-to-account-for-as-much-power-as-every-home-combined-23-percent-of-national-power-sent-to-servers-despite-moratorium-on-new-data-center-grid-connections>)**\
-  TechRadar, 2026-07-13. Ireland stopped most new connections around Dublin in 2021. Newer rules make large data centres build their own power supply. Their use still grew by 10% in 2025.\
+  TechRadar (earns money from adverts and shop links), 2026-07-13. Ireland stopped most new connections around Dublin in 2021. Newer rules make large data centres build their own power supply. Their use still grew by 10% in 2025.\
   _In the source:_ "the country’s data centers consumed 7,663 GWh last year"\
   _Why it's here:_ One country already limits how they connect.
 
 ## Adds context, but doesn't count
 
 - **[The UK makes it easier to build data centres](<https://www.techradar.com/pro/uk-ai-data-centers-could-be-given-water-priority-during-heatwaves-and-hosepipe-bans-trade-body-warns-that-usage-hasnt-been-factored-into-ai-growth-zone-projections>)**\
-  TechRadar, 2026-07-21. Builders can ask for the status of national importance. The central government then decides, and not the local council.\
+  TechRadar (earns money from adverts and shop links), 2026-07-21. Builders can ask for the status of national importance. The central government then decides, and not the local council.\
   _In the source:_ "allowing them to skirt local building regulations and fast-track their approval through Whitehall"\
   _Why it's here:_ Easier building permits aren't a rule about electricity.
 - **[Data centres used more than 4% of US electricity in 2024](<https://www.pewresearch.org/short-reads/2025/10/24/what-we-know-about-energy-use-at-us-data-centers-amid-the-ai-boom/>)**\
-  Pew Research Center, 2025-10-24. The International Energy Agency puts it at 183 terawatt-hours, about as much as Pakistan uses in a year.\
+  Pew Research Center (non-profit polling organisation that takes no policy positions), 2025-10-24. The International Energy Agency puts it at 183 terawatt-hours, about as much as Pakistan uses in a year.\
   _In the source:_ "U.S. data centers consumed 183 terawatt-hours (TWh) of electricity in 2024, according to IEA estimates"\
   _Why it's here:_ It shows how much data centres use. It isn't a limit.
 
@@ -42,15 +42,11 @@ It started with Ireland and Norway, which stopped new connections for a time.
 - **Works against:** [AI tenth of electricity](<ai-tenth-of-electricity.md>). Limits in enough countries would keep AI below that share.
 - **Works against:** [Home electricity limits](<home-electricity-limits.md>). One puts homes first. The other asks homes to use less.
 
-## What we looked for
+## Seen, but not counted
 
-- **Evidence for it**, 2026-12-26. The pages opened for the first batch of statements and signals. See the linked records.
-- **Evidence against it**, 2026-12-26. Web search limited to TechRadar and Pew. The UK does the opposite, and it is counted against. Many US states offer money to attract data centres.
+- Several US states gave tax breaks to new data centres. In 2026, some of them stopped. [TechRadar](<https://www.techradar.com/nz/pro/torrent-of-states-repeal-data-center-tax-exemptions-but-it-could-increase-costs-by-upwards-of-7-percent>)
 
-## Who published the sources
-
-- **Pew Research Center:** Non-profit polling organisation that takes no policy positions.
-- **TechRadar:** Earns money from adverts and shop links.
+**Last search for evidence:** for it, not yet; against it, 2026-12-26.
 
 ---
 
