@@ -1,0 +1,33 @@
+{
+  "id": "sig-20260603-n4vc",
+  "status": "proposed",
+  "title": "A second study of the same exam found no lost skills",
+  "summary": "In Norway, 13 doctors did 5,013 exams before, during and after using AI. After the AI was removed, they found about as many growths as before. The study was planned in advance, but it is small.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/42235541/",
+  "source": "thieme",
+  "published": "2026-06-03",
+  "opened_on": "2026-12-28",
+  "population_studied": ["NO"],
+  "regions": ["Europe"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "norway-colonoscopy-ai-2026",
+  "data_until": "2026-06-03",
+  "update_months": 0,
+  "quote": "In non-CADe-assisted colonoscopy, no upskilling or deskilling was observed following a period of CADe exposure.",
+  "factors": ["ai"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "skills-lost-to-ai",
+      "effect": "weakens",
+      "why": "It looked for lost skills after AI was removed, and didn't find any."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null,
+  "date_note": "We opened the abstract on PubMed. It doesn't say when the data ends, so that date is the publication date."
+}

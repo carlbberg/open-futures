@@ -1,0 +1,37 @@
+{
+  "id": "sig-20261014-d7rh",
+  "status": "proposed",
+  "title": "Brazil's Senate voted for a 40-hour week",
+  "summary": "The change to the constitution cuts the longest week from 44 to 40 hours, with two days off and the same pay. It passed by 75 votes to 1. The Senate said that it would now become part of the constitution.",
+  "url": "https://www12.senado.leg.br/noticias/materias/2026/10/14/senado-aprova-fim-da-6x1-em-primeiro-turno",
+  "source": "brazil-senate",
+  "published": "2026-10-14",
+  "opened_on": "2026-12-28",
+  "population_studied": ["BR"],
+  "regions": ["Americas"],
+  "income_groups": ["upper-middle"],
+  "language": "pt-BR",
+  "evidence_type": "event",
+  "origin_id": "brazil-40-hour-week-2026",
+  "data_until": "2026-10-14",
+  "update_months": 3,
+  "quote": "o texto reduz a jornada máxima de trabalho semanal de 44 para 40 horas",
+  "factors": ["economy", "politics-trust"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "shorter-week",
+      "effect": "context",
+      "why": "Legal hours fall in a large country, but not to 35."
+    },
+    {
+      "id": "work-shared-by-law",
+      "effect": "context",
+      "why": "The hours fall by law. The reason that the senators gave was rest, and not sharing jobs."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

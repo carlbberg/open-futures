@@ -1,0 +1,45 @@
+{
+  "id": "work-shared-by-law",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["economy", "ai", "politics-trust"],
+  "statement": {
+    "en": "By 2040, at least three countries have a permanent law that cuts everyone's working hours so that more people can have a job.",
+    "pt-BR": "Até 2040, pelo menos três países têm uma lei permanente que reduz as horas de trabalho de todos para que mais gente tenha emprego."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than three countries have such a law, or their official texts give another main reason, such as health or rest.",
+  "idea": "It started with a story about a country where work is shared, because people want to feel useful. An AI assistant wrote it for discussion.",
+  "trends": [],
+  "relations": [
+    {
+      "type": "leads_to",
+      "claim": "shorter-week",
+      "why": "A law that shares the hours makes the normal week shorter."
+    },
+    {
+      "type": "related",
+      "claim": "work-without-needing-money",
+      "why": "Both ask why people would work when they don't need the wage."
+    }
+  ],
+  "last_checked": "2026-12-28",
+  "search_log": [
+    {
+      "on": "2026-12-28",
+      "looked_for": "for",
+      "where": "Web search, the OECD, the US Senate and Brazil's Senate",
+      "found": "Governments pay to share hours in a crisis, and a US bill would do more of it because of AI. We found no new permanent law with this reason."
+    },
+    {
+      "on": "2026-12-28",
+      "looked_for": "against",
+      "where": "Web search and arXiv",
+      "found": "A review found that shorter hours didn't create jobs. Search results show studies of France and of five European countries that say the same, but their sites didn't let us open them, so they are not counted."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

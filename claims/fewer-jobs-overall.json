@@ -20,6 +20,11 @@
       "type": "leads_to",
       "claim": "basic-income",
       "why": "With fewer jobs, people need another source of income."
+    },
+    {
+      "type": "leads_to",
+      "claim": "work-shared-by-law",
+      "why": "With less work for people, sharing the hours becomes a way to keep more of them in a job."
     }
   ],
   "last_checked": "2026-12-27",

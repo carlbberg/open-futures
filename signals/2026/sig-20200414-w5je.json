@@ -1,0 +1,33 @@
+{
+  "id": "sig-20200414-w5je",
+  "status": "proposed",
+  "title": "Drivers who used GPS more remembered routes less well",
+  "summary": "A study of 50 drivers in Montreal found worse memory for places among those who used GPS most. Only 13 of them were tested again three years later, and heavy users had lost more.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7156656/",
+  "source": "springer-nature",
+  "published": "2020-04-14",
+  "opened_on": "2026-12-28",
+  "population_studied": ["CA"],
+  "regions": ["Americas"],
+  "income_groups": ["high"],
+  "language": "en",
+  "evidence_type": "study",
+  "origin_id": "dahmani-gps-memory-2020",
+  "data_until": "2020-04-14",
+  "update_months": 0,
+  "quote": "greater GPS use since initial testing was associated with a steeper decline in hippocampal-dependent spatial memory",
+  "factors": ["ai"],
+  "trends": [],
+  "claims": [
+    {
+      "id": "skills-lost-to-ai",
+      "effect": "context",
+      "why": "It is about daily life and not a job, and the group that was tested twice is very small."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null,
+  "date_note": "The study doesn't say when the last tests took place, so the end of the data is the publication date."
+}
