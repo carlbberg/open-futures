@@ -58,11 +58,6 @@
       "type": "string",
       "minLength": 1
     },
-    "idea": {
-      "type": "string",
-      "minLength": 1,
-      "description": "Where the idea came from, when no source says it."
-    },
     "trends": {
       "type": "array",
       "items": {

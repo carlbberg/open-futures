@@ -95,14 +95,6 @@ describe("the records", () => {
       /share this quote/,
     ],
     [
-      "a claim that came from nowhere",
-      (r) => {
-        delete first(r.claims.filter((c) => c.idea !== undefined)).idea;
-        r.statements = [];
-      },
-      /whose idea it is/,
-    ],
-    [
       "an approval without a date",
       (r) => {
         first(r.claims).approved_by = "someone";

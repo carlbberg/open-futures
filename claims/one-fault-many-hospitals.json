@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "No single fault stops services in more than 1,000 hospitals on one day before the end of 2040.",
-  "idea": "It started with a faulty update in 2024 that hit 759 US hospitals.",
   "trends": ["cloud-three-largest"],
   "relations": [],
   "last_checked": "2026-12-26",

@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "The three largest companies store records for half of these people or fewer.",
-  "idea": "It started with how much of the storage and computing market three companies already hold.",
   "trends": ["cloud-three-largest"],
   "relations": [
     {

@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "The World Health Organization still counts a shortage in 2040, or it ended for another reason.",
-  "idea": "It asks whether AI could close the gap that the World Health Organization describes.",
   "trends": ["care-workers-and-over-80s"],
   "relations": [
     {

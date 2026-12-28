@@ -9,7 +9,6 @@
   },
   "by": 2040,
   "wrong_if": "Fewer than three approved antibiotics were found or designed with AI.",
-  "idea": "It started with missing medicines. New antibiotics would help against resistant infections. They would not fix a factory that stops.",
   "trends": ["us-medicine-shortages"],
   "relations": [
     {
