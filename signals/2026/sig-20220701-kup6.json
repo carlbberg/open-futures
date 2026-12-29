@@ -1,0 +1,21 @@
+{
+  "id": "sig-20220701-kup6",
+  "status": "proposed",
+  "title": "Idaho has a law that says AI can't be a person",
+  "summary": "Idaho has a law that says AI can't get the legal status of a person. The rule also covers animals, nature and objects. It is from 2022 and doesn't change the status of companies.",
+  "url": "https://legislature.idaho.gov/statutesrules/idstat/title5/t5ch3/sect5-346/",
+  "source": "state-of-idaho",
+  "published": "2022-07-01",
+  "opened_on": "2026-12-29",
+  "places": ["US"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "idaho-code-5-346",
+  "quote": "artificial intelligence, nonhuman animals, and inanimate objects shall not be granted personhood in the state of Idaho",
+  "factors": ["ai", "politics-trust"],
+  "claims": [],
+  "added_by": "Claude, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}
