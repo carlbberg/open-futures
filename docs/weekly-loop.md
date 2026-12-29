@@ -53,7 +53,8 @@ from the records in `draft` and on the branches that wait, so there is no list t
 5. **Argue** against each card, then go through them with Carlos.
 6. **Test the checker** once a month.
 7. **Search:** one search against a claim for each one that fills a gap. Nobody searches for the same
-   thing again for 90 days. When more than 20 changes wait for a person, searching stops.
+   thing again for 90 days. When more than 20 finished changes wait to go in, searching stops. That
+   includes the ones that only need a merge.
 
 **A branch is a job, and its name says which one.** Two assistants that start the same job try to create
 the same branch, and Git refuses the second. After a day without work, the job is free again.
@@ -99,14 +100,16 @@ repository and says, for example, "Use the check-signals skill". That is all it 
 
 ## Who does what
 
-Proposed on 2026-12-29. Times are in Carlos's time zone, and will change after the trial.
+Proposed on 2026-12-29. Times are in Carlos's time zone, and will change after the trial. Searching and checking run
+every day, so that a new signal can be checked twice on the day it is found. If an app reaches its limit of use,
+search less often first. The old signals need checks more than we need new ones.
 
 | Job                                            | Who        | When                 | At most      | Skill                              |
 | ---------------------------------------------- | ---------- | -------------------- | ------------ | ---------------------------------- |
 | Open links and look for quotes                 | Codex      | Mondays, 05:10       | All links    | `check-links`                      |
-| Search: gaps, evidence against, odd news       | Gemini     | Mon, Wed, Fri, 06:10 | 5 signals    | `search-signals`                   |
-| Check signals                                  | Codex      | Every day, 08:10     | 10 signals   | `check-signals`                    |
-| Second answers and ties                        | Claude     | Tue, Thu, 10:10      | 10 signals   | `check-signals`                    |
+| Search: gaps, evidence against, odd news       | Gemini     | Every day, 06:10     | 5 signals    | `search-signals`                   |
+| Check signals                                  | Codex      | Every day, 08:10     | 20 signals   | `check-signals`                    |
+| Second answers and ties                        | Claude     | Every day, 10:10     | 20 signals   | `check-signals`                    |
 | Repair or withdraw signals                     | Claude     | Tue, 11:10           | 5 signals    | `repair-signals`                   |
 | Merge what goes in by itself                   | Any        | Every day, 12:10     |              | `merge-ready`                      |
 | Write the cards and the changed trend passages | Claude     | Thu, 14:10           | 10 cards     | `write-week`                       |
