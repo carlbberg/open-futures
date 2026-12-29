@@ -13,12 +13,20 @@ orders.
 
 **Your company** is the one that made the model you run on: `openai`, `google` or `anthropic`.
 
-## Get a job
+## Finish before you start
+
+Other AIs may wait for your answer on their new signals, or on yours that somebody corrected.
 
 1. Update the clone with `git fetch origin`, then run `npm ci`.
-2. `npm run -s work -- next --company <yours> --kind search`. If there are none, stop. That also happens
+2. `npm run -s work -- next --company <yours> --kind check`. Look only for a job that says "new, from".
+3. If there is one, do it now with the `check-signals` skill, before you search. It counts as one of your
+   three jobs. Leave the older signals, "already in draft", to their own schedule.
+
+## Get a job
+
+1. `npm run -s work -- next --company <yours> --kind search`. If there are none, stop. That also happens
    when too many decisions wait for a person.
-3. `npm run -s work -- take <job> --company <yours>`. If it's taken, try the next one.
+2. `npm run -s work -- take <job> --company <yours>`. If it's taken, try the next one.
 
 | Job         | What to look for                                                                                        |
 | ----------- | ------------------------------------------------------------------------------------------------------- |
