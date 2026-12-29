@@ -84,7 +84,7 @@ A trend is a direction that several claims point to. Each fact behind it counts 
 
 | Claim | What it says | Level | For / against |
 | --- | --- | --- | --- |
-| [AI clinics for rural areas](<claims/ai-clinics-for-rural-areas.md>) | By 2040, in at least ten OECD countries, most rural towns have a clinic where AI and robots do the first exam. | speculative, contested | 1 / 1 |
+| [AI clinics for rural areas](<claims/ai-clinics-for-rural-areas.md>) | By 2040, in at least ten OECD countries, most rural towns have a clinic where AI and robots do the first exam. | speculative | 1 / 0 |
 | [AI ends health worker shortage](<claims/ai-ends-health-worker-shortage.md>) | By 2040, the world is no longer short of health workers, because AI and robots do part of the work. | speculative | 0 / 0 |
 | [AI finds new antibiotics](<claims/ai-finds-new-antibiotics.md>) | By 2040, doctors prescribe at least three new antibiotics that AI helped to find. | speculative | 1 / 0 |
 | [AI replaces doctors](<claims/ai-replaces-doctors.md>) | By 2040, at least one OECD country has half as many family doctors per person as in 2025, because AI does their work. | speculative | 0 / 0 |
@@ -97,7 +97,7 @@ A trend is a direction that several claims point to. Each fact behind it counts 
 | [People still do the caring](<claims/people-still-do-the-caring.md>) | In 2040, people still give most of the hands-on care that older people get, in every OECD country. | speculative | 1 / 0 |
 | [Same doctor costs extra](<claims/same-doctor-costs-extra.md>) | By 2040, in at least five countries, one in five adults pays a yearly fee to keep the same family doctor. | speculative | 1 / 0 |
 | [Small hospitals close](<claims/small-hospitals-close.md>) | By 2040, at least five European countries have half as many small hospitals as in 2025. | speculative | 0 / 0 |
-| [Visits without doctor](<claims/visits-without-doctor.md>) | By 2040, in at least three countries, most first visits for common illnesses happen with AI and without a doctor. | early signs | 2 / 0 |
+| [Visits without doctor](<claims/visits-without-doctor.md>) | By 2040, in at least three countries, most first visits for common illnesses happen with AI and without a doctor. | speculative, contested | 2 / 1 |
 
 ## Education
 

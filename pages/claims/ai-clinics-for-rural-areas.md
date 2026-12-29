@@ -2,7 +2,7 @@
 
 > By 2040, in at least ten OECD countries, most rural towns have a clinic where AI and robots do the first exam.
 
-**Level:** [speculative, contested](../../docs/levels.md). 1 independent signal for it, 1 against it. To go up a level it needs 2 more independent signals.
+**Level:** [speculative](../../docs/levels.md). 1 independent signal for it, 0 against it. To go up a level it needs 1 more independent signal.
 
 **It's wrong if:** Fewer than ten OECD countries have such clinics in most of their rural towns.
 
@@ -12,13 +12,6 @@
   MDPI (commercial publisher. Authors pay to publish), 2023-01-18. In China, 63 patients on a rural island were examined both by a doctor in the room and by a robot that a distant doctor controlled. The pictures were about as good, and the robot took about three minutes longer.\
   _In the source:_ "feasible for providing effective breast examinations in rural and remote areas"\
   _Why it's here:_ People in a remote place were examined without a specialist there.
-
-## Points against it
-
-- **[Forward shut down after installing only 5 of its planned 3,200 AI CarePod kiosks](<https://www.jucm.com/forward-closes-up-shop-after-well-funded-push-into-primary-care/>)**\
-  Journal of Urgent Care Medicine (official trade journal of the US Urgent Care Association, representing urgent care clinic operators and clinicians), 2024-11-21. In November 2024, US primary care startup Forward abruptly shut down its clinics, disabled its app, and canceled scheduled visits after raising over \$600 million. The Journal of Urgent Care Medicine, citing Business Insider, reported that Forward faced technical problems with automated testing and installed only 5 CarePod self-service kiosks out of 3,200 planned per year. The company used a cash-pay model and placed its kiosks in suburban retail areas rather than remote towns.\
-  _In the source:_ "Only 5 kiosks were installed, even though Forward had initially announced plans to deploy 3,200 CarePods per year."\
-  _Why it's here:_ A heavily funded US startup trying to automate primary care with self-serve AI kiosks shut down after installing only five units.
 
 ## Adds context, but doesn't count
 
@@ -30,6 +23,10 @@
   Office of the Assistant Secretary for Technology Policy (US HHS) (US federal health technology agency that tracks hospital IT adoption and promotes national health IT standards), 2025-09-01. In 2024, 56% of rural US hospitals used AI to make predictions, up from 48% in 2023. In cities it was 81%, up from 77%. Across all hospitals, the AI mostly spotted patients at risk, and less often recommended treatments.\
   _In the source:_ "Small, rural, independent, government-owned, and critical access hospitals lagged in their adoption of predictive AI."\
   _Why it's here:_ The software helps hospital staff make predictions. It doesn't do a first exam.
+- **[Forward began closing its clinics after installing 5 CarePod kiosks. It had planned 3,200 a year](<https://www.jucm.com/forward-closes-up-shop-after-well-funded-push-into-primary-care/>)**\
+  Journal of Urgent Care Medicine (official trade journal of the US Urgent Care Association, representing urgent care clinic operators and clinicians), 2024-11-21. Forward, a primary care company built on AI and automation, began closing its clinics in November 2024. It had raised more than \$600 million, and planned 3,200 self-service kiosks a year, but installed only 5. An expert says such kiosks cost a lot and stood in suburban shops, not in remote areas.\
+  _In the source:_ "Only 5 kiosks were installed, even though Forward had initially announced plans to deploy 3,200 CarePods per year."\
+  _Why it's here:_ An expert says such kiosks were in suburban shops, so this doesn't show what happens in rural towns.
 
 ## Connected claims
 

@@ -2,7 +2,7 @@
 
 > By 2040, in at least three countries, most first visits for common illnesses happen with AI and without a doctor.
 
-**Level:** [early signs](../../docs/levels.md). 2 independent signals for it, 0 against it. To go up a level it needs 1 more independent signal, and a signal from a second place, and a search for evidence against it.
+**Level:** [speculative, contested](../../docs/levels.md). 2 independent signals for it, 1 against it. To go up a level it needs 1 more independent signal.
 
 **It's wrong if:** Fewer than three countries report that more than half of first visits for common illnesses had no doctor.
 
@@ -16,6 +16,13 @@
   JMIR Publications (commercial publisher. Authors pay to publish), 2026-11-24. In Utah, an AI prepares repeat prescriptions and a health professional approves each one. A next step would let it send some to the pharmacy alone. That step had not started by June 2026.\
   _In the source:_ "remaining in phase 1, requiring licensed-practitioner authorization before each renewal is transmitted"\
   _Why it's here:_ A government allows AI to do part of a routine visit.
+
+## Points against it
+
+- **[Forward began closing its clinics after installing 5 CarePod kiosks. It had planned 3,200 a year](<https://www.jucm.com/forward-closes-up-shop-after-well-funded-push-into-primary-care/>)**\
+  Journal of Urgent Care Medicine (official trade journal of the US Urgent Care Association, representing urgent care clinic operators and clinicians), 2024-11-21. Forward, a primary care company built on AI and automation, began closing its clinics in November 2024. It had raised more than \$600 million, and planned 3,200 self-service kiosks a year, but installed only 5. An expert says such kiosks cost a lot and stood in suburban shops, not in remote areas.\
+  _In the source:_ "Only 5 kiosks were installed, even though Forward had initially announced plans to deploy 3,200 CarePods per year."\
+  _Why it's here:_ A company that wanted care to rely more on AI and automation than on a doctor closed.
 
 ## Adds context, but doesn't count
 
