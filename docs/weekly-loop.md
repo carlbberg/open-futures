@@ -6,6 +6,9 @@ AIs find and check the evidence. A person decides what it means.
 **Status on 2026-12-29:** every skill and script exists. Nothing runs on a schedule yet. Nothing merges by
 itself, because `loop.json` says no.
 
+The [diagram in the README](../README.md#how-it-stays-up-to-date) shows the whole loop. The two below show how a
+signal is checked, and how the rules get better. Blue is an AI, and yellow is a person.
+
 ## Who sees a change
 
 `npm run -s work -- lane` builds the whole project before and after a change, and compares them.
@@ -23,6 +26,32 @@ Moving down is quick and moving up is slow, because being too careful for a few 
 little. The aim is never to move claims up. It is to put each one where the evidence puts it.
 
 ## Who checks a signal
+
+```mermaid
+flowchart TD
+  found["An AI finds a fact<br/>and opens the page"]
+  second["Another company's AI<br/>says what the page shows,<br/>then reads our summary"]
+  agree{"Is our summary<br/>fair to the page?"}
+  third["The third company decides"]
+  verdict{"Is it fair?"}
+  fix["It corrects the words"]
+  ready["Checked by two AIs"]
+  gone["Deleted, with a note<br/>on the claim"]
+
+  found --> second --> agree
+  agree -->|"yes"| ready
+  agree -->|"no"| third --> verdict
+  verdict -->|"yes"| ready
+  verdict -->|"no, but the page is good"| fix
+  verdict -->|"no, and the page<br/>doesn't show it, or we<br/>corrected it before"| gone
+  fix -->|"another company<br/>checks the new text"| second
+
+  classDef ai fill:#dbeafe,stroke:#2563eb,color:#111827
+  classDef person fill:#fde68a,stroke:#b45309,color:#111827
+  classDef place fill:#e5e7eb,stroke:#6b7280,color:#111827
+  class found,second,third,fix ai
+  class agree,verdict,ready,gone place
+```
 
 - **Two AIs from different companies** must agree before a new or changed signal goes in. For a new
   one, the AI that found it is the first. The second opens the page and says what it shows before it sees
@@ -81,6 +110,36 @@ repository is public, and so are the answers and notes.
 ## How it gets better
 
 The same loop works on its own instructions. **AIs propose a change, and a person decides.**
+
+```mermaid
+flowchart TD
+  notes["Each run writes down<br/>what went wrong"]
+  three{"Three different cases<br/>with one cause?"}
+  wait["Nothing changes"]
+  propose["One AI changes one rule<br/>in one skill"]
+  try["Another company tries it<br/>on old cases"]
+  helps{"Did it help,<br/>and spoil nothing?"}
+  carlos["Carlos decides"]
+  use["The new rule is in use"]
+  back["After four weeks,<br/>an AI looks back"]
+  drop["Dropped"]
+
+  notes --> three
+  three -->|"no"| wait
+  three -->|"yes"| propose --> try --> helps
+  helps -->|"no"| drop
+  helps -->|"yes"| carlos
+  carlos -->|"no"| drop
+  carlos -->|"yes"| use --> back
+  back -.->|"it got worse,<br/>so undo it"| carlos
+
+  classDef ai fill:#dbeafe,stroke:#2563eb,color:#111827
+  classDef person fill:#fde68a,stroke:#b45309,color:#111827
+  classDef place fill:#e5e7eb,stroke:#6b7280,color:#111827
+  class notes,propose,try,back ai
+  class carlos person
+  class three,helps,wait,use,drop place
+```
 
 1. **Each run writes down what went wrong,** in a small file in `notes/`: a page that didn't open, an unclear
    rule, or a script that failed. A script adds a note when an AI says no to a new signal. Wrong signals that
