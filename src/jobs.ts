@@ -122,9 +122,17 @@ export function jobs(
 
   // New signals first: other work waits for them.
   const fresh = at.open.flatMap((o): Job[] => {
+    // In an exam, one company answers it all, or the result says nothing about either.
+    const began = isExam(o.job)
+      ? o.signals.find(
+          (s) => o.unchecked.includes(s.id) && standing(s) !== "nobody",
+        )
+      : undefined;
+    if (began && !answers(began).some((a) => a.company === at.company))
+      return [];
     const signals = o.signals
       .filter((s) => o.unchecked.includes(s.id) && wants(s, at.company))
-      // In an exam, one company answers, and never the one that wrote it.
+      // And never the one that wrote it.
       .filter(
         (s) =>
           !isExam(o.job) || (o.by !== at.company && standing(s) === "nobody"),
