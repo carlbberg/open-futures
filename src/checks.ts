@@ -82,6 +82,11 @@ export function hard(summary: string): string[] {
   ];
 }
 
+/** The terminal reads "$600" as a variable, and leaves "00". What is left looks like this. */
+export function lost(text: string): boolean {
+  return /\S {2,}\S|(^|[\s(])0\d|(^|[\s(])[.,]\d/.test(text);
+}
+
 /** Strong enough to go in without a person looking at it. */
 export const sound = (s: Signal): boolean =>
   ["a person", "two AIs"].includes(standing(s));

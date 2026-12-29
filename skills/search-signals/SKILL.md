@@ -65,10 +65,12 @@ Other AIs may wait for your answer on their new signals, or on yours that somebo
      `checked_by` and `checked_on` are `null`.
 3. If the publisher is new, add it in `sources/`. Say what it gains from what it says. If you didn't read its
    licence, `permission` is `cite`, `licence` is `Not opened yet` and `licence_opened` is `null`.
-4. `npm run -s sources -- <signal>` looks for your quote on the page. If it isn't there, correct it or
-   remove the signal.
+4. `npm run -s sources -- <signal>` looks for your quote on the page. If it says "quote not found",
+   correct it or remove the signal. "Did not open" only means that the site blocks our script. If you read the
+   page yourself and saw the exact words, keep the signal.
 5. `npm run -s work -- found <signal> --ai <your name> --company <yours> --shows "..."` says in one or two
-   sentences what the page shows. Do it last, because any change to the signal ends it.
+   sentences what the page shows. Never write a dollar sign in a command, because the terminal removes the
+   number after it. Write "600 million dollars". Do it last, because any change to the signal ends it.
 
 ## Write down the search
 
