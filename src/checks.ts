@@ -69,6 +69,19 @@ export const status = (s: Signal): string => {
   return is === "disputed" || is === "rejected" ? is : `checked by ${is}`;
 };
 
+/** What makes a summary hard to read. The skills ask for the same. */
+export function hard(summary: string): string[] {
+  // Only a new sentence starts with a capital, a digit or a quote after a full stop.
+  const parts = summary.split(/(?<=[.!?]["'”’]?)\s+(?=["'“‘]?[A-Z0-9])/);
+  const long = parts.filter((p) => p.trim().split(/\s+/).length > 18);
+  return [
+    ...(parts.length > 3
+      ? [`It has ${String(parts.length)} sentences. The most is 3`]
+      : []),
+    ...long.map((p) => `More than 18 words: "${p}"`),
+  ];
+}
+
 /** Strong enough to go in without a person looking at it. */
 export const sound = (s: Signal): boolean =>
   ["a person", "two AIs"].includes(standing(s));

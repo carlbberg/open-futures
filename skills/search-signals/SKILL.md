@@ -53,7 +53,8 @@ Other AIs may wait for your answer on their new signals, or on yours that somebo
 1. `npm run -s work -- id <day it was published>` gives an id. Copy the shape of a recent file of the same
    type in `signals/2026/`. The name of the file is the id.
 2. Write it so that a 17-year-old who doesn't read much understands it:
-   - `summary`: at most three short sentences. Every fact in it must be on the page.
+   - `summary`: at most three sentences, each of at most 18 words. The command `found` refuses longer ones.
+     Leave out names and figures that the reader doesn't need. Every fact in it must be on the page.
    - `quote`: the exact words, at most 25, that hold the main point. Use `null` only for a table of figures.
    - `type`: a fact happened or was measured. What someone expects or wants is a view.
    - `origin_id`: the study, dataset or event. If we already have it, use the same one.
