@@ -41,7 +41,7 @@ AIs from different companies search and check on a schedule. A human editor deci
 
 ```mermaid
 flowchart TD
-  search["<b>1. Search</b><br/>AI 1 looks for facts,<br/>for and against each claim"]
+  search["<b>1. Search</b><br/>AI 1 looks for facts<br/>and predictions"]
   check["<b>2. Check</b><br/>AI 2 opens the page<br/>and compares"]
   change{"<b>3. What would<br/>it change?</b>"}
   page["<b>4. Prepare</b><br/>AI 1 explains it,<br/>AI 2 argues against it"]
@@ -53,7 +53,7 @@ flowchart TD
   search --> check
   check -->|"both agree"| change
   change -->|"little"| draft
-  change -->|"a claim goes up,<br/>or a trend has new words"| page
+  change -->|"a claim or a trend"| page
   page --> editor
   editor -->|"yes"| draft
   draft -->|"the editor releases it"| main
@@ -71,7 +71,8 @@ flowchart TD
 
 Blue is an AI, and yellow is a person. AI 1 and AI 2 are roles, not products, and can change from step to step.
 Ideally they are different models from different companies, so they are less likely to share a mistake. The
-scripts insist on it when a signal is checked. For now, small changes also wait for a yes from the editor.
+scripts insist on it when a signal is checked. AIs also propose new claims, and say what happened when the
+year of a claim is over. For now, small changes also wait for a yes from the editor.
 [How the weekly loop works](docs/weekly-loop.md) explains each step.
 
 ## Where things are

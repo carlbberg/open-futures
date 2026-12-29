@@ -7,7 +7,8 @@ import { judge, LANES } from "./lane.js";
 import { load, type Records } from "./records.js";
 import { guard } from "./improve.js";
 import { release } from "./release.js";
-import { passages, skillPassages } from "./week.js";
+import { unfit } from "./review.js";
+import { claimPassages, passages, skillPassages } from "./week.js";
 
 export const git = (...args: string[]): string =>
   execFileSync("git", args, {
@@ -70,7 +71,10 @@ export function openWork(): OpenWork[] {
       const [was, now] = [recordsAt(base), recordsAt(commit)];
       const files = filesSince(base, commit);
       const v = judge(release(was), release(now), files);
-      v.blocked.push(...guard(job, now.improvements, files));
+      v.blocked.push(
+        ...guard(job, now.improvements, files),
+        ...unfit(job, was, now),
+      );
       const skills = files.filter((f) => f.startsWith("skills/"));
       const by =
         lines(git("log", "--format=%s", `${base}..${commit}`))
@@ -86,6 +90,7 @@ export function openWork(): OpenWork[] {
           alone: v.blocked.length === 0 && v.lane === LANES[0],
           changes: v.changes,
           passages: [
+            ...claimPassages(was.claims, now.claims),
             ...passages(was.trends, now.trends),
             ...skills.flatMap((f) =>
               skillPassages(f, textAt(base, f), textAt(commit, f)),
@@ -113,7 +118,10 @@ export function stale(now: Records): string[] {
   const claimsAt = new Map<string, Map<string, string>>();
   const stand = (r: Records): Map<string, string> =>
     new Map(
-      release(r).claims.map((c) => [c.id, `${c.level} ${String(c.contested)}`]),
+      release(r).claims.map((c) => [
+        c.id,
+        `${c.level} ${String(c.contested)} ${c.status} ${c.outcome?.answer ?? ""}`,
+      ]),
     );
   const today = stand(now);
   return now.trends

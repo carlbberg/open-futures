@@ -212,6 +212,9 @@ How it works, who does what and when: [weekly-loop.md](weekly-loop.md).
 - [ ] **W7. Try the first improvement.** At the end of January 2027.
   - Needs: W6, and at least three cases with the same cause.
 
+- [x] **W8. Look after claims and trends.** New claims, what happened, one better claim and one better trend a month.
+  - Needs: W3
+
 ### AI suggestions
 
 Optional. Nothing else waits for this part.

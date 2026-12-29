@@ -292,7 +292,9 @@ So from day one:
 **Every three months,** a person looks through the unlinked signals for new patterns.
 At least a third of that time goes outside the fixed feeds: local press, patents,
 court rulings, job adverts, sources not in English. Three signals with different
-origins, from at least two places or fields, can become a new claim.
+origins, from at least two places or fields, can become a new claim. Between those
+times, AIs propose new claims from the same signals. See
+[weekly-loop.md](weekly-loop.md#claims-and-trends).
 
 **If it breaks,** the last good release stays up with its date shown. A fixed set of
 pre-labelled items runs weekly, and AI suggestions pause if accuracy drops.

@@ -66,6 +66,8 @@ function claimChanges(before: Release, after: Release): Change[] {
       )
     )
       out.push({ what: `${id}: what it says changed`, lane: ASK });
+    if (!same(c.outcome, was.outcome))
+      out.push({ what: `${id}: what happened`, lane: ASK });
     if (!same(c.relations, was.relations))
       out.push({ what: `${id}: its links to claims changed`, lane: ASK });
     if (
