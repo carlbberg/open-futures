@@ -26,7 +26,7 @@
       "why": "More people reach 80, while families are smaller."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-29",
   "search_log": [
     {
       "on": "2026-12-26",
@@ -34,6 +34,12 @@
       "where": "The pages opened for the first batch of signals",
       "found": "See the linked records.",
       "searched": false
+    },
+    {
+      "on": "2026-12-29",
+      "looked_for": "against",
+      "where": "Web search, and the United Nations data file",
+      "found": "We found nothing against it. The main United Nations projection, from 2024, gives 1.73 billion people aged 60 or over in 2040."
     }
   ],
   "not_found": [],

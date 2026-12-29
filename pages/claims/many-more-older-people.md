@@ -32,10 +32,10 @@
 - **Leads to:** [Few relatives to care](<few-relatives-to-care.md>). More people reach 80, while families are smaller.
 - **Works against:** [AI ends health worker shortage](<ai-ends-health-worker-shortage.md>). Older people need more care, so the gap gets harder to close.
 
-**Last search for evidence:** for it, not yet; against it, not yet.
+**Last search for evidence:** for it, not yet; against it, 2026-12-29.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-29.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/many-more-older-people.json)

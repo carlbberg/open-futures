@@ -42,7 +42,7 @@
       "Each step is small and saves time. Once AI is usually right, asking for approval feels slow. Companies also compete, so one that waits may fall behind."
     ],
     "against": [
-      "People trust AI less with their own money. In one survey, 22% of shoppers trusted it to shop for them {sig-20260917-fgp4}. Research isn't automatic yet either. One AI company says AI does most of the work in about half of its research tasks. A person still supervises, and people still have most of the important ideas {sig-20261221-anr4}."
+      "People trust AI less with their own money. In one survey, 22% of shoppers trusted it to shop for them {sig-20260917-fgp4}. Research isn't automatic yet either. One AI company says AI does most of the work in about half of its research tasks. A person still supervises, and people still have most of the important ideas {sig-20261221-anr4}. In a small test, AI programs did all the technical work of two studies. They made little progress on the research questions {sig-20260729-qj6p}."
     ],
     "meaning": [
       "Checking becomes a job of its own, and a harder one than it sounds. It is easy to approve work that you didn't do and don't fully understand. Someone still has to answer for the mistakes. It could be the person who approved, the company or the maker of the AI."
@@ -54,6 +54,6 @@
   "last_checked": "2026-12-29",
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
-  "approved_by": "Carlos Rosemberg",
-  "approved_on": "2026-12-29"
+  "approved_by": null,
+  "approved_on": null
 }

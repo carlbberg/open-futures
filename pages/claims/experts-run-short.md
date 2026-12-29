@@ -23,6 +23,14 @@
   arXiv (a free archive of papers that other researchers haven't always checked), 2026-01-28. Programmers learned a new tool with or without AI. On a test with 27 points, those with AI scored about 4 points less. Some ways of using AI, such as asking for explanations, kept the learning.\
   _In the source:_ "There is a 4.15 point difference between the means of the treatment and control groups"\
   _Why it's here:_ Beginners who learn less may not become experts. The claim is about companies that stop hiring them.
+- **[In Finland, a study found no clear harm from AI to young workers](<https://www.etla.fi/wp-content/uploads/ETLA-Working-Papers-135.pdf>)**\
+  ETLA Economic Research (a Finnish research institute. This work was supported by Business Finland, a government agency), 2026-01-27. Researchers repeated a US study with data on almost all workers in Finland. Jobs for people who are starting out fell a little, but not because of AI. The authors think that the country's rules may explain the difference with the US.\
+  _In the source:_ "we find no systematic displacement effects linked to AI exposure among youth in Finland"\
+  _Why it's here:_ If beginners still find work, fewer experts will be missing later.
+- **[People who practised writing with AI wrote better without it](<https://arxiv.org/abs/2502.02880>)**\
+  arXiv (a free archive of papers that other researchers haven't always checked), 2025-02-05. Some people practised job letters with an AI tool, and others practised alone. Those with AI made less effort. In a later test without AI, they wrote better letters. The task was small, and it says nothing about years of work.\
+  _In the source:_ "yet wrote better cover letters in no-AI writing tests"\
+  _Why it's here:_ AI can also teach beginners, if they use it to learn.
 
 ## Part of a trend
 
@@ -38,10 +46,14 @@
 
 - We found no figure for a lack of experts with this cause.
 
-**Last search for evidence:** for it, 2026-12-27; against it, not yet.
+## Seen, but not counted
+
+- 72% of employers in a survey of 41 countries said it was hard to find the right workers. A year before, it was 74%. [ManpowerGroup](<https://investor.manpowergroup.com/node/68796>) _(not opened: we only saw this in search results)_
+
+**Last search for evidence:** for it, 2026-12-27; against it, 2026-12-29.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-29.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/experts-run-short.json)

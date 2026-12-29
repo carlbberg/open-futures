@@ -2,7 +2,7 @@
 
 > By 2040, three companies store the health records of more than half the people in rich countries.
 
-**Level:** [early signs](../../docs/levels.md). 2 independent signals for it, 0 against it. To go up a level it needs 1 more independent signal, and a signal from a second place, and a search for evidence against it.
+**Level:** [speculative, contested](../../docs/levels.md). 2 independent signals for it, 1 against it. To go up a level it needs 1 more independent signal.
 
 **It's wrong if:** The three largest companies store records for half of these people or fewer.
 
@@ -16,6 +16,13 @@
   Springer Nature (commercial publisher of journals), 2022-11-08. The study counts whose software keeps the health records, from 2012 to 2021. Epic grew from 20.6% to 46.5% of beds, and Cerner from 17.7% to 25.3%.\
   _In the source:_ "these two vendors now covering 71.7% of hospital beds"\
   _Why it's here:_ Health records moved quickly to very few companies in one large country.
+
+## Points against it
+
+- **[Hospitals in 33 countries and territories chose 35 different record companies](<https://klasresearch.com/report/global-hospital-ehr-market-share-2026-purchasing-decisions-drop-to-almost-five-year-low/3955>)**\
+  KLAS Research (a company that sells research about health software, also to the companies that make it), 2026-07-07. A research company counted 189 decisions by hospitals to buy software for health records in 2025. They went to 35 companies. This counts new contracts, and not how many people's records each company holds.\
+  _In the source:_ "35 different vendors in 33 countries and territories were selected"\
+  _Why it's here:_ Hospitals around the world still choose many different companies.
 
 ## Adds context, but doesn't count
 
@@ -37,10 +44,10 @@
 
 - We found no figure for all rich countries.
 
-**Last search for evidence:** for it, 2026-12-27; against it, not yet.
+**Last search for evidence:** for it, 2026-12-27; against it, 2026-12-29.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-29.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/three-companies-health-records.json)

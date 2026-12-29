@@ -4,7 +4,7 @@
 
 AI now finishes longer pieces of work than it could a year ago. In some jobs, people have stopped doing the task and started checking it. The change is clearest in programming.
 
-**Behind it:** 5 claims, with 7 independent facts for them and 1 against.
+**Behind it:** 5 claims, with 7 independent facts for them and 2 against.
 
 **It's wrong if:** AI's part of new code and of web visits stops growing for several years, or people go back to doing most of the work themselves.
 
@@ -22,7 +22,7 @@ Each step is small and saves time. Once AI is usually right, asking for approval
 
 ## What goes against it
 
-People trust AI less with their own money. In one survey, 22% of shoppers trusted it to shop for them ([FoodNavigator](<https://www.foodnavigator.com/Article/2026/09/17/grocery-shoppers-use-ai-but-trust-in-ai-buying-agents-lags/>)). Research isn't automatic yet either. One AI company says AI does most of the work in about half of its research tasks. A person still supervises, and people still have most of the important ideas ([Anthropic](<https://www.anthropic.com/research/ai-changing-ai-research>)).
+People trust AI less with their own money. In one survey, 22% of shoppers trusted it to shop for them ([FoodNavigator](<https://www.foodnavigator.com/Article/2026/09/17/grocery-shoppers-use-ai-but-trust-in-ai-buying-agents-lags/>)). Research isn't automatic yet either. One AI company says AI does most of the work in about half of its research tasks. A person still supervises, and people still have most of the important ideas ([Anthropic](<https://www.anthropic.com/research/ai-changing-ai-research>)). In a small test, AI programs did all the technical work of two studies. They made little progress on the research questions ([arXiv](<https://arxiv.org/abs/2607.27191>)).
 
 ## What it could mean (our reading)
 
@@ -38,12 +38,12 @@ We don't know how often people really check, and how often they just click yes. 
 | --- | --- | --- | --- |
 | [AI writes all code](<../claims/ai-writes-all-code.md>) | plausible | 3 / 0 | Programming is where the change is easiest to measure. |
 | [AI acts without asking](<../claims/ai-acts-without-asking.md>) | speculative | 1 / 0 | The next step, when AI stops asking before it acts. |
-| [AI does AI research](<../claims/ai-does-ai-research.md>) | speculative | 1 / 0 | The same change in research. |
+| [AI does AI research](<../claims/ai-does-ai-research.md>) | speculative, contested | 1 / 1 | The same change in research. |
 | [Most web visits by AI](<../claims/most-web-visits-by-ai.md>) | early signs | 2 / 0 | AI reads and searches in place of people. |
 | [AI buys for you](<../claims/ai-buys-for-you.md>) | speculative, contested | 0 / 1 | The same change at home, where people trust it less. |
 
 ---
 
-A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
+A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. No person has approved the text yet. Last looked at on 2026-12-29.
 
 [All trends and claims](../README.md) · [The data behind this page](../../trends/ai-does-more-people-check.json)

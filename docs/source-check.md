@@ -1,10 +1,10 @@
 # Do the sources say what we quote?
 
-A program opened every link on 2026-12-28 and looked for our quote, word for word. `npm run sources` does it again and writes this page.
+A program opened every link on 2026-12-29 and looked for our quote, word for word. `npm run sources` does it again and writes this page.
 
 | Result | Records |
 | --- | --- |
-| The page opened and has the quote | 150 |
+| The page opened and has the quote | 157 |
 | The page opened. It is a table of figures, so there is no quote | 13 |
 | The page opened, but the quote isn't there | 0 |
 | The page, or all of it, didn't open for a program | 7 |

@@ -1,0 +1,33 @@
+{
+  "id": "sig-20260127-m84u",
+  "status": "proposed",
+  "title": "In Finland, a study found no clear harm from AI to young workers",
+  "summary": "Researchers repeated a US study with data on almost all workers in Finland. Jobs for people who are starting out fell a little, but not because of AI. The authors think that the country's rules may explain the difference with the US.",
+  "url": "https://www.etla.fi/wp-content/uploads/ETLA-Working-Papers-135.pdf",
+  "source": "etla",
+  "published": "2026-01-27",
+  "opened_on": "2026-12-29",
+  "places": ["FI"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "etla-youth-ai-2026",
+  "data_until": "2025-09-30",
+  "quote": "we find no systematic displacement effects linked to AI exposure among youth in Finland",
+  "factors": ["ai", "economy"],
+  "claims": [
+    {
+      "id": "fewer-first-jobs",
+      "effect": "weakens",
+      "why": "Young workers in Finland don't lose more ground in jobs exposed to AI."
+    },
+    {
+      "id": "experts-run-short",
+      "effect": "context",
+      "why": "If beginners still find work, fewer experts will be missing later."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}
