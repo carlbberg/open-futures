@@ -368,6 +368,20 @@ describe("the queue", () => {
     expect(first("anthropic")).toBeUndefined();
   });
 
+  it("puts new signals before another company's round of old ones", () => {
+    const open = ["check-2026-12-29-anthropic", "drop-aaaaaaaa"].map((job) => {
+      const branch = copy();
+      const s = { ...must(branch.signals[0]), id: "sig-20261201-aaaa" };
+      branch.signals = [s];
+      return search(branch, { job, unchecked: [s.id] });
+    });
+    expect(
+      jobs(real, { ...at, open })
+        .slice(0, 2)
+        .map((j) => j.onto),
+    ).toEqual(["drop-aaaaaaaa", "check-2026-12-29-anthropic"]);
+  });
+
   it.each([{ waits: true }, { alone: true }])(
     "stops searching when too much waits to go in: %o",
     (ready) => {
