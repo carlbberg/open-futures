@@ -1,0 +1,11 @@
+{
+  "id": "note-20261229-f6rm",
+  "on": "2026-12-29",
+  "skill": "check-signals",
+  "kind": "rule",
+  "about": "sig-20241121-3kfs",
+  "what": "AIs agreed on the facts, but not on whether they count for a claim. No rule said what to do.",
+  "ai": "Claude",
+  "company": "anthropic",
+  "solved": "#32"
+}

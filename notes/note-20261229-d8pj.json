@@ -1,0 +1,11 @@
+{
+  "id": "note-20261229-d8pj",
+  "on": "2026-12-29",
+  "skill": "check-signals",
+  "kind": "rule",
+  "about": "sig-20260527-9rhp",
+  "what": "Two AIs counted a poll about what people accept as a fact against a claim.",
+  "ai": "Claude",
+  "company": "anthropic",
+  "solved": "#28"
+}
