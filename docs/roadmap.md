@@ -175,7 +175,7 @@ will use this data. Nothing here waits for it.
   - If not: if a review takes over three minutes, change the form before growing.
 - [ ] **D23. Trends made of claims.** Carlos chooses them. Each one joins several claims that
       point the same way.
-  - Note: eight are written, on 2026-12-29. Carlos still has to approve the texts. Several of
+  - Note: eight are written, on 2026-12-29. Carlos approved the texts the same day. Several of
     their claims need a search for evidence against them.
   - Needs: D16b
   - Done when: each fact behind a trend counts once, what goes against it is shown, and a

@@ -222,7 +222,7 @@ function trendPage(t: Trend, r: Release): string {
       ),
     ].join("\n"),
     "---",
-    `A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. ${t.approved_by === null ? "An AI assistant wrote this text, and no person has approved it yet." : `Approved by ${text(t.approved_by)} on ${t.approved_on ?? ""}.`} Last looked at on ${t.last_checked}.`,
+    `A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. ${t.used_ai ? "An AI assistant wrote this text. " : ""}${t.approved_by === null ? "No person has approved the text yet." : `${text(t.approved_by)} approved the text on ${t.approved_on ?? ""}.`} Last looked at on ${t.last_checked}.`,
     `[All trends and claims](../README.md) · [The data behind this page](../../trends/${t.id}.json)`,
   ].join("\n\n");
 }

@@ -40,6 +40,6 @@ The UK organisations had volunteered, so they are not typical ([Autonomy Institu
 
 ---
 
-A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text, and no person has approved it yet. Last looked at on 2026-12-29.
+A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
 
 [All trends and claims](../README.md) · [The data behind this page](../../trends/shorter-hours-become-rules.json)
