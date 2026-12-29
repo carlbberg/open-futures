@@ -349,15 +349,18 @@ describe("the queue", () => {
     expect(first("anthropic")).toBeUndefined();
   });
 
-  it("stops searching when too much waits for a person", () => {
-    const some = (n: number): string[] =>
-      jobs(real, {
-        ...at,
-        open: Array(n).fill(search(copy(), { signals: [], waits: true })),
-      }).map((j) => j.kind);
-    expect(some(20)).toContain("search");
-    expect(some(21)).not.toContain("search");
-  });
+  it.each([{ waits: true }, { alone: true }])(
+    "stops searching when too much waits to go in: %o",
+    (ready) => {
+      const some = (n: number): string[] =>
+        jobs(real, {
+          ...at,
+          open: Array(n).fill(search(copy(), { signals: [], ...ready })),
+        }).map((j) => j.kind);
+      expect(some(20)).toContain("search");
+      expect(some(21)).not.toContain("search");
+    },
+  );
 
   it("looks for evidence against as often as for", () => {
     const search = jobs(real, at).filter((j) => j.kind === "search");
