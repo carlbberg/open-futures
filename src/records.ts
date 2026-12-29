@@ -6,6 +6,7 @@ import type { AiCheck } from "./checks.js";
 import type { Effect, SignalType } from "./level.js";
 import { isFact } from "./level.js";
 import { type Improvement, improvementProblems, type Note } from "./improve.js";
+import { reviewProblems } from "./review.js";
 import type { Week } from "./week.js";
 
 export interface Source {
@@ -87,6 +88,13 @@ export interface Claim {
     opened: boolean;
     on: string;
   }[];
+  /** What happened, once its year is over. */
+  outcome?: {
+    answer: "it happened" | "it didn't happen" | "nobody can tell";
+    on: string;
+    why: string;
+    signals: string[];
+  };
   added_by: string;
   used_ai: boolean;
   approved_by: string | null;
@@ -285,6 +293,7 @@ export function problems(r: Records): string[] {
   bad.push(
     ...claimProblems(r),
     ...trendProblems(r),
+    ...reviewProblems(r),
     ...improvementProblems(r.notes, r.improvements),
   );
   return bad;

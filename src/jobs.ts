@@ -4,6 +4,7 @@ import { isFact } from "./level.js";
 import type { Result } from "./quotes.js";
 import { cited, PARTS, type Records, type Signal } from "./records.js";
 import { release } from "./release.js";
+import { due, reviews } from "./review.js";
 import type { Waiting, Week } from "./week.js";
 
 export const KINDS = [
@@ -14,6 +15,7 @@ export const KINDS = [
   "hour",
   "test",
   "improve",
+  "review",
   "search",
 ] as const;
 export interface Job {
@@ -196,7 +198,9 @@ export function jobs(
         Date.parse(at.today) - Date.parse(l.on) < REST * DAY,
     );
   const claims = release(r)
-    .claims.filter((c) => c.status !== "withdrawn")
+    .claims.filter(
+      (c) => c.status !== "withdrawn" && !c.outcome && !due(c, at.today),
+    )
     .sort(
       (a, b) =>
         Number(trendClaims.has(b.id)) - Number(trendClaims.has(a.id)) ||
@@ -227,6 +231,16 @@ export function jobs(
           what: `Look for news that fits no claim, and write scans/${week}.md`,
         },
       ];
+  if (!at.scans.includes(`views-${week}`))
+    open.push({
+      id: `views-${week}`,
+      kind: "search",
+      what: `Look for what others predict, also on prediction markets, and write scans/views-${week}.md`,
+    });
+  const review = reviews(r, {
+    ...{ today: at.today, week, scans: at.scans },
+    open: at.open.map((o) => o.job),
+  }).map((j): Job => ({ ...j, kind: "review" }));
   // One of each in turn, so evidence against gets as many searches as evidence for.
   const pairs = Array.from(
     { length: Math.max(against.length, gaps.length) },
@@ -325,6 +339,6 @@ export function jobs(
   const full = at.open.filter((o) => o.waits || o.alone).length > FULL;
   return [
     ...[...fresh, ...round, ...broken, ...write, ...talk, ...test, ...better],
-    ...(full ? [] : [...open, ...pairs]),
+    ...(full ? [] : [...review, ...open, ...pairs]),
   ];
 }

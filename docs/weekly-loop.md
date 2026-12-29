@@ -83,7 +83,8 @@ from the records in `draft` and on the branches that wait, so there is no list t
 5. **Argue** against each card, then go through them with the human editor.
 6. **Test the checker** once a month.
 7. **Improve a skill,** when it went wrong in at least three different cases.
-8. **Search:** one search against a claim for each one that fills a gap. Nobody searches for the same
+8. **Review claims and trends,** with at most three cards waiting at once.
+9. **Search:** one search against a claim for each one that fills a gap. Nobody searches for the same
    thing again for 90 days. When more than 20 finished changes wait to go in, searching stops. That
    includes the ones that only need a merge.
 
@@ -98,6 +99,53 @@ the same branch, and Git refuses the second. After a day without work, the job i
 
 **The records say what comes next.** A new signal with one answer is a job for another company. A dispute
 is a job for the third. Each answer is a small file in `answers/`, so two AIs never edit the same one.
+
+## Claims and trends
+
+Signals say what happens now. Claims and trends say what it could mean, so a person decides every change.
+
+```mermaid
+flowchart TD
+  predictions["AI 1 collects predictions,<br/>also from prediction markets"]
+  news["AI 1 collects facts<br/>and odd news"]
+  loose["Checked signals<br/>that fit no claim"]
+  claim["AI 1 proposes a new claim,<br/>from three signals<br/>and at least one fact"]
+  test["Searches for and against it<br/>move its level"]
+  tidy["Once a month, AI 1 proposes<br/>one better claim<br/>and one better trend"]
+  over["When its year is over,<br/>AI 1 finds out<br/>what happened"]
+  editor["The human editor<br/>decides"]
+
+  predictions --> loose
+  news --> loose
+  loose --> claim
+  claim --> editor
+  editor -->|"yes"| test
+  test --> tidy
+  test --> over
+  tidy -.-> editor
+  over -.-> editor
+
+  classDef ai fill:#dbeafe,stroke:#2563eb,color:#111827
+  classDef person fill:#fde68a,stroke:#b45309,color:#111827
+  classDef place fill:#e5e7eb,stroke:#6b7280,color:#111827
+  class predictions,news,claim,test,tidy,over ai
+  class editor person
+  class loose place
+```
+
+- **New claims grow from what fits nowhere.** Once a week, one AI collects what others predict. A new claim
+  needs three checked signals with different origins, and one of them must be a fact.
+- **A prediction market is a place to find ideas, not proof.** People bet there on what will happen, sometimes
+  with play money. Prices can be pushed, and they are weak for dates far away. So a script never lets a price
+  move a claim.
+- **When the year of a claim is over, we say what happened,** also when it turned out wrong. The claim keeps its
+  words, and its page shows the answer.
+- **Once a month, one better claim and one better trend.** An AI may merge, link, reword, split or withdraw.
+  It never deletes. This starts when two AIs have checked at least half of the signals.
+- **At most three of these cards wait at once.** Each shows the old and the new words. An AI from another company
+  argues against it, as for any card.
+
+`src/review.ts` works out these jobs, and refuses a new claim or trend without enough behind it.
 
 ## The weekly page
 
@@ -190,7 +238,7 @@ search less often first. The old signals need checks more than we need new ones.
 | Job                                            | Who              | When                 | At most      | Skill                              |
 | ---------------------------------------------- | ---------------- | -------------------- | ------------ | ---------------------------------- |
 | Open links and look for quotes                 | Codex            | Mondays, 05:10       | All links    | `check-links`                      |
-| Search: gaps, evidence against, odd news       | Gemini           | Every day, 06:10     | 5 signals    | `search-signals`                   |
+| Search: gaps, against, odd news, predictions   | Gemini           | Every day, 06:10     | 5 signals    | `search-signals`                   |
 | Check signals                                  | Codex            | Every day, 08:10     | 20 signals   | `check-signals`                    |
 | Second answers and ties                        | Claude           | Every day, 10:10     | 20 signals   | `check-signals`                    |
 | Repair or withdraw signals                     | Claude           | Tue, 11:10           | 5 signals    | `repair-signals`                   |
@@ -198,6 +246,7 @@ search less often first. The old signals need checks more than we need new ones.
 | Write the cards and the changed trend passages | Claude           | Thu, 14:10           | 10 cards     | `write-week`                       |
 | Argue against each card                        | Codex            | Thu, 18:10           | 10 cards     | `argue-against`                    |
 | **Decide, read, think and publish**            | **Human editor** | **Friday, one hour** | **10 cards** | `weekly-hour`, never on a schedule |
+| Review claims and trends                       | Claude           | Wed, 13:10           | 2 changes    | `review-claims`                    |
 | Find a pattern, and change one rule            | Claude           | Wed, 15:10           | 1 change     | `improve-skills`                   |
 | Try the new rule on old cases                  | Codex            | Wed, 18:10           | 6 cases      | `improve-skills`                   |
 | Hide known mistakes for Codex, count the catch | Claude           | Mon, 15:10           | 20 mistakes  | `test-checker`                     |

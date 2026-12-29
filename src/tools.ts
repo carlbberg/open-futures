@@ -44,12 +44,13 @@ import {
 } from "./open.js";
 import { load, type Records, type Signal } from "./records.js";
 import { release } from "./release.js";
+import { hints } from "./review.js";
 import { finish, free, take } from "./take.js";
 import { prepare, unargued, unwritten, type Week } from "./week.js";
 
 const HELP = `npm run -s work -- <command>
 
-  next    --company google [--kind check|repair|write|argue|hour|test|improve|search] [--count 5]
+  next    --company google [--kind check|repair|write|argue|hour|test|improve|review|search] [--count 5]
   take    <job> --company google            makes the branch job/<job>, or says it's taken
   finish                                    sends the committed work of this job
   id      <date>                            a new id for a signal published that day
@@ -63,6 +64,7 @@ const HELP = `npm run -s work -- <command>
   ready   [--argued]                        says what the page still lacks
   note    --skill check-signals --kind page|rule|script --what "..." --ai Codex --company openai
   lessons [<improvement>]                   what went wrong, or the days before and after a change
+  hints                                     claims and signals that don't fit well yet
   score   <2027-01>                         counts what an exam caught
 
 Only when Carlos says so, in this conversation:
@@ -217,7 +219,9 @@ const commands: Record<string, () => void> = {
   },
   found() {
     const s = signal();
-    const faults = hard(s.summary ?? "");
+    // An older summary keeps its words when only a link to a claim changes.
+    const was = readAt<Signal | null>("origin/draft", signalFile(), null);
+    const faults = was?.summary === s.summary ? [] : hard(s.summary ?? "");
     if (faults.length > 0)
       throw new Error(
         `Write the summary in simpler words.\n${faults.join("\n")}`,
@@ -441,6 +445,14 @@ const commands: Record<string, () => void> = {
       ...{ what: need("what"), ai: need("ai"), company: company() },
     });
     console.log("Kept. Commit it with your work.");
+  },
+  hints() {
+    for (const [title, items] of hints(load(".")))
+      console.log(
+        [`${title}: ${items.length === 0 ? "none" : ""}`.trim(), ...items].join(
+          "\n  ",
+        ),
+      );
   },
   lessons() {
     const r = load(".");
