@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260316-9mvj",
+  "status": "proposed",
+  "title": "In Sweden, young workers lose ground in AI-exposed jobs",
+  "summary": "In the same companies, jobs for people aged 22 to 25 fell 5.5% in work exposed to AI, compared with other work. Jobs for people over 50 grew 1.3%. The authors say the general fall in job adverts came from higher interest rates, and not from AI.",
+  "url": "https://www.oru.se/globalassets/oru-sv/institutioner/hh/workingpapers/workingpapers2026/wp-2-2026.pdf",
+  "source": "orebro-university",
+  "published": "2026-03-16",
+  "opened_on": "2026-12-29",
+  "places": ["SE"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "sweden-age-hiring-ai-2026",
+  "data_until": "2025-06-30",
+  "quote": "with the adjustment burden falling disproportionately on entry-level workers",
+  "factors": ["ai", "economy"],
+  "claims": [
+    {
+      "id": "fewer-first-jobs",
+      "effect": "supports",
+      "why": "Swedish companies have fewer young workers in the jobs most exposed to AI."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

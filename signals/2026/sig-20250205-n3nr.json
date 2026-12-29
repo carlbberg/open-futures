@@ -1,0 +1,34 @@
+{
+  "id": "sig-20250205-n3nr",
+  "status": "proposed",
+  "title": "People who practised writing with AI wrote better without it",
+  "summary": "Some people practised job letters with an AI tool, and others practised alone. Those with AI made less effort. In a later test without AI, they wrote better letters. The task was small, and it says nothing about years of work.",
+  "url": "https://arxiv.org/abs/2502.02880",
+  "source": "arxiv",
+  "published": "2025-02-05",
+  "date_note": "First version. We opened the version of 18 February 2026, and use that date for the end of the data.",
+  "opened_on": "2026-12-29",
+  "places": ["US"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "coach-not-crutch",
+  "data_until": "2026-02-18",
+  "quote": "yet wrote better cover letters in no-AI writing tests",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "experts-run-short",
+      "effect": "context",
+      "why": "AI can also teach beginners, if they use it to learn."
+    },
+    {
+      "id": "skills-lost-to-ai",
+      "effect": "context",
+      "why": "Beginners learned with AI here. The claim is about experienced workers."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

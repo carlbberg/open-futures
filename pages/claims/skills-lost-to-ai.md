@@ -30,6 +30,10 @@
   arXiv (a free archive of papers that other researchers haven't always checked), 2026-01-28. Programmers learned a new tool with or without AI. On a test with 27 points, those with AI scored about 4 points less. Some ways of using AI, such as asking for explanations, kept the learning.\
   _In the source:_ "There is a 4.15 point difference between the means of the treatment and control groups"\
   _Why it's here:_ It is about a skill that people never learned, not one that they lost.
+- **[People who practised writing with AI wrote better without it](<https://arxiv.org/abs/2502.02880>)**\
+  arXiv (a free archive of papers that other researchers haven't always checked), 2025-02-05. Some people practised job letters with an AI tool, and others practised alone. Those with AI made less effort. In a later test without AI, they wrote better letters. The task was small, and it says nothing about years of work.\
+  _In the source:_ "yet wrote better cover letters in no-AI writing tests"\
+  _Why it's here:_ Beginners learned with AI here. The claim is about experienced workers.
 - **[Drivers who used GPS more remembered routes less well](<https://pmc.ncbi.nlm.nih.gov/articles/PMC7156656/>)**\
   Springer Nature (commercial publisher of journals), 2020-04-14. A study of 50 drivers in Montreal found worse memory for places among those who used GPS most. Only 13 of them were tested again three years later, and heavy users had lost more.\
   _In the source:_ "greater GPS use since initial testing was associated with a steeper decline in hippocampal-dependent spatial memory"\

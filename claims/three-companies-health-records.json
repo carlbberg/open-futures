@@ -16,7 +16,7 @@
       "why": "When more hospitals use the same company, one fault reaches more of them."
     }
   ],
-  "last_checked": "2026-12-27",
+  "last_checked": "2026-12-29",
   "search_log": [
     {
       "on": "2026-12-26",
@@ -30,6 +30,12 @@
       "looked_for": "for",
       "where": "Web search, then the originals that opened",
       "found": "In the United States, two companies already cover most hospital beds. We found no figure for all rich countries."
+    },
+    {
+      "on": "2026-12-29",
+      "looked_for": "against",
+      "where": "Web search, and the page of a research company",
+      "found": "In 33 countries and territories, hospitals still chose 35 different companies in 2025. The full figures need an account."
     }
   ],
   "not_found": ["We found no figure for all rich countries."],

@@ -12,12 +12,12 @@ A trend is a direction that several claims point to. Each fact behind it counts 
 
 | Trend | What it says | Claims | Facts for / against |
 | --- | --- | --- | --- |
-| [AI does more, and people check](<trends/ai-does-more-people-check.md>) | AI does more of the work, and people move from doing it to checking it. | 5 | 7 / 1 |
+| [AI does more, and people check](<trends/ai-does-more-people-check.md>) | AI does more of the work, and people move from doing it to checking it. | 5 | 7 / 2 |
 | [Data centres use a growing share of electricity](<trends/data-centres-use-a-growing-share.md>) | Data centres use a growing share of the world's electricity, even as each AI task needs less. | 2 | 3 / 1 |
 | [Jobs hold up so far](<trends/jobs-hold-up-so-far.md>) | The numbers of jobs, doctors and teachers hold up while AI spreads. | 3 | 3 / 0 |
-| [Less practice at skilled work](<trends/less-practice-at-skilled-work.md>) | As AI does more of the work, beginners and experts get less practice. | 3 | 4 / 1 |
+| [Less practice at skilled work](<trends/less-practice-at-skilled-work.md>) | As AI does more of the work, beginners and experts get less practice. | 3 | 5 / 3 |
 | [More older people, fewer relatives to care](<trends/more-older-people-fewer-carers.md>) | There are more older people, and fewer relatives of the right age to care for each of them. | 4 | 5 / 0 |
-| [One failure, many places](<trends/one-failure-many-places.md>) | Services depend on the same few companies, so one failure reaches more places. | 3 | 7 / 0 |
+| [One failure, many places](<trends/one-failure-many-places.md>) | Services depend on the same few companies, so one failure reaches more places. | 3 | 7 / 1 |
 | [Shorter hours become rules](<trends/shorter-hours-become-rules.md>) | Shorter working hours are moving from trials into agreements and laws. | 3 | 4 / 1 |
 | [Stricter limits for the young](<trends/stricter-limits-for-the-young.md>) | Schools and governments set stricter limits on technology for young people. | 3 | 6 / 1 |
 
@@ -33,7 +33,7 @@ A trend is a direction that several claims point to. Each fact behind it counts 
 | [Daily orders from AI](<claims/daily-orders-from-ai.md>) | By 2035, one in five workers gets daily orders from AI, and not from a person. | speculative | 1 / 0 |
 | [Every adult owns a share](<claims/every-adult-owns-a-share.md>) | By 2040, in at least three countries, every adult owns part of a public fund that invests in AI. | speculative | 1 / 0 |
 | [Experts run short](<claims/experts-run-short.md>) | By 2040, most large companies say they can't find enough experienced experts, because they stopped hiring beginners. | speculative | 1 / 0 |
-| [Fewer first jobs](<claims/fewer-first-jobs.md>) | By 2035, in at least five rich countries, companies hire half as many beginners for office jobs as in 2022. | early signs | 2 / 0 |
+| [Fewer first jobs](<claims/fewer-first-jobs.md>) | By 2035, in at least five rich countries, companies hire half as many beginners for office jobs as in 2022. | speculative, contested | 3 / 2 |
 | [Fewer jobs overall](<claims/fewer-jobs-overall.md>) | In 2040, a smaller share of adults has a job than in 2025 in most rich countries, and AI is a main reason. | speculative, contested | 0 / 1 |
 | [Four day week](<claims/four-day-week.md>) | By 2040, one in ten full-time workers in OECD countries has a four-day week with full pay. | speculative | 1 / 0 |
 | [Group matters more than job](<claims/group-matters-more-than-job.md>) | By 2040, most young adults in rich countries say a group or hobby says more about them than their job. | speculative | 0 / 0 |
@@ -60,7 +60,7 @@ A trend is a direction that several claims point to. Each fact behind it counts 
 
 | Claim | What it says | Level | For / against |
 | --- | --- | --- | --- |
-| [AI does AI research](<claims/ai-does-ai-research.md>) | By the end of 2027, AI does most of the research work at three or more of the largest AI companies. | speculative | 1 / 0 |
+| [AI does AI research](<claims/ai-does-ai-research.md>) | By the end of 2027, AI does most of the research work at three or more of the largest AI companies. | speculative, contested | 1 / 1 |
 | [AI fault or attack stops services](<claims/ai-fault-or-attack-stops-services.md>) | By 2030, a mistake in AI-written code, or an attack run by AI, stops services in ten countries on one day. | early signs | 2 / 0 |
 | [AI investment crash](<claims/ai-investment-crash.md>) | By 2030, the largest AI companies lose half their value within a year, and the world economy slows down. | speculative | 1 / 0 |
 | [AI programs carry id](<claims/ai-programs-carry-id.md>) | By 2035, at least ten countries require AI programs that act for someone to show who is responsible for them. | speculative | 0 / 0 |
@@ -78,7 +78,7 @@ A trend is a direction that several claims point to. Each fact behind it counts 
 | [Most web visits by AI](<claims/most-web-visits-by-ai.md>) | By 2035, AI programs make more visits to websites than people do. | early signs | 2 / 0 |
 | [One fault many hospitals](<claims/one-fault-many-hospitals.md>) | By 2040, one fault at one technology company stops services in more than 1,000 hospitals on the same day. | plausible | 3 / 0 |
 | [Strongest AI kept back](<claims/strongest-ai-kept-back.md>) | By 2035, at least 50 governments decide who may use the strongest AI models. | speculative | 1 / 0 |
-| [Three companies health records](<claims/three-companies-health-records.md>) | By 2040, three companies store the health records of more than half the people in rich countries. | early signs | 2 / 0 |
+| [Three companies health records](<claims/three-companies-health-records.md>) | By 2040, three companies store the health records of more than half the people in rich countries. | speculative, contested | 2 / 1 |
 
 ## Health
 

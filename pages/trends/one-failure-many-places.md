@@ -4,7 +4,7 @@
 
 Many hospitals, banks and websites rely on the same few suppliers. That works well on most days. When one supplier fails, many places stop together.
 
-**Behind it:** 3 claims, with 7 independent facts for them and 0 against.
+**Behind it:** 3 claims, with 7 independent facts for them and 1 against.
 
 **It's wrong if:** The largest suppliers lose share for several years, or services keep running when one of them fails.
 
@@ -22,7 +22,7 @@ Large suppliers are often cheaper, and safer on a normal day. Each hospital or b
 
 ## What goes against it
 
-None of our facts counts against this trend, and we haven't searched enough to be sure. Two facts do ask for caution. In Switzerland, the first confirmed attacks by AI agents on basic services caused no large failure ([The Next Web](<https://thenextweb.com/news/switzerland-ai-agent-cyberattacks-critical-infrastructure>)). And smaller firms that rent out AI computers are growing fast, which could spread the risk ([Synergy Research Group, part of TechInsights](<https://www.srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion>)).
+Not every market has only a few companies. In 2025, hospitals in 33 countries and territories chose 35 different companies for their health records ([KLAS Research](<https://klasresearch.com/report/global-hospital-ehr-market-share-2026-purchasing-decisions-drop-to-almost-five-year-low/3955>)). Two more facts ask for caution. In Switzerland, the first confirmed attacks by AI agents on basic services caused no large failure ([The Next Web](<https://thenextweb.com/news/switzerland-ai-agent-cyberattacks-critical-infrastructure>)). And smaller firms that rent out AI computers are growing fast, which could spread the risk ([Synergy Research Group, part of TechInsights](<https://www.srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion>)).
 
 ## What it could mean (our reading)
 
@@ -38,10 +38,10 @@ We found no study that counts such failures over many years. So we can't say tha
 | --- | --- | --- | --- |
 | [One fault many hospitals](<../claims/one-fault-many-hospitals.md>) | plausible | 3 / 0 | The clearest case, because hospitals can't wait. |
 | [AI fault or attack stops services](<../claims/ai-fault-or-attack-stops-services.md>) | early signs | 2 / 0 | AI adds a new way to cause such a failure. |
-| [Three companies health records](<../claims/three-companies-health-records.md>) | early signs | 2 / 0 | Fewer suppliers mean that each failure reaches more people. |
+| [Three companies health records](<../claims/three-companies-health-records.md>) | speculative, contested | 2 / 1 | Fewer suppliers mean that each failure reaches more people. |
 
 ---
 
-A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
+A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. No person has approved the text yet. Last looked at on 2026-12-29.
 
 [All trends and claims](../README.md) · [The data behind this page](../../trends/one-failure-many-places.json)

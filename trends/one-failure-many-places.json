@@ -34,7 +34,7 @@
       "Large suppliers are often cheaper, and safer on a normal day. Each hospital or bank makes a sensible choice. Together, those choices put many of them on the same system. Nobody sees the risk until the day it fails."
     ],
     "against": [
-      "None of our facts counts against this trend, and we haven't searched enough to be sure. Two facts do ask for caution. In Switzerland, the first confirmed attacks by AI agents on basic services caused no large failure {sig-20261127-42zq}. And smaller firms that rent out AI computers are growing fast, which could spread the risk {sig-20261029-d4cu}."
+      "Not every market has only a few companies. In 2025, hospitals in 33 countries and territories chose 35 different companies for their health records {sig-20260707-7y2t}. Two more facts ask for caution. In Switzerland, the first confirmed attacks by AI agents on basic services caused no large failure {sig-20261127-42zq}. And smaller firms that rent out AI computers are growing fast, which could spread the risk {sig-20261029-d4cu}."
     ],
     "meaning": [
       "A backup has to come from somewhere else, or it fails too. Paper forms, a second supplier and trained staff cost money every year. They only look useful on the worst day. Governments may start to demand them, as they do with fire exits."
@@ -46,6 +46,6 @@
   "last_checked": "2026-12-29",
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
-  "approved_by": "Carlos Rosemberg",
-  "approved_on": "2026-12-29"
+  "approved_by": null,
+  "approved_on": null
 }

@@ -1,0 +1,29 @@
+{
+  "id": "sig-20220601-e2z6",
+  "status": "proposed",
+  "title": "Four-day work tripled among full-time workers in the US",
+  "summary": "From 1973 to 2018, the share of full-time workers in the US with a four-day week tripled. The same growth happened in the Netherlands, Germany and South Korea. Four-day workers earned less, but the gap became smaller. The study counts days, and not whether people kept full pay.",
+  "url": "https://www.nber.org/papers/w30106",
+  "source": "nber",
+  "published": "2022-06-01",
+  "date_note": "The page gives only the month, June 2022. We opened the summary, and not the whole paper.",
+  "opened_on": "2026-12-29",
+  "places": ["US", "NL", "DE", "KR"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "days-of-work-half-century",
+  "data_until": "2018-12-31",
+  "quote": "Among full-time workers the incidence of four-day work tripled during this period",
+  "factors": ["economy"],
+  "claims": [
+    {
+      "id": "four-day-week",
+      "effect": "context",
+      "why": "More people work four days, but often with less pay than others."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

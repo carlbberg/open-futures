@@ -21,7 +21,7 @@
       "why": "If companies hire fewer beginners, some start on their own."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-29",
   "search_log": [
     {
       "on": "2026-12-26",
@@ -29,10 +29,26 @@
       "where": "The pages opened for the first batch of signals",
       "found": "See the linked records.",
       "searched": false
+    },
+    {
+      "on": "2026-12-29",
+      "looked_for": "against",
+      "where": "Web search, then the originals that opened",
+      "found": "Studies in Finland and Norway found no clear effect of AI on young workers. A study in Sweden found one, so we added it on the other side."
     }
   ],
-  "not_found": [],
-  "not_counted": [],
+  "not_found": [
+    "We found no figures on hiring for office jobs since 2022 in five rich countries."
+  ],
+  "not_counted": [
+    {
+      "says": "US employers planned to hire 5.6% more new graduates in 2026 than the year before.",
+      "publisher": "National Association of Colleges and Employers",
+      "url": "https://www.naceweb.org/job-outlook/",
+      "opened": false,
+      "on": "2026-12-29"
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,
