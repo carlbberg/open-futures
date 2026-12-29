@@ -76,6 +76,15 @@ export function finish(cwd = "."): string {
     } catch {
       // The promise runs out by itself after a day.
     }
+  // The next run starts from a clean copy of draft.
+  git(
+    cwd,
+    "fetch",
+    "-q",
+    "origin",
+    "+refs/heads/draft:refs/remotes/origin/draft",
+  );
+  git(cwd, "checkout", "-q", "--detach", "origin/draft");
   return `Sent to ${to}.`;
 }
 

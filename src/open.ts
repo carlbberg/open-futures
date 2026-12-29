@@ -1,0 +1,118 @@
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import type { OpenWork } from "./jobs.js";
+import { judge, LANES } from "./lane.js";
+import { load, type Records } from "./records.js";
+import { release } from "./release.js";
+import { passages } from "./week.js";
+
+export const git = (...args: string[]): string =>
+  execFileSync("git", args, {
+    encoding: "utf8",
+    maxBuffer: 1e8,
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+export const lines = (text: string): string[] =>
+  text.split("\n").filter(Boolean);
+
+/** The records at one commit. */
+export function recordsAt(commit: string): Records {
+  const dir = mkdtempSync(join(tmpdir(), "records-"));
+  try {
+    const tar = join(dir, "all.tar");
+    git("archive", "-o", tar, commit);
+    execFileSync("tar", ["-xf", tar, "-C", dir]);
+    return load(dir);
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+}
+/** A file as it is at one commit, or the other value when it isn't there. */
+export function readAt<T>(commit: string, path: string, otherwise: T): T {
+  if (!git("ls-tree", "--name-only", commit, path).trim()) return otherwise;
+  return JSON.parse(git("show", `${commit}:${path}`)) as T;
+}
+export const inDraft = <T>(path: string, otherwise: T): T =>
+  readAt("origin/draft", path, otherwise);
+export const filesSince = (from: string, ...to: string[]): string[] =>
+  lines(git("diff", "--name-only", "--no-renames", from, ...to));
+export const newFiles = (): string[] =>
+  lines(git("ls-files", "--others", "--exclude-standard"));
+
+/** Work that waits on the branches of jobs. A branch with broken records is left out, and named. */
+export function openWork(): OpenWork[] {
+  git(
+    ...["fetch", "-q", "--prune", "origin"],
+    ...["+refs/heads/draft:refs/remotes/origin/draft"],
+    ...["+refs/heads/job/*:refs/remotes/origin/job/*"],
+  );
+  return lines(
+    git(
+      "for-each-ref",
+      "--format=%(refname:lstrip=4)%09%(objectname)%09%(subject)",
+      "refs/remotes/origin/job/",
+    ),
+  ).flatMap((line) => {
+    const [job = "", commit = "", subject = ""] = line.split("\t");
+    if (subject.startsWith("Take the job ")) return [];
+    try {
+      const base = git("merge-base", "origin/draft", commit).trim();
+      if (base === commit) return [];
+      const [was, now] = [recordsAt(base), recordsAt(commit)];
+      const v = judge(release(was), release(now), filesSince(base, commit));
+      const by =
+        lines(git("log", "--format=%s", `${base}..${commit}`))
+          .find((s) => s.startsWith(`Take the job ${job}, for `))
+          ?.split(", for ")[1] ?? "";
+      return [
+        {
+          job,
+          by,
+          signals: now.signals,
+          unchecked: v.blocked.map((b) => b.id),
+          waits: v.blocked.length === 0 && v.lane !== LANES[0],
+          alone: v.blocked.length === 0 && v.lane === LANES[0],
+          changes: v.changes,
+          passages: passages(was.trends, now.trends),
+          week: now.weeks.find((w) => job === `week-${w.id}`) ?? null,
+        },
+      ];
+    } catch (e) {
+      console.error(
+        `job/${job} can't be read: ${e instanceof Error ? e.message : ""}`,
+      );
+      return [];
+    }
+  });
+}
+
+/**
+ * The trends whose claims now stand differently than when a text was last looked at. Each one is
+ * compared with the last commit that touched its file.
+ */
+export function stale(now: Records): string[] {
+  const claimsAt = new Map<string, Map<string, string>>();
+  const stand = (r: Records): Map<string, string> =>
+    new Map(
+      release(r).claims.map((c) => [c.id, `${c.level} ${String(c.contested)}`]),
+    );
+  const today = stand(now);
+  return now.trends
+    .filter((t) => t.status !== "withdrawn")
+    .filter((t) => {
+      const commit = git(
+        ...["log", "-1", "--format=%H", "origin/draft"],
+        ...["--", `trends/${t.id}.json`],
+      ).trim();
+      if (!commit) return false;
+      let then = claimsAt.get(commit);
+      if (!then) {
+        then = stand(recordsAt(commit));
+        claimsAt.set(commit, then);
+      }
+      return t.claims.some((c) => then.get(c.id) !== today.get(c.id));
+    })
+    .map((t) => t.id);
+}

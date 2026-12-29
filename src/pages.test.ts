@@ -6,9 +6,10 @@ import { isFact } from "./level.js";
 import { outdated, pages, titleOf, writePages } from "./pages.js";
 import { cited, load } from "./records.js";
 import { release } from "./release.js";
+import { weekPages } from "./week.js";
 
 const records = load(".");
-const made = pages(release(records));
+const made = new Map([...pages(release(records)), ...weekPages(records)]);
 const titleText = (s: string): string => `**[${s}]`;
 const page = (id: string): string => made.get(`pages/claims/${id}.md`) ?? "";
 

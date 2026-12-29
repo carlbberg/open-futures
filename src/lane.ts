@@ -78,8 +78,10 @@ function claimChanges(before: Release, after: Release): Change[] {
 
 function trendChanges(before: Release, after: Release): Change[] {
   // These two are worked out from the facts, and nobody writes them.
+  // The day of the last look isn't part of the text either.
   const written = (t: Release["trends"][number]): unknown => ({
     ...t,
+    last_checked: "",
     facts_for: 0,
     facts_against: 0,
   });

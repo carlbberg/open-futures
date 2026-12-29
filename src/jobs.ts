@@ -1,10 +1,19 @@
-import { answers, mark, standing } from "./checks.js";
+import { answers, mark, sound, standing } from "./checks.js";
 import { isFact } from "./level.js";
 import type { Result } from "./quotes.js";
 import { cited, PARTS, type Records, type Signal } from "./records.js";
 import { release } from "./release.js";
+import type { Waiting, Week } from "./week.js";
 
-export const KINDS = ["check", "repair", "search"] as const;
+export const KINDS = [
+  "check",
+  "repair",
+  "write",
+  "argue",
+  "hour",
+  "test",
+  "search",
+] as const;
 export interface Job {
   id: string;
   kind: (typeof KINDS)[number];
@@ -15,13 +24,15 @@ export interface Job {
   onto?: string;
 }
 /** Work that somebody pushed and that isn't in draft yet. */
-export interface OpenWork {
-  job: string;
+export interface OpenWork extends Waiting {
+  /** The company that took the job. */
+  by: string;
   signals: Signal[];
   /** The new or changed signals that still need checks. */
   unchecked: string[];
-  /** It is ready, and a person has to decide or read. */
-  waits: boolean;
+  /** It is ready, and nobody has to see it. */
+  alone: boolean;
+  week: Week | null;
 }
 /** What the last visit to a page gave, and the last day that it was fine. */
 export type Links = Record<
@@ -45,6 +56,12 @@ export function monday(today: string): string {
     .slice(0, 10);
 }
 
+/** The Friday of a week. The page for the weekly hour carries its date. */
+export const friday = (today: string): string =>
+  new Date(Date.parse(`${monday(today)}T00:00:00Z`) + 4 * DAY)
+    .toISOString()
+    .slice(0, 10);
+
 /** Adds the answers that wait on other branches, so nobody repeats them. */
 function pool(r: Records, open: OpenWork[]): Signal[] {
   return r.signals
@@ -60,6 +77,9 @@ function pool(r: Records, open: OpenWork[]): Signal[] {
         : { ...s, ai_checks: [...said, ...(s.ai_checks ?? [])] };
     });
 }
+
+/** The name says nothing, so the AI that takes the exam doesn't know that it is one. */
+const isExam = (job: string): boolean => job.startsWith("update-");
 
 /** Signals that still need this company's answer. */
 const wants = (s: Signal, company: string): boolean =>
@@ -78,6 +98,10 @@ export function jobs(
     links: Links;
     scans: string[];
     open: OpenWork[];
+    /** Trends whose claims moved since the text was last looked at. */
+    stale: string[];
+    /** The months that had an exam. */
+    exams: string[];
   },
 ): Job[] {
   const live = pool(r, at.open);
@@ -92,8 +116,14 @@ export function jobs(
   const fresh = at.open.flatMap((o): Job[] => {
     const signals = o.signals
       .filter((s) => o.unchecked.includes(s.id) && wants(s, at.company))
+      // In an exam, one company answers, and never the one that wrote it.
+      .filter(
+        (s) =>
+          !isExam(o.job) || (o.by !== at.company && standing(s) === "nobody"),
+      )
       .map((s) => s.id);
     if (signals.length === 0) return [];
+    signals.splice(ROUND);
     return [
       {
         id: `check-${o.job}-${at.company}`,
@@ -138,7 +168,8 @@ export function jobs(
       if (!l || l.url !== s.url) return [];
       if (l.result === "quote not found")
         return [{ s, rank: 2, why: "the page no longer has the quote" }];
-      if (l.result === "did not open")
+      // Two AIs opened the page, so it only refuses programs.
+      if (l.result === "did not open" && !sound(s))
         return l.last_fine === null
           ? [{ s, rank: 1, why: "no program has opened the page yet" }]
           : [{ s, rank: 0, why: `the page last opened on ${l.last_fine}` }];
@@ -195,6 +226,70 @@ export function jobs(
     { length: Math.max(against.length, gaps.length) },
     (_, i) => [...against.slice(i, i + 1), ...gaps.slice(i, i + 1)],
   ).flat();
+  const write = at.stale.map((id): Job => ({
+    id: `trend-${id}`,
+    kind: "write",
+    what: `Read the text of the trend ${id} again, because its claims moved`,
+  }));
+  const hour = friday(at.today);
+  const page = at.open.find((o) => o.week?.id === hour)?.week;
+  const thursday = Date.parse(at.today) >= Date.parse(hour) - DAY;
+  if (thursday && !page && !r.weeks.some((w) => w.id === hour))
+    write.push({
+      id: `week-${hour}`,
+      kind: "write",
+      what: `Write the page for the hour of ${hour}, after the trends`,
+    });
+  const talk: Job[] =
+    !page || page.cards.some((c) => c.answer !== null)
+      ? []
+      : page.argued_by === null && page.cards.length > 0
+        ? page.written_by === at.company
+          ? []
+          : [
+              {
+                id: `argue-${hour}`,
+                kind: "argue",
+                what: `Argue against the ${String(page.cards.length)} cards of ${hour}`,
+                onto: `week-${hour}`,
+              },
+            ]
+        : [
+            {
+              id: `hour-${hour}`,
+              kind: "hour",
+              what: "Go through the page with Carlos, only when Carlos asks",
+              onto: `week-${hour}`,
+            },
+          ];
+  const month = at.today.slice(0, 7);
+  const exam = at.open.find(
+    (o) => isExam(o.job) && !at.exams.includes(o.job.replace("update-", "")),
+  );
+  const test: Job[] = exam
+    ? exam.signals.some(
+        (s) => exam.unchecked.includes(s.id) && standing(s) === "nobody",
+      )
+      ? []
+      : [
+          {
+            id: exam.job.replace("update-", "score-"),
+            kind: "test",
+            what: `Count what the exam job/${exam.job} caught`,
+          },
+        ]
+    : at.exams.includes(month)
+      ? []
+      : [
+          {
+            id: `update-${month}`,
+            kind: "test",
+            what: "Hide known mistakes among real signals, for another AI",
+          },
+        ];
   const full = at.open.filter((o) => o.waits).length > FULL;
-  return [...fresh, ...round, ...broken, ...(full ? [] : [...open, ...pairs])];
+  return [
+    ...[...fresh, ...round, ...broken, ...write, ...talk, ...test],
+    ...(full ? [] : [...open, ...pairs]),
+  ];
 }

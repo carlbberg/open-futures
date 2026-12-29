@@ -3,8 +3,8 @@
 How Open Futures keeps itself up to date with one hour of a person's time a week. Scripts and
 AIs find and check the evidence. A person decides what it means.
 
-**Status on 2026-12-29:** the queue, the lanes and the skills to search, check signals and check links exist. Nothing runs on a
-schedule yet, and nothing merges by itself.
+**Status on 2026-12-29:** every skill and script exists. Nothing runs on a schedule yet. Nothing merges by
+itself, because `loop.json` says no.
 
 ## Who sees a change
 
@@ -43,7 +43,10 @@ from the records in `draft` and on the branches that wait, so there is no list t
 1. **Check new signals** from a search, because other work waits for them.
 2. **Check old signals,** ten a day for each company, starting with the facts that the trends use.
 3. **Repair** what broke.
-4. **Search:** one search against a claim for each one that fills a gap. Nobody searches for the same
+4. **Read trends again** when their claims moved, and write the weekly page from Thursday on.
+5. **Argue** against each card, then go through them with Carlos.
+6. **Test the checker** once a month.
+7. **Search:** one search against a claim for each one that fills a gap. Nobody searches for the same
    thing again for 90 days. When more than 20 changes wait for a person, searching stops.
 
 **A branch is a job, and its name says which one.** Two assistants that start the same job try to create
@@ -57,6 +60,25 @@ the same branch, and Git refuses the second. After a day without work, the job i
 
 **The records say what comes next.** A new signal with one answer is a job for another company. A dispute
 is a job for the third. Each answer is a small file in `answers/`, so two AIs never edit the same one.
+
+## The weekly page
+
+A script works out the page from the records, so no AI chooses what Carlos sees. It has at most ten cards.
+What waits for an answer comes first, and what more claims and trends rest on comes before the rest. One AI
+writes why each change makes sense. An AI from another company writes the best argument against it.
+
+Carlos opens any of the apps and says "Use the weekly-hour skill". The page is also in `pages/weeks/`. The
+repository is public, and so are the answers and notes.
+
+## What closes the door
+
+Work goes in by itself only when all of these are true. `src/exam.ts` checks them each time.
+
+- `loop.json` says yes. Only a person changes it.
+- In the last exam, the checker caught at least nine in ten of the planted mistakes.
+- Carlos has found no wrong signal since that exam.
+
+A failed exam closes the door at once. A passed one opens it only after Carlos lets it in.
 
 ## How it runs
 
@@ -73,18 +95,18 @@ repository and says, for example, "Use the check-signals skill". That is all it 
 
 Proposed on 2026-12-29. Times are in Carlos's time zone, and will change after the trial.
 
-| Job                                            | Who        | When                      | At most      | Skill            |
-| ---------------------------------------------- | ---------- | ------------------------- | ------------ | ---------------- |
-| Open links and look for quotes                 | Codex      | Mondays, 05:10            | All links    | `check-links`    |
-| Search: gaps, evidence against, odd news       | Gemini     | Mon, Wed, Fri, 06:10      | 5 signals    | `search-signals` |
-| Check signals                                  | Codex      | Every day, 08:10          | 10 signals   | `check-signals`  |
-| Break ties                                     | Claude     | Tue, Thu, 10:10           | 10 signals   | `check-signals`  |
-| Repair or withdraw signals                     | Claude     | Tue, 11:10                | 5 signals    | To write         |
-| Merge what goes in by itself                   | Any        | Every day, 12:10          |              | To write         |
-| Write the cards and the changed trend passages | Claude     | Thu, 14:10                | 10 cards     | To write         |
-| Argue against each card                        | Codex      | Thu, 18:10                | 10 cards     | To write         |
-| **Decide, read, think and publish**            | **Carlos** | **Friday, one hour**      | **10 cards** |                  |
-| Hide known mistakes for Codex, count the catch | Claude     | First Monday of the month | 20 mistakes  | To write         |
+| Job                                            | Who        | When                 | At most      | Skill                              |
+| ---------------------------------------------- | ---------- | -------------------- | ------------ | ---------------------------------- |
+| Open links and look for quotes                 | Codex      | Mondays, 05:10       | All links    | `check-links`                      |
+| Search: gaps, evidence against, odd news       | Gemini     | Mon, Wed, Fri, 06:10 | 5 signals    | `search-signals`                   |
+| Check signals                                  | Codex      | Every day, 08:10     | 10 signals   | `check-signals`                    |
+| Second answers and ties                        | Claude     | Tue, Thu, 10:10      | 10 signals   | `check-signals`                    |
+| Repair or withdraw signals                     | Claude     | Tue, 11:10           | 5 signals    | `repair-signals`                   |
+| Merge what goes in by itself                   | Any        | Every day, 12:10     |              | `merge-ready`                      |
+| Write the cards and the changed trend passages | Claude     | Thu, 14:10           | 10 cards     | `write-week`                       |
+| Argue against each card                        | Codex      | Thu, 18:10           | 10 cards     | `argue-against`                    |
+| **Decide, read, think and publish**            | **Carlos** | **Friday, one hour** | **10 cards** | `weekly-hour`, never on a schedule |
+| Hide known mistakes for Codex, count the catch | Claude     | Mon, 15:10           | 20 mistakes  | `test-checker`                     |
 
 No AI checks its own work: Gemini finds, Codex checks, and Claude decides ties and writes. The table
 is only a plan. To give a job to another AI, change its scheduled task, and nothing in this
@@ -93,24 +115,23 @@ repository.
 ## The trial
 
 1. **Scripts.** Done.
-2. **The checker's test.** Two AIs check the 50 signals with a quote that the trends use. Carlos
-   answers about 15 of the same, and 20 get a planted mistake.
+2. **The checker's test.** The first monthly exam. Carlos also answers about 15 of the 50 signals on the
+   checklist.
 3. **Four weeks that change nothing by themselves.** Every job runs, and the script only says what
-   it would merge.
+   it would merge. On Friday, Carlos can let all of that in with one yes.
 4. **Open the first two lanes** if the checker caught at least 18 of the 20 mistakes, and Carlos agreed
    with at least nine in ten of its answers.
 
-If the checker later fails the monthly test, or Carlos finds a wrong signal, those lanes close until
-it is fixed.
+To open them, Carlos sets `merge_by_itself` to `true` in `loop.json`.
 
 ## What this doesn't solve
 
-- **Written pages can clash.** Two branches may both change the same page in `pages/`. The skill that
-  merges will bring in `draft` and build again.
 - **AIs share mistakes,** also when they come from different companies. That is why we plant some, and
   why Carlos looks at three random signals each week.
 - **Nothing proves who did a check.** All the AIs use one GitHub account, and each says its own
   name. Before a script merges anything, the checker needs an account of its own.
-- **A proposal could change the script that judges it.** The script that merges must run from
-  `draft`, never from the proposal. In a pull request, its answer is only advice.
+- **A careful AI could spot the exam.** The branch has a dull name, but Git shows what changed. The skill
+  for checking doesn't mention it.
+- **A person's yes is typed by an AI.** The script can't tell who said it. The commit names Carlos, so a
+  false one is easy to find, but nothing stops it.
 - **AIs miss what is new, small or local.** Ten minutes of the hour are for odd news.
