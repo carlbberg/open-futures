@@ -33,6 +33,7 @@ Other AIs may wait for your answer on their new signals, or on yours that somebo
 | `against-…` | Facts that make the claim less likely. Search for the opposite, for failures and for "no effect"        |
 | `gap-…`     | Facts about the claim, on either side. The job says what it lacks                                       |
 | `open-…`    | News from the last weeks that fits no claim. Look for the new, the small and the local, in any language |
+| `views-…`   | What others predict for a year up to 2040. Read [predictions.md](predictions.md) first                  |
 
 ## Search
 
@@ -76,6 +77,8 @@ Other AIs may wait for your answer on their new signals, or on yours that somebo
 
 - **For a claim:** add one line to its `search_log` for each side you looked for, also when you found nothing.
   Update `last_checked`. Put a real gap in `not_found`, starting with "We found no".
+- **For `views-…`:** write `scans/<job>.md`: where you looked, and one line for each prediction, also those that you
+  left out.
 - **For an open search:** write `scans/<date in the job>.md` with three to five odd things. For each one, say
   what happened, link the page, and say in one sentence why it surprised you.
   Use sentences of at most 18 words, and no long dashes.

@@ -5,6 +5,7 @@ import { explain, judge, LANES } from "./lane.js";
 import { filesSince, git, lines, newFiles, recordsAt } from "./open.js";
 import { load } from "./records.js";
 import { release } from "./release.js";
+import { unfit } from "./review.js";
 
 const npm = (script: string): void => {
   execFileSync("npm", ["run", "-s", script], { stdio: "pipe" });
@@ -82,8 +83,12 @@ export function merge(
     npm("build");
     const files = [...new Set([...filesSince("origin/draft"), ...newFiles()])];
     const now = load(".");
-    const v = judge(release(recordsAt("origin/draft")), release(now), files);
-    v.blocked.push(...guard(job, now.improvements, files));
+    const was = recordsAt("origin/draft");
+    const v = judge(release(was), release(now), files);
+    v.blocked.push(
+      ...guard(job, now.improvements, files),
+      ...unfit(job, was, now),
+    );
     if (v.blocked.length > 0 || (!yes && v.lane !== LANES[0]))
       throw new Error(`It can't go in by itself now.\n${explain(v)}`);
     npm("check");

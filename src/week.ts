@@ -1,11 +1,11 @@
 import { createHash } from "node:crypto";
 import { standing } from "./checks.js";
 import { type Change, judge, LANES } from "./lane.js";
-import { PARTS, type Records, type Trend } from "./records.js";
+import { type Claim, PARTS, type Records, type Trend } from "./records.js";
 import { release } from "./release.js";
 
 export interface Passage {
-  /** The trend, or the skill. */
+  /** The trend, the claim or the skill. */
   trend: string;
   before: string;
   after: string;
@@ -72,6 +72,30 @@ function differ(name: string, old: string[], now: string[]): Passage[] {
     before: gone[i] ?? "",
     after: come[i] ?? "",
   }));
+}
+/** What a person needs to read before saying yes to a claim. */
+export function claimPassages(before: Claim[], after: Claim[]): Passage[] {
+  const lines = (c: Claim | undefined): string[] =>
+    c
+      ? [
+          c.statement.en,
+          `It's wrong if: ${c.wrong_if}`,
+          ...(c.status === "withdrawn" ? ["This claim is withdrawn."] : []),
+          ...(c.outcome
+            ? [`What happened: ${c.outcome.answer}. ${c.outcome.why}`]
+            : []),
+          ...c.relations.map(
+            (l) => `Link to ${l.claim} (${l.type.replace("_", " ")}): ${l.why}`,
+          ),
+        ]
+      : [];
+  return [...new Set([...before, ...after].map((c) => c.id))].flatMap((id) =>
+    differ(
+      id,
+      lines(before.find((c) => c.id === id)),
+      lines(after.find((c) => c.id === id)),
+    ),
+  );
 }
 /** The points of a skill that differ, so a person sees the rule and not only the name of a file. */
 export function skillPassages(

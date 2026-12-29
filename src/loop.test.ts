@@ -368,8 +368,9 @@ describe("the queue", () => {
 
   it("looks for evidence against as often as for", () => {
     const search = jobs(real, at).filter((j) => j.kind === "search");
-    expect(search.slice(0, 3).map((j) => j.id.split("-")[0])).toEqual([
+    expect(search.slice(0, 4).map((j) => j.id.split("-")[0])).toEqual([
       "open",
+      "views",
       "against",
       "gap",
     ]);
