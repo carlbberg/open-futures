@@ -59,7 +59,8 @@ Other AIs may wait for your answer on their new signals, or on yours that somebo
    - `type`: a fact happened or was measured. What someone expects or wants is a view.
    - `origin_id`: the study, dataset or event. If we already have it, use the same one.
    - `claims`: `supports` or `weakens` only if the change is already happening, or a direct cause is getting
-     stronger or weaker. Otherwise `context`. If it fits no claim, leave the list empty.
+     stronger or weaker. Otherwise `context`. A fact on the same subject is `context`, and so is a
+     group that is behind but growing. If it fits no claim, leave the list empty.
    - `added_by`: your name, then ", for Carlos Rosemberg". `status` is `proposed`, `used_ai` is `true`, and
      `checked_by` and `checked_on` are `null`.
 3. If the publisher is new, add it in `sources/`. Say what it gains from what it says. If you didn't read its
