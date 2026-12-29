@@ -1,4 +1,4 @@
-import { answers, mark, sound, standing } from "./checks.js";
+import { about, answers, mark, sound, standing } from "./checks.js";
 import { isFact } from "./level.js";
 import type { Result } from "./quotes.js";
 import { cited, PARTS, type Records, type Signal } from "./records.js";
@@ -84,6 +84,7 @@ const isExam = (job: string): boolean => job.startsWith("update-");
 /** Signals that still need this company's answer. */
 const wants = (s: Signal, company: string): boolean =>
   ["nobody", "one AI", "disputed"].includes(standing(s)) &&
+  !about(s, company) &&
   !answers(s).some((a) => a.company === company);
 
 /**
