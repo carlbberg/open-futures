@@ -44,6 +44,6 @@ We don't know how often people really check, and how often they just click yes. 
 
 ---
 
-A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. No person has approved the text yet. Last looked at on 2026-12-29.
+A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
 
 [All trends and claims](../README.md) · [The data behind this page](../../trends/ai-does-more-people-check.json)
