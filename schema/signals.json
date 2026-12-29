@@ -99,7 +99,7 @@
           },
           "effect": {
             "enum": ["supports", "weakens", "context", "expects"],
-            "description": "A fact supports, weakens or adds context. A view only expects, and never changes a level."
+            "description": "A fact supports, weakens or adds context. A view expects or adds context, and never changes a level."
           },
           "why": {
             "type": "string",
@@ -189,11 +189,10 @@
     "required": ["by"],
     "properties": {
       "claims": {
-        "minItems": 1,
         "items": {
           "properties": {
             "effect": {
-              "enum": ["expects"]
+              "enum": ["context", "expects"]
             }
           },
           "type": "object"
