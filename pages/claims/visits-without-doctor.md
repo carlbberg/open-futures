@@ -30,6 +30,7 @@
 - **[Forward began closing its clinics after installing 5 CarePod kiosks. It had planned 3,200 a year](<https://www.jucm.com/forward-closes-up-shop-after-well-funded-push-into-primary-care/>)**\
   Journal of Urgent Care Medicine (official trade journal of the US Urgent Care Association, representing urgent care clinic operators and clinicians), 2024-11-21. Forward, a primary care company built on AI and automation, began closing its clinics in November 2024. It had raised more than \$600 million, and planned 3,200 self-service kiosks a year, but installed only 5. An expert says such kiosks cost a lot and stood in suburban shops, not in remote areas.\
   _In the source:_ "Only 5 kiosks were installed, even though Forward had initially announced plans to deploy 3,200 CarePods per year."\
+  _Checked by:_ two AIs\
   _Why it's here:_ The kiosks were self-service, but the page doesn't say that no doctor was involved.
 
 ## What others say about the future
@@ -48,6 +49,6 @@
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 6 source records. Last looked at on 2026-12-26.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/visits-without-doctor.json)

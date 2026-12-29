@@ -4,9 +4,12 @@
   "ai": "Gemini",
   "company": "google",
   "on": "2026-12-29",
-  "of": "d11447661b38",
-  "shows": "The Journal of Urgent Care Medicine, citing Business Insider, reports that primary care startup Forward abruptly shut down in November 2024 after raising over 00 million and installing only 5 of its planned 3,200 annual AI CarePod kiosks.",
-  "claims": [{ "id": "ai-clinics-for-rural-areas", "effect": "weakens" }],
+  "of": "89ed3426e2f8",
+  "shows": "Forward, a cash-pay primary care startup that raised over 00 million, shut down in November 2024 after installing only 5 of its planned 3,200 annual CarePod automated self-service kiosks due to technical and logistical issues. A JUCM editor noted the kiosks were in suburban retail settings rather than remote areas and that similar self-service kiosk efforts have not survived due to high costs and limited services.",
+  "claims": [
+    { "id": "ai-clinics-for-rural-areas", "effect": "weakens" },
+    { "id": "visits-without-doctor", "effect": "weakens" }
+  ],
   "agrees": true,
-  "why": "It found the signal and opened the page."
+  "why": "Checked the figures (00 million raised, 5 kiosks installed vs 3,200 planned per year), date (November 21, 2024), quote, and the expert's remarks on high costs and suburban retail locations rather than remote areas. Setting both claims to context is fair to the page since the kiosks were suburban and the article does not explicitly state no doctor was involved; leaving out the  billion valuation and cash-pay detail does not change the story."
 }
