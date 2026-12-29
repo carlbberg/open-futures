@@ -2,7 +2,7 @@
 
 > By 2040, public health services in at least ten countries pay for robots that keep older people company at home.
 
-**Level:** [early signs](../../docs/levels.md). 2 independent signals for it, 0 against it. To go up a level it needs 1 more independent signal.
+**Level:** [plausible](../../docs/levels.md). 3 independent signals for it, 0 against it.
 
 **It's wrong if:** Fewer than ten countries pay for such robots with public health money.
 
@@ -12,6 +12,10 @@
   MDPI (commercial publisher. Authors pay to publish), 2025-12-27. A study with public money followed 278 older people who lived with a robot doll for six months. Signs of depression fell. There was no comparison group, so the robot may not be the reason.\
   _In the source:_ "significant reductions in overall depressive symptoms, with a 45% decrease in the proportion of individuals at high risk of depression"\
   _Why it's here:_ A second country spends public money on these robots.
+- **[Shanghai adds a companion robot to its subsidised rental list for older residents](<https://english.shanghai.gov.cn/en-Public-Scitechcenter/20251203/862832b6dbd64530933663c380c4fa7f.html>)**\
+  Shanghai Municipal People's Government (promotes city policies and public services), 2025-12-03. Shanghai added a companion robot to its rehabilitation device rental catalogue in December 2025. Residents aged 60 and above can get subsidies of up to 70% on rentals. The city runs over 220 community rental stations, and the page republishes a Shanghai Observer report.\
+  _In the source:_ "The latest edition of Shanghai's rehabilitation assistive devices catalogue came into effect on Dec 1, encompassing smart devices such as a companion robot"\
+  _Why it's here:_ Shanghai subsidises up to 70% of home companion robot rentals for older residents, adding a third country.
 - **[Fifteen care programmes in North America gave older people a talking robot](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10917141/>)**\
   Elsevier (commercial publisher of journals), 2024-03-05. A company that makes a talking robot for older people reports 15 programmes that use it, including one run by the state of New York. The older people did not pay. The head of the company and two employees are among the authors, so this is not an independent count.\
   _In the source:_ "15 programs from various healthcare organizations in the United States and Canada"\
@@ -39,10 +43,19 @@
 - **Related:** [People still do the caring](<people-still-do-the-caring.md>). Both can be true: a robot for company and a person for care.
 - **Related:** [Doctors prescribe company](<doctors-prescribe-company.md>). Two different answers to the same loneliness.
 
-**Last search for evidence:** for it, not yet; against it, 2026-12-26.
+## What we didn't find
+
+- We found no public health service that formally refused or cancelled reimbursement for home companion robots.
+
+## Seen, but not counted
+
+- Washington State DSHS fully funds the ElliQ companion robot on a lease basis for eligible Medicaid recipients at home. Not counted as a signal because the source pages did not open in automated verification. [Intuition Robotics](<https://elliq.com/pages/the-partners-program-dshs>)
+- A systematic review of nine studies on care robots for frail older adults found no statistically significant effect on depression or social frailty and generally low usability, but most included studies tested physical assistive robots rather than home companions. [Digital Health (PMC)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12374120/>)
+
+**Last search for evidence:** for it, 2026-12-29; against it, 2026-12-29.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-29.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/companion-robots.json)
