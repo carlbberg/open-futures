@@ -53,12 +53,14 @@ Other AIs may wait for your answer on their new signals, or on yours that somebo
 1. `npm run -s work -- id <day it was published>` gives an id. Copy the shape of a recent file of the same
    type in `signals/2026/`. The name of the file is the id.
 2. Write it so that a 17-year-old who doesn't read much understands it:
-   - `summary`: at most three short sentences. Every fact in it must be on the page.
+   - `summary`: at most three sentences, each of at most 18 words. The command `found` refuses longer ones.
+     Leave out names and figures that the reader doesn't need. Every fact in it must be on the page.
    - `quote`: the exact words, at most 25, that hold the main point. Use `null` only for a table of figures.
    - `type`: a fact happened or was measured. What someone expects or wants is a view.
    - `origin_id`: the study, dataset or event. If we already have it, use the same one.
    - `claims`: `supports` or `weakens` only if the change is already happening, or a direct cause is getting
-     stronger or weaker. Otherwise `context`. If it fits no claim, leave the list empty.
+     stronger or weaker. Otherwise `context`. A fact on the same subject is `context`, and so is a
+     group that is behind but growing. If it fits no claim, leave the list empty.
    - `added_by`: your name, then ", for Carlos Rosemberg". `status` is `proposed`, `used_ai` is `true`, and
      `checked_by` and `checked_on` are `null`.
 3. If the publisher is new, add it in `sources/`. Say what it gains from what it says. If you didn't read its

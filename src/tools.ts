@@ -9,7 +9,7 @@ import {
 } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
-import { type AiCheck, mark, status } from "./checks.js";
+import { type AiCheck, hard, mark, status } from "./checks.js";
 import {
   closed,
   failed,
@@ -181,6 +181,11 @@ const commands: Record<string, () => void> = {
   },
   found() {
     const s = signal();
+    const faults = hard(s.summary ?? "");
+    if (faults.length > 0)
+      throw new Error(
+        `Write the summary in simpler words.\n${faults.join("\n")}`,
+      );
     keep({
       ...{ id: `${s.id}-${company()}`, signal: s.id },
       ...{ ai: need("ai"), company: company(), on: today, of: mark(s) },
