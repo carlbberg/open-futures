@@ -15,6 +15,7 @@
 - **[Shanghai adds a companion robot to its subsidised rental list for older residents](<https://english.shanghai.gov.cn/en-Public-Scitechcenter/20251203/862832b6dbd64530933663c380c4fa7f.html>)**\
   Shanghai Municipal People's Government (promotes city policies and public services), 2025-12-03. Shanghai added a companion robot to its rehabilitation device rental catalogue in December 2025. Residents aged 60 and above can get subsidies of up to 70% on rentals. The city runs over 220 community rental stations, and the page republishes a Shanghai Observer report.\
   _In the source:_ "The latest edition of Shanghai's rehabilitation assistive devices catalogue came into effect on Dec 1, encompassing smart devices such as a companion robot"\
+  _Checked by:_ two AIs\
   _Why it's here:_ Shanghai subsidises up to 70% of home companion robot rentals for older residents, adding a third country.
 - **[Fifteen care programmes in North America gave older people a talking robot](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10917141/>)**\
   Elsevier (commercial publisher of journals), 2024-03-05. A company that makes a talking robot for older people reports 15 programmes that use it, including one run by the state of New York. The older people did not pay. The head of the company and two employees are among the authors, so this is not an independent count.\
@@ -56,6 +57,6 @@
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-29.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 5 source records. Last looked at on 2026-12-29.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/companion-robots.json)
