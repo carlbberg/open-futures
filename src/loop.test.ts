@@ -3,7 +3,7 @@ import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { hard, mark, standing } from "./checks.js";
+import { hard, lost, mark, standing } from "./checks.js";
 import { jobs, monday, type OpenWork } from "./jobs.js";
 import { explain, judge, type Verdict } from "./lane.js";
 import { cited, load, PARTS, type Records, type Signal } from "./records.js";
@@ -61,6 +61,19 @@ describe("a summary", () => {
     expect(hard("One. Two. Three.")).toEqual([]);
     expect(hard(`${"word ".repeat(19)}end.`)).toHaveLength(1);
     expect(hard(`${"word ".repeat(17)}end.`)).toEqual([]);
+  });
+});
+
+describe("an answer", () => {
+  it("is refused when the terminal ate a dollar amount", () => {
+    expect(lost("It raised over 00 million, and closed.")).toBe(true);
+    expect(lost("It leaves out the  billion valuation.")).toBe(true);
+    expect(lost("It raised .5 billion.")).toBe(true);
+    expect(
+      lost(
+        "It raised 600 million dollars. Use rose from 0.5 to 10.4%, for 1,526 adults.",
+      ),
+    ).toBe(false);
   });
 });
 

@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260527-9rhp-openai",
+  "signal": "sig-20260527-9rhp",
+  "ai": "GPT-6",
+  "company": "openai",
+  "on": "2026-12-29",
+  "of": "dbb0fd4a8f67",
+  "shows": "Among 1,526 Canadian adults surveyed in May 2026, 68% preferred waiting two weeks for a doctor to immediate AI diagnosis. While 46% had used a chatbot for advice and 42% accepted AI screening before a doctor, only 13% were comfortable with AI diagnosing and prescribing alone.",
+  "claims": [{ "id": "visits-without-doctor", "effect": "weakens" }],
+  "agrees": true,
+  "why": "The May 2026 poll confirms 68% preferred waiting two weeks, 13% accepted autonomous diagnosis and prescribing, and 42% accepted screening before a doctor. Reluctance could hinder doctorless visits, but the poll measures preferences and gives no evidence of rural clinic openings or closures."
+}
