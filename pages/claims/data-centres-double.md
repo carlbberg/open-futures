@@ -41,6 +41,10 @@
   Springer Nature (commercial publisher of journals), 2026-08-24, forecast.\
   _In the source:_ "By 2030, DC electricity use is projected to more than double, reaching approximately 945 TWh"
 
+## Part of a trend
+
+- [Data centres use a growing share of electricity](<../trends/data-centres-use-a-growing-share.md>)
+
 ## Connected claims
 
 - **Leads to:** [Data centres raise bills](<data-centres-raise-bills.md>). New power stations and lines cost money, and customers pay part of it.
@@ -64,4 +68,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-28.
 
-[All claims](../README.md) · [The data behind this page](../../claims/data-centres-double.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/data-centres-double.json)

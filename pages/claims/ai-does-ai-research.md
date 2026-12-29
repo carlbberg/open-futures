@@ -13,6 +13,10 @@
   _In the source:_ "the share of AI R&amp;D work at AL4 had risen to about half, up from under 1% in February and 26% in August"\
   _Why it's here:_ It's close to most of the work at one large company. The company measured itself.
 
+## Part of a trend
+
+- [AI does more, and people check](<../trends/ai-does-more-people-check.md>)
+
 ## Connected claims
 
 - **Leads to:** [AI writes all code](<ai-writes-all-code.md>). Better AI would write more of the code.
@@ -27,4 +31,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
 
-[All claims](../README.md) · [The data behind this page](../../claims/ai-does-ai-research.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/ai-does-ai-research.json)

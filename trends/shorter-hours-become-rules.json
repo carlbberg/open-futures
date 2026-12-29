@@ -1,0 +1,50 @@
+{
+  "id": "shorter-hours-become-rules",
+  "status": "draft",
+  "title": "Shorter hours become rules",
+  "statement": {
+    "en": "Shorter working hours are moving from trials into agreements and laws.",
+    "pt-BR": "Jornadas mais curtas estão passando dos testes para acordos e leis."
+  },
+  "wrong_if": "In 2035, full-time workers in most rich countries work as many hours a week as in 2025.",
+  "claims": [
+    {
+      "id": "shorter-week",
+      "why": "Fewer hours in a normal week."
+    },
+    {
+      "id": "four-day-week",
+      "why": "The best-known way to do it."
+    },
+    {
+      "id": "work-shared-by-law",
+      "why": "Fewer hours each, so that more people keep a job."
+    }
+  ],
+  "text": {
+    "summary": [
+      "Working less for the same pay was mostly an idea to test. Now some places have made it an agreement, or voted for it. The change is real but small, and it may not create jobs."
+    ],
+    "now": [
+      "In Iceland, trials with more than 2,500 people led to agreements with unions. Many workers went from 40 hours a week to 35 or 36 {sig-20210601-z74d}. In the United Kingdom, 61 organisations tried a four-day week. A year later, at least 54 still had it {sig-20240221-evdh}.",
+      "Brazil's Senate voted to cut the longest legal week from 44 to 40 hours, with the same pay {sig-20261014-d7rh}. In the United States, a bill would let companies in every state cut hours instead of jobs. It is not a law yet {sig-20261120-m2zu}."
+    ],
+    "why": [
+      "Rested people may work better and stay longer in a job. Some employers find that they lose little when they cut a day. Time off is also something unions can win when pay rises are hard to get. If AI makes work faster, people can ask for part of the time it saves."
+    ],
+    "against": [
+      "A review of earlier studies found that shorter hours didn't create jobs {sig-20191202-c4ns}. Paying companies to cut hours can save jobs in a crisis, but not for long. After the crisis of 2008, the effect was close to zero by the end of 2010 {sig-20121212-t6yk}."
+    ],
+    "meaning": [
+      "Time could become one way to share what AI saves. But not everyone would get it. Dropping a day is easier in an office than in a hospital, a shop or a bus. People paid by the hour would earn less, unless each hour pays more."
+    ],
+    "unknown": [
+      "The UK organisations had volunteered, so they are not typical {sig-20240221-evdh}. The authors of the Iceland study support a shorter week {sig-20210601-z74d}. We have no figure for all rich countries."
+    ]
+  },
+  "last_checked": "2026-12-29",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": "Carlos Rosemberg",
+  "approved_on": "2026-12-29"
+}

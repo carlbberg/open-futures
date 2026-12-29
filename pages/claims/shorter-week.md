@@ -30,6 +30,10 @@
   Open Research Europe (publishing platform of the European Commission for research it funds), 2026-06-04, scenario.\
   _In the source:_ "reduced the working week from 40 to 32 hours with full wage compensation"
 
+## Part of a trend
+
+- [Shorter hours become rules](<../trends/shorter-hours-become-rules.md>)
+
 ## Connected claims
 
 - **Follows from:** [Four day week](<four-day-week.md>). A four-day week is one way to get to fewer hours.
@@ -41,4 +45,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
 
-[All claims](../README.md) · [The data behind this page](../../claims/shorter-week.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/shorter-week.json)

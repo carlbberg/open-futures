@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { isFact } from "./level.js";
 import { outdated, pages, titleOf, writePages } from "./pages.js";
-import { load } from "./records.js";
+import { cited, load } from "./records.js";
 import { release } from "./release.js";
 
 const records = load(".");
@@ -42,6 +42,22 @@ describe("the pages", () => {
     expect(page("work-shared-by-law")).toContain(
       "SHRM (represents people who work in human resources), 2026-11-20",
     );
+  });
+
+  it("show every trend with its claims, and a link for every fact in its text", () => {
+    for (const t of records.trends) {
+      const body = made.get(`pages/trends/${t.id}.md`) ?? "";
+      expect(made.get("pages/README.md")).toContain(`(<trends/${t.id}.md>)`);
+      expect(body).not.toMatch(/[{}]/);
+      for (const { id } of t.claims) {
+        expect(body).toContain(`(<../claims/${id}.md>)`);
+        expect(page(id)).toContain(`(<../trends/${t.id}.md>)`);
+      }
+      for (const id of cited(Object.values(t.text).flat().join(" "))) {
+        const s = records.signals.find((x) => x.id === id);
+        expect(body).toContain(`(<${s?.url ?? "missing"}>)`);
+      }
+    }
   });
 
   it("only link to pages and records that exist", () => {

@@ -38,6 +38,10 @@
   Andreessen Horowitz (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, forecast.\
   _In the source:_ "This will allow humans to leave the imperative realm of algorithms to AI"
 
+## Part of a trend
+
+- [AI does more, and people check](<../trends/ai-does-more-people-check.md>)
+
 ## Connected claims
 
 - **Leads to:** [Fewer programmers](<fewer-programmers.md>). If AI writes the code, companies may need fewer people to write it.
@@ -55,4 +59,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
 
-[All claims](../README.md) · [The data behind this page](../../claims/ai-writes-all-code.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/ai-writes-all-code.json)

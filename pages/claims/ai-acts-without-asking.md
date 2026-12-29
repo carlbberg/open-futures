@@ -19,6 +19,10 @@
   Forrester (sells research and advice about technology to companies), 2026-10-28, forecast.\
   _In the source:_ "Fewer than 10% of enterprises will use autonomous agents across apps"
 
+## Part of a trend
+
+- [AI does more, and people check](<../trends/ai-does-more-people-check.md>)
+
 ## Connected claims
 
 - **Leads to:** [Company without people](<company-without-people.md>). A company can only run without people if its AI may act alone.
@@ -33,4 +37,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All claims](../README.md) · [The data behind this page](../../claims/ai-acts-without-asking.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/ai-acts-without-asking.json)

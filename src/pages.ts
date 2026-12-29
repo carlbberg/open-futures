@@ -7,11 +7,13 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
+import { cited } from "./records.js";
 import type { release } from "./release.js";
 
 type Release = ReturnType<typeof release>;
 type Claim = Release["claims"][number];
 type Signal = Release["signals"][number];
+type Trend = Release["trends"][number];
 
 /** Where the pages live. Nothing in here is written by hand. */
 export const FOLDER = "pages";
@@ -37,6 +39,14 @@ const SIDES: [Signal["claims"][number]["effect"], string][] = [
   ["supports", "Points towards it"],
   ["weakens", "Points against it"],
   ["context", "Adds context, but doesn't count"],
+];
+/** What we say ourselves is marked, so nobody takes it for a fact. */
+const PART_TITLES: [keyof Trend["text"], string][] = [
+  ["now", "What we can see now"],
+  ["why", "Why it may be happening (our reading)"],
+  ["against", "What goes against it"],
+  ["meaning", "What it could mean (our reading)"],
+  ["unknown", "What we don't know"],
 ];
 const NAMES: Record<string, string> = {
   ai: "AI",
@@ -134,6 +144,12 @@ function claimPage(c: Claim, r: Release): string {
       ),
     ),
     ...section(
+      "Part of a trend",
+      r.trends
+        .filter((t) => t.claims.some((l) => l.id === c.id))
+        .map((t) => `- ${link(t.title, `../trends/${t.id}.md`)}`),
+    ),
+    ...section(
       "Connected claims",
       RELATIONS.flatMap(([type, label]) =>
         c.relations
@@ -158,7 +174,56 @@ function claimPage(c: Claim, r: Release): string {
     `**Last search for evidence:** for it, ${lastSearch(c, "for")}; against it, ${lastSearch(c, "against")}.`,
     "---",
     `${checked.length === 0 ? "An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one." : `A person has checked ${String(checked.length)} of ${plural(signals.length, "source record")}.`} Last looked at on ${c.last_checked}.`,
-    `[All claims](../README.md) · [The data behind this page](../../claims/${c.id}.json)`,
+    `[All trends and claims](../README.md) · [The data behind this page](../../claims/${c.id}.json)`,
+  ].join("\n\n");
+}
+
+/** A paragraph, with each signal id turned into a link that names the publisher. */
+function sourced(paragraph: string, r: Release): string {
+  const ids = cited(paragraph);
+  return paragraph
+    .split(/\{[^{}]*\}/)
+    .map((part, i) => {
+      const s = r.signals.find((x) => x.id === ids[i]);
+      const name = r.sources.find((x) => x.id === s?.source)?.publisher;
+      const space = part.endsWith(" ") ? " " : "";
+      const start = part.startsWith(" ") ? " " : "";
+      return `${start}${text(part)}${space}${s ? `(${link(name ?? s.source, s.url)})` : ""}`;
+    })
+    .join("")
+    .trim();
+}
+
+function trendPage(t: Trend, r: Release): string {
+  const claims = t.claims.flatMap((l) => {
+    const c = r.claims.find((x) => x.id === l.id);
+    return c ? [{ c, why: l.why }] : [];
+  });
+  const paragraphs = (p: string[]): string =>
+    p.map((x) => sourced(x, r)).join("\n\n");
+  return [
+    `# ${text(t.title)}`,
+    `> ${text(t.statement.en)}`,
+    paragraphs(t.text.summary),
+    `**Behind it:** ${plural(claims.length, "claim")}, with ${plural(t.facts_for, "independent fact")} for them and ${String(t.facts_against)} against.`,
+    `**It's wrong if:** ${text(t.wrong_if)}`,
+    ...(t.status === "withdrawn" ? ["**This trend was withdrawn.**"] : []),
+    ...PART_TITLES.flatMap(([part, title]) => [
+      `## ${title}`,
+      paragraphs(t.text[part]),
+    ]),
+    "## The claims behind it",
+    [
+      "| Claim | Level | For / against | Why it's here |",
+      "| --- | --- | --- | --- |",
+      ...claims.map(
+        ({ c, why }) =>
+          `| ${link(titleOf(c.id), `../claims/${c.id}.md`)} | ${levelOf(c)} | ${String(c.signals_for)} / ${String(c.signals_against)} | ${text(why)} |`,
+      ),
+    ].join("\n"),
+    "---",
+    `A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. ${t.used_ai ? "An AI assistant wrote this text. " : ""}${t.approved_by === null ? "No person has approved the text yet." : `${text(t.approved_by)} approved the text on ${t.approved_on ?? ""}.`} Last looked at on ${t.last_checked}.`,
+    `[All trends and claims](../README.md) · [The data behind this page](../../trends/${t.id}.json)`,
   ].join("\n\n");
 }
 
@@ -166,10 +231,20 @@ function indexPage(r: Release): string {
   const row = (c: Claim): string =>
     `| ${link(titleOf(c.id), `claims/${c.id}.md`)} | ${text(c.statement.en)} | ${levelOf(c)} | ${String(c.signals_for)} / ${String(c.signals_against)} |`;
   return [
-    "# All claims",
+    "# Trends and claims",
     `Each claim is one thing that could happen by 2040, and could turn out wrong. There are ${plural(r.claims.length, "claim")} here.`,
     `> ${text(r.notice)}`,
     "**Level** goes from speculative to early signs, plausible and likely. **Contested** means that at least one signal points the other way. **For / against** counts independent signals. [How levels work](../docs/levels.md).",
+    "## Trends",
+    "A trend is a direction that several claims point to. Each fact behind it counts once.",
+    [
+      "| Trend | What it says | Claims | Facts for / against |",
+      "| --- | --- | --- | --- |",
+      ...r.trends.map(
+        (t) =>
+          `| ${link(t.title, `trends/${t.id}.md`)} | ${text(t.statement.en)} | ${String(t.claims.length)} | ${String(t.facts_for)} / ${String(t.facts_against)} |`,
+      ),
+    ].join("\n"),
     ...AREAS.flatMap(([area, title]) => {
       const claims = r.claims
         .filter((c) => c.area === area)
@@ -189,6 +264,10 @@ function indexPage(r: Release): string {
 export const pages = (r: Release): Map<string, string> =>
   new Map([
     [`${FOLDER}/README.md`, `${indexPage(r)}\n`],
+    ...r.trends.map((t): [string, string] => [
+      `${FOLDER}/trends/${t.id}.md`,
+      `${trendPage(t, r)}\n`,
+    ]),
     ...r.claims.map((c): [string, string] => [
       `${FOLDER}/claims/${c.id}.md`,
       `${claimPage(c, r)}\n`,

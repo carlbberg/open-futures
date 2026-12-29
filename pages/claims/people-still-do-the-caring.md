@@ -19,6 +19,10 @@
   Springer Nature (commercial publisher of journals), 2025-07-11, opinion.\
   _In the source:_ "for the foreseeable future, human caregivers will remain integral to older adults’ care, working alongside SARs in both formal and informal settings"
 
+## Part of a trend
+
+- [More older people, fewer relatives to care](<../trends/more-older-people-fewer-carers.md>)
+
 ## Connected claims
 
 - **Works against:** [AI ends health worker shortage](<ai-ends-health-worker-shortage.md>). If people still do most of the care, AI saves less work.
@@ -34,4 +38,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All claims](../README.md) · [The data behind this page](../../claims/people-still-do-the-caring.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/people-still-do-the-caring.json)

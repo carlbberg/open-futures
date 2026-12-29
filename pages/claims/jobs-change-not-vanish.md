@@ -22,6 +22,10 @@
   International Labour Organization (United Nations agency for labour. Its members are governments, employers and workers), 2025-05-19, opinion.\
   _In the source:_ "GenAI’s effect is more likely to transform jobs than eliminate them"
 
+## Part of a trend
+
+- [Jobs hold up so far](<../trends/jobs-hold-up-so-far.md>)
+
 ## Connected claims
 
 - **Contradicts:** [Fewer jobs overall](<fewer-jobs-overall.md>). One says that there is less work for people. The other says that the work changes.
@@ -37,4 +41,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All claims](../README.md) · [The data behind this page](../../claims/jobs-change-not-vanish.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/jobs-change-not-vanish.json)

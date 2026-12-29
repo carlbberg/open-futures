@@ -24,6 +24,10 @@
   _In the source:_ "Q3’s worldwide market share for these companies was 26%, 19%, and 16%, respectively."\
   _Why it's here:_ It's about cloud computing in general. It says nothing about health records.
 
+## Part of a trend
+
+- [One failure, many places](<../trends/one-failure-many-places.md>)
+
 ## Connected claims
 
 - **Leads to:** [One fault many hospitals](<one-fault-many-hospitals.md>). When more hospitals use the same company, one fault reaches more of them.
@@ -39,4 +43,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All claims](../README.md) · [The data behind this page](../../claims/three-companies-health-records.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/three-companies-health-records.json)

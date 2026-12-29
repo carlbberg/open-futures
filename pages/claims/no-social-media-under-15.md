@@ -28,6 +28,10 @@
   _In the source:_ "114 education systems now have a national ban on mobile phones in schools, representing 58% of countries worldwide"\
   _Why it's here:_ It is about school, not about social media at home.
 
+## Part of a trend
+
+- [Stricter limits for the young](<../trends/stricter-limits-for-the-young.md>)
+
 ## Connected claims
 
 - **Related:** [AI time limits](<ai-time-limits.md>). Both limit something popular, one for children and one for adults.
@@ -49,4 +53,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
 
-[All claims](../README.md) · [The data behind this page](../../claims/no-social-media-under-15.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/no-social-media-under-15.json)

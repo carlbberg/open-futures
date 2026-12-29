@@ -19,6 +19,10 @@
   MDPI (commercial publisher. Authors pay to publish), 2026-01-26, opinion.\
   _In the source:_ "In the foreseeable future, AI will augment rather than replace physicians"
 
+## Part of a trend
+
+- [Jobs hold up so far](<../trends/jobs-hold-up-so-far.md>)
+
 ## Connected claims
 
 - **Contradicts:** [AI replaces doctors](<ai-replaces-doctors.md>). One says that AI takes the place of doctors. The other says that doctors stay.
@@ -29,4 +33,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All claims](../README.md) · [The data behind this page](../../claims/doctors-stay-with-ai.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/doctors-stay-with-ai.json)

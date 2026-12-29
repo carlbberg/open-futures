@@ -175,10 +175,8 @@ will use this data. Nothing here waits for it.
   - If not: if a review takes over three minutes, change the form before growing.
 - [ ] **D23. Trends made of claims.** Carlos chooses them. Each one joins several claims that
       point the same way.
-  - Note: candidate, 2026-12-28: "Data centres use a growing share of the world's electricity,
-    even as each AI task needs less". It joins `data-centres-double` and
-    `ai-tenth-of-electricity`. It is wrong if the share stops growing for several years.
-    Carlos hasn't approved it yet, and the rest of the list is still open.
+  - Note: eight are written, on 2026-12-29. Carlos approved the texts the same day. Several of
+    their claims need a search for evidence against them.
   - Needs: D16b
   - Done when: each fact behind a trend counts once, what goes against it is shown, and a
     test proves that a trend never raises the level of a claim.

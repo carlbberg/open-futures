@@ -81,6 +81,53 @@ describe("the records", () => {
       /share this quote/,
     ],
     [
+      "a trend about a claim that doesn't exist",
+      (r) => {
+        first(first(r.trends).claims).id = "nothing";
+      },
+      /unknown claim/,
+    ],
+    [
+      "a trend that uses a view as a fact",
+      (r) => {
+        const view = first(r.signals.filter((s) => s.type === "opinion"));
+        first(r.trends).text.why = [`Everybody says so {${view.id}}.`];
+      },
+      /is a view, not a fact/,
+    ],
+    [
+      "a trend that says what happens today without a source",
+      (r) => {
+        first(r.trends).text.now = ["It is everywhere."];
+      },
+      /has no source/,
+    ],
+    [
+      "a trend of 500 words",
+      (r) => {
+        first(r.trends).text.why = ["word ".repeat(500)];
+      },
+      /500 words/,
+    ],
+    [
+      "a trend with two claims that contradict each other",
+      (r) => {
+        const c = first(
+          r.claims.filter((x) =>
+            x.relations.some((l) => l.type === "contradicts"),
+          ),
+        );
+        const other = first(
+          c.relations.filter((l) => l.type === "contradicts"),
+        );
+        first(r.trends).claims = [c.id, other.claim].map((id) => ({
+          id,
+          why: "x",
+        }));
+      },
+      /contradict each other/,
+    ],
+    [
       "an approval without a date",
       (r) => {
         first(r.claims).approved_by = "someone";
@@ -192,7 +239,7 @@ describe("the records", () => {
     ],
   ])("refuse the file: %s", (_, kind, spoil, want) => {
     const dir = mkdtempSync(join(tmpdir(), "open-futures-"));
-    for (const d of ["schema", "sources", "signals", "claims"])
+    for (const d of ["schema", "sources", "signals", "claims", "trends"])
       cpSync(d, join(dir, d), { recursive: true });
     const signal = first(
       real.signals.filter((s) => s.type === "event" && s.claims.length > 0),
@@ -208,6 +255,26 @@ describe("the records", () => {
     spoil(data);
     writeFileSync(file, JSON.stringify(data));
     expect(() => load(dir)).toThrow(want);
+  });
+
+  it("never let a trend change a claim, and count each origin once", () => {
+    const without = copy();
+    without.trends = [];
+    const levels = (r: Records): string =>
+      JSON.stringify(release(r, "2026-12-29").claims);
+    expect(levels(without)).toBe(levels(real));
+
+    const twice = copy();
+    const mine = new Set(first(twice.trends).claims.map((c) => c.id));
+    const fact = first(
+      twice.signals.filter((s) =>
+        s.claims.some((l) => l.effect === "supports" && mine.has(l.id)),
+      ),
+    );
+    twice.signals.push({ ...fact, id: "same-study-again" });
+    expect(first(release(twice).trends).facts_for).toBe(
+      first(release(real).trends).facts_for,
+    );
   });
 
   it("show a relation from both ends", () => {

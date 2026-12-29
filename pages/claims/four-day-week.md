@@ -13,6 +13,10 @@
   _In the source:_ "at least 54 have confirmed that they are still operating the policy one year later (89%)"\
   _Why it's here:_ The companies are British. They volunteered, so they are not typical.
 
+## Part of a trend
+
+- [Shorter hours become rules](<../trends/shorter-hours-become-rules.md>)
+
 ## Connected claims
 
 - **Leads to:** [Shorter week](<shorter-week.md>). A four-day week is one way to get to fewer hours.
@@ -27,4 +31,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
 
-[All claims](../README.md) · [The data behind this page](../../claims/four-day-week.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/four-day-week.json)

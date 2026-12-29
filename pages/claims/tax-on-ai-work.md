@@ -24,4 +24,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All claims](../README.md) · [The data behind this page](../../claims/tax-on-ai-work.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/tax-on-ai-work.json)

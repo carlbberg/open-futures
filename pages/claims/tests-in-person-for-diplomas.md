@@ -35,6 +35,10 @@
   _In the source:_ "when access is subsequently taken away, students actually perform worse than those who never had access (17% reduction in grades"\
   _Why it's here:_ It's about school students. It says nothing about university exams.
 
+## Part of a trend
+
+- [Stricter limits for the young](<../trends/stricter-limits-for-the-young.md>)
+
 ## Connected claims
 
 - **Related:** [New rules to approve universities](<new-rules-to-approve-universities.md>). Both are about whether a diploma can still be trusted.
@@ -45,4 +49,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All claims](../README.md) · [The data behind this page](../../claims/tests-in-person-for-diplomas.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/tests-in-person-for-diplomas.json)

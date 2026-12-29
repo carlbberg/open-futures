@@ -2,16 +2,17 @@
 
 Open signals about how life and work could change. **Nothing to do with trading.**
 
-> **Early draft.** The first 79 claims and 170 signals are here,
+> **Early draft.** The first 8 trends, 79 claims and 170 signals are here,
 > collected by an AI assistant. **No person has checked them yet**, so don't quote them. We aren't taking
 > contributions yet.
 
 ![A subway map with one route branching into several possible futures.](docs/images/open-futures.webp)
 
-**[Read all the claims](pages/README.md)**, one page each, with what points towards it and against it.
+**[Read the trends and the claims](pages/README.md)**, one page each, with what points towards it and against it.
 
 | Record     | What it is                                                                   |
 | ---------- | ---------------------------------------------------------------------------- |
+| **Trend**  | A direction that several claims point to, in a short text with sources       |
 | **Claim**  | One thing that could happen by 2040, and could turn out wrong                |
 | **Signal** | One dated thing that happened, or that someone said, with its link and quote |
 | **Source** | Who published it, and what they may gain                                     |
@@ -41,7 +42,7 @@ What makes it different, if it works:
 | [docs/open-data.md](docs/open-data.md)       | How it works: records, rules for evidence, licences, risks |
 | [docs/roadmap.md](docs/roadmap.md)           | The steps to a first release, with checks                  |
 | [docs/levels.md](docs/levels.md)             | From sources to claims, and from speculative to likely     |
-| `claims/`, `signals/`, `sources/`            | The records, one small file each                           |
+| `trends/`, `claims/`, `signals/`, `sources/` | The records, one small file each                           |
 | `pages/`                                     | The same records as pages to read. The build writes them   |
 | [docs/source-check.md](docs/source-check.md) | Which links open, and whether our quotes are really there  |
 | [AGENTS.md](AGENTS.md)                       | How to run it, and rules for assistants                    |

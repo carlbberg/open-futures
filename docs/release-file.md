@@ -1,6 +1,6 @@
 # The release file
 
-`npm run build` writes `dist/data/open-futures.json`. It holds every claim with its level
+`npm run build` writes `dist/data/open-futures.json`. It holds every trend, every claim with its level
 and relationships, every signal and source, and the credits that must travel with them.
 
 - **`format`** is a whole number. Adding a field doesn't change it. Removing or renaming a
@@ -17,7 +17,8 @@ and relationships, every signal and source, and the credits that must travel wit
 became `sig-`, `says` became `title` and `summary`, and `kind` became `type`. In a claim, `facts` and
 `views` list its signals. `evidence_type` is now `type`, and `population_studied` is now
 `places`. `trends`, `measurements`, `regions`, `income_groups` and `update_months` are gone.
-Formats 1 and 2 were never released, so nobody has to change anything.
+On 2026-12-29 `trends` came
+back with a new meaning: a direction that several claims point to. Formats 1 and 2 were never released, so nobody has to change anything.
 
 **Format 2,** 2026-12-26: what used to be called a claim is now a trend, and claims are about
 the future.

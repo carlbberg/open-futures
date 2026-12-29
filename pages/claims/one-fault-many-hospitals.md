@@ -21,6 +21,10 @@
   _In the source:_ "The incident was triggered by a latent defect within the service’s automated DNS management system"\
   _Why it's here:_ One fault at one company stopped services in many places.
 
+## Part of a trend
+
+- [One failure, many places](<../trends/one-failure-many-places.md>)
+
 ## Connected claims
 
 - **Follows from:** [AI fault or attack stops services](<ai-fault-or-attack-stops-services.md>). Hospitals depend on the same programs as everyone else.
@@ -36,4 +40,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
 
-[All claims](../README.md) · [The data behind this page](../../claims/one-fault-many-hospitals.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/one-fault-many-hospitals.json)
