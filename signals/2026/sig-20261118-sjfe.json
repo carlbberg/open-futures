@@ -1,0 +1,34 @@
+{
+  "id": "sig-20261118-sjfe",
+  "status": "proposed",
+  "title": "Data centres went from 1.5% to 5% of Dutch electricity in eight years",
+  "summary": "The share grew every year from 2017 to 2025. The number of large data centres stayed about the same, but each used more. The figure for 2025 can still change.",
+  "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+  "source": "statistics-netherlands",
+  "published": "2026-11-18",
+  "opened_on": "2026-12-28",
+  "places": ["NL"],
+  "language": "en",
+  "type": "official_series",
+  "origin_id": "netherlands-cbs-data-centres",
+  "data_from": "2017-12-31",
+  "data_until": "2025-12-31",
+  "quote": "This represents 5.0 percent of the Netherlands’ total electricity consumption, an increase from 4.6 percent in 2024",
+  "factors": ["ai", "energy-climate"],
+  "claims": [
+    {
+      "id": "data-centres-double",
+      "effect": "supports",
+      "why": "In one country, their use more than tripled in eight years, and still grew by 12% in 2025."
+    },
+    {
+      "id": "ai-tenth-of-electricity",
+      "effect": "context",
+      "why": "It counts all data centres in one country, and not AI alone."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

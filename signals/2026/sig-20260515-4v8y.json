@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260515-4v8y",
+  "status": "proposed",
+  "title": "Electricity on the largest US grid cost 76% more than a year before",
+  "summary": "The independent monitor of the grid says that data centres are a main cause. The price is for companies that buy in bulk. Homes pay for other things too, so their bills rise by less.",
+  "url": "https://www.eenews.net/articles/data-centers-drive-76-surge-in-pjm-power-prices/",
+  "source": "ee-news",
+  "published": "2026-05-15",
+  "opened_on": "2026-12-28",
+  "places": ["US"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "pjm-market-monitor-2026-q1",
+  "data_until": "2026-03-31",
+  "quote": "Power prices in the nation’s largest grid market jumped almost 76 percent in the first quarter year-over-year",
+  "factors": ["energy-climate", "ai"],
+  "claims": [
+    {
+      "id": "data-centres-raise-bills",
+      "effect": "supports",
+      "why": "In 13 states, data centres already push prices up. It doesn't give the part of a home bill."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

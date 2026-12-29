@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260130-jand",
+  "status": "proposed",
+  "title": "The ten largest shares are 22% of the world's stock markets",
+  "summary": "At the end of 2025, ten shares from nine companies were worth 22.9 trillion dollars, out of 103.6 trillion. Eight of the companies are from the United States.",
+  "url": "https://www.icaew.com/insights/viewpoints-on-the-news/2026/jan-2026/chart-of-the-week-global-stock-markets",
+  "source": "icaew",
+  "published": "2026-01-30",
+  "opened_on": "2026-12-27",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "official_series",
+  "origin_id": "ftse-global-all-cap",
+  "data_until": "2025-12-31",
+  "quote": "This can be analysed as $80.7tn (78% of the total) excluding the top 10 stocks and $22.9tn (22%) for the top 10 stocks.",
+  "factors": ["economy"],
+  "claims": [
+    {
+      "id": "largest-companies-get-larger",
+      "effect": "context",
+      "why": "This is the starting point for the claim. One date doesn't show a change."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

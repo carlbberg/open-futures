@@ -1,0 +1,33 @@
+{
+  "id": "sig-20250630-qyjx",
+  "status": "proposed",
+  "title": "One in six people feels lonely, says the WHO",
+  "summary": "A WHO commission estimates that loneliness affects one in six people in the world and is linked to about 871,000 deaths a year. The link does not show that loneliness is the cause.",
+  "url": "https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death",
+  "source": "who",
+  "published": "2025-06-30",
+  "opened_on": "2026-12-26",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "who-social-connection-2025",
+  "data_until": "2025-06-30",
+  "quote": "1 in 6 people worldwide is affected by loneliness",
+  "factors": ["demography"],
+  "claims": [
+    {
+      "id": "companion-robots",
+      "effect": "context",
+      "why": "It shows the problem, not that robots are the answer."
+    },
+    {
+      "id": "doctors-prescribe-company",
+      "effect": "context",
+      "why": "It shows the problem, not that doctors will prescribe company."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

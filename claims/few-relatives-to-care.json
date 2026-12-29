@@ -1,0 +1,47 @@
+{
+  "id": "few-relatives-to-care",
+  "status": "draft",
+  "area": "everyday-life",
+  "factors": ["demography"],
+  "statement": {
+    "en": "By 2040, the European Union has three people aged 45 to 64, or fewer, for each person aged 80 or over.",
+    "pt-BR": "Até 2040, a União Europeia tem no máximo três pessoas de 45 a 64 anos para cada pessoa de 80 anos ou mais."
+  },
+  "by": 2040,
+  "wrong_if": "European figures for 2040 show more than three.",
+  "relations": [
+    {
+      "type": "leads_to",
+      "claim": "companion-robots",
+      "why": "Fewer relatives nearby leave more hours alone."
+    }
+  ],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Eurostat population tables",
+      "found": "The number fell from 7.2 in 2001 to 4.5 in 2025."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "The same tables",
+      "found": "It hasn't risen in any of the years we compared."
+    }
+  ],
+  "not_found": ["We found no rise in any of the years we compared."],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

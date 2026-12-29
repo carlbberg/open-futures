@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261110-k5su",
+  "status": "proposed",
+  "title": "Norway stops new data centres from joining the grid",
+  "summary": "The pause could last until late 2027, while the government writes new rules. It wants to put services such as health, police and defence first.",
+  "url": "https://www.techradar.com/pro/we-want-data-centers-in-norway-but-we-cant-have-all-types-of-data-centers-norwegian-government-halts-new-grid-connections-as-it-looks-to-limit-ai-facility-construction-until-late-2027",
+  "source": "techradar",
+  "published": "2026-11-10",
+  "opened_on": "2026-12-26",
+  "places": ["NO"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "norway-data-centre-halt",
+  "data_until": "2026-11-10",
+  "quote": "Norway has temporarily halted new data centers from connecting to its power grid",
+  "factors": ["ai", "energy-climate"],
+  "claims": [
+    {
+      "id": "data-centre-limits",
+      "effect": "supports",
+      "why": "A second country limits them, and puts health and safety first."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

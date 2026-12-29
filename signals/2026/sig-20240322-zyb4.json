@@ -1,0 +1,28 @@
+{
+  "id": "sig-20240322-zyb4",
+  "status": "proposed",
+  "title": "Almost all business software contains free code",
+  "summary": "Harvard researchers write that about 96% of commercial programs include code that anyone can use for free. They estimate what companies would pay to replace it, and arrive at almost nine trillion dollars.",
+  "url": "https://www.library.hbs.edu/working-knowledge/open-source-software-the-nine-trillion-resource-companies-take-for-granted",
+  "source": "harvard-business-school",
+  "published": "2024-03-22",
+  "opened_on": "2026-12-26",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "hoffmann-open-source-value",
+  "data_until": "2024-03-22",
+  "quote": "some 96 percent of commercial programs include some code created, tinkered with, or distributed for free",
+  "factors": ["economy"],
+  "claims": [
+    {
+      "id": "governments-run-own-ai",
+      "effect": "context",
+      "why": "It is about free programs. It isn't about AI models."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

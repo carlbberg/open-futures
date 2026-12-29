@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260102-86eb",
+  "status": "proposed",
+  "title": "Europe held 74 citizens' assemblies on climate from 2010 to 2024",
+  "summary": "Their number rose in 2021 and 2022, then fell in 2023. Public authorities asked for many of them.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12873538/",
+  "source": "open-research-europe",
+  "published": "2026-01-02",
+  "opened_on": "2026-12-26",
+  "places": ["EU"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "stack-climate-assemblies",
+  "data_until": "2024-12-31",
+  "quote": "Mapping resulted in a sample of 74 CAs that were organized between 2010 and 2024",
+  "factors": ["politics-trust", "energy-climate"],
+  "claims": [
+    {
+      "id": "lasting-citizens-assemblies",
+      "effect": "context",
+      "why": "These assemblies met once. The claim is about permanent ones."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

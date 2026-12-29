@@ -1,0 +1,29 @@
+{
+  "id": "sig-20251020-sufu",
+  "status": "proposed",
+  "title": "One fault in one region stopped many services for hours",
+  "summary": "Amazon Web Services explains how a fault in its own automation in Northern Virginia, on 19 and 20 October 2025, spread to many of its other services.",
+  "url": "https://aws.amazon.com/message/101925/",
+  "source": "aws",
+  "published": "2025-10-20",
+  "date_note": "The page shows no date. This is the day the failure ended.",
+  "opened_on": "2026-12-28",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "aws-failure-2025-10",
+  "data_until": "2025-10-20",
+  "quote": "The incident was triggered by a latent defect within the service’s automated DNS management system",
+  "factors": ["geopolitics"],
+  "claims": [
+    {
+      "id": "one-fault-many-hospitals",
+      "effect": "supports",
+      "why": "One fault at one company stopped services in many places."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

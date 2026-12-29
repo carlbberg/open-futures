@@ -1,0 +1,28 @@
+{
+  "id": "sig-20251022-fc76",
+  "status": "proposed",
+  "title": "Smart beds got stuck when a cloud company failed",
+  "summary": "During the failure at Amazon Web Services in October 2025, owners of an internet-connected bed said that it overheated or stayed stuck in an upright position. The maker promised to make it work without the internet.",
+  "url": "https://www.techradar.com/home/smart-home/smart-bed-owners-experience-aws-nightmare-as-outage-leaves-them-sweating-and-stuck-in-upright-position",
+  "source": "techradar",
+  "published": "2025-10-22",
+  "opened_on": "2026-12-28",
+  "places": ["US"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "aws-failure-2025-10",
+  "data_until": "2025-10-22",
+  "quote": "left their smart beds overheating and even stuck in an upright position",
+  "factors": ["geopolitics"],
+  "claims": [
+    {
+      "id": "devices-without-maker",
+      "effect": "context",
+      "why": "The bed failed because of a fault, not because the maker closed."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

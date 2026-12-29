@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sources",
+  "description": "Who says it, and what we may do with it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "publisher",
+    "publisher_country",
+    "permission",
+    "licence",
+    "licence_opened",
+    "credit",
+    "interest"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publisher_country": {
+      "type": "string",
+      "pattern": "^([A-Z]{2}|INT)$"
+    },
+    "permission": {
+      "enum": ["store", "cite", "link"]
+    },
+    "licence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "licence_opened": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "The day someone read the licence itself. Empty means nobody has, so the permission stays at cite."
+    },
+    "credit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "interest": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the publisher gains from what it says."
+    }
+  }
+}

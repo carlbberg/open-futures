@@ -1,0 +1,29 @@
+{
+  "id": "sig-20240904-pcgd",
+  "status": "proposed",
+  "title": "Workers get a smaller part of world income than in 2004",
+  "summary": "The ILO estimates that the part of world income that goes to workers fell by 1.6 points from 2004 to 2024. Almost 40% of the fall happened from 2020 to 2022. Pay per hour still rose, but by less than output per hour.",
+  "url": "https://www.ilo.org/sites/default/files/2024-10/WESO%20September%202024%20Update%20-%20Final.pdf",
+  "source": "ilo",
+  "published": "2024-09-04",
+  "opened_on": "2026-12-28",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "official_series",
+  "origin_id": "ilo-labour-income-share",
+  "data_from": "2004-12-31",
+  "data_until": "2024-12-31",
+  "quote": "observed decline (1.6 percentage points between 2004 and 2024)",
+  "factors": ["economy"],
+  "claims": [
+    {
+      "id": "wages-smaller-share",
+      "effect": "supports",
+      "why": "The part that goes to workers is falling. It fell by 1.6 points in twenty years, and the claim needs three in fifteen."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

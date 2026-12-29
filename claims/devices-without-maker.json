@@ -1,0 +1,28 @@
+{
+  "id": "devices-without-maker",
+  "status": "draft",
+  "area": "health",
+  "factors": ["economy", "ai"],
+  "statement": {
+    "en": "By 2040, AI keeps at least 10,000 medical implants working after their makers stopped supporting them.",
+    "pt-BR": "Até 2040, a IA mantém funcionando pelo menos 10 mil implantes médicos que os fabricantes deixaram de atender."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than 10,000 implants without support were kept working with software or parts that AI helped to work out.",
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Web search, then the pages themselves",
+      "found": "One study in which AI helped to recover how an abandoned device works. Nothing yet about implants."
+    }
+  ],
+  "not_found": ["We found no implant that AI keeps working."],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

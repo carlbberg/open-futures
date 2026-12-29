@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261216-suym",
+  "status": "proposed",
+  "title": "Automatic programs now make three in five requests on the web",
+  "summary": "Cloudflare, which carries about 20% of web traffic, says so in its review of 2026. Many are search engines, and not AI. Programs that collect data to train AI have almost caught up with them.",
+  "url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
+  "source": "mit-technology-review",
+  "published": "2026-12-16",
+  "opened_on": "2026-12-27",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "cloudflare-year-in-review-2026",
+  "data_until": "2026-11-30",
+  "quote": "Search crawlers have almost been overtaken by bots trawling the web for data to train AI models.",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "most-web-visits-by-ai",
+      "effect": "supports",
+      "why": "Programs already make most requests, and the AI part is growing. It isn't most of them yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260703-arg7",
+  "status": "proposed",
+  "title": "Argentina's government wants to allow companies run by AI",
+  "summary": "Argentina's government sent Congress a bill that would allow companies run by AI, with no person in charge. Each one would still need a person who represents it by law. The bill was not law when this was published.",
+  "url": "https://thenextweb.com/news/argentina-ai-non-human-corporation-still-needs-humans",
+  "source": "the-next-web",
+  "published": "2026-07-03",
+  "opened_on": "2026-12-28",
+  "places": ["AR"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "argentina-automated-company-bill-2026",
+  "data_until": "2026-07-03",
+  "quote": "let a company trade with no person in charge of it, and it has sent Congress a bill to make that legal",
+  "factors": ["ai", "economy", "politics-trust"],
+  "claims": [
+    {
+      "id": "company-without-people",
+      "effect": "supports",
+      "why": "A government wants to make such companies legal. It's a bill, not a law."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

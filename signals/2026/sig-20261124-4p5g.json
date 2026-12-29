@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261124-4p5g",
+  "status": "proposed",
+  "title": "A US state is testing an AI that renews prescriptions",
+  "summary": "In Utah, an AI prepares repeat prescriptions and a health professional approves each one. A next step would let it send some to the pharmacy alone. That step had not started by June 2026.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13849037/",
+  "source": "jmir",
+  "published": "2026-11-24",
+  "opened_on": "2026-12-26",
+  "places": ["US"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "utah-ai-renewals",
+  "data_until": "2026-06-20",
+  "quote": "remaining in phase 1, requiring licensed-practitioner authorization before each renewal is transmitted",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "visits-without-doctor",
+      "effect": "supports",
+      "why": "A government allows AI to do part of a routine visit."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

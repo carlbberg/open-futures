@@ -1,0 +1,50 @@
+{
+  "id": "no-social-media-under-15",
+  "status": "draft",
+  "area": "education",
+  "factors": ["politics-trust"],
+  "statement": {
+    "en": "By 2035, at least 20 countries ban social media for children under 15.",
+    "pt-BR": "Até 2035, pelo menos 20 países proíbem redes sociais para menores de 15 anos."
+  },
+  "by": 2035,
+  "wrong_if": "Fewer than 20 countries have such a law in force in 2035.",
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-26",
+      "looked_for": "against",
+      "where": "Web search limited to TechRadar, UNICEF, UNESCO and Pew",
+      "found": "The House of Commons in the UK rejected an earlier ban in March 2026, according to search results from The National and LBC. We didn't open those pages. UNICEF argues for safer design and not for bans. No court had blocked a ban."
+    }
+  ],
+  "not_found": ["We found no court that had blocked a ban."],
+  "not_counted": [
+    {
+      "says": "The House of Commons, in the UK, rejected an earlier ban in March 2026.",
+      "publisher": "The National",
+      "url": "https://www.thenationalnews.com/news/uk/2026/03/10/british-mps-reject-ban-on-social-media-for-under-16s",
+      "opened": false,
+      "on": "2026-12-28"
+    },
+    {
+      "says": "UNICEF says that age limits alone won't keep children safe, and that bans may backfire.",
+      "publisher": "UNICEF",
+      "url": "https://www.unicef.org/press-releases/age-restrictions-alone-wont-keep-children-safe-online",
+      "opened": true,
+      "on": "2026-12-28"
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

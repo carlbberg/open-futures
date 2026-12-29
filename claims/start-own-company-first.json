@@ -1,0 +1,43 @@
+{
+  "id": "start-own-company-first",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "By 2040, in at least five countries, one in four young people starts working by opening a business of their own.",
+    "pt-BR": "Até 2040, em pelo menos cinco países, um em cada quatro jovens começa a trabalhar abrindo o próprio negócio."
+  },
+  "by": 2040,
+  "wrong_if": "Official figures show less than one in four in all but four countries.",
+  "relations": [],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The list of predictions, and the pages opened from it",
+      "found": "What sources predict, but no signals yet.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Eurostat job figures",
+      "found": "No country in the table is close to one in four."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "The same figures",
+      "found": "3.8% of the youngest workers are self-employed, a little less than in 2010."
+    }
+  ],
+  "not_found": [
+    "We found no country in the European figures close to one in four."
+  ],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

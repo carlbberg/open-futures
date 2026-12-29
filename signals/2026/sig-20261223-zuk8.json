@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261223-zuk8",
+  "status": "proposed",
+  "title": "At least 486 US colleges closed between 2008 and October 2026",
+  "summary": "More than 60% of them were run for profit. The Hechinger Report counts closures from federal files, and finds fewer each year than in 2016.",
+  "url": "https://hechingerreport.org/college-closure-tracker/",
+  "source": "hechinger-report",
+  "published": "2026-12-23",
+  "opened_on": "2026-12-28",
+  "places": ["US"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "us-federal-college-closures",
+  "data_until": "2026-10-31",
+  "quote": "at least 486 colleges and universities offering an associate degree or higher closed between 2008 and October 2026",
+  "factors": ["economy", "demography"],
+  "claims": [
+    {
+      "id": "half-us-colleges-close",
+      "effect": "weakens",
+      "why": "Colleges close every year, but fewer than in 2016. Half of them by 2035 would need far more."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

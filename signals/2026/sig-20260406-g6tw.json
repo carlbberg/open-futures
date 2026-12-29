@@ -1,0 +1,29 @@
+{
+  "id": "sig-20260406-g6tw",
+  "status": "proposed",
+  "title": "People did worse after a few minutes with AI",
+  "summary": "In three tests in the United States, people solved problems with AI for about ten minutes. Then the AI was taken away. They got fewer answers right than people who never had it, and gave up more often.",
+  "url": "https://arxiv.org/abs/2604.04721",
+  "source": "arxiv",
+  "published": "2026-04-06",
+  "opened_on": "2026-12-28",
+  "places": ["US"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "liu-ai-persistence-2026",
+  "data_until": "2026-04-06",
+  "quote": "although AI assistance improves performance in the short-term, people perform significantly worse without AI and are more likely to give up",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "skills-lost-to-ai",
+      "effect": "supports",
+      "why": "It measures one direct cause: doing worse without AI after using it. The tests were short, and they were not about a job."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null,
+  "date_note": "First version. We read version 6, from 2026-10-13. The end of the data isn't given."
+}

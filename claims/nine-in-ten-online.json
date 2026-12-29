@@ -1,0 +1,34 @@
+{
+  "id": "nine-in-ten-online",
+  "status": "draft",
+  "area": "education",
+  "factors": ["economy", "politics-trust"],
+  "statement": {
+    "en": "By 2040, more than nine in ten people in the world use the internet.",
+    "pt-BR": "Até 2040, mais de nove em cada dez pessoas no mundo usam a internet."
+  },
+  "by": 2040,
+  "wrong_if": "Figures from the International Telecommunication Union show 90% or less.",
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Web search, then the pages themselves",
+      "found": "Official figures for the world and for the poorest countries. Both rest on the same data, so they count once."
+    },
+    {
+      "on": "2026-12-26",
+      "looked_for": "against",
+      "where": "Web search",
+      "found": "In the poorest countries, fewer than one in three people were online in 2025."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

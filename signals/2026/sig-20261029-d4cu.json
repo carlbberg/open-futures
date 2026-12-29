@@ -1,0 +1,33 @@
+{
+  "id": "sig-20261029-d4cu",
+  "status": "proposed",
+  "title": "Three firms hold 61% of the world cloud market",
+  "summary": "Synergy puts Amazon at 26%, Microsoft at 19% and Google at 16% of what companies spent on cloud infrastructure in the third quarter of 2026. Smaller firms that rent out AI computers are growing fast.",
+  "url": "https://www.srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion",
+  "source": "synergy-research-group",
+  "published": "2026-10-29",
+  "opened_on": "2026-12-28",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "synergy-cloud-share",
+  "data_until": "2026-09-30",
+  "quote": "Q3’s worldwide market share for these companies was 26%, 19%, and 16%, respectively.",
+  "factors": ["geopolitics", "ai"],
+  "claims": [
+    {
+      "id": "one-fault-many-hospitals",
+      "effect": "supports",
+      "why": "When three firms hold most of the market, one fault reaches more people."
+    },
+    {
+      "id": "three-companies-health-records",
+      "effect": "context",
+      "why": "It's about cloud computing in general. It says nothing about health records."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

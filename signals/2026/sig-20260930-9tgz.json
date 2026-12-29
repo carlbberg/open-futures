@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260930-9tgz",
+  "status": "proposed",
+  "title": "South Koreans can buy into a state AI fund, but fewer did the second time",
+  "summary": "The state-backed fund invests in AI, chips and other new industries. The first offer sold out within five business days. On the first day of the second offer, people asked for 35.7% of it. The first funds had lost money for a while.",
+  "url": "https://www.koreatimes.co.kr/economy/others/20260930/state-backed-ai-fund-draws-cooler-demand-in-second-offering-amid-loss-concerns",
+  "source": "korea-times",
+  "published": "2026-09-30",
+  "opened_on": "2026-12-28",
+  "places": ["KR"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "korea-national-growth-fund",
+  "data_until": "2026-09-30",
+  "quote": "drawing subscriptions totaling about 214 billion won, or 35.7 percent of the total, on the first day",
+  "factors": ["ai", "economy"],
+  "claims": [
+    {
+      "id": "every-adult-owns-a-share",
+      "effect": "context",
+      "why": "This fund does invest in AI, but only people who buy a part own one. It doesn't belong to every adult."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,33 @@
+{
+  "id": "sig-20261111-xa87",
+  "status": "proposed",
+  "title": "England's regulator tells universities to consider exams in person",
+  "summary": "The Office for Students published advice on tests in the age of AI. It suggests exams in person and spoken exams. It doesn't make tests without AI an obligation.",
+  "url": "https://www.timeshighereducation.com/news/return-person-exams-protect-sectors-reputation-ofs-says",
+  "source": "times-higher-education",
+  "published": "2026-11-11",
+  "opened_on": "2026-12-27",
+  "places": ["GB"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "ofs-ai-assessment-guidance",
+  "data_until": "2026-11-11",
+  "quote": "Universities are being urged to consider returning to in-person and closed-book exams by the English regulator",
+  "factors": ["ai", "politics-trust"],
+  "claims": [
+    {
+      "id": "tests-in-person-for-diplomas",
+      "effect": "supports",
+      "why": "A regulator now pushes universities in this direction."
+    },
+    {
+      "id": "new-rules-to-approve-universities",
+      "effect": "context",
+      "why": "It is new advice about AI from the body that registers universities. It isn't a new rule."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,29 @@
+{
+  "id": "sig-20260224-kjc7",
+  "status": "proposed",
+  "title": "A child was the first to get a gene therapy made only for him",
+  "summary": "A hospital in Philadelphia treated a baby with a rare liver disease in February 2025. The therapy was designed for the change in his own genes.",
+  "url": "https://www.chop.edu/news/childrens-hospital-philadelphia-marks-one-year-anniversary-worlds-first-personalized-crispr",
+  "source": "chop",
+  "published": "2026-02-24",
+  "date_note": "The treatment was a year earlier. The page itself says 2026 for it by mistake.",
+  "opened_on": "2026-12-26",
+  "places": ["US"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "personal-crispr-kj-2025",
+  "data_until": "2026-02-24",
+  "quote": "became the world’s first person to receive a personalized CRISPR-based gene editing therapy",
+  "factors": ["ai", "economy"],
+  "claims": [
+    {
+      "id": "medicine-made-for-one-person",
+      "effect": "supports",
+      "why": "A medicine was made for one patient and used."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

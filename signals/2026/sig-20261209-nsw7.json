@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261209-nsw7",
+  "status": "proposed",
+  "title": "An Australian state bans smart glasses in its public schools",
+  "summary": "New South Wales bans smart glasses in public schools from 2027. Western Australia and Victoria have announced similar bans.",
+  "url": "https://ppc.land/new-south-wales-bans-smart-glasses-in-public-schools-from-2027/",
+  "source": "ppc-land",
+  "published": "2026-12-09",
+  "opened_on": "2026-12-26",
+  "places": ["AU"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "nsw-smart-glasses-ban-2026",
+  "data_until": "2026-12-09",
+  "quote": "Schools will implement the ban on smart glasses from Term 1, 2027",
+  "factors": ["politics-trust"],
+  "claims": [
+    {
+      "id": "school-bans-on-ai-devices",
+      "effect": "supports",
+      "why": "A government already bans a wearable AI device at school."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

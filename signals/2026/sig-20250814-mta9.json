@@ -1,0 +1,28 @@
+{
+  "id": "sig-20250814-mta9",
+  "status": "proposed",
+  "title": "Antibiotics designed with AI worked in mice",
+  "summary": "Researchers at MIT used AI to design more than 36 million possible compounds. One cleared a skin infection by resistant bacteria in mice, and another worked against resistant gonorrhoea. Neither has been tested in people.",
+  "url": "https://news.mit.edu/2025/using-generative-ai-researchers-design-compounds-kill-drug-resistant-bacteria-0814",
+  "source": "mit",
+  "published": "2025-08-14",
+  "opened_on": "2026-12-26",
+  "places": ["US"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "mit-generative-antibiotics-2025",
+  "data_until": "2025-08-14",
+  "quote": "was able to clear a methicillin-resistant S. aureus (MRSA) skin infection in a mouse model",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "ai-finds-new-antibiotics",
+      "effect": "supports",
+      "why": "New antibiotics came out of AI and worked in animals."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

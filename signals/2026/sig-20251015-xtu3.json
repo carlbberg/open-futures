@@ -1,0 +1,29 @@
+{
+  "id": "sig-20251015-xtu3",
+  "status": "proposed",
+  "title": "Three in four people in the world are online",
+  "summary": "The International Telecommunication Union estimates that 74% of people used the internet in 2025, up from 71% a year earlier. In rich countries it was 94%.",
+  "url": "https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-use",
+  "source": "itu",
+  "published": "2025-10-15",
+  "opened_on": "2026-12-26",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "official_series",
+  "origin_id": "itu-internet-users",
+  "data_from": "2024-12-31",
+  "data_until": "2025-10-15",
+  "quote": "74 per cent of the world’s population are online, compared with 71 per cent a year earlier",
+  "factors": ["economy"],
+  "claims": [
+    {
+      "id": "nine-in-ten-online",
+      "effect": "supports",
+      "why": "The share is large and still grows every year."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

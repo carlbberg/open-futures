@@ -1,0 +1,35 @@
+{
+  "id": "shorter-week",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["economy", "ai"],
+  "statement": {
+    "en": "By 2040, full-time work means 35 hours a week or less in at least ten countries.",
+    "pt-BR": "Até 2040, trabalhar em tempo integral significa 35 horas por semana ou menos em pelo menos dez países."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than ten countries have a usual full-time week of 35 hours or less.",
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-26",
+      "looked_for": "against",
+      "where": "Web search limited to Autonomy, the ILO, PMC and TechRadar",
+      "found": "A few companies went back to five days. Most kept the shorter week. Many of these reports come from groups that support it."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

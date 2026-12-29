@@ -1,0 +1,29 @@
+{
+  "id": "sig-20261210-g3tu",
+  "status": "proposed",
+  "title": "The European Union has 4.5 people aged 45 to 64 for each person of 80 or over",
+  "summary": "In 2001 there were 7.2. In 2013 there were 5.4, and in 2025 there were 4.5. We divided one Eurostat figure by the other.",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjangroup?format=JSON&lang=en&geo=EU27_2020&sex=T&age=Y45-49&age=Y50-54&age=Y55-59&age=Y60-64&age=Y_GE80&age=Y80-84&age=Y_GE85",
+  "source": "eurostat",
+  "published": "2026-12-10",
+  "opened_on": "2026-12-27",
+  "places": ["EU"],
+  "language": "en",
+  "type": "official_series",
+  "origin_id": "eurostat-population",
+  "data_from": "2001-01-01",
+  "data_until": "2025-01-01",
+  "quote": null,
+  "factors": ["demography"],
+  "claims": [
+    {
+      "id": "few-relatives-to-care",
+      "effect": "supports",
+      "why": "The number has fallen for over twenty years. The claim says three or fewer by 2040."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

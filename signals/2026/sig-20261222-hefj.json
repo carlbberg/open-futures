@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261222-hefj",
+  "status": "proposed",
+  "title": "An attack run with AI tools took a helpdesk service offline for all its customers",
+  "summary": "Ivanti closed all the cloud versions of its service for IT teams. Attackers had taken passwords that customers kept there.",
+  "url": "https://thenextweb.com/news/ivanti-itsm-cloud-offline-ai-attack-response-firms",
+  "source": "the-next-web",
+  "published": "2026-12-22",
+  "opened_on": "2026-12-28",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "ivanti-artex-2026",
+  "data_until": "2026-12-22",
+  "quote": "Ivanti has shut down its entire cloud-hosted IT service management platform after an AI-driven attack.",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "ai-fault-or-attack-stops-services",
+      "effect": "supports",
+      "why": "An attack run by AI stopped a service. The article doesn't say in how many countries."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

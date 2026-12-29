@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260220-vtu8",
+  "status": "proposed",
+  "title": "Amazon's AI tool is blamed for a 13-hour failure, but Amazon disagrees",
+  "summary": "Four people told the Financial Times that an AI tool deleted a system and built it again. Amazon says that the cause was a person's mistake with permissions.",
+  "url": "https://www.theregister.com/2026/02/20/amazon_denies_kiro_agentic_ai_behind_outage/",
+  "source": "the-register",
+  "published": "2026-02-20",
+  "opened_on": "2026-12-28",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "aws-kiro-2025",
+  "data_until": "2025-12-31",
+  "quote": "suffered a 13-hour disruption affecting one service after resident engineers allowed Kiro to make changes, according to four sources",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "ai-fault-or-attack-stops-services",
+      "effect": "context",
+      "why": "Amazon says that AI wasn't the cause. It touched one service."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

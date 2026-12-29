@@ -1,0 +1,51 @@
+{
+  "id": "many-more-older-people",
+  "status": "draft",
+  "area": "everyday-life",
+  "factors": ["demography"],
+  "statement": {
+    "en": "By 2040, more than 1.6 billion people in the world are 60 or older.",
+    "pt-BR": "Até 2040, mais de 1,6 bilhão de pessoas no mundo têm 60 anos ou mais."
+  },
+  "by": 2040,
+  "wrong_if": "United Nations figures for 2040 show 1.6 billion people aged 60 or over, or fewer.",
+  "relations": [
+    {
+      "type": "works_against",
+      "claim": "ai-ends-health-worker-shortage",
+      "why": "Older people need more care, so the gap gets harder to close."
+    },
+    {
+      "type": "leads_to",
+      "claim": "pension-age-70",
+      "why": "More pensions to pay give governments a reason to raise the age."
+    },
+    {
+      "type": "leads_to",
+      "claim": "few-relatives-to-care",
+      "why": "More people reach 80, while families are smaller."
+    }
+  ],
+  "last_checked": "2026-12-29",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-29",
+      "looked_for": "against",
+      "where": "Web search, and the United Nations data file",
+      "found": "We found nothing against it. The main United Nations projection, from 2024, gives 1.73 billion people aged 60 or over in 2040."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

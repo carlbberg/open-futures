@@ -1,0 +1,29 @@
+{
+  "id": "sig-20210601-z74d",
+  "status": "proposed",
+  "title": "Most workers in Iceland won shorter hours or the right to them",
+  "summary": "After two trials with more than 2,500 people, unions agreed on shorter hours. Many went from 40 hours a week to 35 or 36. The authors support a shorter week.",
+  "url": "https://autonomy.work/wp-content/uploads/2021/06/ICELAND_4DW.pdf",
+  "source": "autonomy",
+  "published": "2021-06-01",
+  "date_note": "Published in June 2021. The day is unknown.",
+  "opened_on": "2026-12-26",
+  "places": ["IS"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "iceland-shorter-week",
+  "data_until": "2021-06-01",
+  "quote": "roughly 86% of Iceland’s entire working population has now either moved to working shorter hours or have gained the right",
+  "factors": ["economy"],
+  "claims": [
+    {
+      "id": "shorter-week",
+      "effect": "supports",
+      "why": "Many workers moved close to 35 hours. The authors campaign for a shorter week."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,29 @@
+{
+  "id": "sig-20260713-f9eb",
+  "status": "proposed",
+  "title": "European hospitals have 13% fewer beds per person than in 2009",
+  "summary": "The European Union had 582 hospital beds for every 100,000 people in 2009 and 507 in 2024.",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_bds1?format=JSON&lang=en&geo=EU27_2020&unit=P_HTHAB&facility=HBEDT",
+  "source": "eurostat",
+  "published": "2026-07-13",
+  "opened_on": "2026-12-27",
+  "places": ["EU"],
+  "language": "en",
+  "type": "official_series",
+  "origin_id": "eurostat-hospital-beds",
+  "data_from": "2009-12-31",
+  "data_until": "2024-12-31",
+  "quote": null,
+  "factors": ["economy", "demography"],
+  "claims": [
+    {
+      "id": "small-hospitals-close",
+      "effect": "context",
+      "why": "It counts beds. It doesn't say if small hospitals closed."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

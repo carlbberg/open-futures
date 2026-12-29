@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260712-3qfe",
+  "status": "proposed",
+  "title": "Most US adults in a survey want half of the big AI companies in public hands",
+  "summary": "Verasight asked 1,690 US adults in June 2026. 69% supported making AI companies move 50% of their shares to a public fund. No such law exists.",
+  "url": "https://thenextweb.com/news/most-americans-now-say-the-public-should-own-half-of-the-big-ai-companies",
+  "source": "the-next-web",
+  "published": "2026-07-12",
+  "opened_on": "2026-12-28",
+  "places": ["US"],
+  "language": "en",
+  "type": "survey",
+  "origin_id": "verasight-ai-fund-2026",
+  "data_until": "2026-06-30",
+  "quote": "Nearly seven in ten Americans support forcing AI companies to transfer half their stock to a public sovereign wealth fund",
+  "factors": ["ai", "politics-trust"],
+  "claims": [
+    {
+      "id": "every-adult-owns-a-share",
+      "effect": "context",
+      "why": "It shows what people want. It isn't a fund."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

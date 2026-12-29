@@ -1,0 +1,50 @@
+{
+  "id": "jobs-hold-up-so-far",
+  "status": "draft",
+  "title": "Jobs hold up so far",
+  "statement": {
+    "en": "The numbers of jobs, doctors and teachers hold up while AI spreads.",
+    "pt-BR": "O número de empregos, médicos e professores se mantém enquanto a IA se espalha."
+  },
+  "wrong_if": "The share of adults with a job falls in most rich countries for several years, and studies show that AI is a main reason.",
+  "claims": [
+    {
+      "id": "jobs-change-not-vanish",
+      "why": "The total number of jobs."
+    },
+    {
+      "id": "doctors-stay-with-ai",
+      "why": "One job that many people expected AI to change first."
+    },
+    {
+      "id": "teachers-stay-with-ai",
+      "why": "The same question for schools."
+    }
+  ],
+  "text": {
+    "summary": [
+      "Many people fear that AI will take their job. The broad figures don't show that yet. They don't prove that jobs are safe either, because some of them stop too early."
+    ],
+    "now": [
+      "In 2025, 76.1% of people aged 20 to 64 in the European Union had a job. That is a record. In 2012, it was 66.9% {sig-20261210-dsxh}.",
+      "Since 2010, the number of doctors per person has risen in 36 of 38 rich countries {sig-20261216-cesy}. In primary schools, the world had 25.2 pupils for each teacher in 2005, and 23.0 in 2025 {sig-20261216-gacq}."
+    ],
+    "why": [
+      "Most jobs are made of many tasks, and AI does only some of them. The rest still needs a person who decides, explains and takes responsibility. Where doctors or teachers are missing, saved time goes to work that was waiting. A record share of jobs can also have causes that have nothing to do with AI."
+    ],
+    "against": [
+      "None of the facts behind these claims counts against the trend. But facts from another trend show trouble for some groups. In the United States, young workers are falling behind in the jobs most exposed to AI {sig-20260812-k4tx}. In one survey, 43% of chief executives said they were cutting junior jobs {sig-20260604-564w}."
+    ],
+    "meaning": [
+      "The total can look fine while some people lose. A steady number of teachers says nothing about their pay, their hours or how the work feels. The question may not be how many jobs there are. It may be which ones, and who gets their first one."
+    ],
+    "unknown": [
+      "The figures for doctors end between 2017 and 2023, so they say little about today's AI {sig-20261216-cesy}. We found no country that cut teachers and gave AI as the reason. We need the same figures again in a few years."
+    ]
+  },
+  "last_checked": "2026-12-29",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": "Carlos Rosemberg",
+  "approved_on": "2026-12-29"
+}

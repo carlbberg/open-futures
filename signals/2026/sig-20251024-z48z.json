@@ -1,0 +1,39 @@
+{
+  "id": "sig-20251024-z48z",
+  "status": "proposed",
+  "title": "Data centres used more than 4% of US electricity in 2024",
+  "summary": "The International Energy Agency puts it at 183 terawatt-hours, about as much as Pakistan uses in a year.",
+  "url": "https://www.pewresearch.org/short-reads/2025/10/24/what-we-know-about-energy-use-at-us-data-centers-amid-the-ai-boom/",
+  "source": "pew-research-center",
+  "published": "2025-10-24",
+  "date_note": "Read at Pew. The original report was not opened.",
+  "opened_on": "2026-12-26",
+  "places": ["US"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "iea-energy-and-ai-2025",
+  "data_until": "2024-12-31",
+  "quote": "U.S. data centers consumed 183 terawatt-hours (TWh) of electricity in 2024, according to IEA estimates",
+  "factors": ["ai", "energy-climate"],
+  "claims": [
+    {
+      "id": "data-centre-limits",
+      "effect": "context",
+      "why": "It shows how much data centres use. It isn't a limit."
+    },
+    {
+      "id": "data-centres-double",
+      "effect": "context",
+      "why": "It gives the use of one country for one year."
+    },
+    {
+      "id": "ai-tenth-of-electricity",
+      "effect": "context",
+      "why": "It counts all data centres in one country, and not AI alone."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

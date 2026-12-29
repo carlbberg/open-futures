@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "weeks",
+  "description": "What a person sees in the weekly hour, and what they answered. The script prepares it, and two AIs fill in the reasons.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "since",
+    "until",
+    "written_by",
+    "argued_by",
+    "summary",
+    "numbers",
+    "cards",
+    "also",
+    "sample",
+    "odd"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "The Friday of the week."
+    },
+    "since": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "until": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "written_by": {
+      "type": "string"
+    },
+    "argued_by": {
+      "type": ["string", "null"]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "numbers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "job",
+          "kind",
+          "changes",
+          "passages",
+          "reason",
+          "against",
+          "answer",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "job": {
+            "type": ["string", "null"],
+            "description": "The branch that waits. Null when the change is already in draft."
+          },
+          "kind": {
+            "enum": ["decide", "read", "told"]
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "passages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["trend", "before", "after"],
+              "properties": {
+                "trend": {
+                  "type": "string"
+                },
+                "before": {
+                  "type": "string"
+                },
+                "after": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "reason": {
+            "type": "string"
+          },
+          "against": {
+            "type": "string"
+          },
+          "answer": {
+            "enum": ["yes", "no", "later", null]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "maxItems": 10
+    },
+    "also": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sample": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["signal", "answer", "note"],
+        "properties": {
+          "signal": {
+            "type": "string"
+          },
+          "answer": {
+            "enum": ["right", "wrong", null]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "maxItems": 3
+    },
+    "odd": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

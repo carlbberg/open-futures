@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261225-85xv",
+  "status": "proposed",
+  "title": "At least 34 banks in Bangladesh cut online services after attacks",
+  "summary": "The central bank's first view is that the attacks used AI and were planned together. Reports don't explain how AI was used, and the investigation is still open.",
+  "url": "https://thenextweb.com/news/bangladesh-banks-cyberattacks-online-services-bank-of-india",
+  "source": "the-next-web",
+  "published": "2026-12-25",
+  "opened_on": "2026-12-27",
+  "places": ["BD"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "bangladesh-banks-2026",
+  "data_until": "2026-12-25",
+  "quote": "The reports do not explain how the attackers used AI, and the investigation is still open.",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "ai-fault-or-attack-stops-services",
+      "effect": "supports",
+      "why": "Services stopped in one country, and officials think that AI had a part in it."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

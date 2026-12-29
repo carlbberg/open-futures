@@ -1,0 +1,29 @@
+{
+  "id": "sig-20261116-brk4",
+  "status": "proposed",
+  "title": "AI helped to work out how an abandoned device works in days, not months",
+  "summary": "A researcher used AI to recover the hidden control language of Apple's discontinued AirPort routers, and built a program that controls six models. He estimates four to five days of human work for a repeat. By hand he would expect months.",
+  "url": "https://cs.stanford.edu/~jhumphri/documents/you-bought-it-they-bricked-it.pdf",
+  "source": "acm",
+  "published": "2026-11-16",
+  "date_note": "The first day of the conference where it was presented.",
+  "opened_on": "2026-12-26",
+  "places": ["US"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "airport-protocol-recovery-2026",
+  "data_until": "2026-11-16",
+  "quote": "repeating this recovery would require four to five days of human work, compared with the months we would expect from manual reverse engineering",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "devices-without-maker",
+      "effect": "supports",
+      "why": "AI made it much faster to take over a device that its maker had left."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

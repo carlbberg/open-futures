@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261125-5hjj",
+  "status": "proposed",
+  "title": "The University of Sydney will test every student in person from 2027",
+  "summary": "The university checks what students learned in supervised tests. It says that AI is the reason. From 2027 this includes online students, who must attend in person.",
+  "url": "https://www.sydney.edu.au/students/exams-assessments/assessments.html",
+  "source": "university-of-sydney",
+  "published": "2026-11-25",
+  "opened_on": "2026-12-27",
+  "places": ["AU"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "sydney-secure-assessments",
+  "data_until": "2026-11-25",
+  "quote": "students will be required to attend in-person supervised assessments from 2027",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "tests-in-person-for-diplomas",
+      "effect": "supports",
+      "why": "One large university now makes this a rule, because of AI."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,6 +1,6 @@
 # Open data project: plan
 
-Updated: 2026-12-26. Status: **early draft. No data yet.**
+Updated: 2026-12-28. Status: **early draft. First records in, none checked by a person.**
 Licences: CC BY 4.0 for data, MIT for code.
 
 A quick search found no foresight project with this name, but most results are
@@ -10,7 +10,7 @@ signals about how life and work could change. Nothing to do with trading."
 ## What it is
 
 A public, open source collection of **signals of change** and **the claims they
-support or weaken**, about how work and daily life could change by 2040. Anyone
+support or weaken**, linked to each other like a map of ideas, about how work and daily life could change by 2040. Anyone
 can read it, reuse it, add to it or argue with it. Every number leads back to
 where it came from.
 
@@ -33,8 +33,8 @@ place for opinions without a source.
    Changing a claim takes evidence and a review.
 2. **No votes and no popularity.** Ten articles about one study count once.
 3. **Disagreement is content.** A claim shows its best counter-evidence.
-4. **Facts and interpretation live apart.** What happened goes in one place, what
-   it might mean for a future in another.
+4. **Facts and interpretation live apart.** Every signal is marked as a fact or a view,
+   and only facts count.
 5. **Boring technology.** Text files, history and static pages. No server or
    database to look after.
 6. **It survives neglect.** If nobody reviews for a month, official figures keep
@@ -42,26 +42,28 @@ place for opinions without a source.
 
 ## What a record looks like
 
-Five kinds, one small file each, so two people rarely edit the same file.
+Four kinds, one small file each, so two people rarely edit the same file.
 
-| Record          | Plain meaning                                  | Main fields                                                                                                                           |
-| --------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| **Source**      | Who says it                                    | Publisher, publisher country, licence and credit line, how we may use it, what they gain                                              |
-| **Signal**      | One dated thing that happened or was published | What happened in our own words, link and archive copy, date, who or where was studied, factors, who added it, who opened the original |
-| **Claim**       | One statement that could turn out wrong        | Statement, what is measured, for whom, over which period, the threshold, what would make it wrong, direction, strength, last checked  |
-| **Measurement** | A number that updates                          | Value, unit, period, place, source, licence, credit, whether we changed it, date fetched                                              |
-| **Forecast**    | A dated prediction by someone                  | Who, when, the exact quantity, due date, the source that will settle it, the outcome                                                  |
+| Record     | Plain meaning                                  | Main fields                                                                                                                   |
+| ---------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| **Source** | Who says it                                    | Publisher, publisher country, licence and credit line, how we may use it, what they gain                                      |
+| **Signal** | One dated thing that happened or that was said | Type (a fact or a view), title, exact words, link, date, places, the study it rests on, who added it, who opened the original |
+| **Claim**  | One thing that could happen by 2040            | The claim itself, year, what would make it wrong, level, links to other claims, search log, a person's approval               |
+| **Trend**  | A direction that several claims point to       | Statement, its claims and why each is there, a short text with sources, what would make it wrong                              |
 
-- **The signal holds the link to a claim:** supports, weakens or context, whether it
-  is direct or indirect, and one sentence on why. The claim's own list is
-  generated, so the two can never disagree.
+- **`type` says if a signal is a fact or a view.** Facts are official figures, studies, surveys
+  and events. Views are forecasts, plans, opinions, proposals and scenarios. A view never
+  changes a level.
+- **One field for exact words, `quote`.** A fact may go without one only when the link opens a
+  table of figures.
+- **The signal holds the link to a claim:** a fact supports, weakens or adds context, and a view
+  expects. One sentence says why. The claim's own list is generated, so the two can never
+  disagree.
 - **`origin_id`** names the study or dataset an item rests on. Ten articles about
   one study share one origin.
 - **A signal that fits no claim is kept** and published as "unlinked". Those are
   often the most interesting. The share of unlinked signals appears in every
   release: near zero would mean we only confirm what we already think.
-- **Forecasts never count as evidence** about what is happening now. No track record
-  is shown for a source with fewer than 20 settled forecasts.
 - **Factors:** AI, economy and debt, energy and climate, demography, politics and
   trust, geopolitics. A signal may have none.
 - **Identifiers** use the date and a short random ending. They never change and are
@@ -78,17 +80,17 @@ Example, invented to show the shape:
   "summary": "A cloud failure stopped digital records. Staff used printed forms.",
   "url": "https://example.org/story",
   "published": "2026-11-03",
-  "population_studied": "BR",
-  "publisher_country": "BR",
+  "places": ["BR"],
   "language": "pt-BR",
-  "factors": ["ai", "economy"],
-  "evidence_type": "event",
+  "type": "event",
   "origin_id": "hospital-outage-2026-11",
+  "data_until": "2026-11-02",
+  "quote": "Os prontuários ficaram fora do ar por dois dias",
+  "factors": ["ai", "economy"],
   "claims": [
     {
-      "id": "critical-services-single-supplier",
+      "id": "one-fault-many-hospitals",
       "effect": "supports",
-      "directness": "indirect",
       "why": "Care stopped because one supplier failed."
     }
   ],
@@ -101,32 +103,17 @@ Example, invented to show the shape:
 
 ### What does the evidence say?
 
-A script applies the rule, so nobody can argue a claim upwards. It gives two
-answers: a direction and a strength.
+A script applies the rule in [levels.md](levels.md), so nobody can argue a claim upwards. A
+change to the rule is announced and applied to every claim at once.
 
-**Direction:** supported, against, mixed, or not enough evidence. A claim can lose.
-
-| Strength      | Rule, first version                                                                                                       |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| **Weak**      | One direct original                                                                                                       |
-| **Medium**    | Two independent direct originals, or one official series that covers the whole claim                                      |
-| **Strong**    | Three independent direct originals using at least two methods, or an official series plus one independent direct original |
-| **Contested** | At least one direct original on each side. Shown beside the strength, never hidden                                        |
-
-- Only official series, studies and surveys that measure the claim directly count.
-  Events, opinions, forecasts and indirect items are shown but never counted.
-- "Independent" means a different `origin_id`.
-- A claim about the whole world needs evidence from at least two world regions and
-  two income groups to be strong.
-- Data older than its usual update cycle plus one year makes a claim **stale**. So
-  does six months without a check.
-- When new evidence changes a direction or strength, the change waits for a person.
-- The rule can be challenged. A change to it is announced and applied to every
-  claim at once.
+A **trend** is a direction that several claims point to. It counts each fact behind them once,
+shows what goes against it, and never changes the level of a claim. Its text has fewer than
+500 words, links every fact to its source, and marks what is only our reading. It has no score.
 
 Each claim also has a **search log:** where we looked, what for and against, and
 what was left out. Finding nothing against a claim is a valid result, and is
-stated.
+stated. The log stays in the JSON. The page of a claim shows only what we didn't find, what we
+saw but didn't count, and the day of the last search.
 
 ### Interpretation: lenses
 
@@ -142,11 +129,10 @@ their own lens without touching the evidence.
 
 ```
 sources/        one file per source
-signals/2026/   one file per signal
-claims/         one file per claim, with text per language
-measurements/   one file per series
-forecasts/      one file per forecast
+signals/2026/   one file per signal, by the year it was added
+claims/         one file per claim about the future, with text per language
 lenses/         interpretations, starting with four-futures
+trends/         one file per trend
 schema/         the rules every record must meet
 adapters/       one small script per automatic source
 site/           a simple browsable website
@@ -226,8 +212,9 @@ waiting, the form closes itself and says we are catching up.
   GitHub account has no read-only reviewer role, so they get no write access.
 - When a second person needs to merge, decide whether to move to an organisation.
 - If Carlos is silent for six months, the README says the project is paused.
-- A change to a claim's meaning or to the strength rule needs a public discussion
-  open for at least seven days.
+- A change to a claim's meaning, or to the levels needs a public
+  discussion open for at least seven days. Carlos chose the four levels on 2026-12-26,
+  before there was anyone else to ask.
 - Decisions and reasons go in a public log.
 - Everyone follows the
   [Contributor Covenant](https://www.contributor-covenant.org/). It needs a contact
@@ -280,10 +267,10 @@ The weekly job in plain steps:
 1. Code fetches official figures and a fixed list of feeds. Duplicates are removed.
 2. A small model suggests which claim an item relates to. It has no tools and can
    only fill in a form. Quotes must match the source word for word.
-3. Code recalculates direction and strength.
-4. Measurements from approved official sources go into a separate `data` branch that
-   only this job can write. Everything else becomes a proposal and waits for a
-   person. Items that fit no claim are kept as unlinked.
+3. Code works out the levels again.
+4. Everything becomes a proposal. Two AIs check each signal, and the effect of the change decides
+   whether a person must see it: [weekly-loop.md](weekly-loop.md). Items that fit no claim are kept
+   as unlinked.
 5. A release is made, with a short note citing claim ids.
 
 **Public repositories with AI in their automation are being attacked.** In 2026
@@ -315,10 +302,8 @@ confirms that releases still come out.
 
 ## The first data ingestion
 
-**Goal:** prove the whole path on a small set, by hand where needed. 12 claims, two
-per factor, about 36 signals, at least three automatic
-series. The first public version of the game needs only these. The other claims, up to 40, come
-after this works.
+**Goal:** prove the whole path on a small set, by hand where needed: the first claims, with
+signals for and against them.
 
 ### Sources, with what we know about licences
 
@@ -342,49 +327,16 @@ be opened from the build environment. **Open each licence page before importing.
 
 Not at first: Metaculus, YouTube, podcasts, news archives and named individuals.
 
-### The first 12 claims
-
-These are **statements to test, not findings**. Each names what would make it wrong.
-Some may turn out wrong, and that is a good result. The wording is a draft: step 2
-below freezes it **before** anyone collects evidence, because the start date alone
-can flip an answer.
-
-| Factor             | Draft statement                                                                                                                                               | Start with                                                      |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| AI                 | The longest software task a leading AI model completes half the time at least doubled in each year from 2023 to 2026                                          | METR. Epoch AI republishes the same series, so it is one origin |
-| AI                 | Since late 2022, employment of 22 to 25 year olds fell in the most AI-exposed jobs compared with the least exposed, in at least three of five named countries | Stanford, plus Nordic studies that disagree with each other     |
-| Economy and debt   | The share of world income going to workers is at least one point lower in the latest year than in 2004                                                        | ILO                                                             |
-| Economy and debt   | Public debt as a share of the economy rose from 2019 to the latest year in more than half of the G20 countries                                                | IMF, World Bank                                                 |
-| Energy and climate | Data centres' share of world electricity use rose by at least half a point from 2020 to the latest year                                                       | IEA                                                             |
-| Energy and climate | From 2020 to the latest year, clean electricity grew less than demand in at least half of the years                                                           | Ember                                                           |
-| Demography         | More countries had a shrinking population aged 15 to 64 in 2020 to 2025 than in 2010 to 2015                                                                  | UN estimates, not projections                                   |
-| Demography         | From 2015 to the latest year, people aged 80 and over grew faster in number than paid care workers in at least half of the countries with data                | UN, ILO, IBGE                                                   |
-| Politics and trust | Trust in national government fell between the two latest comparable surveys in more than half of the countries covered                                        | OECD and Latinobarómetro, reported separately                   |
-| Politics and trust | In more than half of the countries surveyed, more adults are mainly concerned than mainly excited about AI                                                    | Pew                                                             |
-| Geopolitics        | The three largest firms hold at least 60% of world cloud infrastructure revenue                                                                               | To be found. The 60% is a placeholder                           |
-| Geopolitics        | The average number of active US medicine shortages was higher in 2024 to 2026 than in 2017 to 2019                                                            | ASHP                                                            |
-
-**This first set leans towards strain.** The next claims should balance it: rising
-productivity, new forms of shared ownership, the share of advanced chips made by
-one firm, medicine shortages in Brazil, and whether firms that adopt AI hire fewer
-juniors than similar firms that do not.
-
-The nine evidence notes in the prototype can become signals, once someone opens
-each original.
-
 ### Steps
 
 The tasks, in order and with checks, are in [roadmap.md](roadmap.md). In short:
 
 1. Record every licence.
-2. Write three records by hand and freeze the 12 claims.
-3. Build the format, the checks and the strength rule.
+2. Build the format, the checks and the rule for the levels.
+3. Collect evidence for and against each claim, with a search log.
 4. Connect automatic sources, World Bank first. BLS and IBGE wait for a clear
    licence and hold nothing up.
-5. Collect evidence for and against each claim, with a search log.
-6. Carlos writes down his own judgement on all 12 **before** seeing the script's. The
-   rule changes only for a reason that would hold for any claim.
-7. First release, `v0.1`, not announced.
+5. First release, `v0.1`, not announced.
 
 ### Done when
 
@@ -407,10 +359,10 @@ The tasks, in order and with checks, are in [roadmap.md](roadmap.md). In short:
 | Step                    | Result                                                                  | Question it answers                              |
 | ----------------------- | ----------------------------------------------------------------------- | ------------------------------------------------ |
 | A. Skeleton             | Repository, record format, checks, three records                        | Is the format simple enough?                     |
-| B. First ingestion      | `v0.1` with 12 claims                                                   | Can we trace and defend every claim?             |
+| B. First ingestion      | `v0.1` with the first claims                                            | Can we trace and defend every claim?             |
 | C. Invited contributors | A stranger adds a signal in under five minutes, then five people add 15 | Will people add good signals?                    |
 | D. Shadow run           | AI suggestions for four weeks, not published                            | Are its suggestions good enough to help?         |
-| E. Open                 | Announcement, weekly releases, about 40 claims, game connected          | Does it grow without wearing out its maintainer? |
+| E. Open                 | Announcement, weekly releases, game connected                           | Does it grow without wearing out its maintainer? |
 
 The repository is public from the start, with licences and a clear "early draft" note.
 It stays closed to contributions until it has a contact address, safe checks and tested

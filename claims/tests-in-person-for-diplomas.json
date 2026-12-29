@@ -1,0 +1,41 @@
+{
+  "id": "tests-in-person-for-diplomas",
+  "status": "draft",
+  "area": "education",
+  "factors": ["ai", "politics-trust"],
+  "statement": {
+    "en": "By 2035, most universities in rich countries give a diploma only after tests done in person, without AI.",
+    "pt-BR": "Até 2035, a maioria das universidades dos países ricos só dá o diploma depois de provas presenciais, sem IA."
+  },
+  "by": 2035,
+  "wrong_if": "Surveys in 2035 find that most universities in rich countries still give diplomas without such tests.",
+  "relations": [],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "The University of Sydney will require it from 2027. England's regulator suggests it."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "Web search, then the originals that opened",
+      "found": "78% of UK universities in one study still used online exams from home in 2024."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

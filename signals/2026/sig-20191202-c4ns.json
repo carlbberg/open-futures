@@ -1,0 +1,29 @@
+{
+  "id": "sig-20191202-c4ns",
+  "status": "proposed",
+  "title": "A review found that shorter hours didn't create jobs",
+  "summary": "The author compared earlier studies of countries that cut working hours. They don't show that more people got a job.",
+  "url": "https://arxiv.org/abs/1912.01605",
+  "source": "arxiv",
+  "published": "2019-12-02",
+  "opened_on": "2026-12-28",
+  "places": ["EU"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "tsoukatou-working-time-2019",
+  "data_until": "2019-12-02",
+  "quote": "the reduction of working time does not lead to increased employment",
+  "factors": ["economy"],
+  "claims": [
+    {
+      "id": "work-shared-by-law",
+      "effect": "weakens",
+      "why": "If sharing the hours doesn't give more people a job, governments have less reason to do it."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null,
+  "date_note": "We opened the abstract. It doesn't say when the studies it compares end."
+}

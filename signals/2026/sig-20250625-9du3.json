@@ -1,0 +1,33 @@
+{
+  "id": "sig-20250625-9du3",
+  "status": "proposed",
+  "title": "Students who practised with a chatbot did worse when it was taken away",
+  "summary": "In a trial with almost 1,000 students in Turkey, those with a simple chatbot got 17% lower marks in an exam without it. A version made to teach did not cause that drop.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/",
+  "source": "pnas",
+  "published": "2025-06-25",
+  "opened_on": "2026-12-26",
+  "places": ["TR"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "bastani-gpt-tutor-2023",
+  "data_until": "2023-12-31",
+  "quote": "when access is subsequently taken away, students actually perform worse than those who never had access (17% reduction in grades",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "ai-teaches-people-cost-extra",
+      "effect": "weakens",
+      "why": "Schools may avoid lessons that leave students worse off."
+    },
+    {
+      "id": "tests-in-person-for-diplomas",
+      "effect": "context",
+      "why": "It's about school students. It says nothing about university exams."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260914-utg4",
+  "status": "proposed",
+  "title": "Utah bans smart glasses during school hours",
+  "summary": "A law from July 2026 bans smart glasses during school hours, unless the local school board makes exceptions, such as for a health condition. School districts in other US states have made their own bans.",
+  "url": "https://www.edweek.org/leadership/districts-expand-cellphone-bans-to-target-ai-smart-glasses-why-it-matters/2026/09",
+  "source": "education-week",
+  "published": "2026-09-14",
+  "opened_on": "2026-12-26",
+  "places": ["US"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "utah-smart-glasses-law-2026",
+  "data_until": "2026-09-14",
+  "quote": "A Utah law enacted in July prohibits smart glasses during school hours",
+  "factors": ["politics-trust"],
+  "claims": [
+    {
+      "id": "school-bans-on-ai-devices",
+      "effect": "supports",
+      "why": "A law bans a wearable AI device at school."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

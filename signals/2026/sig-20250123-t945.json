@@ -1,0 +1,29 @@
+{
+  "id": "sig-20250123-t945",
+  "status": "proposed",
+  "title": "Forty percent of education systems ban phones at school",
+  "summary": "UNESCO counted 79 education systems with a ban on smartphones at school in their laws or policies at the end of 2024, up from 60 a year before.",
+  "url": "https://world-education-blog.org/2025/01/23/to-ban-or-not-to-ban-monitoring-countries-regulations-on-smartphone-use-in-school/",
+  "source": "unesco-gem",
+  "published": "2025-01-23",
+  "opened_on": "2026-12-26",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "official_series",
+  "origin_id": "unesco-peer-phones",
+  "data_from": "2023-12-31",
+  "data_until": "2024-12-31",
+  "quote": "bringing the total to 79 (or 40%)",
+  "factors": ["politics-trust"],
+  "claims": [
+    {
+      "id": "school-bans-on-ai-devices",
+      "effect": "context",
+      "why": "It is about phones. It shows how fast such rules can spread."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

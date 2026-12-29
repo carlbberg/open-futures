@@ -1,0 +1,28 @@
+{
+  "id": "sig-20250615-xwus",
+  "status": "proposed",
+  "title": "A Danish ministry plans to replace Microsoft with free software",
+  "summary": "It wants to depend less on foreign companies. The city of Munich tried the same years ago and went back.",
+  "url": "https://www.techradar.com/pro/denmark-wants-to-replace-windows-and-office-with-linux-and-libreoffice-as-it-seeks-to-embrace-digital-sovereignty",
+  "source": "techradar",
+  "published": "2025-06-15",
+  "opened_on": "2026-12-26",
+  "places": ["DK"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "denmark-ministry-free-software",
+  "data_until": "2025-06-15",
+  "quote": "The Danish Ministry of Digitalization reportedly plans a phased migration to Linux operating systems and LibreOffice",
+  "factors": ["geopolitics"],
+  "claims": [
+    {
+      "id": "governments-run-own-ai",
+      "effect": "context",
+      "why": "It is about free programs. It isn't about AI models."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

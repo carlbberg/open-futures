@@ -1,0 +1,29 @@
+{
+  "id": "sig-20261210-6tes",
+  "status": "proposed",
+  "title": "Few young workers in Europe are self-employed",
+  "summary": "In 2025, 3.8% of workers aged 15 to 24 in the European Union worked for themselves. In 2010 it was 4.0%. The highest share was in Slovakia, with 16.4%.",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_egaps?format=JSON&lang=en&sex=T&age=Y15-24&wstatus=EMP&wstatus=SELF&sinceTimePeriod=2010",
+  "source": "eurostat",
+  "published": "2026-12-10",
+  "opened_on": "2026-12-27",
+  "places": ["EU"],
+  "language": "en",
+  "type": "official_series",
+  "origin_id": "eurostat-lfs-self-employed",
+  "data_from": "2010-12-31",
+  "data_until": "2025-12-31",
+  "quote": null,
+  "factors": ["economy"],
+  "claims": [
+    {
+      "id": "start-own-company-first",
+      "effect": "weakens",
+      "why": "The share is far from one in four in every country with figures, and it isn't rising."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

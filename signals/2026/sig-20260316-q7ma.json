@@ -1,0 +1,29 @@
+{
+  "id": "sig-20260316-q7ma",
+  "status": "proposed",
+  "title": "At least eight groups are making a label for things made by people",
+  "summary": "BBC News counted them in the United Kingdom, Australia and the United States. Some labels can be downloaded with no check at all. Experts say that shoppers get confused.",
+  "url": "https://www.aol.com/news/race-establish-globally-recognised-ai-003256290.html",
+  "source": "bbc",
+  "published": "2026-03-16",
+  "opened_on": "2026-12-27",
+  "places": ["GB", "AU", "US"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "bbc-human-made-labels",
+  "data_until": "2026-03-16",
+  "quote": "BBC News has counted at least eight different initiatives trying to come up with a label",
+  "factors": ["ai", "politics-trust"],
+  "claims": [
+    {
+      "id": "made-by-people-label",
+      "effect": "supports",
+      "why": "The labels exist and there are more of them. We found no country that protects one by law."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null,
+  "date_note": "We read the copy on AOL."
+}

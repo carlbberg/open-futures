@@ -1,0 +1,28 @@
+{
+  "id": "sig-20241024-7rtk",
+  "status": "proposed",
+  "title": "Seven in ten market researchers used answers made by AI",
+  "summary": "Qualtrics asked 3,198 researchers in 14 countries. 69% had used answers from AI in the last year. Qualtrics sells this kind of tool.",
+  "url": "https://www.research-live.com/article/news/researchers-predict-synthetic-responses-will-dominate-in-coming-years/id/5131923",
+  "source": "research-live",
+  "published": "2024-10-24",
+  "opened_on": "2026-12-27",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "survey",
+  "origin_id": "qualtrics-market-research-trends",
+  "data_until": "2024-10-24",
+  "quote": "69% claim to have used synthetic responses in their research in the last year",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "surveys-ask-ai-people",
+      "effect": "supports",
+      "why": "Many researchers have tried it. It doesn't say what share of surveys they replaced."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,22 @@
+{
+  "id": "sig-20251015-q8xv",
+  "status": "proposed",
+  "title": "A year earlier, worry was ahead in 23 of 25 countries",
+  "summary": "Pew found that a median of 34% of adults in 25 countries were more concerned than excited about AI in daily life, and 16% more excited than concerned. The largest group, 42%, felt both equally.",
+  "url": "https://www.pewresearch.org/global/2025/10/15/concern-and-excitement-about-ai/",
+  "source": "pew-research-center",
+  "published": "2025-10-15",
+  "opened_on": "2026-12-26",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "survey",
+  "origin_id": "pew-global-attitudes-ai",
+  "data_until": "2025-06-30",
+  "quote": "In no country surveyed is the largest share more excited than concerned about the increasing use of AI in daily life.",
+  "factors": ["ai", "politics-trust"],
+  "claims": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

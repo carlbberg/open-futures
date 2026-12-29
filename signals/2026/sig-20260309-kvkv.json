@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260309-kvkv",
+  "status": "proposed",
+  "title": "One in seven US workers in a survey says AI had exhausted them",
+  "summary": "BCG researchers asked 1,488 full-time workers. 14% said they had felt it. Watching over AI tools was the most tiring part. People who gave dull tasks to AI felt less burned out.",
+  "url": "https://www.theregister.com/2026/03/09/ai_brain_fry_managing_agents",
+  "source": "the-register",
+  "published": "2026-03-09",
+  "opened_on": "2026-12-27",
+  "places": ["US"],
+  "language": "en",
+  "type": "survey",
+  "origin_id": "bcg-ai-brain-fry",
+  "data_until": "2026-03-09",
+  "quote": "14 percent (around 208) agreed that they had experienced AI brain fry as defined in the study",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "ai-supervision-burnout",
+      "effect": "supports",
+      "why": "People already report the problem. We found no country that lists it."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

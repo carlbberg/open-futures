@@ -1,0 +1,29 @@
+{
+  "id": "sig-20260603-heqp",
+  "status": "proposed",
+  "title": "Most missing antibiotics were missing in three or more countries at once",
+  "summary": "Researchers compared official shortage lists in seven countries. Each antibiotic on them was missing in more than three of the seven on average.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13296219/",
+  "source": "mdpi",
+  "published": "2026-06-03",
+  "date_note": "The end of the data is an estimate. The article gives no clear date.",
+  "opened_on": "2026-12-28",
+  "places": ["BE", "FR", "DE", "RO", "ES", "US", "SA"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "antibiotic-shortages-seven-registers",
+  "data_until": "2025-12-31",
+  "quote": "Most antibiotics were reported as unavailable in at least three countries.",
+  "factors": ["geopolitics", "economy"],
+  "claims": [
+    {
+      "id": "ai-finds-new-antibiotics",
+      "effect": "context",
+      "why": "It shows the need. A new medicine doesn't bring back a missing one."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

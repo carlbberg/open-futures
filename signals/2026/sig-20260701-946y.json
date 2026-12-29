@@ -1,0 +1,29 @@
+{
+  "id": "sig-20260701-946y",
+  "status": "proposed",
+  "title": "Almost six in ten of the world's workers have informal jobs",
+  "summary": "The United Nations puts informal work, without contracts, protection or a reliable income, at 57.9% of all jobs in 2025. In the poorest countries and in Africa south of the Sahara it is nearly nine in ten.",
+  "url": "https://unstats.un.org/sdgs/report/2026/Goal-08/",
+  "source": "united-nations",
+  "published": "2026-07-01",
+  "opened_on": "2026-12-27",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "official_series",
+  "origin_id": "ilo-informal-employment",
+  "data_until": "2025-12-31",
+  "quote": "accounted for 57.9 per cent of employment globally in 2025 and has barely changed since 2015",
+  "factors": ["economy"],
+  "claims": [
+    {
+      "id": "most-workers-without-contract",
+      "effect": "supports",
+      "why": "It is already more than half, and it has barely moved in ten years."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null,
+  "date_note": "The page shows the year of the report, but not the day."
+}

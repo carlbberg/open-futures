@@ -24,6 +24,7 @@ will use this data. Nothing here waits for it.
     copied, and the README starts by saying it has nothing to do with trading and is an
     early draft not accepting contributions yet.
 - [ ] **S4. Open Futures: empty project that runs.**
+  - Note: passes in GitHub Actions. Nobody has tried it on a laptop yet.
   - Needs: S3
   - Done when: a fresh copy passes `npm ci && npm run check && npm run build`, on a
     laptop and in GitHub Actions.
@@ -40,25 +41,26 @@ will use this data. Nothing here waits for it.
   - Done when: `docs/licences.md` has the exact wording, version, credit line, link and
     date for each, and marks it store, cite or link.
 - [ ] **D2. Three records by hand.** Check. One source, one signal, one claim.
+  - Note: written on 2026-12-26, with more than three. Nobody has read them yet.
   - Needs: S3
   - Done when: someone who has not read `open-data.md` can explain all three.
   - For assistants: fields are in `open-data.md`. Paths are `sources/<id>.json`,
     `signals/2026/<id>.json`, `claims/<id>.json`.
-- [ ] **D3. Record format and checks.**
+- [x] **D3. Record format and checks.**
+  - Note: the separate job that warns about dead links is still missing.
   - Needs: S4, D2
   - Done when: `npm run check` accepts the three records and rejects one bad example
     per rule.
   - For assistants: JSON Schema 2020-12. Reject quotes over 25 words, links that are
     not `https`, repeated ids or links (ignore case in the host, tracking codes and
-    final slash), missing licence or credit on a measurement, and stored figures from
-    a cite-only source. Dead links warn in a separate job, never fail.
+    final slash), and a view filed as evidence. Dead links warn in a separate job, never fail.
 - [ ] **D4. Evidence rule.** Check. First as a table in plain words, then as code.
+  - Note: both exist, with tests. A second reader still has to review the table.
   - Needs: D3
   - Done when: the table is in plain words, it covers every combination, and tests
     include ten articles on one study, events only, forecasts only, one official
     series, evidence against, and mixed.
-  - For assistants: one pure function in `src/strength.ts`, with today's date passed
-    in.
+  - For assistants: one pure function in `src/level.ts`.
 - [ ] **D5. Front door.** Check. A better README, code of conduct, security policy, and a
       contact address that is not personal.
   - Needs: S3
@@ -75,6 +77,7 @@ will use this data. Nothing here waits for it.
     outside contributors need approval before checks run.
 - [ ] **D8. The file the game will read.** Its format, a version number and a small
       sample.
+  - Note: the file and the rule for breaking changes exist. Its own check is missing.
   - Needs: D3
   - Done when: the sample passes its own check, and the rule for breaking changes is
     written down.
@@ -93,10 +96,8 @@ will use this data. Nothing here waits for it.
 
 ### First ingestion
 
-- [ ] **D12. Freeze the 12 claims before collecting anything.** Check.
-  - Needs: D2
-  - Done when: two assistants, without seeing each other's answer, say what would make
-    each claim wrong, and agree. Each claim has a fixed id.
+- **D12. Dropped on 2026-12-28.** It was about 12 statements about today. They are gone, and
+  their signals stay.
 - [ ] **D13. Automatic sources.** One pull request each. A source starts only if D1
       marked it "store".
   - Needs: D1, D3
@@ -111,9 +112,8 @@ will use this data. Nothing here waits for it.
   - [ ] D13d Epoch AI
   - [ ] D13e US Bureau of Labor Statistics (not needed for `v0.1`)
   - [ ] D13f IBGE (not needed for `v0.1`)
-- [ ] **D14. Collect the evidence.** Check. Network. One pull request per factor, for
-      and against.
-  - Needs: D1, D3, D12
+- [ ] **D14. Collect the evidence.** Check. Network. For and against each claim.
+  - Needs: D1, D3
   - Done when: each claim has a search log, and for each signal the pull request shows
     the link, the date opened and the exact passage. A second assistant opened
     each link too. `checked_by` stays empty until a person has done it.
@@ -123,10 +123,7 @@ will use this data. Nothing here waits for it.
   - [ ] D14d Demography
   - [ ] D14e Politics and trust
   - [ ] D14f Geopolitics
-- [ ] **D15. Carlos against the rule.** Carlos. Write your 12 judgements first, then
-      look at the script's.
-  - Needs: D4, D14
-  - Done when: every difference is explained in the decisions log.
+- **D15. Dropped on 2026-12-28,** with D12.
 - [ ] **D16. Build the release files.**
   - Needs: D4, D8, D13a, D14
   - Done when: two builds from the same files are identical, all formats hold the same
@@ -135,6 +132,18 @@ will use this data. Nothing here waits for it.
     CSV cells that start with `=`, `+`, `-` or `@`, except numbers.
   - Note: until D19 this is a draft release, marked "not yet checked by a person". The
     playable version uses it.
+- [ ] **D16b. Claims about the future.** Carlos. Read the first 47 and say which to keep,
+      change or drop.
+  - Note: Carlos read all 47 on 2026-12-26. He kept 32, changed 10, dropped 5 and added 1.
+    One change became two claims, so there are 44. Eleven had a search for evidence against
+    them. The other 33 still need one.
+  - Note: Carlos also read 15 claims from a list of predictions and 19 about work and money
+    on 2026-12-26. Two of the 34 were dropped, so there are 76.
+  - Note: written on 2026-12-26 with 35 views from sources. Only seven had a search for evidence
+    against them. Carlos asked for the four levels and for the links between claims.
+  - Needs: D3
+  - Done when: each claim that stays has been read by a person, and has a logged search
+    for and against it.
 - [ ] **D17. Four-futures lens.** Check. One sentence per claim for each of the four.
   - Needs: D14
   - Done when: no claim is tied to a single future, and a second person has challenged
@@ -143,10 +152,13 @@ will use this data. Nothing here waits for it.
   - Needs: D7, D16
   - Done when: any number leads to its original in two clicks, on a phone too.
 - [ ] **D19. Release `v0.1`, not announced.** **Gate.**
-  - Needs: D7, D11, D15, D16, D17, D18
-  - Done when: the "Done when" list in `open-data.md` is met, and Carlos has opened the
-    original behind every signal.
-  - If not: release with fewer claims. Never lower the evidence rule.
+  - Needs: D7, D11, D16, D17, D18
+  - Done when: the "Done when" list in `open-data.md` is met, and two AIs from different
+    companies, or a person, have checked every signal. Until 2026-12-29 this asked Carlos to
+    open every original.
+  - Note: the release file says `draft` until a person has checked every signal. Decide what it
+    should say now.
+  - If not: release with fewer claims. Never lower the rule for the levels.
 - [ ] **D20. Weekly release that runs alone.** No AI.
   - Needs: D19
   - Done when: two releases go out with nobody touching them, a broken source leaves
@@ -164,14 +176,36 @@ will use this data. Nothing here waits for it.
   - Done when: they come from at least three countries, and the time to review each
     signal is written down.
   - If not: if a review takes over three minutes, change the form before growing.
-- [ ] **D23. Grow to 40 claims.** Check. Network. Start with the balancing claims in
-      `open-data.md`.
-  - Needs: D19
-  - Done when: all 40 meet the D12 and D14 standard, at least five per factor, and the
-    share per region is published.
-- [ ] **D24. Release `v0.2` with 40 claims.** Check.
+- [ ] **D23. Trends made of claims.** Carlos chooses them. Each one joins several claims that
+      point the same way.
+  - Note: eight are written, on 2026-12-29. Carlos approved the texts the same day. Several of
+    their claims need a search for evidence against them.
+  - Needs: D16b
+  - Done when: each fact behind a trend counts once, what goes against it is shown, and a
+    test proves that a trend never raises the level of a claim.
+- [ ] **D24. Release `v0.2` with trends.** Check.
   - Needs: D20, D23
   - Done when: it is out and the game's sample check still passes.
+
+### The weekly loop
+
+How it works, who does what and when: [weekly-loop.md](weekly-loop.md).
+
+- [x] **W1. Queue, lanes and checks by AIs.**
+  - Done when: a script lists the jobs, only one assistant can take each, and a pull request says who
+    must see it.
+- [ ] **W2. Test the checker.** Carlos answers about 15 of the 50 signals.
+  - Needs: W1
+  - Done when: two AIs checked the 50, and we know how many of 20 planted mistakes they caught.
+- [x] **W3. The other skills.** Search, repair, merge, the weekly page, the arguments against and the exam.
+  - Needs: W1
+- [ ] **W4. Four weeks that change nothing by themselves.** **Gate.**
+  - Needs: W2, W3
+  - Done when: the checker caught at least 18 of 20 mistakes, and Carlos agreed with at least nine
+    in ten of its answers.
+  - If not: nothing merges by itself.
+- [ ] **W5. Let the merge skill put the first two lanes into `draft`,** with one word in `loop.json`.
+  - Needs: W4, and an account of its own for the checker.
 
 ### AI suggestions
 
@@ -197,7 +231,9 @@ Optional. Nothing else waits for this part.
   - Done when: at least nine in ten suggested links are right, it finds most of what a
     person finds, and it beats always answering "no match".
   - If not: switch it off and match by hand.
-  - Note: 100 items is a smoke test, not proof. A person approves every match, always.
+  - Note: 100 items is a smoke test, not proof. Since 2026-12-29 a person no longer approves
+    every match. Two AIs do, and a person decides when a claim goes up. See
+    [weekly-loop.md](weekly-loop.md).
 
 ### Open to the world
 

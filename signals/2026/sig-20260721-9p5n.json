@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260721-9p5n",
+  "status": "proposed",
+  "title": "The UK makes it easier to build data centres",
+  "summary": "Builders can ask for the status of national importance. The central government then decides, and not the local council.",
+  "url": "https://www.techradar.com/pro/uk-ai-data-centers-could-be-given-water-priority-during-heatwaves-and-hosepipe-bans-trade-body-warns-that-usage-hasnt-been-factored-into-ai-growth-zone-projections",
+  "source": "techradar",
+  "published": "2026-07-21",
+  "opened_on": "2026-12-26",
+  "places": ["GB"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "uk-data-centre-fast-track",
+  "data_until": "2026-07-21",
+  "quote": "allowing them to skirt local building regulations and fast-track their approval through Whitehall",
+  "factors": ["ai", "energy-climate"],
+  "claims": [
+    {
+      "id": "data-centre-limits",
+      "effect": "context",
+      "why": "Easier building permits aren't a rule about electricity."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,29 @@
+{
+  "id": "sig-20260707-7y2t",
+  "status": "proposed",
+  "title": "Hospitals in 33 countries and territories chose 35 different record companies",
+  "summary": "A research company counted 189 decisions by hospitals to buy software for health records in 2025. They went to 35 companies. This counts new contracts, and not how many people's records each company holds.",
+  "url": "https://klasresearch.com/report/global-hospital-ehr-market-share-2026-purchasing-decisions-drop-to-almost-five-year-low/3955",
+  "source": "klas",
+  "published": "2026-07-07",
+  "date_note": "We opened the public summary. The full report needs an account.",
+  "opened_on": "2026-12-29",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "klas-global-ehr-2026",
+  "data_until": "2025-12-31",
+  "quote": "35 different vendors in 33 countries and territories were selected",
+  "factors": ["geopolitics"],
+  "claims": [
+    {
+      "id": "three-companies-health-records",
+      "effect": "weakens",
+      "why": "Hospitals around the world still choose many different companies."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,36 @@
+{
+  "id": "ai-finds-new-antibiotics",
+  "status": "draft",
+  "area": "health",
+  "factors": ["ai"],
+  "statement": {
+    "en": "By 2040, doctors prescribe at least three new antibiotics that AI helped to find.",
+    "pt-BR": "Até 2040, médicos receitam pelo menos três antibióticos novos que a IA ajudou a descobrir."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than three approved antibiotics were found or designed with AI.",
+  "relations": [
+    {
+      "type": "related",
+      "claim": "medicine-made-for-one-person",
+      "why": "In both, computers do part of the work of designing a medicine."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Web search, then the pages themselves",
+      "found": "Antibiotics designed with AI that worked in mice. We found none tested in people."
+    }
+  ],
+  "not_found": [
+    "We found no antibiotic designed with AI that was tested in people."
+  ],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260917-zra6",
+  "status": "proposed",
+  "title": "Worry about AI is ahead of excitement in 31 of 37 places",
+  "summary": "In most of the places Pew surveyed in spring 2026, more adults are mainly concerned than mainly excited about AI in daily life. The gap is widest in Brazil, the United States, Canada and Australia. In Bangladesh, Ghana, Israel, Nigeria and South Korea it is the other way round, and in Sri Lanka they are equal.",
+  "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/pg_2026.09.17_global-views-of-ai_topline.pdf",
+  "source": "pew-research-center",
+  "published": "2026-09-17",
+  "opened_on": "2026-12-26",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "survey",
+  "origin_id": "pew-global-attitudes-ai",
+  "data_until": "2026-06-30",
+  "quote": null,
+  "factors": ["ai", "politics-trust"],
+  "claims": [
+    {
+      "id": "visits-without-doctor",
+      "effect": "context",
+      "why": "It is about AI in general, not about health."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,33 @@
+{
+  "id": "sig-20261005-dc8v",
+  "status": "proposed",
+  "title": "Most US adults trust a professional more than a chatbot to explain their care",
+  "summary": "In a survey from late 2025, 88% said that a professional would explain a care plan better than a chatbot would.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13646972/",
+  "source": "bmj",
+  "published": "2026-10-05",
+  "opened_on": "2026-12-26",
+  "places": ["US"],
+  "language": "en",
+  "type": "survey",
+  "origin_id": "yougov-ai-healthcare-2025",
+  "data_until": "2025-12-04",
+  "quote": "88.4% reported a provider would better help them understand their care plan than a chatbot",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "visits-without-doctor",
+      "effect": "context",
+      "why": "A poll shows what people want. It doesn't show how visits are changing."
+    },
+    {
+      "id": "same-doctor-costs-extra",
+      "effect": "context",
+      "why": "It shows that people value a person, not that they would pay."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

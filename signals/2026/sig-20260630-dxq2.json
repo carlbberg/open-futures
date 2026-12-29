@@ -1,0 +1,29 @@
+{
+  "id": "sig-20260630-dxq2",
+  "status": "proposed",
+  "title": "In a survey of 400 companies, AI wrote about half of the code",
+  "summary": "DX asked programmers in more than 400 companies how much of their code AI writes. From April to June 2026, the average was 51.9%. It is what people say, and not a count.",
+  "url": "https://getdx.com/blog/ai-authored-code-has-nearly-doubled/",
+  "source": "dx",
+  "published": "2026-06-30",
+  "date_note": "The page shows no date. The day is the end of the data.",
+  "opened_on": "2026-12-26",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "survey",
+  "origin_id": "dx-ai-code-survey",
+  "data_until": "2026-06-30",
+  "quote": "on average, 51.9% of code is now AI-authored",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "ai-writes-all-code",
+      "effect": "supports",
+      "why": "About half of the code, on average, in hundreds of companies."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

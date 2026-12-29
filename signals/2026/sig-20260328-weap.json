@@ -1,0 +1,29 @@
+{
+  "id": "sig-20260328-weap",
+  "status": "proposed",
+  "title": "Reports of missing medicines in France grew tenfold in ten years",
+  "summary": "The French medicines agency counted 441 reports of shortages, or risks of shortage, in 2014 and 4,925 in 2023. Reporting rules also changed, which explains part of the rise.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032890/",
+  "source": "oxford-university-press",
+  "published": "2026-03-28",
+  "opened_on": "2026-12-28",
+  "places": ["FR"],
+  "language": "en",
+  "type": "official_series",
+  "origin_id": "ansm-shortage-reports",
+  "data_from": "2014-12-31",
+  "data_until": "2023-12-31",
+  "quote": "the total number of reports, which increased from 441 in 2014 to 4 925 in 2023",
+  "factors": ["geopolitics", "economy"],
+  "claims": [
+    {
+      "id": "ai-finds-new-antibiotics",
+      "effect": "context",
+      "why": "It shows the need. A new medicine doesn't bring back a missing one."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

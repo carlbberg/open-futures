@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261121-x8vf",
+  "status": "proposed",
+  "title": "Nvidia lost 46% of its value in seven weeks",
+  "summary": "The shares fell by about 2.6 trillion dollars, to roughly 3 trillion. The last fall came with news that a US regulator is looking at its accounts.",
+  "url": "https://thenextweb.com/news/sec-examines-nvidias-accounting-as-its-stock-suffers-worst-run-since-2008",
+  "source": "the-next-web",
+  "published": "2026-11-21",
+  "opened_on": "2026-12-27",
+  "places": ["US"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "nvidia-fall-2026",
+  "data_until": "2026-11-20",
+  "quote": "The stock is down 46% over those seven weeks, about $2.6tn in market value.",
+  "factors": ["ai", "economy"],
+  "claims": [
+    {
+      "id": "ai-investment-crash",
+      "effect": "supports",
+      "why": "The largest AI company almost lost half its value. The claim needs several companies, and a slower world economy."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

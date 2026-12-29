@@ -1,0 +1,26 @@
+{
+  "id": "sig-20261028-fr3b",
+  "status": "proposed",
+  "title": "In 2027, very few companies will let AI act alone in several programs",
+  "url": "https://www.forrester.com/blogs/predictions-2027-the-outcome-economy-hits-enterprise-software-and-reality-hits-back/",
+  "source": "forrester",
+  "published": "2026-10-28",
+  "opened_on": "2026-12-26",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "forrester-predictions-2027",
+  "by": 2027,
+  "quote": "Fewer than 10% of enterprises will use autonomous agents across apps",
+  "claims": [
+    {
+      "id": "ai-acts-without-asking",
+      "effect": "expects",
+      "why": "It's the starting point. The claim says that this small group becomes most companies by 2030."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

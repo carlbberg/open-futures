@@ -1,0 +1,10 @@
+{
+  "id": "metr",
+  "publisher": "METR",
+  "publisher_country": "US",
+  "permission": "store",
+  "licence": "CC BY 4.0, stated on the page for its data and plots",
+  "licence_opened": "2026-12-26",
+  "credit": "METR, Time Horizon 1.1, https://metr.org/time-horizons/, CC BY 4.0",
+  "interest": "Non-profit that tests AI models. Its work matters more if people take fast progress in AI seriously."
+}

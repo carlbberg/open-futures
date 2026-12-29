@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261120-m2zu",
+  "status": "proposed",
+  "title": "A US bill would bring work sharing to every state",
+  "summary": "Democrats in the US Senate want to help workers who lose their jobs to AI. One part of the bill would let companies in every state cut hours instead of jobs. It is not a law yet.",
+  "url": "https://www.shrm.org/topics-tools/news/unemployment-compensation-bill-ai-displaced-workers",
+  "source": "shrm",
+  "published": "2026-11-20",
+  "opened_on": "2026-12-28",
+  "places": ["US"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "us-work-sharing-bill-2026",
+  "data_until": "2026-11-20",
+  "quote": "These programs allow employers to reduce employees’ hours instead of laying them off",
+  "factors": ["ai", "economy", "politics-trust"],
+  "claims": [
+    {
+      "id": "work-shared-by-law",
+      "effect": "supports",
+      "why": "Lawmakers name work sharing as one answer to AI. It is a bill, and companies could choose to take part."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

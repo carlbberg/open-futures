@@ -3,7 +3,7 @@ import { isId, newId } from "./id.js";
 
 describe("record ids", () => {
   it("carries the date and is accepted", () => {
-    const id = newId("sig", new Date("2026-11-03T12:00:00Z"));
+    const id = newId(new Date("2026-11-03T12:00:00Z"));
     expect(id).toMatch(/^sig-20261103-/);
     expect(isId(id)).toBe(true);
   });

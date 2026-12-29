@@ -1,0 +1,28 @@
+{
+  "id": "sig-20240821-mzmd",
+  "status": "proposed",
+  "title": "The number of US colleges that get federal student aid fell by 1.7% in a year",
+  "summary": "There were 5,819 in the 2023-24 school year, about 100 fewer than the year before. The count includes colleges that merged or only lost the aid.",
+  "url": "https://www.highereddive.com/news/colleges-decline-2024-nces-closures/724931/",
+  "source": "higher-ed-dive",
+  "published": "2024-08-21",
+  "opened_on": "2026-12-27",
+  "places": ["US"],
+  "language": "en",
+  "type": "official_series",
+  "origin_id": "nces-title-iv-institutions",
+  "data_until": "2024-06-30",
+  "quote": "That decline represents an overall loss of about 100 Title IV institutions",
+  "factors": ["economy", "demography"],
+  "claims": [
+    {
+      "id": "half-us-colleges-close",
+      "effect": "context",
+      "why": "The number falls, but much more slowly than the claim needs."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

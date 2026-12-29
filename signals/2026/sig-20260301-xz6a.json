@@ -1,0 +1,29 @@
+{
+  "id": "sig-20260301-xz6a",
+  "status": "proposed",
+  "title": "82% of women business owners in a survey of poorer countries use AI",
+  "summary": "The Cherie Blair Foundation asked 3,072 owners in 66 low- and middle-income countries, online. People who are online already are more likely to answer.",
+  "url": "https://cherieblairfoundation.org/wp-content/uploads/2026/03/Full-report-Adopted-not-embedded.pdf",
+  "source": "cherie-blair-foundation",
+  "published": "2026-03-01",
+  "opened_on": "2026-12-27",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "survey",
+  "origin_id": "cherie-blair-ai-2025",
+  "data_until": "2025-11-26",
+  "quote": "82% of women entrepreneurs report using AI tools in their businesses",
+  "factors": ["ai", "economy"],
+  "claims": [
+    {
+      "id": "street-sellers-use-ai",
+      "effect": "context",
+      "why": "It covers all kinds of businesses, and not street sellers."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null,
+  "date_note": "The link shows the month, but not the day."
+}

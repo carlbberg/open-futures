@@ -1,0 +1,33 @@
+{
+  "id": "sig-20240221-evdh",
+  "status": "proposed",
+  "title": "Most companies kept the four-day week a year after the trial",
+  "summary": "Of 61 organisations in the UK trial of 2022, at least 54 still had the policy a year later, and at least 31 had made it permanent. The organisations had volunteered, so they are not typical.",
+  "url": "https://autonomy.work/portfolio/making-it-stick/",
+  "source": "autonomy",
+  "published": "2024-02-21",
+  "opened_on": "2026-12-26",
+  "places": ["GB"],
+  "language": "en",
+  "type": "survey",
+  "origin_id": "uk-four-day-week-2022",
+  "data_until": "2023-12-31",
+  "quote": "at least 54 have confirmed that they are still operating the policy one year later (89%)",
+  "factors": ["economy"],
+  "claims": [
+    {
+      "id": "shorter-week",
+      "effect": "supports",
+      "why": "Most companies that tried a shorter week kept it. The authors campaign for a shorter week."
+    },
+    {
+      "id": "four-day-week",
+      "effect": "supports",
+      "why": "The companies are British. They volunteered, so they are not typical."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

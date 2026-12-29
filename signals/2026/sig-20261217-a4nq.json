@@ -1,0 +1,29 @@
+{
+  "id": "sig-20261217-a4nq",
+  "status": "proposed",
+  "title": "Almost all AI agent companies charge a fee plus use",
+  "summary": "Orb looked at the prices of 80 companies that sell AI agents. 95% mix two ways of charging, usually a subscription and a charge for use. 3.8% charge by result.",
+  "url": "https://www.vktr.com/ai-market/outcome-based-ai-pricing/",
+  "source": "vktr",
+  "published": "2026-12-17",
+  "opened_on": "2026-12-28",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "orb-ai-agent-pricing-2026",
+  "data_until": "2026-12-17",
+  "quote": "95% used hybrid pricing, typically combining subscription and usage charges, while only 3.8% used outcome-based pricing",
+  "factors": ["ai", "economy"],
+  "claims": [
+    {
+      "id": "ai-sold-by-intelligence",
+      "effect": "weakens",
+      "why": "Companies still charge in the ways we know. No new unit appears."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null,
+  "date_note": "We found this date on the page, but it may be the date of an update."
+}

@@ -1,0 +1,34 @@
+{
+  "id": "made-by-people-label",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["ai", "economy", "politics-trust"],
+  "statement": {
+    "en": "By 2035, at least five countries protect a \"made by people\" label, as they do for organic food.",
+    "pt-BR": "Até 2035, pelo menos cinco países protegem um selo \"feito por pessoas\", como já fazem com alimentos orgânicos."
+  },
+  "by": 2035,
+  "wrong_if": "Fewer than five countries have rules for such a label.",
+  "relations": [
+    {
+      "type": "related",
+      "claim": "same-doctor-costs-extra",
+      "why": "In both, people pay more for a person."
+    }
+  ],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "At least eight groups are making a label. We found no country that protects one."
+    }
+  ],
+  "not_found": ["We found no country that protects such a label."],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

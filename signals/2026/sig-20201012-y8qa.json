@@ -1,0 +1,28 @@
+{
+  "id": "sig-20201012-y8qa",
+  "status": "proposed",
+  "title": "Governments paid companies to cut hours, not jobs",
+  "summary": "By May 2020, these schemes supported about 50 million jobs in OECD countries. That is about ten times as many as in the crisis of 2008. In some countries, people didn't work at all for a time.",
+  "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2020/10/job-retention-schemes-during-the-covid-19-lockdown-and-beyond_5002bb9f/0853ba1d-en.pdf",
+  "source": "oecd",
+  "published": "2020-10-12",
+  "opened_on": "2026-12-28",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "official_series",
+  "origin_id": "oecd-job-retention-2020",
+  "data_until": "2020-05-31",
+  "quote": "JR schemes supported about 50 million jobs across the OECD, about ten times as many as during the global financial crisis",
+  "factors": ["economy"],
+  "claims": [
+    {
+      "id": "work-shared-by-law",
+      "effect": "supports",
+      "why": "Governments already pay to share fewer hours among more people. So far it is for a short time, in a crisis."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,28 @@
+{
+  "id": "sig-20250924-ty2k",
+  "status": "proposed",
+  "title": "A Japanese city asks everyone to keep to two hours of screen time a day",
+  "summary": "Toyoake passed a rule for free time on phones and other screens. It is only advice, and nobody is punished. The city has around 70,000 people.",
+  "url": "https://www.theregister.com/2025/09/24/japan_toyoake_smartphone_limitation_ordinance/",
+  "source": "the-register",
+  "published": "2025-09-24",
+  "opened_on": "2026-12-27",
+  "places": ["JP"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "toyoake-screen-time-ordinance",
+  "data_until": "2025-09-24",
+  "quote": "symbolically limits recreational use of smartphones to just two hours each day",
+  "factors": ["politics-trust"],
+  "claims": [
+    {
+      "id": "ai-time-limits",
+      "effect": "context",
+      "why": "It gives adults a daily limit, but for screens and not for AI, and the city is too small to count."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

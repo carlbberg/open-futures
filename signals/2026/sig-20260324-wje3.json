@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260324-wje3",
+  "status": "proposed",
+  "title": "One company's software covers 55% of US hospital beds",
+  "summary": "Epic keeps the health records of 42.3% of US hospitals, with 54.9% of the beds. It won nearly 70% of new hospital contracts in 2024.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13008087/",
+  "source": "plos",
+  "published": "2026-03-24",
+  "opened_on": "2026-12-27",
+  "places": ["US"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "plos-epic-2026",
+  "data_until": "2024-12-31",
+  "quote": "Epic Systems provides the electronic health record for 42.3% of acute care hospitals and controls over half (54.9%) of all acute care hospital beds",
+  "factors": ["ai", "economy"],
+  "claims": [
+    {
+      "id": "three-companies-health-records",
+      "effect": "supports",
+      "why": "In one large country, one company already passes half of hospital beds. The claim is about people in all rich countries."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

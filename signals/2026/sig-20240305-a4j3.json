@@ -1,0 +1,28 @@
+{
+  "id": "sig-20240305-a4j3",
+  "status": "proposed",
+  "title": "Fifteen care programmes in North America gave older people a talking robot",
+  "summary": "A company that makes a talking robot for older people reports 15 programmes that use it, including one run by the state of New York. The older people did not pay. The head of the company and two employees are among the authors, so this is not an independent count.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10917141/",
+  "source": "elsevier",
+  "published": "2024-03-05",
+  "opened_on": "2026-12-26",
+  "places": ["US", "CA"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "elliq-programmes",
+  "data_until": "2023-12-31",
+  "quote": "15 programs from various healthcare organizations in the United States and Canada",
+  "factors": ["demography", "ai"],
+  "claims": [
+    {
+      "id": "companion-robots",
+      "effect": "supports",
+      "why": "Public and health bodies already give these robots to older people. The count comes from the robot's maker."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

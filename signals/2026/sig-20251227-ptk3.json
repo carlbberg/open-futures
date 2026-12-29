@@ -1,0 +1,29 @@
+{
+  "id": "sig-20251227-ptk3",
+  "status": "proposed",
+  "title": "South Korea paid for a test of care robots with 278 older people",
+  "summary": "A study with public money followed 278 older people who lived with a robot doll for six months. Signs of depression fell. There was no comparison group, so the robot may not be the reason.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12786537/",
+  "source": "mdpi",
+  "published": "2025-12-27",
+  "date_note": "The end of the data is an estimate. The article gives no clear date.",
+  "opened_on": "2026-12-28",
+  "places": ["KR"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "hyodol-underserved-2025",
+  "data_until": "2025-06-30",
+  "quote": "significant reductions in overall depressive symptoms, with a 45% decrease in the proportion of individuals at high risk of depression",
+  "factors": ["demography", "ai"],
+  "claims": [
+    {
+      "id": "companion-robots",
+      "effect": "supports",
+      "why": "A second country spends public money on these robots."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

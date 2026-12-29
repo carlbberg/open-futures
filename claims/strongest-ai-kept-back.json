@@ -1,0 +1,55 @@
+{
+  "id": "strongest-ai-kept-back",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai", "geopolitics", "politics-trust"],
+  "statement": {
+    "en": "By 2035, at least 50 governments decide who may use the strongest AI models.",
+    "pt-BR": "Até 2035, pelo menos 50 governos decidem quem pode usar os modelos de IA mais fortes."
+  },
+  "by": 2035,
+  "wrong_if": "Fewer than 50 governments have such a rule in force.",
+  "relations": [
+    {
+      "type": "leads_to",
+      "claim": "governments-run-own-ai",
+      "why": "A country that can't get the strongest AI has a reason to run its own."
+    }
+  ],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The list of predictions only",
+      "found": "Nobody has looked for signals yet.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "The United States did it once, for a few weeks, in June 2026."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "Web search",
+      "found": "Search results from Al Jazeera, Fortune and Bloomberg say that access came back from 1 July 2026. One model was for everyone, and the stronger one only for US organizations that the government approved. We didn't open those pages."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "From 1 July 2026, one model was open to everyone again. The stronger one was only for approved US organizations.",
+      "publisher": "Fortune",
+      "url": "https://fortune.com/2026/07/01/anthropic-fable-mythos-ai-models-restored-trump-administration-export-controls/",
+      "opened": false,
+      "on": "2026-12-28"
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

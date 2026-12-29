@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260917-fgp4",
+  "status": "proposed",
+  "title": "About one in five shoppers in a survey trusts AI to do the shopping",
+  "summary": "In a survey by Acosta Group, a US company, 22% trusted AI agents to shop for them. Among Millennials it was 35%. The article doesn't say how many people answered, or where.",
+  "url": "https://www.foodnavigator.com/Article/2026/09/17/grocery-shoppers-use-ai-but-trust-in-ai-buying-agents-lags/",
+  "source": "foodnavigator",
+  "published": "2026-09-17",
+  "opened_on": "2026-12-27",
+  "places": ["US"],
+  "language": "en",
+  "type": "survey",
+  "origin_id": "acosta-ai-shoppers-2026",
+  "data_until": "2026-09-17",
+  "quote": "Less than a quarter of all shoppers (22%) trust AI agents to do the shopping for them",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "ai-buys-for-you",
+      "effect": "weakens",
+      "why": "Most shoppers don't want this yet."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

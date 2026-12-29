@@ -1,0 +1,404 @@
+import { execFileSync } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { dirname, join } from "node:path";
+import { parseArgs } from "node:util";
+import { type AiCheck, mark, status } from "./checks.js";
+import {
+  closed,
+  failed,
+  type Exam,
+  type Loop,
+  mark as markExam,
+  type Mistake,
+} from "./exam.js";
+import { isId, newId } from "./id.js";
+import { type Job, jobs, KINDS, type Links, type OpenWork } from "./jobs.js";
+import { explain, judge } from "./lane.js";
+import type { Effect } from "./level.js";
+import { approve, merge } from "./merge.js";
+import {
+  filesSince,
+  git,
+  inDraft,
+  lines,
+  newFiles,
+  openWork,
+  readAt,
+  recordsAt,
+  stale,
+} from "./open.js";
+import { load, type Signal } from "./records.js";
+import { release } from "./release.js";
+import { finish, free, take } from "./take.js";
+import { prepare, unargued, unwritten, type Week } from "./week.js";
+
+const HELP = `npm run -s work -- <command>
+
+  next    --company google [--kind check|repair|write|argue|hour|test|search] [--count 5]
+  take    <job> --company google            makes the branch job/<job>, or says it's taken
+  finish                                    sends the committed work of this job
+  id      <date>                            a new id for a signal published that day
+  found   <signal> --ai Gemini --company google --shows "..."    you found it, and opened the page
+  look    <signal>                          the link and the quote, without our summary
+  answer  <signal> --ai Codex --company openai --shows "..." --claims "id:supports,id:context" (or none)
+  agree   <signal> --yes | --no  --why "..."
+  lane    [--base origin/draft]             who must see the changes since then
+  merge                                     brings in what goes in by itself, if loop.json allows it
+  week    --company anthropic               prepares the page for the weekly hour
+  ready   [--argued]                        says what the page still lacks
+  score   <2027-01>                         counts what an exam caught
+
+Only when Carlos says so, in this conversation:
+  decide  <card> --answer yes|no|later [--why "..."]
+  sample  <signal> --answer right|wrong [--why "..."]
+  approve <trend or claim> --by "Name"
+  merge   <job> --approved --by "Name"`;
+
+const today = new Date().toISOString().slice(0, 10);
+const { values: v, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    company: { type: "string" },
+    kind: { type: "string" },
+    count: { type: "string", default: "5" },
+    ai: { type: "string" },
+    shows: { type: "string" },
+    claims: { type: "string" },
+    yes: { type: "boolean" },
+    no: { type: "boolean" },
+    why: { type: "string" },
+    base: { type: "string", default: "origin/draft" },
+    answer: { type: "string" },
+    by: { type: "string" },
+    approved: { type: "boolean" },
+    argued: { type: "boolean" },
+  },
+});
+const [command = "", id = ""] = positionals;
+
+const need = (
+  name: "company" | "ai" | "shows" | "claims" | "why" | "answer" | "by",
+): string => {
+  const value = v[name]?.trim();
+  if (!value) throw new Error(`--${name} is missing`);
+  return value;
+};
+
+function signalFile(): string {
+  if (!isId(id)) throw new Error("Which signal?");
+  const file = readdirSync("signals", { recursive: true, encoding: "utf8" })
+    .map((f) => join("signals", f))
+    .find((f) => f.endsWith(`${id}.json`));
+  if (!file) throw new Error(`There is no signal ${id}`);
+  return file;
+}
+const signal = (): Signal =>
+  JSON.parse(readFileSync(signalFile(), "utf8")) as Signal;
+/** An answer waits here until it is compared with our record. Git ignores the folder. */
+const waiting = (): string => join(".work", `${id}.json`);
+
+const company = (): string => {
+  const name = need("company").toLowerCase();
+  if (!/^[a-z0-9]+$/.test(name))
+    throw new Error("--company is one word, such as openai");
+  return name;
+};
+function keep(a: AiCheck): void {
+  mkdirSync("answers", { recursive: true });
+  const file = join("answers", `${a.id}.json`);
+  writeFileSync(file, JSON.stringify(a));
+  execFileSync("npx", ["prettier", "--write", file]);
+  const s = load(".").signals.find((x) => x.id === a.signal);
+  console.log(`${id}: ${s ? status(s) : "gone"}`);
+}
+
+const queue = (): Job[] => queueWith(openWork());
+function queueWith(open: OpenWork[]): Job[] {
+  const draft = recordsAt("origin/draft");
+  return jobs(draft, {
+    today,
+    company: company(),
+    links: inDraft<Links>("checks/links.json", {}),
+    scans: lines(git("ls-tree", "--name-only", "origin/draft", "scans/")).map(
+      (f) => f.replace("scans/", "").replace(".md", ""),
+    ),
+    open,
+    stale: stale(draft),
+    exams: inDraft<Exam[]>("checks/exams.json", []).map((e) => e.id),
+  });
+}
+function save(file: string, data: unknown): void {
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`);
+  execFileSync("npx", ["prettier", "--write", file], { stdio: "pipe" });
+}
+const readList = <T>(file: string): T[] =>
+  existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as T[]) : [];
+/** The page of the week on this branch. */
+function thisWeek(): { file: string; week: Week } {
+  const week = load(".").weeks.at(-1);
+  if (!week) throw new Error("There is no page for a week here");
+  return { file: join("weeks", `${week.id}.json`), week };
+}
+const yesFrom = (): { by: string; on: string } | null =>
+  v.approved ? { by: need("by"), on: today } : null;
+
+const commands: Record<string, () => void> = {
+  next() {
+    if (v.kind && !(KINDS as readonly string[]).includes(v.kind))
+      throw new Error(`--kind is one of ${KINDS.join(", ")}`);
+    const all = queue().filter((j) => !v.kind || j.kind === v.kind);
+    const open = free(all.map((j) => j.id));
+    const list = all.filter((j) => open.has(j.id));
+    for (const j of list.slice(0, Number(v.count)))
+      console.log([j.id, j.what, ...(j.signals ?? [])].join("\n  "));
+    console.log(`${String(list.length)} free, ${String(all.length)} in all`);
+  },
+  take() {
+    const open = openWork();
+    const job = queueWith(open).find((j) => j.id === id);
+    // Something a person asked for on a branch that waits goes back to that branch.
+    const fixed = open.find((o) => id === `fix-${o.job}`)?.job;
+    // These two are never in the list: a check of the links, and something a person asked for.
+    if (!job && !/^(links-\d{4}-\d{2}-\d{2}|fix-[a-z0-9-]+)$/.test(id))
+      throw new Error(`${id} isn't in the queue now. Use the command next`);
+    console.log(take(id, company(), ".", job?.onto ?? fixed));
+  },
+  finish() {
+    console.log(finish());
+  },
+  id() {
+    const day = new Date(`${id}T00:00:00Z`);
+    if (Number.isNaN(day.getTime())) throw new Error("Say a day: 2026-12-29");
+    console.log(newId(day));
+  },
+  found() {
+    const s = signal();
+    keep({
+      ...{ id: `${s.id}-${company()}`, signal: s.id },
+      ...{ ai: need("ai"), company: company(), on: today, of: mark(s) },
+      ...{
+        shows: need("shows"),
+        claims: s.claims.map(({ id, effect }) => ({ id, effect })),
+      },
+      ...{ agrees: true, why: "It found the signal and opened the page." },
+    });
+  },
+  look() {
+    const s = signal();
+    console.log(
+      [
+        `Link: ${s.url}`,
+        `Quote: ${s.quote ?? "none, because the link opens a table of figures"}`,
+        "",
+        "Open the page. Say what it shows, and choose the claims it speaks about, or none:",
+        ...load(".").claims.map((c) => `- ${c.id}: ${c.statement.en}`),
+      ].join("\n"),
+    );
+  },
+  answer() {
+    const known = new Set(load(".").claims.map((c) => c.id));
+    const claims = need("claims") === "none" ? [] : need("claims").split(",");
+    const chosen = claims.map((c) => {
+      const [claim = "", effect = ""] = c.trim().split(":");
+      if (!known.has(claim)) throw new Error(`There is no claim ${claim}`);
+      if (!["supports", "weakens", "context", "expects"].includes(effect))
+        throw new Error(
+          `${claim}: say supports, weakens, context or expects after a colon`,
+        );
+      return { id: claim, effect: effect as Effect };
+    });
+    const s = signal();
+    const mine = {
+      id: `${s.id}-${company()}`,
+      signal: s.id,
+      ai: need("ai"),
+      company: company(),
+      on: today,
+      of: mark(s),
+      shows: need("shows"),
+      claims: chosen,
+    };
+    mkdirSync(".work", { recursive: true });
+    writeFileSync(waiting(), JSON.stringify(mine));
+    const counted = (l: { id: string; effect: string }[]): string =>
+      l
+        .filter((c) => c.effect !== "context")
+        .map((c) => `${c.id}:${c.effect}`)
+        .sort()
+        .join(", ") || "none";
+    console.log(
+      [
+        "Kept. This is our record:",
+        `Title: ${s.title}`,
+        `Summary: ${s.summary ?? ""}`,
+        `Type: ${s.type}, published ${s.published}, places ${s.places.join(", ")}`,
+        `Claims that count: ${counted(s.claims)}`,
+        `You chose:         ${counted(chosen)}`,
+        "Is all of it fair to the page? Use the command agree, with --yes or --no.",
+      ].join("\n"),
+    );
+  },
+  agree() {
+    if (v.yes === v.no) throw new Error("Say --yes or --no");
+    if (!existsSync(waiting())) throw new Error("Use the command answer first");
+    const s = signal();
+    const mine = JSON.parse(readFileSync(waiting(), "utf8")) as Omit<
+      AiCheck,
+      "agrees" | "why"
+    >;
+    if (mine.of !== mark(s))
+      throw new Error("The signal changed since your answer. Look again.");
+    keep({ ...mine, agrees: v.yes === true, why: need("why") });
+    rmSync(waiting());
+  },
+  lane() {
+    const base = git("merge-base", v.base, "HEAD").trim();
+    const files = [...filesSince(base), ...newFiles()];
+    console.log(
+      explain(judge(release(recordsAt(base)), release(load(".")), files)),
+    );
+  },
+  merge() {
+    const open = openWork();
+    // A failed exam counts at once. A passed one counts when a person has let it in.
+    const failure = open
+      .filter((o) => o.job.startsWith("score-"))
+      .flatMap((o) =>
+        readAt<Exam[]>(`origin/job/${o.job}`, "checks/exams.json", []),
+      )
+      .find(failed);
+    const shut = failure
+      ? `the exam ${failure.id} caught only ${String(failure.caught)} of ${String(failure.planted)}`
+      : closed(
+          inDraft<Loop>("loop.json", { merge_by_itself: false }),
+          inDraft<Exam[]>("checks/exams.json", []),
+          inDraft<Mistake[]>("checks/mistakes.json", []),
+        );
+    if (id) {
+      const yes = yesFrom();
+      const job = open.find((o) => o.job === id);
+      if (!job) throw new Error(`There is no work on job/${id}`);
+      if (!yes && shut) throw new Error(`Nothing goes in by itself: ${shut}`);
+      if (!yes && !job.alone) throw new Error("This one waits for a person");
+      console.log(merge(id, yes));
+      return;
+    }
+    const ready = open.filter((o) => o.alone && !o.job.startsWith("update-"));
+    if (shut) console.log(`Nothing goes in by itself: ${shut}.`);
+    for (const o of ready)
+      try {
+        console.log(shut ? `Would go in: job/${o.job}` : merge(o.job, null));
+      } catch (e) {
+        console.error(e instanceof Error ? e.message : e);
+      }
+    const rest = open.filter((o) => o.waits).length;
+    console.log(
+      `${String(ready.length)} ready, ${String(rest)} wait for a person, ${String(open.length - ready.length - rest)} wait for checks`,
+    );
+  },
+  week() {
+    const branch = git("branch", "--show-current").trim();
+    if (!branch.startsWith("job/week-"))
+      throw new Error("Take the job of the week first");
+    const name = branch.replace("job/week-", "");
+    const until = git("rev-parse", "origin/draft").trim();
+    const now = recordsAt(until);
+    const last = now.weeks.at(-1)?.until;
+    let since =
+      last ?? git("rev-list", "-1", "--before=7 days ago", until).trim();
+    let before = now;
+    try {
+      before = recordsAt(since);
+    } catch {
+      // The first week has nothing readable to compare with.
+      since = until;
+    }
+    const open = openWork().filter((o) => !/^(week|update)-/.test(o.job));
+    const week = prepare({
+      ...{ id: name, since, until, writtenBy: company() },
+      ...{ before, now, open, weeks: now.weeks },
+    });
+    if (since === until) {
+      week.numbers = {};
+      console.log(
+        "There is no older week to compare with, so there are no numbers.",
+      );
+    }
+    save(join("weeks", `${name}.json`), week);
+    console.log(
+      `weeks/${name}.json has ${String(week.cards.length)} cards. Write the summary, each reason and the odd news.`,
+    );
+  },
+  ready() {
+    const { week } = thisWeek();
+    const left = [...unwritten(week), ...(v.argued ? unargued(week) : [])];
+    if (left.length > 0) throw new Error(`Still missing: ${left.join(", ")}`);
+    console.log("Complete");
+  },
+  decide() {
+    const { file, week } = thisWeek();
+    const card = week.cards.find((c) => c.id === Number(id));
+    if (!card) throw new Error("Which card?");
+    const answer = need("answer");
+    if (answer !== "yes" && answer !== "no" && answer !== "later")
+      throw new Error("--answer is yes, no or later");
+    Object.assign(card, { answer, note: v.why ?? "" });
+    save(file, week);
+    console.log(`Card ${id}: ${answer}`);
+  },
+  sample() {
+    const { file, week } = thisWeek();
+    const one = week.sample.find((s) => s.signal === id);
+    if (!one) throw new Error("Which signal?");
+    const answer = need("answer");
+    if (answer !== "right" && answer !== "wrong")
+      throw new Error("--answer is right or wrong");
+    Object.assign(one, { answer, note: v.why ?? "" });
+    save(file, week);
+    if (answer === "wrong")
+      save("checks/mistakes.json", [
+        ...readList<Mistake>("checks/mistakes.json"),
+        { on: today, signal: id, why: need("why") },
+      ]);
+    console.log(`${id}: ${answer}`);
+  },
+  approve() {
+    const file = ["trends", "claims"]
+      .map((d) => join(d, `${id}.json`))
+      .find((f) => /^[a-z0-9-]+$/.test(id) && existsSync(f));
+    if (!file) throw new Error("Which trend or claim?");
+    approve(file, need("by"), today);
+    console.log(`${id}: approved by ${need("by")}`);
+  },
+  score() {
+    const exam = openWork().find((o) => o.job === `update-${id}`);
+    if (!exam) throw new Error(`There is no exam for ${id}`);
+    const commit = `origin/job/${exam.job}`;
+    const base = git("merge-base", "origin/draft", commit).trim();
+    const result = markExam(
+      ...([id, today, recordsAt(base).signals] as const),
+      ...([exam.signals, exam.by] as const),
+    );
+    save("checks/exams.json", [...readList<Exam>("checks/exams.json"), result]);
+    console.log(
+      `${result.company} caught ${String(result.caught)} of ${String(result.planted)}, with ${String(result.false_alarms)} false alarms in ${String(result.harmless)}`,
+    );
+  },
+};
+
+try {
+  const run = Object.hasOwn(commands, command) ? commands[command] : undefined;
+  if (run) run();
+  else console.log(HELP);
+} catch (e) {
+  console.error(e instanceof Error ? e.message : e);
+  process.exitCode = 1;
+}

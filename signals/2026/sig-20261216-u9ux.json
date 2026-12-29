@@ -1,0 +1,30 @@
+{
+  "id": "sig-20261216-u9ux",
+  "status": "proposed",
+  "title": "Internet use in the poorest countries rose from 18% to 29% in five years",
+  "summary": "World Bank figures for low-income countries show 17.8% of people online in 2020 and 29.3% in 2025. In the whole world, it was 74.1% in 2025.",
+  "url": "https://api.worldbank.org/v2/country/LIC;WLD/indicator/IT.NET.USER.ZS?format=json&date=2010:2026",
+  "source": "world-bank",
+  "published": "2026-12-16",
+  "date_note": "The World Bank takes these figures from the International Telecommunication Union.",
+  "opened_on": "2026-12-28",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "official_series",
+  "origin_id": "itu-internet-users",
+  "data_from": "2020-12-31",
+  "data_until": "2025-12-31",
+  "quote": null,
+  "factors": ["economy", "politics-trust"],
+  "claims": [
+    {
+      "id": "nine-in-ten-online",
+      "effect": "supports",
+      "why": "More people get online every year, also in the poorest countries."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

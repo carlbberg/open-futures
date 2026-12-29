@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260720-f6kj",
+  "status": "proposed",
+  "title": "AI used about 0.5% of the world's electricity in 2025",
+  "summary": "The author worked it out from figures by the International Energy Agency. Data centres made for AI used about a third of the electricity of all data centres.",
+  "url": "https://ourworldindata.org/how-much-energy-do-data-centers-and-artificial-intelligence-use",
+  "source": "our-world-in-data",
+  "published": "2026-07-20",
+  "opened_on": "2026-12-28",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "iea-energy-and-ai-2025",
+  "data_until": "2025-12-31",
+  "quote": "I estimate that AI consumed around 0.5% of the world’s electricity in 2025",
+  "factors": ["ai", "energy-climate"],
+  "claims": [
+    {
+      "id": "ai-tenth-of-electricity",
+      "effect": "context",
+      "why": "It is the starting point. The claim needs a share twenty times as large."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

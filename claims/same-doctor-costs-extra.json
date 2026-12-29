@@ -1,0 +1,29 @@
+{
+  "id": "same-doctor-costs-extra",
+  "status": "draft",
+  "area": "health",
+  "factors": ["economy", "ai"],
+  "statement": {
+    "en": "By 2040, in at least five countries, one in five adults pays a yearly fee to keep the same family doctor.",
+    "pt-BR": "Até 2040, em pelo menos cinco países, um em cada cinco adultos paga uma taxa anual para ter sempre o mesmo médico de família."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than five countries have one in five adults paying such a fee.",
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    }
+  ],
+  "not_found": [],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

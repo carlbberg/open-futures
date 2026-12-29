@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260619-y8wh",
+  "status": "proposed",
+  "title": "Australia bans under-16s from social media, but most still have an account",
+  "summary": "The law has applied since December 2025. In March 2026, the regulator found that about seven in ten under-16s still had an active account.",
+  "url": "https://www.techradar.com/vpn/vpn-privacy-security/australias-social-media-ban-shows-uk-child-safety-measures-are-bound-to-fail-and-its-not-because-of-vpns",
+  "source": "techradar",
+  "published": "2026-06-19",
+  "opened_on": "2026-12-26",
+  "places": ["AU"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "australia-under-16-ban",
+  "data_until": "2026-06-19",
+  "quote": "around seven in 10 under-16s still have an active account on major platforms",
+  "factors": ["politics-trust"],
+  "claims": [
+    {
+      "id": "no-social-media-under-15",
+      "effect": "supports",
+      "why": "The first country has the law in force. It also shows that a law is not the same as a result."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,29 @@
+{
+  "id": "sig-20230130-2mrp",
+  "status": "proposed",
+  "title": "The OECD counted 599 public debates with citizens chosen by lottery",
+  "summary": "Its list covers 1979 to 2021.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9885908/",
+  "source": "springer-nature",
+  "published": "2023-01-30",
+  "date_note": "Read in a later article. The OECD database was not opened.",
+  "opened_on": "2026-12-26",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "oecd-deliberative-database",
+  "data_until": "2021-12-31",
+  "quote": "displays 599 such initiatives, 19 of which have been initiated in France and 64 in Germany",
+  "factors": ["politics-trust"],
+  "claims": [
+    {
+      "id": "lasting-citizens-assemblies",
+      "effect": "context",
+      "why": "The list counts assemblies that met once. The claim is about permanent ones."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}
