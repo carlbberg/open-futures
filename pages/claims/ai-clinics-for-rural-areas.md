@@ -18,10 +18,12 @@
 - **[68% of Canadians would rather wait two weeks for a doctor than get an immediate AI diagnosis](<https://press.liaisonstrategies.ca/ai-in-health-care-canadians-using-ai-but-draw-the-line-at-autonomous-diagnosis/>)**\
   Liaison Strategies (canadian public opinion polling firm that publishes national surveys and sells research and monitoring services), 2026-05-27. In 2026, 68% of Canadians preferred waiting two weeks for a doctor to an instant AI diagnosis. Only 13% were comfortable with AI diagnosing them and prescribing medicine without a doctor. But 42% were comfortable with AI checking X-rays or skin for cancer before a doctor does.\
   _In the source:_ "68% would rather wait two weeks for a human doctor than receive an immediate AI diagnosis"\
+  _Checked by:_ two AIs\
   _Why it's here:_ It shows what people accept. It doesn't show that such clinics are growing or failing.
 - **[Rural US hospitals use more predictive AI, but still less than city ones](<https://healthit.gov/data/data-briefs/hospital-trends-use-evaluation-and-governance-predictive-ai-2023-2024/>)**\
   Office of the Assistant Secretary for Technology Policy (US HHS) (US federal health technology agency that tracks hospital IT adoption and promotes national health IT standards), 2025-09-01. In 2024, 56% of rural US hospitals used AI to make predictions, up from 48% in 2023. In cities it was 81%, up from 77%. Across all hospitals, the AI mostly spotted patients at risk, and less often recommended treatments.\
   _In the source:_ "Small, rural, independent, government-owned, and critical access hospitals lagged in their adoption of predictive AI."\
+  _Checked by:_ two AIs\
   _Why it's here:_ The software helps hospital staff make predictions. It doesn't do a first exam.
 - **[Forward began closing its clinics after installing 5 CarePod kiosks. It had planned 3,200 a year](<https://www.jucm.com/forward-closes-up-shop-after-well-funded-push-into-primary-care/>)**\
   Journal of Urgent Care Medicine (official trade journal of the US Urgent Care Association, representing urgent care clinic operators and clinicians), 2024-11-21. Forward, a primary care company built on AI and automation, began closing its clinics in November 2024. It had raised more than \$600 million, and planned 3,200 self-service kiosks a year, but installed only 5. An expert says such kiosks cost a lot and stood in suburban shops, not in remote areas.\
@@ -46,6 +48,6 @@
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-29.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 2 of 4 source records. Last looked at on 2026-12-29.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/ai-clinics-for-rural-areas.json)
