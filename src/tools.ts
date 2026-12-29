@@ -9,7 +9,7 @@ import {
 } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
-import { type AiCheck, hard, mark, status } from "./checks.js";
+import { type AiCheck, hard, lost, mark, status } from "./checks.js";
 import {
   closed,
   failed,
@@ -82,6 +82,12 @@ const { values: v, positionals } = parseArgs({
   },
 });
 const [command = "", id = ""] = positionals;
+
+for (const name of ["shows", "why"] as const)
+  if (lost(v[name] ?? ""))
+    throw new Error(
+      `--${name} lost some text. Write "600 million dollars", without the dollar sign`,
+    );
 
 const need = (
   name: "company" | "ai" | "shows" | "claims" | "why" | "answer" | "by",
