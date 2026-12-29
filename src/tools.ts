@@ -45,7 +45,7 @@ const HELP = `npm run -s work -- <command>
   take    <job> --company google            makes the branch job/<job>, or says it's taken
   finish                                    sends the committed work of this job
   id      <date>                            a new id for a signal published that day
-  found   <signal> --ai Gemini --company google --shows "..."    you found it, and opened the page
+  found   <signal> --ai Gemini --company google --shows "..." [--why "..."]    you found or corrected it
   look    <signal>                          the link and the quote, without our summary
   answer  <signal> --ai Codex --company openai --shows "..." --claims "id:supports,id:context" (or none)
   agree   <signal> --yes | --no  --why "..."
@@ -193,7 +193,10 @@ const commands: Record<string, () => void> = {
         shows: need("shows"),
         claims: s.claims.map(({ id, effect }) => ({ id, effect })),
       },
-      ...{ agrees: true, why: "It found the signal and opened the page." },
+      ...{
+        agrees: true,
+        why: v.why ?? "It found the signal and opened the page.",
+      },
     });
   },
   look() {
