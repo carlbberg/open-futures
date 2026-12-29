@@ -1,0 +1,33 @@
+{
+  "id": "sig-20241121-3kfs",
+  "status": "proposed",
+  "title": "Forward began closing its clinics after installing 5 CarePod kiosks. It had planned 3,200 a year",
+  "summary": "Forward, a primary care company built on AI and automation, began closing its clinics in November 2024. It had raised more than $600 million, and planned 3,200 self-service kiosks a year, but installed only 5. An expert says such kiosks cost a lot and stood in suburban shops, not in remote areas.",
+  "url": "https://www.jucm.com/forward-closes-up-shop-after-well-funded-push-into-primary-care/",
+  "source": "jucm",
+  "published": "2024-11-21",
+  "opened_on": "2026-12-29",
+  "places": ["US"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "forward-carepod-shutdown-2024",
+  "data_until": "2024-11-21",
+  "quote": "Only 5 kiosks were installed, even though Forward had initially announced plans to deploy 3,200 CarePods per year.",
+  "factors": ["ai", "economy"],
+  "claims": [
+    {
+      "id": "visits-without-doctor",
+      "effect": "context",
+      "why": "The kiosks were self-service, but the page doesn't say that no doctor was involved."
+    },
+    {
+      "id": "ai-clinics-for-rural-areas",
+      "effect": "context",
+      "why": "An expert says such kiosks were in suburban shops, so this doesn't show what happens in rural towns."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,17 @@
+{
+  "id": "sig-20260527-9rhp-anthropic",
+  "signal": "sig-20260527-9rhp",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-29",
+  "of": "dbb0fd4a8f67",
+  "shows": "Most Canadians in the poll would wait two weeks for a doctor instead of an instant AI diagnosis. More of them, 42%, accept AI that checks scans before a doctor. The poll says nothing about rural clinics.",
+  "claims": [
+    {
+      "id": "ai-clinics-for-rural-areas",
+      "effect": "context"
+    }
+  ],
+  "agrees": true,
+  "why": "It opened the page and corrected our record. The link is only context, because the poll measures what people accept, and we had left out the 42%."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "sig-20250901-ayyb",
+  "status": "proposed",
+  "title": "Rural US hospitals use more predictive AI, but still less than city ones",
+  "summary": "In 2024, 56% of rural US hospitals used AI to make predictions, up from 48% in 2023. In cities it was 81%, up from 77%. Across all hospitals, the AI mostly spotted patients at risk, and less often recommended treatments.",
+  "url": "https://healthit.gov/data/data-briefs/hospital-trends-use-evaluation-and-governance-predictive-ai-2023-2024/",
+  "source": "astp-hhs",
+  "published": "2025-09-01",
+  "date_note": "Published September 2025; exact day not given.",
+  "opened_on": "2026-12-29",
+  "places": ["US"],
+  "language": "en",
+  "type": "survey",
+  "origin_id": "astp-hospital-predictive-ai-2023-2024",
+  "data_until": "2024-09-30",
+  "quote": "Small, rural, independent, government-owned, and critical access hospitals lagged in their adoption of predictive AI.",
+  "factors": ["ai", "economy"],
+  "claims": [
+    {
+      "id": "ai-clinics-for-rural-areas",
+      "effect": "context",
+      "why": "The software helps hospital staff make predictions. It doesn't do a first exam."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}
