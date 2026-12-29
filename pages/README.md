@@ -50,13 +50,13 @@ Each claim is one thing that could happen by 2040, and could turn out wrong. The
 | [AI investment crash](<claims/ai-investment-crash.md>) | By 2030, the largest AI companies lose half their value within a year, and the world economy slows down. | speculative | 1 / 0 |
 | [AI programs carry id](<claims/ai-programs-carry-id.md>) | By 2035, at least ten countries require AI programs that act for someone to show who is responsible for them. | speculative | 0 / 0 |
 | [AI sold by intelligence](<claims/ai-sold-by-intelligence.md>) | By 2040, people and companies pay AI providers for how much intelligence they get, in a unit that doesn't exist yet. | speculative, contested | 0 / 1 |
-| [AI tenth of electricity](<claims/ai-tenth-of-electricity.md>) | By 2040, AI uses more than 10% of the world's electricity. | speculative | 0 / 0 |
+| [AI tenth of electricity](<claims/ai-tenth-of-electricity.md>) | By 2040, AI uses more than 10% of the world's electricity. | speculative, contested | 0 / 1 |
 | [AI tested before use](<claims/ai-tested-before-use.md>) | By 2035, at least 50 countries require a safety test before AI is used in hospitals or schools. | speculative | 0 / 0 |
 | [AI time limits](<claims/ai-time-limits.md>) | By 2040, at least 20 countries or large cities ask adults to keep to a daily time limit for AI. | speculative | 0 / 0 |
 | [AI writes all code](<claims/ai-writes-all-code.md>) | By 2040, AI writes all new code in most large companies, and people decide what it should do. | plausible | 3 / 0 |
 | [Apps made for one person](<claims/apps-made-for-one-person.md>) | By 2035, most people who are online use at least one program that AI made only for them. | speculative | 0 / 0 |
 | [Data centre limits](<claims/data-centre-limits.md>) | By 2040, at least ten countries limit how much electricity data centres can take, so that homes and hospitals come first. | early signs | 2 / 0 |
-| [Data centres double](<claims/data-centres-double.md>) | By 2030, the world's data centres use twice as much electricity as in 2024. | speculative | 0 / 0 |
+| [Data centres double](<claims/data-centres-double.md>) | By 2030, the world's data centres use twice as much electricity as in 2024. | early signs, contested | 3 / 1 |
 | [Data centres raise bills](<claims/data-centres-raise-bills.md>) | By 2030, data centres add at least 8% to the average electricity bill in the United States. | speculative, contested | 1 / 1 |
 | [Fewer programmers](<claims/fewer-programmers.md>) | In 2040, the United States has fewer people working as programmers than in 2025. | speculative | 0 / 0 |
 | [Governments run own AI](<claims/governments-run-own-ai.md>) | By 2040, at least 20 national governments run public services on AI models that they own or that are free for all. | early signs | 2 / 0 |

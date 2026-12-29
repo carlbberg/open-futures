@@ -21,11 +21,6 @@
       "id": "data-centre-limits",
       "effect": "supports",
       "why": "One country already limits how they connect."
-    },
-    {
-      "id": "data-centres-double",
-      "effect": "context",
-      "why": "It is one country, and it grew by 10% in a year. The claim needs more, in the whole world."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",
