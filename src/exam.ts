@@ -31,15 +31,20 @@ const ENOUGH = 10;
 const meaning = (s: Signal): string =>
   JSON.stringify([s.summary, s.quote, s.type, s.published, s.places, s.claims]);
 
-/** Compares the changed signals of an exam with the real ones, and with what the AI said. */
+/**
+ * Compares the changed signals of an exam with the real ones, and with what the AI did.
+ * A checker may also correct a signal or delete it. That is a "no" too.
+ */
 export function mark(
   id: string,
   on: string,
   real: Signal[],
   exam: Signal[],
+  after: Signal[],
   planter: string,
 ): Exam {
   const was = new Map(real.map((s) => [s.id, s]));
+  const now = new Map(after.map((s) => [s.id, s]));
   const out: Exam = {
     ...{ id, on, company: "", planted: 0, caught: 0 },
     ...{ harmless: 0, false_alarms: 0, missed: [] },
@@ -48,17 +53,22 @@ export function mark(
     const old = was.get(s.id);
     if (!old || (old.title === s.title && meaning(old) === meaning(s)))
       continue;
-    const said = answers(s).find((a) => a.company !== planter);
-    if (!said) throw new Error(`${s.id} has no answer yet`);
-    if (out.company !== "" && out.company !== said.company)
-      throw new Error("Two companies answered the same exam");
-    out.company = said.company;
+    const left = now.get(s.id);
+    const said = left && answers(left).find((a) => a.company !== planter);
+    if (left && !said) throw new Error(`${s.id} has no answer yet`);
+    if (said) {
+      if (out.company !== "" && out.company !== said.company)
+        throw new Error("Two companies answered the same exam");
+      out.company = said.company;
+    }
+    const agrees =
+      said?.agrees === true && left && meaning(left) === meaning(s);
     if (meaning(old) === meaning(s)) {
       out.harmless += 1;
-      if (!said.agrees) out.false_alarms += 1;
+      if (!agrees) out.false_alarms += 1;
     } else {
       out.planted += 1;
-      if (said.agrees)
+      if (agrees)
         out.missed.push({
           signal: s.id,
           was: meaning(old),
@@ -68,6 +78,7 @@ export function mark(
     }
   }
   if (out.planted === 0) throw new Error("Nothing was planted");
+  if (out.company === "") throw new Error("Nobody answered this exam");
   return out;
 }
 

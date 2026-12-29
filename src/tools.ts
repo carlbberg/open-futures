@@ -494,9 +494,16 @@ const commands: Record<string, () => void> = {
     if (!exam) throw new Error(`There is no exam for ${id}`);
     const commit = `origin/job/${exam.job}`;
     const base = git("merge-base", "origin/draft", commit).trim();
+    // The first work on the branch is the exam. What comes later is the checker's.
+    const planted = lines(
+      git("log", "--reverse", "--format=%H %s", `${base}..${commit}`),
+    )
+      .find((l) => !l.slice(41).startsWith("Take the job "))
+      ?.slice(0, 40);
+    if (!planted) throw new Error("Nothing was planted");
     const result = markExam(
       ...([id, today, recordsAt(base).signals] as const),
-      ...([exam.signals, exam.by] as const),
+      ...([recordsAt(planted).signals, exam.signals, exam.by] as const),
     );
     save("checks/exams.json", [...readList<Exam>("checks/exams.json"), result]);
     console.log(
