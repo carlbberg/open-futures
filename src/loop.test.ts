@@ -3,7 +3,7 @@ import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { hard, mark, standing } from "./checks.js";
+import { hard, lost, mark, standing } from "./checks.js";
 import { jobs, monday, type OpenWork } from "./jobs.js";
 import { explain, judge, type Verdict } from "./lane.js";
 import { cited, load, PARTS, type Records, type Signal } from "./records.js";
@@ -24,6 +24,8 @@ beforeAll(() => {
   real = load(".");
   // The tests must not depend on what the loop did since they were written.
   real.weeks = [];
+  real.notes = [];
+  real.improvements = [];
   for (const c of real.claims)
     c.search_log = c.search_log.filter((l) => l.on < "2026-12-29");
   for (const s of real.signals) {
@@ -61,6 +63,19 @@ describe("a summary", () => {
     expect(hard("One. Two. Three.")).toEqual([]);
     expect(hard(`${"word ".repeat(19)}end.`)).toHaveLength(1);
     expect(hard(`${"word ".repeat(17)}end.`)).toEqual([]);
+  });
+});
+
+describe("an answer", () => {
+  it("is refused when the terminal ate a dollar amount", () => {
+    expect(lost("It raised over 00 million, and closed.")).toBe(true);
+    expect(lost("It leaves out the  billion valuation.")).toBe(true);
+    expect(lost("It raised .5 billion.")).toBe(true);
+    expect(
+      lost(
+        "It raised 600 million dollars. Use rose from 0.5 to 10.4%, for 1,526 adults.",
+      ),
+    ).toBe(false);
   });
 });
 
@@ -135,7 +150,7 @@ describe("who stands behind a signal", () => {
     const open = (company: string): string[] =>
       jobs(branch, {
         ...{ today: "2026-12-29", company, links: {}, scans: [], open: [] },
-        ...{ stale: [], exams: ["2026-12"] },
+        ...{ stale: [], exams: ["2026-12"], lessons: [] },
       }).flatMap((j) => j.signals ?? []);
     expect(open("openai")).not.toContain(s.id);
     say(s, "anthropic", true);
@@ -205,8 +220,23 @@ describe("the lane of a change", () => {
     expect([v.lane, v.blocked]).toEqual(["goes in by itself", []]);
   });
 
-  it("asks when a claim goes up, and only tells when it goes down", () => {
-    const up = after((r) => add(r, claimAt("speculative"), "supports"));
+  it("asks from plausible on, and only tells below that or when it goes down", () => {
+    const early = after((r) => add(r, claimAt("speculative"), "supports"));
+    expect(early.lane).toBe("goes in by itself");
+    expect(early.changes.filter((c) => c.tell).map((c) => c.what)).toEqual([
+      expect.stringContaining("to early signs"),
+    ]);
+    const up = after((r) => {
+      const id = claimAt("early signs");
+      must(r.claims.find((c) => c.id === id)).search_log.push({
+        ...{ on: "2026-12-29", looked_for: "against", where: "x", found: "x" },
+      });
+      for (const place of ["AA", "BB"])
+        Object.assign(add(r, id, "supports"), {
+          ...{ id: place, origin_id: place, places: [place] },
+        });
+    });
+    expect(up.changes.map((c) => c.what).join()).toContain("to plausible");
     expect(up.lane).toBe("waits for a yes or no");
     const down = after((r) => add(r, claimAt("early signs"), "weakens"));
     expect(down.lane).toBe("goes in by itself");
@@ -276,6 +306,7 @@ describe("the queue", () => {
     open: [],
     stale: [],
     exams: ["2026-12"],
+    lessons: [],
   };
 
   const search = (r: Records, more: Partial<OpenWork> = {}): OpenWork => ({
@@ -288,6 +319,7 @@ describe("the queue", () => {
     changes: [],
     passages: [],
     week: null,
+    improvement: null,
     ...more,
   });
 
@@ -336,20 +368,24 @@ describe("the queue", () => {
     expect(first("anthropic")).toBeUndefined();
   });
 
-  it("stops searching when too much waits for a person", () => {
-    const some = (n: number): string[] =>
-      jobs(real, {
-        ...at,
-        open: Array(n).fill(search(copy(), { signals: [], waits: true })),
-      }).map((j) => j.kind);
-    expect(some(20)).toContain("search");
-    expect(some(21)).not.toContain("search");
-  });
+  it.each([{ waits: true }, { alone: true }])(
+    "stops searching when too much waits to go in: %o",
+    (ready) => {
+      const some = (n: number): string[] =>
+        jobs(real, {
+          ...at,
+          open: Array(n).fill(search(copy(), { signals: [], ...ready })),
+        }).map((j) => j.kind);
+      expect(some(20)).toContain("search");
+      expect(some(21)).not.toContain("search");
+    },
+  );
 
   it("looks for evidence against as often as for", () => {
     const search = jobs(real, at).filter((j) => j.kind === "search");
-    expect(search.slice(0, 3).map((j) => j.id.split("-")[0])).toEqual([
+    expect(search.slice(0, 4).map((j) => j.id.split("-")[0])).toEqual([
       "open",
+      "views",
       "against",
       "gap",
     ]);
@@ -502,6 +538,7 @@ describe("the monthly exam", () => {
       "2027-01-05",
       real.signals,
       signals,
+      signals,
       "anthropic",
     );
     expect(result).toMatchObject({
@@ -511,10 +548,28 @@ describe("the monthly exam", () => {
     expect(result.missed.map((m) => m.signal)).toEqual([must(b).id]);
   });
 
+  it("counts a correction or a deleted signal as caught", () => {
+    const planted = copy().signals.slice(0, 4);
+    const [a, b, c] = planted;
+    must(a).summary = "Wrong.";
+    must(b).summary = "Wrong too.";
+    must(c).summary = "Wrong as well.";
+    const after = structuredClone(planted).slice(1);
+    must(after[0]).summary = "Right again.";
+    for (const s of after) say(s, "openai", true);
+    const result = markExam(
+      ...(["2027-01", "2027-01-05", real.signals] as const),
+      ...([planted, after, "anthropic"] as const),
+    );
+    expect(result).toMatchObject({ planted: 3, caught: 2, company: "openai" });
+    expect(result.missed.map((m) => m.signal)).toEqual([must(c).id]);
+  });
+
   it("is never answered by the company that wrote it, or by two companies", () => {
     const branch = copy();
     const s = must(branch.signals[0]);
     s.summary = "Wrong.";
+    const unchecked = [s.id];
     const first = (company: string): string | undefined =>
       jobs(real, {
         ...{
@@ -524,6 +579,7 @@ describe("the monthly exam", () => {
           scans: [],
           stale: [],
           exams: [],
+          lessons: [],
         },
         open: [
           {
@@ -532,8 +588,8 @@ describe("the monthly exam", () => {
               by: "anthropic",
               signals: branch.signals,
             },
-            ...{ unchecked: [s.id], waits: false, alone: false },
-            ...{ changes: [], passages: [], week: null },
+            ...{ unchecked, waits: false, alone: false },
+            ...{ changes: [], passages: [], improvement: null, week: null },
           },
         ],
       }).find((j) => j.id.includes("2027-01") && !j.id.includes("-04"))?.id;
@@ -541,6 +597,12 @@ describe("the monthly exam", () => {
     expect(first("openai")).toBe("check-update-2027-01-openai");
     say(s, "openai", false);
     expect(first("google")).toBe("score-2027-01");
+    // When it is half done, only the company that began may go on.
+    const other = must(branch.signals[1]);
+    other.summary = "Wrong too.";
+    unchecked.push(other.id);
+    expect(first("google")).toBeUndefined();
+    expect(first("openai")).toBe("check-update-2027-01-openai");
   });
 });
 
@@ -555,12 +617,12 @@ describe("the weekly hour", () => {
       ...{ writtenBy: "anthropic", before: real, now, open, weeks },
     });
 
-  it("puts what waits first, then what went in by itself", () => {
+  it("has cards for what waits, and only a list of what went in by itself", () => {
     const now = copy();
-    const s = must(
-      now.signals.find((x) => x.claims.some((c) => c.effect === "supports")),
+    const early = must(
+      release(real).claims.find((c) => c.level === "early signs"),
     );
-    now.signals = now.signals.filter((x) => x.id !== s.id);
+    now.signals = now.signals.filter((s) => !early.facts.includes(s.id));
     const w = week(now, [
       {
         ...{ job: "gap-x", waits: true, passages: [] },
@@ -575,12 +637,15 @@ describe("the weekly hour", () => {
     ]);
     expect(w.cards[0]).toMatchObject({ id: 1, job: "gap-x", kind: "decide" });
     expect(w.cards.some((c) => c.job === "gap-y")).toBe(false);
+    expect(w.told.join()).toContain(`${early.id}: from early signs`);
+    expect(w.told.join()).toContain(early.statement.en);
+    expect(weekPage(w, now)).toContain("Already in");
     expect(unwritten(w)).toContain("the summary");
     expect(unargued(w)).toContain("card 1");
     expect(weekPage(w, now)).toContain("x: from speculative to early signs");
   });
 
-  it("has at most ten cards and three signals, and never the same signal twice", () => {
+  it("has at most five cards and three signals, and never the same signal twice", () => {
     const now = copy();
     for (const s of now.signals) {
       say(s, "a", true);
@@ -596,8 +661,8 @@ describe("the weekly hour", () => {
       ],
     }));
     const first = week(now, open);
-    expect(first.cards).toHaveLength(10);
-    expect(first.also).toHaveLength(2);
+    expect(first.cards).toHaveLength(5);
+    expect(first.also).toHaveLength(7);
     expect(first.sample).toHaveLength(3);
     const seen = first.sample.map((s) => s.signal);
     expect(
@@ -619,7 +684,7 @@ describe("the weekly hour", () => {
     const page = { ...week(copy()), written_by: "anthropic" };
     page.cards = [
       {
-        ...{ id: 1, job: null, kind: "told", changes: ["x"], passages: [] },
+        ...{ id: 1, job: null, kind: "decide", changes: ["x"], passages: [] },
         ...{ reason: "x", against: "", answer: null, note: "" },
       },
     ];
@@ -636,6 +701,7 @@ describe("the weekly hour", () => {
           scans: [],
           stale: [],
           exams: ["2026-12"],
+          lessons: [],
         },
         open: w
           ? [
@@ -652,6 +718,7 @@ describe("the weekly hour", () => {
                   changes: [],
                   passages: [],
                   week: w,
+                  improvement: null,
                 },
               },
             ]

@@ -80,7 +80,7 @@ const section = (title: string, lines: string[]): string[] =>
 const plural = (n: number, one: string): string =>
   `${String(n)} ${one}${n === 1 ? "" : "s"}`;
 const levelOf = (c: Claim): string =>
-  `${c.level}${c.contested ? ", contested" : ""}`;
+  c.outcome?.answer ?? `${c.level}${c.contested ? ", contested" : ""}`;
 
 /** The interest as part of a sentence. */
 const gain = (interest: string): string =>
@@ -118,7 +118,7 @@ function signalsOf(c: Claim, r: Release): string[] {
     section(
       title,
       mine
-        .filter((m) => m.effect === effect)
+        .filter((m) => m.effect === effect && c.facts.includes(m.s.id))
         .map(
           ({ s, why }) =>
             `- **${link(s.title, s.url)}**\\\n  ${publisherOf(s.source, r)}, ${s.published}. ${text(s.summary ?? "")}\\\n  ${s.quote === null ? "_No quote:_ the link opens a table of figures." : `_In the source:_ "${text(s.quote)}"`}${checkedBy(s)}\\\n  _Why it's here:_ ${text(why)}`,
@@ -141,6 +141,9 @@ function claimPage(c: Claim, r: Release): string {
     `> ${text(c.statement.en)}`,
     `**Level:** [${levelOf(c)}](../../docs/levels.md). ${plural(c.signals_for, "independent signal")} for it, ${String(c.signals_against)} against it.${next}`,
     `**It's wrong if:** ${text(c.wrong_if)}`,
+    ...(c.outcome
+      ? [`**What happened:** ${c.outcome.answer}. ${text(c.outcome.why)}`]
+      : []),
     ...(c.status === "withdrawn" ? ["**This claim was withdrawn.**"] : []),
     ...signalsOf(c, r),
     ...section(

@@ -33,7 +33,7 @@ const byId = <T extends { id: string }>(items: T[]): Map<string, T> =>
 
 /** Records and what the build writes from them. Any other file is a rule, a tool or a text. */
 const RECORDS =
-  /^(answers|claims|signals|sources|trends)\/.+\.json$|^pages\/.+\.md$|^checks\/links\.json$|^docs\/source-check\.md$|^scans\/.+\.md$/;
+  /^(answers|claims|signals|sources|trends)\/.+\.json$|^pages\/.+\.md$|^checks\/links\.json$|^docs\/source-check\.md$|^scans\/.+\.md$|^(notes|improvements)\/.+\.json$/;
 
 function claimChanges(before: Release, after: Release): Change[] {
   const old = byId(before.claims);
@@ -52,7 +52,9 @@ function claimChanges(before: Release, after: Release): Change[] {
     const step = ORDER.indexOf(c.level) - ORDER.indexOf(was.level);
     if (step !== 0) {
       const what = `${id}: from ${was.level} to ${c.level}`;
-      if (step < 0) out.push({ what, lane: ALONE, tell: true });
+      // Early signs says little yet, and two AIs checked each fact behind it.
+      if (step < 0 || c.level === "early signs")
+        out.push({ what, lane: ALONE, tell: true });
       else out.push({ what, lane: c.level === "likely" ? READ : ASK });
     }
     if (c.contested && !was.contested)
@@ -66,6 +68,8 @@ function claimChanges(before: Release, after: Release): Change[] {
       )
     )
       out.push({ what: `${id}: what it says changed`, lane: ASK });
+    if (!same(c.outcome, was.outcome))
+      out.push({ what: `${id}: what happened`, lane: ASK });
     if (!same(c.relations, was.relations))
       out.push({ what: `${id}: its links to claims changed`, lane: ASK });
     if (

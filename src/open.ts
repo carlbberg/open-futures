@@ -5,8 +5,10 @@ import { join } from "node:path";
 import type { OpenWork } from "./jobs.js";
 import { judge, LANES } from "./lane.js";
 import { load, type Records } from "./records.js";
+import { guard } from "./improve.js";
 import { release } from "./release.js";
-import { passages } from "./week.js";
+import { unfit } from "./review.js";
+import { claimPassages, passages, skillPassages } from "./week.js";
 
 export const git = (...args: string[]): string =>
   execFileSync("git", args, {
@@ -34,6 +36,10 @@ export function readAt<T>(commit: string, path: string, otherwise: T): T {
   if (!git("ls-tree", "--name-only", commit, path).trim()) return otherwise;
   return JSON.parse(git("show", `${commit}:${path}`)) as T;
 }
+const textAt = (commit: string, path: string): string =>
+  git("ls-tree", "--name-only", commit, path).trim()
+    ? git("show", `${commit}:${path}`)
+    : "";
 export const inDraft = <T>(path: string, otherwise: T): T =>
   readAt("origin/draft", path, otherwise);
 export const filesSince = (from: string, ...to: string[]): string[] =>
@@ -63,7 +69,13 @@ export function openWork(): OpenWork[] {
       const base = git("merge-base", "origin/draft", commit).trim();
       if (base === commit) return [];
       const [was, now] = [recordsAt(base), recordsAt(commit)];
-      const v = judge(release(was), release(now), filesSince(base, commit));
+      const files = filesSince(base, commit);
+      const v = judge(release(was), release(now), files);
+      v.blocked.push(
+        ...guard(job, now.improvements, files),
+        ...unfit(job, was, now),
+      );
+      const skills = files.filter((f) => f.startsWith("skills/"));
       const by =
         lines(git("log", "--format=%s", `${base}..${commit}`))
           .find((s) => s.startsWith(`Take the job ${job}, for `))
@@ -77,7 +89,15 @@ export function openWork(): OpenWork[] {
           waits: v.blocked.length === 0 && v.lane !== LANES[0],
           alone: v.blocked.length === 0 && v.lane === LANES[0],
           changes: v.changes,
-          passages: passages(was.trends, now.trends),
+          passages: [
+            ...claimPassages(was.claims, now.claims),
+            ...passages(was.trends, now.trends),
+            ...skills.flatMap((f) =>
+              skillPassages(f, textAt(base, f), textAt(commit, f)),
+            ),
+          ],
+          improvement:
+            now.improvements.find((i) => job === `improve-${i.id}`) ?? null,
           week: now.weeks.find((w) => job === `week-${w.id}`) ?? null,
         },
       ];
@@ -98,7 +118,10 @@ export function stale(now: Records): string[] {
   const claimsAt = new Map<string, Map<string, string>>();
   const stand = (r: Records): Map<string, string> =>
     new Map(
-      release(r).claims.map((c) => [c.id, `${c.level} ${String(c.contested)}`]),
+      release(r).claims.map((c) => [
+        c.id,
+        `${c.level} ${String(c.contested)} ${c.status} ${c.outcome?.answer ?? ""}`,
+      ]),
     );
   const today = stand(now);
   return now.trends

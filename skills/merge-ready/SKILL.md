@@ -13,7 +13,7 @@ A script decides and does the work. You only run it. You never decide that somet
 3. Report what it said, in at most five lines.
 
 If it says that nothing goes in by itself, that is a normal result. It then lists what would go in.
-Never use `--approved`, never change `loop.json`, and never push to `draft` yourself.
+Never use `--approved` or `publish`, never change `loop.json`, and never push to `draft` yourself.
 
 If a branch "changed in both places", the same record was edited twice. Take the job
 `fix-<name of the branch>`, run `git merge origin/draft`, keep both facts, then build, check, commit and

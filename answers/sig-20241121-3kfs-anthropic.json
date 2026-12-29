@@ -1,0 +1,21 @@
+{
+  "id": "sig-20241121-3kfs-anthropic",
+  "signal": "sig-20241121-3kfs",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-29",
+  "of": "89ed3426e2f8",
+  "shows": "Forward, a primary care company built on AI and automation, began closing its clinics in November 2024. It had raised more than 600 million dollars and planned 3,200 self-service kiosks a year, but installed 5. An expert says such kiosks have high costs and a small market, and stood in suburban shops, not in remote areas.",
+  "claims": [
+    {
+      "id": "visits-without-doctor",
+      "effect": "context"
+    },
+    {
+      "id": "ai-clinics-for-rural-areas",
+      "effect": "context"
+    }
+  ],
+  "agrees": true,
+  "why": "One Claude session opened the page and wrote what it shows. Another, which couldn't open it, changed only the link to a claim to context, because Codex found that the page never mentions visits without a doctor."
+}

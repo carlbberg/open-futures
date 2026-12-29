@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260527-9rhp",
+  "status": "proposed",
+  "title": "68% of Canadians would rather wait two weeks for a doctor than get an immediate AI diagnosis",
+  "summary": "In 2026, 68% of Canadians preferred waiting two weeks for a doctor to an instant AI diagnosis. Only 13% were comfortable with AI diagnosing them and prescribing medicine without a doctor. But 42% were comfortable with AI checking X-rays or skin for cancer before a doctor does.",
+  "url": "https://press.liaisonstrategies.ca/ai-in-health-care-canadians-using-ai-but-draw-the-line-at-autonomous-diagnosis/",
+  "source": "liaison-strategies",
+  "published": "2026-05-27",
+  "opened_on": "2026-12-29",
+  "places": ["CA"],
+  "language": "en",
+  "type": "survey",
+  "origin_id": "liaison-canada-ai-health-2026",
+  "data_until": "2026-05-16",
+  "quote": "68% would rather wait two weeks for a human doctor than receive an immediate AI diagnosis",
+  "factors": ["ai", "politics-trust"],
+  "claims": [
+    {
+      "id": "ai-clinics-for-rural-areas",
+      "effect": "context",
+      "why": "It shows what people accept. It doesn't show that such clinics are growing or failing."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

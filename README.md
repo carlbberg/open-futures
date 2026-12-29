@@ -35,6 +35,46 @@ What makes it different, if it works:
   that already happened, never through how many people predict it.
 - **No single future wins.** Each claim has a level. No whole future has a score.
 
+## How it stays up to date
+
+AIs from different companies search and check on a schedule. A human editor decides what matters most.
+
+```mermaid
+flowchart TD
+  search["<b>1. Search</b><br/>AI 1 looks for facts<br/>and predictions"]
+  check["<b>2. Check</b><br/>AI 2 opens the page<br/>and compares"]
+  change{"<b>3. What would<br/>it change?</b>"}
+  page["<b>4. Prepare</b><br/>AI 1 explains it,<br/>AI 2 argues against it"]
+  editor["<b>5. Decide</b><br/>A human editor,<br/>once a week"]
+  draft[("<b>draft</b><br/>work in progress")]
+  main[("<b>main</b><br/>the released version")]
+  learn["<b>6. Learn</b><br/>AI 1 proposes a better rule,<br/>AI 2 tries it"]
+
+  search --> check
+  check -->|"both agree"| change
+  change -->|"little"| draft
+  change -->|"a claim or a trend"| page
+  page --> editor
+  editor -->|"yes"| draft
+  draft -->|"the editor releases it"| main
+  draft -.->|"shows what is missing"| search
+  check -.->|"notes"| learn
+  learn -.->|"needs a yes"| editor
+
+  classDef ai fill:#dbeafe,stroke:#2563eb,color:#111827
+  classDef person fill:#fde68a,stroke:#b45309,color:#111827
+  classDef place fill:#e5e7eb,stroke:#6b7280,color:#111827
+  class search,check,page,learn ai
+  class editor person
+  class change,draft,main place
+```
+
+Blue is an AI, and yellow is a person. AI 1 and AI 2 are roles, not products, and can change from step to step.
+Ideally they are different models from different companies, so they are less likely to share a mistake. The
+scripts insist on it when a signal is checked. AIs also propose new claims, and say what happened when the
+year of a claim is over. Small changes go into `draft` by themselves, but only after an AI has passed an exam.
+[How the weekly loop works](docs/weekly-loop.md) explains each step.
+
 ## Where things are
 
 | File                                         | What it is                                                       |
@@ -44,6 +84,7 @@ What makes it different, if it works:
 | [docs/levels.md](docs/levels.md)             | From sources to claims, and from speculative to likely           |
 | `trends/`, `claims/`, `signals/`, `sources/` | The records, one small file each                                 |
 | `skills/`, `answers/`                        | What AIs do on a schedule, and what each one said about a signal |
+| `notes/`, `improvements/`                    | What went wrong, and which rule changed because of it            |
 | `pages/`                                     | The same records as pages to read. The build writes them         |
 | [docs/source-check.md](docs/source-check.md) | Which links open, and whether our quotes are really there        |
 | [docs/weekly-loop.md](docs/weekly-loop.md)   | How AIs and a person keep it up to date                          |

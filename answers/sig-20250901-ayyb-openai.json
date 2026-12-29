@@ -1,0 +1,12 @@
+{
+  "id": "sig-20250901-ayyb-openai",
+  "signal": "sig-20250901-ayyb",
+  "ai": "GPT-6",
+  "company": "openai",
+  "on": "2026-12-29",
+  "of": "362e53b743e5",
+  "shows": "From 2023 to 2024, reported use of predictive AI in electronic health records rose from 48% to 56% at rural US hospitals and from 77% to 81% at urban hospitals. The survey did not measure automated first exams.",
+  "claims": [],
+  "agrees": true,
+  "why": "Table 1 confirms rural use rose from 48% to 56% and urban use from 77% to 81% in 2023–24. Risk prediction was more common than treatment advice. Neither the gap nor the growth measures automated first exams."
+}

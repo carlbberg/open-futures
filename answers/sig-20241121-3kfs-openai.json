@@ -1,0 +1,12 @@
+{
+  "id": "sig-20241121-3kfs-openai",
+  "signal": "sig-20241121-3kfs",
+  "ai": "GPT-6",
+  "company": "openai",
+  "on": "2026-12-29",
+  "of": "eea981182d00",
+  "shows": "Forward began closing clinics after installing five self-service CarePods against a plan for 3,200 a year. JUCM reports problems with automated testing and rollout logistics, with no evidence of rural first exams.",
+  "claims": [],
+  "agrees": false,
+  "why": "JUCM confirms the November 2024 closures began after five installations against 3,200 planned annually. It describes automated tests but never says the kiosks handled first visits for common illnesses without a doctor, so this is context for that claim."
+}

@@ -9,7 +9,7 @@ import {
 } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
-import { type AiCheck, hard, mark, status } from "./checks.js";
+import { type AiCheck, hard, lost, mark, status } from "./checks.js";
 import {
   closed,
   failed,
@@ -19,10 +19,18 @@ import {
   type Mistake,
 } from "./exam.js";
 import { isId, newId } from "./id.js";
+import {
+  compare,
+  type Lesson,
+  lessons,
+  type Note,
+  OPEN_SKILLS,
+  ripe,
+} from "./improve.js";
 import { type Job, jobs, KINDS, type Links, type OpenWork } from "./jobs.js";
 import { explain, judge } from "./lane.js";
 import type { Effect } from "./level.js";
-import { approve, merge } from "./merge.js";
+import { approve, merge, publish } from "./merge.js";
 import {
   filesSince,
   git,
@@ -34,14 +42,15 @@ import {
   recordsAt,
   stale,
 } from "./open.js";
-import { load, type Signal } from "./records.js";
+import { load, type Records, type Signal } from "./records.js";
 import { release } from "./release.js";
+import { hints } from "./review.js";
 import { finish, free, take } from "./take.js";
 import { prepare, unargued, unwritten, type Week } from "./week.js";
 
 const HELP = `npm run -s work -- <command>
 
-  next    --company google [--kind check|repair|write|argue|hour|test|search] [--count 5]
+  next    --company google [--kind check|repair|write|argue|hour|test|improve|review|search] [--count 5]
   take    <job> --company google            makes the branch job/<job>, or says it's taken
   finish                                    sends the committed work of this job
   id      <date>                            a new id for a signal published that day
@@ -53,13 +62,17 @@ const HELP = `npm run -s work -- <command>
   merge                                     brings in what goes in by itself, if loop.json allows it
   week    --company anthropic               prepares the page for the weekly hour
   ready   [--argued]                        says what the page still lacks
+  note    --skill check-signals --kind page|rule|script --what "..." --ai Codex --company openai
+  lessons [<improvement>]                   what went wrong, or the days before and after a change
+  hints                                     claims and signals that don't fit well yet
   score   <2027-01>                         counts what an exam caught
 
 Only when Carlos says so, in this conversation:
   decide  <card> --answer yes|no|later [--why "..."]
   sample  <signal> --answer right|wrong [--why "..."]
   approve <trend or claim> --by "Name"
-  merge   <job> --approved --by "Name"`;
+  merge   <job> --approved --by "Name"
+  publish --approved --by "Name"            makes main the same as draft`;
 
 const today = new Date().toISOString().slice(0, 10);
 const { values: v, positionals } = parseArgs({
@@ -79,12 +92,22 @@ const { values: v, positionals } = parseArgs({
     by: { type: "string" },
     approved: { type: "boolean" },
     argued: { type: "boolean" },
+    skill: { type: "string" },
+    what: { type: "string" },
+    about: { type: "string" },
   },
 });
 const [command = "", id = ""] = positionals;
 
+for (const name of ["shows", "why", "what"] as const)
+  if (lost(v[name] ?? ""))
+    throw new Error(
+      `--${name} lost some text. Write "600 million dollars", without the dollar sign`,
+    );
+
 const need = (
-  name: "company" | "ai" | "shows" | "claims" | "why" | "answer" | "by",
+  name:
+    "company" | "ai" | "shows" | "claims" | "why" | "answer" | "by" | "what",
 ): string => {
   const value = v[name]?.trim();
   if (!value) throw new Error(`--${name} is missing`);
@@ -132,7 +155,20 @@ function queueWith(open: OpenWork[]): Job[] {
     open,
     stale: stale(draft),
     exams: inDraft<Exam[]>("checks/exams.json", []).map((e) => e.id),
+    lessons: learned(draft),
   });
+}
+const learned = (r: Records): Lesson[] =>
+  lessons(
+    r.notes,
+    inDraft<Mistake[]>("checks/mistakes.json", []),
+    inDraft<Exam[]>("checks/exams.json", []),
+  );
+function keepNote(
+  n: Pick<Note, "skill" | "kind" | "about" | "what" | "ai" | "company">,
+): void {
+  const id = newId(new Date()).replace("sig-", "note-");
+  save(join("notes", `${id}.json`), { id, on: today, ...n, solved: null });
 }
 function save(file: string, data: unknown): void {
   mkdirSync(dirname(file), { recursive: true });
@@ -170,6 +206,9 @@ const commands: Record<string, () => void> = {
     if (!job && !/^(links-\d{4}-\d{2}-\d{2}|fix-[a-z0-9-]+)$/.test(id))
       throw new Error(`${id} isn't in the queue now. Use the command next`);
     console.log(take(id, company(), ".", job?.onto ?? fixed));
+    console.log(
+      "If a page doesn't open, a rule is unclear or a script fails, use the command note before you commit. The command help shows how.",
+    );
   },
   finish() {
     console.log(finish());
@@ -181,7 +220,9 @@ const commands: Record<string, () => void> = {
   },
   found() {
     const s = signal();
-    const faults = hard(s.summary ?? "");
+    // An older summary keeps its words when only a link to a claim changes.
+    const was = readAt<Signal | null>("origin/draft", signalFile(), null);
+    const faults = was?.summary === s.summary ? [] : hard(s.summary ?? "");
     if (faults.length > 0)
       throw new Error(
         `Write the summary in simpler words.\n${faults.join("\n")}`,
@@ -264,7 +305,14 @@ const commands: Record<string, () => void> = {
     >;
     if (mine.of !== mark(s))
       throw new Error("The signal changed since your answer. Look again.");
-    keep({ ...mine, agrees: v.yes === true, why: need("why") });
+    const why = need("why");
+    keep({ ...mine, agrees: v.yes === true, why });
+    // A "no" to a new signal teaches the one who searches. The old signals came before the skills.
+    if (v.no && readAt<unknown>("origin/draft", signalFile(), null) === null)
+      keepNote({
+        ...{ skill: "search-signals", kind: "disagreement", about: s.id },
+        ...{ what: why, ai: mine.ai, company: mine.company },
+      });
     rmSync(waiting());
   },
   lane() {
@@ -311,6 +359,12 @@ const commands: Record<string, () => void> = {
     console.log(
       `${String(ready.length)} ready, ${String(rest)} wait for a person, ${String(open.length - ready.length - rest)} wait for checks`,
     );
+  },
+  publish() {
+    const yes = yesFrom();
+    if (!yes) throw new Error("Only a person can say yes to this");
+    git("fetch", "-q", "origin", "main", "draft");
+    console.log(publish(yes));
   },
   week() {
     const branch = git("branch", "--show-current").trim();
@@ -386,14 +440,70 @@ const commands: Record<string, () => void> = {
     approve(file, need("by"), today);
     console.log(`${id}: approved by ${need("by")}`);
   },
+  note() {
+    const { skill = "", kind } = v;
+    if (!(OPEN_SKILLS as readonly string[]).includes(skill))
+      throw new Error(`--skill is one of ${OPEN_SKILLS.join(", ")}`);
+    if (kind !== "page" && kind !== "rule" && kind !== "script")
+      throw new Error("--kind is page, rule or script");
+    const branch = git("branch", "--show-current").trim();
+    keepNote({
+      ...{ skill, kind, about: v.about ?? branch.replace("job/", "") },
+      ...{ what: need("what"), ai: need("ai"), company: company() },
+    });
+    console.log("Kept. Commit it with your work.");
+  },
+  hints() {
+    for (const [title, items] of hints(load(".")))
+      console.log(
+        [`${title}: ${items.length === 0 ? "none" : ""}`.trim(), ...items].join(
+          "\n  ",
+        ),
+      );
+  },
+  lessons() {
+    const r = load(".");
+    if (id) {
+      const one = r.improvements.find((i) => i.id === id);
+      if (!one) throw new Error("Which improvement?");
+      const runs = r.signals.flatMap((s) => s.ai_checks ?? []);
+      console.log(compare(one, today, r.notes, runs).join("\n"));
+      for (const n of r.notes.filter(
+        (n) => n.skill === one.skill && n.on > one.on,
+      ))
+        console.log(`${n.on} ${n.kind}, ${n.about}: ${n.what}`);
+      for (const e of inDraft<Exam[]>("checks/exams.json", []))
+        console.log(
+          `Exam ${e.id}: ${String(e.caught)} of ${String(e.planted)} caught, ${String(e.false_alarms)} false alarms`,
+        );
+      for (const m of inDraft<Mistake[]>("checks/mistakes.json", []))
+        console.log(`${m.on}, a person found ${m.signal} wrong: ${m.why}`);
+      return;
+    }
+    const ready = ripe(learned(r), r.improvements);
+    for (const [skill, list] of ready)
+      console.log(
+        [skill, ...list.map((l) => `${l.id}, ${l.about}: ${l.what}`)].join(
+          "\n  ",
+        ),
+      );
+    if (ready.size === 0) console.log("No skill has three new cases yet");
+  },
   score() {
     const exam = openWork().find((o) => o.job === `update-${id}`);
     if (!exam) throw new Error(`There is no exam for ${id}`);
     const commit = `origin/job/${exam.job}`;
     const base = git("merge-base", "origin/draft", commit).trim();
+    // The first work on the branch is the exam. What comes later is the checker's.
+    const planted = lines(
+      git("log", "--reverse", "--format=%H %s", `${base}..${commit}`),
+    )
+      .find((l) => !l.slice(41).startsWith("Take the job "))
+      ?.slice(0, 40);
+    if (!planted) throw new Error("Nothing was planted");
     const result = markExam(
       ...([id, today, recordsAt(base).signals] as const),
-      ...([exam.signals, exam.by] as const),
+      ...([recordsAt(planted).signals, exam.signals, exam.by] as const),
     );
     save("checks/exams.json", [...readList<Exam>("checks/exams.json"), result]);
     console.log(

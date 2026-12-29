@@ -1,0 +1,11 @@
+{
+  "id": "note-20261229-c5nh",
+  "on": "2026-12-29",
+  "skill": "check-signals",
+  "kind": "rule",
+  "about": "sig-20250901-ayyb",
+  "what": "Two AIs counted a fact against a claim, although it was about something else and moved the other way.",
+  "ai": "Claude",
+  "company": "anthropic",
+  "solved": "#28"
+}

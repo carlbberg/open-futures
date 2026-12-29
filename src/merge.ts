@@ -1,9 +1,11 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { guard } from "./improve.js";
 import { explain, judge, LANES } from "./lane.js";
 import { filesSince, git, lines, newFiles, recordsAt } from "./open.js";
 import { load } from "./records.js";
 import { release } from "./release.js";
+import { unfit } from "./review.js";
 
 const npm = (script: string): void => {
   execFileSync("npm", ["run", "-s", script], { stdio: "pipe" });
@@ -80,11 +82,23 @@ export function merge(
           approve(`trends/${t.id}.json`, yes.by, yes.on);
     npm("build");
     const files = [...new Set([...filesSince("origin/draft"), ...newFiles()])];
-    const v = judge(
-      release(recordsAt("origin/draft")),
-      release(load(".")),
-      files,
+    const now = load(".");
+    const was = recordsAt("origin/draft");
+    const v = judge(release(was), release(now), files);
+    v.blocked.push(
+      ...guard(job, now.improvements, files),
+      ...unfit(job, was, now),
     );
+    // Its work came in another way, for example through a pull request.
+    if (git("diff", "--stat", "origin/draft").trim() === "" && !newFiles()[0]) {
+      git("reset", "-q", "--hard", "origin/draft");
+      try {
+        git("push", "-q", "origin", `:refs/heads/job/${job}`);
+      } catch {
+        return `job/${job} was already in draft. Its branch can be deleted.`;
+      }
+      return `job/${job} was already in draft, so its branch is gone.`;
+    }
     if (v.blocked.length > 0 || (!yes && v.lane !== LANES[0]))
       throw new Error(`It can't go in by itself now.\n${explain(v)}`);
     npm("check");
@@ -121,4 +135,33 @@ export function merge(
     return `job/${job} is in draft. Its branch is still there, and can be deleted.`;
   }
   return `job/${job} is in draft.`;
+}
+
+/** Makes the public version the same as draft, after a person's yes. */
+export function publish(yes: { by: string; on: string }): string {
+  if (git("status", "--porcelain").trim() !== "")
+    throw new Error("Commit or remove your changes first");
+  const tree = (at: string): string => git("rev-parse", `${at}^{tree}`).trim();
+  if (tree("origin/main") === tree("origin/draft"))
+    return "The public version is already the same as draft.";
+  git("checkout", "-q", "--detach", "origin/draft");
+  npm("build");
+  npm("check");
+  if (git("status", "--porcelain").trim() !== "")
+    throw new Error("The pages in draft don't match the records");
+  git("checkout", "-q", "--detach", "origin/main");
+  try {
+    git(
+      ...["merge", "-q", "--no-ff", "origin/draft"],
+      ...["-m", `Publish the week of ${yes.on}`, "-m", `${yes.by} said yes.`],
+    );
+    if (tree("HEAD") !== tree("origin/draft"))
+      throw new Error("main has something that draft doesn't have");
+    git("push", "-q", "origin", "HEAD:refs/heads/main");
+  } finally {
+    git("reset", "-q", "--hard");
+    git("checkout", "-q", "--detach", "origin/draft");
+  }
+  git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main");
+  return "The public version is now the same as draft.";
 }

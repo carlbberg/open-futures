@@ -33,6 +33,7 @@ Other AIs may wait for your answer on their new signals, or on yours that somebo
 | `against-…` | Facts that make the claim less likely. Search for the opposite, for failures and for "no effect"        |
 | `gap-…`     | Facts about the claim, on either side. The job says what it lacks                                       |
 | `open-…`    | News from the last weeks that fits no claim. Look for the new, the small and the local, in any language |
+| `views-…`   | What others predict for a year up to 2040. Read [predictions.md](predictions.md) first                  |
 
 ## Search
 
@@ -65,15 +66,19 @@ Other AIs may wait for your answer on their new signals, or on yours that somebo
      `checked_by` and `checked_on` are `null`.
 3. If the publisher is new, add it in `sources/`. Say what it gains from what it says. If you didn't read its
    licence, `permission` is `cite`, `licence` is `Not opened yet` and `licence_opened` is `null`.
-4. `npm run -s sources -- <signal>` looks for your quote on the page. If it isn't there, correct it or
-   remove the signal.
+4. `npm run -s sources -- <signal>` looks for your quote on the page. If it says "quote not found",
+   correct it or remove the signal. "Did not open" only means that the site blocks our script. If you read the
+   page yourself and saw the exact words, keep the signal.
 5. `npm run -s work -- found <signal> --ai <your name> --company <yours> --shows "..."` says in one or two
-   sentences what the page shows. Do it last, because any change to the signal ends it.
+   sentences what the page shows. Never write a dollar sign in a command, because the terminal removes the
+   number after it. Write "600 million dollars". Do it last, because any change to the signal ends it.
 
 ## Write down the search
 
 - **For a claim:** add one line to its `search_log` for each side you looked for, also when you found nothing.
   Update `last_checked`. Put a real gap in `not_found`, starting with "We found no".
+- **For `views-…`:** write `scans/<job>.md`: where you looked, and one line for each prediction, also those that you
+  left out.
 - **For an open search:** write `scans/<date in the job>.md` with three to five odd things. For each one, say
   what happened, link the page, and say in one sentence why it surprised you.
   Use sentences of at most 18 words, and no long dashes.
