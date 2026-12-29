@@ -1,7 +1,7 @@
-import { answers, standing } from "./checks.js";
+import { answers, mark, standing } from "./checks.js";
 import { isFact } from "./level.js";
 import type { Result } from "./quotes.js";
-import { cited, PARTS, type Records } from "./records.js";
+import { cited, PARTS, type Records, type Signal } from "./records.js";
 import { release } from "./release.js";
 
 export const KINDS = ["check", "repair", "search"] as const;
@@ -9,6 +9,19 @@ export interface Job {
   id: string;
   kind: (typeof KINDS)[number];
   what: string;
+  /** Checks only. */
+  signals?: string[];
+  /** The job whose branch the work goes to, when it isn't a new branch. */
+  onto?: string;
+}
+/** Work that somebody pushed and that isn't in draft yet. */
+export interface OpenWork {
+  job: string;
+  signals: Signal[];
+  /** The new or changed signals that still need checks. */
+  unchecked: string[];
+  /** It is ready, and a person has to decide or read. */
+  waits: boolean;
 }
 /** What the last visit to a page gave, and the last day that it was fine. */
 export type Links = Record<
@@ -18,6 +31,10 @@ export type Links = Record<
 
 /** Nobody searches for the same thing again before this many days. */
 const REST = 90;
+/** Signals in one round of checks. */
+const ROUND = 10;
+/** With more than this many decisions waiting for a person, nobody searches for more. */
+const FULL = 20;
 const DAY = 86_400_000;
 
 /** The Monday of a week. The open search of a week carries its date. */
@@ -28,15 +45,42 @@ export function monday(today: string): string {
     .slice(0, 10);
 }
 
+/** Adds the answers that wait on other branches, so nobody repeats them. */
+function pool(r: Records, open: OpenWork[]): Signal[] {
+  return r.signals
+    .filter((s) => s.status !== "withdrawn")
+    .map((s) => {
+      const said = open.flatMap((o) =>
+        o.signals
+          .filter((x) => x.id === s.id && mark(x) === mark(s))
+          .flatMap(answers),
+      );
+      return said.length === 0
+        ? s
+        : { ...s, ai_checks: [...said, ...(s.ai_checks ?? [])] };
+    });
+}
+
+/** Signals that still need this company's answer. */
+const wants = (s: Signal, company: string): boolean =>
+  ["nobody", "one AI", "disputed"].includes(standing(s)) &&
+  !answers(s).some((a) => a.company === company);
+
 /**
  * What needs doing, the most useful first. It is worked out from the records each time, so
  * there is no list to keep. A company gets only the checks that it hasn't done.
  */
 export function jobs(
   r: Records,
-  at: { today: string; company: string; links: Links; scans: string[] },
+  at: {
+    today: string;
+    company: string;
+    links: Links;
+    scans: string[];
+    open: OpenWork[];
+  },
 ): Job[] {
-  const live = r.signals.filter((s) => s.status !== "withdrawn");
+  const live = pool(r, at.open);
   const inTrends = new Set(
     r.trends.flatMap((t) => cited(PARTS.flatMap((p) => t.text[p]).join(" "))),
   );
@@ -44,9 +88,24 @@ export function jobs(
     r.trends.flatMap((t) => t.claims.map((c) => c.id)),
   );
 
-  const checks = live
-    .filter((s) => ["nobody", "one AI", "disputed"].includes(standing(s)))
-    .filter((s) => !answers(s).some((a) => a.company === at.company))
+  // New signals first: other work waits for them.
+  const fresh = at.open.flatMap((o): Job[] => {
+    const signals = o.signals
+      .filter((s) => o.unchecked.includes(s.id) && wants(s, at.company))
+      .map((s) => s.id);
+    if (signals.length === 0) return [];
+    return [
+      {
+        id: `check-${o.job}-${at.company}`,
+        kind: "check",
+        what: `Check ${String(signals.length)} new, from job/${o.job}`,
+        signals,
+        onto: o.job,
+      },
+    ];
+  });
+  const old = live
+    .filter((s) => wants(s, at.company))
     .map((s) => ({
       s,
       rank:
@@ -56,11 +115,20 @@ export function jobs(
         (standing(s) === "one AI" ? 1 : 0),
     }))
     .sort((a, b) => b.rank - a.rank || a.s.id.localeCompare(b.s.id))
-    .map(({ s }): Job => ({
-      id: `check-${s.id}-${at.company}`,
-      kind: "check",
-      what: `Open the page behind ${s.id} and say what it shows`,
-    }));
+    .slice(0, ROUND)
+    .map(({ s }) => s.id);
+  // One round a day has one name, so two runs of the same company can't both do it.
+  const round: Job[] =
+    old.length === 0
+      ? []
+      : [
+          {
+            id: `check-${at.today}-${at.company}`,
+            kind: "check",
+            what: `Check ${String(old.length)} that are already in draft`,
+            signals: old,
+          },
+        ];
 
   const broken = live
     .flatMap((s) => {
@@ -127,5 +195,6 @@ export function jobs(
     { length: Math.max(against.length, gaps.length) },
     (_, i) => [...against.slice(i, i + 1), ...gaps.slice(i, i + 1)],
   ).flat();
-  return [...checks, ...broken, ...open, ...pairs];
+  const full = at.open.filter((o) => o.waits).length > FULL;
+  return [...fresh, ...round, ...broken, ...(full ? [] : [...open, ...pairs])];
 }

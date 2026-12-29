@@ -24,6 +24,6 @@ back with a new meaning: a direction that several claims point to. Formats 1 and
 the future.
 
 On the same day, each signal got `checked` (who stands behind it) and maybe `ai_checks` (what each AI
-said). These are new fields, so the format is still 3.
+said, from `answers/`). These are new fields, so the format is still 3.
 
 Missing for now: CSV, SQLite, checksums and an `llms.txt`.

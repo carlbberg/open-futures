@@ -1,4 +1,4 @@
-import { sound, standing } from "./checks.js";
+import { sound, status } from "./checks.js";
 import type { release } from "./release.js";
 
 type Release = ReturnType<typeof release>;
@@ -21,7 +21,7 @@ export interface Verdict {
   lane: Lane;
   changes: Change[];
   /** What stops it, whatever the lane. */
-  blocked: string[];
+  blocked: { id: string; status: string }[];
 }
 
 const [ALONE, ASK, READ] = LANES;
@@ -33,7 +33,7 @@ const byId = <T extends { id: string }>(items: T[]): Map<string, T> =>
 
 /** Records and what the build writes from them. Any other file is a rule, a tool or a text. */
 const RECORDS =
-  /^(claims|signals|sources|trends)\/.+\.json$|^pages\/.+\.md$|^checks\/links\.json$|^docs\/source-check\.md$|^scans\/.+\.md$/;
+  /^(answers|claims|signals|sources|trends)\/.+\.json$|^pages\/.+\.md$|^checks\/links\.json$|^docs\/source-check\.md$|^scans\/.+\.md$/;
 
 function claimChanges(before: Release, after: Release): Change[] {
   const old = byId(before.claims);
@@ -103,7 +103,7 @@ export function judge(
   files: string[],
 ): Verdict {
   const old = byId(before.signals);
-  const blocked: string[] = [];
+  const blocked: Verdict["blocked"] = [];
   const changes = [
     ...claimChanges(before, after),
     ...trendChanges(before, after),
@@ -125,7 +125,7 @@ export function judge(
       what: `${s.id}: signal ${was ? "changed" : "added"}`,
       lane: ALONE,
     });
-    if (!sound(s)) blocked.push(`${s.id}: checked by ${standing(s)}`);
+    if (!sound(s)) blocked.push({ id: s.id, status: status(s) });
   }
   const now = byId(after.signals);
   for (const id of old.keys())
@@ -155,7 +155,10 @@ export function explain(v: Verdict): string {
     v.changes.filter((c) => c.lane === l && !c.tell).map((c) => c.what);
   return `${[
     `## ${v.lane[0]?.toUpperCase() ?? ""}${v.lane.slice(1)}`,
-    ...list("Not ready: these need two AIs or a person", v.blocked),
+    ...list(
+      "Not ready: these need two AIs or a person",
+      v.blocked.map((b) => `${b.id}: ${b.status}`),
+    ),
     ...list("A person reads", of(READ)),
     ...list("Needs a yes or no", of(ASK)),
     ...list(

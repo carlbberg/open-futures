@@ -3,7 +3,7 @@
 How Open Futures keeps itself up to date with one hour of a person's time a week. Scripts and
 AIs find and check the evidence. A person decides what it means.
 
-**Status on 2026-12-29:** the queue, the lanes and the checks by AIs exist. Nothing runs on a
+**Status on 2026-12-29:** the queue, the lanes and the skills to search, check signals and check links exist. Nothing runs on a
 schedule yet, and nothing merges by itself.
 
 ## Who sees a change
@@ -24,10 +24,11 @@ little. The aim is never to move claims up. It is to put each one where the evid
 
 ## Who checks a signal
 
-- **Two AIs from different companies** must agree before a new or changed signal goes in. Each opens
-  the page and says what it shows before it sees our summary.
-- **If they disagree, a third company decides.** Two "no" answers, and the signal is withdrawn.
-  Nobody asks a person.
+- **Two AIs from different companies** must agree before a new or changed signal goes in. For a new
+  one, the AI that found it is the first. The second opens the page and says what it shows before it sees
+  our summary.
+- **If they disagree, a third company decides.** Two "no" answers, and the signal stays out. Nobody
+  asks a person.
 - **When a signal changes, its checks end,** and it goes back into the queue.
 - **Signals checked by two AIs count up to "plausible".** "Likely" always needs a person.
 - **The pages say who checked.** "Two AIs" and "a person" never look the same.
@@ -37,13 +38,25 @@ The 177 signals from before 2026-12-29 count while they wait for their checks.
 ## The queue
 
 `npm run -s work -- next --company google` lists the jobs, the most useful first. It works them out
-from the records, so there is no list to keep. Checks come first, starting with the facts that the
-trends use. Then come repairs, and then searches: one against a claim for each one that fills a gap.
-Nobody searches for the same thing again for 90 days.
+from the records in `draft` and on the branches that wait, so there is no list to keep.
 
-Taking a job pushes a branch called `job/<job>`. If someone else got there first, Git refuses the
-push. After a day without work, the job is free again. Any AI that can use Git and run a command
-can take part.
+1. **Check new signals** from a search, because other work waits for them.
+2. **Check old signals,** ten a day for each company, starting with the facts that the trends use.
+3. **Repair** what broke.
+4. **Search:** one search against a claim for each one that fills a gap. Nobody searches for the same
+   thing again for 90 days. When more than 20 changes wait for a person, searching stops.
+
+**A branch is a job, and its name says which one.** Two assistants that start the same job try to create
+the same branch, and Git refuses the second. After a day without work, the job is free again.
+
+| Branch                        | What it is                                                                 |
+| ----------------------------- | -------------------------------------------------------------------------- |
+| `job/gap-four-day-week`       | A search. It stays open until it is merged                                 |
+| `job/check-gap-…-openai`      | Codex checks what that search found. The answers go to the search's branch |
+| `job/check-2026-12-29-openai` | Codex checks ten old signals                                               |
+
+**The records say what comes next.** A new signal with one answer is a job for another company. A dispute
+is a job for the third. Each answer is a small file in `answers/`, so two AIs never edit the same one.
 
 ## How it runs
 
@@ -60,22 +73,22 @@ repository and says, for example, "Use the check-signals skill". That is all it 
 
 Proposed on 2026-12-29. Times are in Carlos's time zone, and will change after the trial.
 
-| Job                                            | Who        | When                      | At most      | Skill           |
-| ---------------------------------------------- | ---------- | ------------------------- | ------------ | --------------- |
-| Open links and look for quotes                 | Codex      | Mondays, 05:10            | All links    | `check-links`   |
-| Search: gaps, evidence against, odd news       | Gemini     | Mon, Wed, Fri, 06:10      | 5 signals    | To write        |
-| Check signals                                  | Codex      | Every day, 08:10          | 10 signals   | `check-signals` |
-| Break ties                                     | Claude     | Tue, Thu, 10:10           | 10 signals   | `check-signals` |
-| Repair or withdraw signals                     | Claude     | Tue, 11:10                | 5 signals    | To write        |
-| Merge what goes in by itself                   | Any        | Every day, 12:10          |              | To write        |
-| Write the cards and the changed trend passages | Claude     | Thu, 14:10                | 10 cards     | To write        |
-| Argue against each card                        | Codex      | Thu, 18:10                | 10 cards     | To write        |
-| **Decide, read, think and publish**            | **Carlos** | **Friday, one hour**      | **10 cards** |                 |
-| Hide known mistakes for Codex, count the catch | Claude     | First Monday of the month | 20 mistakes  | To write        |
+| Job                                            | Who        | When                      | At most      | Skill            |
+| ---------------------------------------------- | ---------- | ------------------------- | ------------ | ---------------- |
+| Open links and look for quotes                 | Codex      | Mondays, 05:10            | All links    | `check-links`    |
+| Search: gaps, evidence against, odd news       | Gemini     | Mon, Wed, Fri, 06:10      | 5 signals    | `search-signals` |
+| Check signals                                  | Codex      | Every day, 08:10          | 10 signals   | `check-signals`  |
+| Break ties                                     | Claude     | Tue, Thu, 10:10           | 10 signals   | `check-signals`  |
+| Repair or withdraw signals                     | Claude     | Tue, 11:10                | 5 signals    | To write         |
+| Merge what goes in by itself                   | Any        | Every day, 12:10          |              | To write         |
+| Write the cards and the changed trend passages | Claude     | Thu, 14:10                | 10 cards     | To write         |
+| Argue against each card                        | Codex      | Thu, 18:10                | 10 cards     | To write         |
+| **Decide, read, think and publish**            | **Carlos** | **Friday, one hour**      | **10 cards** |                  |
+| Hide known mistakes for Codex, count the catch | Claude     | First Monday of the month | 20 mistakes  | To write         |
 
 No AI checks its own work: Gemini finds, Codex checks, and Claude decides ties and writes. The table
 is only a plan. To give a job to another AI, change its scheduled task, and nothing in this
-repository. When more than 20 cards wait for Carlos, searching stops until there are fewer.
+repository.
 
 ## The trial
 
@@ -92,8 +105,8 @@ it is fixed.
 
 ## What this doesn't solve
 
-- **The queue only reads `draft`.** It doesn't see new signals on a branch that waits for checks. The
-  search job needs that, so it comes next.
+- **Written pages can clash.** Two branches may both change the same page in `pages/`. The skill that
+  merges will bring in `draft` and build again.
 - **AIs share mistakes,** also when they come from different companies. That is why we plant some, and
   why Carlos looks at three random signals each week.
 - **Nothing proves who did a check.** All the AIs use one GitHub account, and each says its own

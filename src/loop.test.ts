@@ -1,14 +1,14 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { mark, standing } from "./checks.js";
-import { jobs, monday } from "./jobs.js";
+import { jobs, monday, type OpenWork } from "./jobs.js";
 import { explain, judge, type Verdict } from "./lane.js";
 import { cited, load, PARTS, type Records, type Signal } from "./records.js";
 import { release } from "./release.js";
-import { free, take } from "./take.js";
+import { finish, free, take } from "./take.js";
 
 let real: Records;
 beforeAll(() => {
@@ -24,7 +24,14 @@ const must = <T>(x: T | undefined): T => {
   return x;
 };
 function say(s: Signal, company: string, agrees: boolean): void {
-  const check = { ai: company, company, on: "2026-12-29", of: mark(s) };
+  const check = {
+    id: `${s.id}-${company}`,
+    signal: s.id,
+    ai: company,
+    company,
+    on: "2026-12-29",
+    of: mark(s),
+  };
   s.ai_checks = [
     ...(s.ai_checks ?? []),
     { ...check, shows: "x", claims: [], agrees, why: "x" },
@@ -218,26 +225,75 @@ describe("the lane of a change", () => {
 });
 
 describe("the queue", () => {
-  const at = { today: "2026-12-29", company: "openai", links: {}, scans: [] };
+  const at = {
+    today: "2026-12-29",
+    company: "openai",
+    links: {},
+    scans: [],
+    open: [],
+  };
 
-  it("starts with the facts that the trends use", () => {
+  const search = (r: Records, more: Partial<OpenWork> = {}): OpenWork => ({
+    job: "gap-x",
+    signals: r.signals,
+    unchecked: [],
+    waits: false,
+    ...more,
+  });
+
+  it("gives ten old signals a day under one name, first the facts that the trends use", () => {
     const used = new Set(
       real.trends.flatMap((t) =>
         PARTS.flatMap((p) => t.text[p]).flatMap(cited),
       ),
     );
-    const first = jobs(real, at).slice(0, used.size);
-    expect(first.every((j) => used.has(j.id.slice(6, -7)))).toBe(true);
+    const [round] = jobs(real, at);
+    expect(round?.id).toBe("check-2026-12-29-openai");
+    expect(round?.signals).toHaveLength(10);
+    expect(round?.signals?.every((id) => used.has(id))).toBe(true);
   });
 
-  it("never gives a company its own check again, and puts a dispute first", () => {
-    const r = copy();
-    const s = must(r.signals.at(-1));
+  it("counts the answers that wait on another branch", () => {
+    const branch = copy();
+    const [id = ""] = jobs(real, at)[0]?.signals ?? [];
+    say(must(branch.signals.find((s) => s.id === id)), "openai", false);
+    const open = [search(branch)];
+    expect(jobs(real, { ...at, open })[0]?.signals).not.toContain(id);
+    // The dispute is now the first thing for another company.
+    expect(
+      jobs(real, { ...at, company: "google", open })[0]?.signals?.[0],
+    ).toBe(id);
+  });
+
+  it("hands a new signal from the finder to a second company, and a dispute to a third", () => {
+    const branch = copy();
+    const s = { ...must(branch.signals[0]), id: "sig-20261201-aaaa" };
+    branch.signals = [s];
+    const first = (company: string): string | undefined =>
+      jobs(real, {
+        ...at,
+        company,
+        open: [search(branch, { unchecked: [s.id] })],
+      }).find((j) => j.onto === "gap-x")?.id;
+    say(s, "google", true);
+    expect(first("google")).toBeUndefined();
+    expect(first("openai")).toBe("check-gap-x-openai");
     say(s, "openai", false);
-    expect(jobs(r, at).some((j) => j.id.includes(`check-${s.id}`))).toBe(false);
-    expect(jobs(r, { ...at, company: "google" })[0]?.id).toBe(
-      `check-${s.id}-google`,
-    );
+    expect(first("openai")).toBeUndefined();
+    expect(first("anthropic")).toBe("check-gap-x-anthropic");
+    say(s, "anthropic", true);
+    expect(standing(s)).toBe("two AIs");
+    expect(first("anthropic")).toBeUndefined();
+  });
+
+  it("stops searching when too much waits for a person", () => {
+    const some = (n: number): string[] =>
+      jobs(real, {
+        ...at,
+        open: Array(n).fill(search(copy(), { signals: [], waits: true })),
+      }).map((j) => j.kind);
+    expect(some(20)).toContain("search");
+    expect(some(21)).not.toContain("search");
   });
 
   it("looks for evidence against as often as for", () => {
@@ -295,20 +351,68 @@ describe("taking a job", () => {
     expect(() => take("gap-x", "openai", b)).toThrow("is taken");
     expect(free(["gap-x", "gap-y"], b)).toEqual(new Set(["gap-y"]));
     expect(free(["gap-x"], b, LATER)).toEqual(new Set(["gap-x"]));
-    expect(take("gap-x", "openai", b, LATER)).toContain("is yours");
+    expect(take("gap-x", "openai", b, "", LATER)).toContain("is yours");
   });
 
   it("keeps a branch that has work on it", () => {
     const [a, b] = assistants();
     take("gap-x", "google", a);
+    expect(() => finish(a)).toThrow("no work here");
     git(a, "commit", "-q", "--allow-empty", "-m", "Add a signal");
-    git(a, "push", "-q", "origin", "HEAD:job/gap-x");
-    expect(() => take("gap-x", "openai", b, LATER)).toThrow("is taken");
+    finish(a);
+    expect(() => take("gap-x", "openai", b, "", LATER)).toThrow("is taken");
+  });
+
+  it("sends a check back to the branch that it checks", () => {
+    const [a, b] = assistants();
+    take("gap-x", "google", a);
+    git(a, "commit", "-q", "--allow-empty", "-m", "Add a signal");
+    finish(a);
+    take("check-gap-x-openai", "openai", b, "gap-x");
+    git(b, "commit", "-q", "--allow-empty", "-m", "Check it");
+    expect(finish(b)).toBe("Sent to job/gap-x.");
+    git(a, "fetch", "-q", "--prune", "origin");
+    expect(git(a, "log", "--format=%s", "origin/job/gap-x")).toMatch(
+      /^Check it\n.*\nAdd a signal/,
+    );
+    expect(git(a, "branch", "-r")).not.toContain("check-gap-x");
   });
 
   it("refuses to hide unsaved changes", () => {
     const [a] = assistants();
     writeFileSync(join(a, "new.txt"), "x");
     expect(() => take("gap-x", "google", a)).toThrow("Commit or remove");
+  });
+});
+
+describe("the answers of AIs", () => {
+  const withAnswer = (change: object): Records => {
+    const root = mkdtempSync(join(tmpdir(), "answers-"));
+    for (const d of ["schema", "sources", "signals", "claims", "trends"])
+      cpSync(d, join(root, d), { recursive: true });
+    const s = must(real.signals[0]);
+    const answer = {
+      id: `${s.id}-openai`,
+      signal: s.id,
+      ...{ ai: "x", company: "openai", on: "2026-12-29", of: mark(s) },
+      ...{ shows: "x", claims: [], agrees: true, why: "x", ...change },
+    };
+    mkdirSync(join(root, "answers"));
+    writeFileSync(
+      join(root, "answers", `${answer.id}.json`),
+      JSON.stringify(answer),
+    );
+    return load(root);
+  };
+
+  it("are read from their own files", () => {
+    expect(standing(must(withAnswer({}).signals[0]))).toBe("one AI");
+  });
+
+  it("must name a real signal, and the right company", () => {
+    expect(() => withAnswer({ signal: "sig-20200101-aaaa" })).toThrow(
+      "unknown",
+    );
+    expect(() => withAnswer({ company: "google" })).toThrow("the id isn't");
   });
 });

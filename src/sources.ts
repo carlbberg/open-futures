@@ -62,7 +62,12 @@ async function open(url: string, file: string): Promise<string | null> {
 }
 
 const records = load(".");
-const items = records.signals.filter((s) => s.status !== "withdrawn");
+// With ids, it only looks at those, and writes nothing.
+const only = process.argv.slice(2);
+const items = records.signals.filter(
+  (s) => s.status !== "withdrawn" && (only.length === 0 || only.includes(s.id)),
+);
+if (only.length > items.length) throw new Error("Unknown signal");
 const sites = new Map<string, typeof items>();
 for (const s of items) {
   const { host } = new URL(address(s.url));
@@ -87,21 +92,26 @@ await Promise.all(
   }),
 );
 found.sort((a, b) => a.id.localeCompare(b.id));
-const today = new Date().toISOString().slice(0, 10);
-const before: Links = existsSync("checks/links.json")
-  ? (JSON.parse(readFileSync("checks/links.json", "utf8")) as Links)
-  : {};
-const fine = (r: Found["result"]): boolean =>
-  r === "quote found" || r === "no quote";
-// A page that was fine once and is gone now isn't the same as one that nobody ever opened.
-const links: Links = Object.fromEntries(
-  found.map(({ id, url, result }) => {
-    const old = before[id]?.url === url ? before[id].last_fine : null;
-    return [id, { url, result, last_fine: fine(result) ? today : old }];
-  }),
-);
-mkdirSync("checks", { recursive: true });
-writeFileSync("checks/links.json", `${JSON.stringify(links, null, 2)}\n`);
-writeFileSync("docs/source-check.md", report(found, today));
-console.log(readFileSync("docs/source-check.md", "utf8"));
+if (only.length > 0) for (const f of found) console.log(`${f.id}: ${f.result}`);
+else save();
 if (found.some((f) => f.result === "quote not found")) process.exitCode = 1;
+
+function save(): void {
+  const today = new Date().toISOString().slice(0, 10);
+  const before: Links = existsSync("checks/links.json")
+    ? (JSON.parse(readFileSync("checks/links.json", "utf8")) as Links)
+    : {};
+  const fine = (r: Found["result"]): boolean =>
+    r === "quote found" || r === "no quote";
+  // A page that was fine once and is gone now isn't the same as one that nobody ever opened.
+  const links: Links = Object.fromEntries(
+    found.map(({ id, url, result }) => {
+      const old = before[id]?.url === url ? before[id].last_fine : null;
+      return [id, { url, result, last_fine: fine(result) ? today : old }];
+    }),
+  );
+  mkdirSync("checks", { recursive: true });
+  writeFileSync("checks/links.json", `${JSON.stringify(links, null, 2)}\n`);
+  writeFileSync("docs/source-check.md", report(found, today));
+  console.log(readFileSync("docs/source-check.md", "utf8"));
+}
