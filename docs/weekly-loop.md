@@ -29,6 +29,8 @@ little. The aim is never to move claims up. It is to put each one where the evid
   our summary.
 - **If they disagree, a third company decides.** Two "no" answers, and the signal stays out. Nobody
   asks a person.
+- **A company never checks its own pages.** Codex can't check a story that OpenAI published. The other two
+  do it, and if they disagree, a person decides.
 - **When a signal changes, its checks end,** and it goes back into the queue.
 - **Signals checked by two AIs count up to "plausible".** "Likely" always needs a person.
 - **The pages say who checked.** "Two AIs" and "a person" never look the same.

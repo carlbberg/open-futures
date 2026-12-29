@@ -32,9 +32,15 @@ export const mark = (s: Signal): string =>
     .digest("hex")
     .slice(0, 12);
 
+/** A company doesn't check what it published itself. */
+export const about = (s: Signal, company: string): boolean =>
+  s.source === company || s.source.startsWith(`${company}-`);
+
 /** The newest answer of each company about the signal as it is now. */
 export function answers(s: Signal): AiCheck[] {
-  const now = (s.ai_checks ?? []).filter((c) => c.of === mark(s));
+  const now = (s.ai_checks ?? []).filter(
+    (c) => c.of === mark(s) && !about(s, c.company),
+  );
   return [...new Map(now.map((c) => [c.company, c])).values()];
 }
 
