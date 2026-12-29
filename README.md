@@ -37,39 +37,41 @@ What makes it different, if it works:
 
 ## How it stays up to date
 
-AIs from different companies search and check on a schedule. A person decides what matters most.
+AIs from different companies search and check on a schedule. A human editor decides what matters most.
 
 ```mermaid
 flowchart TD
-  search["<b>1. Search</b><br/>One AI looks for facts,<br/>for and against each claim"]
-  check["<b>2. Check</b><br/>Another company's AI<br/>opens the page"]
+  search["<b>1. Search</b><br/>AI 1 looks for facts,<br/>for and against each claim"]
+  check["<b>2. Check</b><br/>AI 2 opens the page<br/>and compares"]
   change{"<b>3. What would<br/>it change?</b>"}
-  page["<b>4. Prepare</b><br/>One AI explains it,<br/>another argues against it"]
-  carlos["<b>5. Decide</b><br/>Carlos, one hour a week"]
+  page["<b>4. Prepare</b><br/>AI 1 explains it,<br/>AI 2 argues against it"]
+  editor["<b>5. Decide</b><br/>A human editor,<br/>one hour a week"]
   draft[("<b>draft</b><br/>work in progress")]
   main[("<b>main</b><br/>the released version")]
-  learn["<b>6. Learn</b><br/>AIs find what went wrong,<br/>and propose a better rule"]
+  learn["<b>6. Learn</b><br/>AI 1 proposes a better rule,<br/>AI 2 tries it"]
 
   search --> check
   check -->|"both agree"| change
   change -->|"little"| draft
   change -->|"a claim goes up,<br/>or a trend has new words"| page
-  page --> carlos
-  carlos -->|"yes"| draft
-  draft -->|"Carlos releases it"| main
+  page --> editor
+  editor -->|"yes"| draft
+  draft -->|"the editor releases it"| main
   draft -.->|"shows what is missing"| search
   check -.->|"notes"| learn
-  learn -.->|"needs a yes"| carlos
+  learn -.->|"needs a yes"| editor
 
   classDef ai fill:#dbeafe,stroke:#2563eb,color:#111827
   classDef person fill:#fde68a,stroke:#b45309,color:#111827
   classDef place fill:#e5e7eb,stroke:#6b7280,color:#111827
   class search,check,page,learn ai
-  class carlos person
+  class editor person
   class change,draft,main place
 ```
 
-Blue is an AI, and yellow is a person. For now, small changes also wait for a yes from Carlos.
+Blue is an AI, and yellow is a person. AI 1 and AI 2 are roles, not products, and can change from step to step.
+Ideally they are different models from different companies, so they are less likely to share a mistake. The
+scripts insist on it when a signal is checked. For now, small changes also wait for a yes from the editor.
 [How the weekly loop works](docs/weekly-loop.md) explains each step.
 
 ## Where things are

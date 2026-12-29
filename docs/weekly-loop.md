@@ -7,7 +7,8 @@ AIs find and check the evidence. A person decides what it means.
 itself, because `loop.json` says no.
 
 The [diagram in the README](../README.md#how-it-stays-up-to-date) shows the whole loop. The two below show how a
-signal is checked, and how the rules get better. Blue is an AI, and yellow is a person.
+signal is checked, and how the rules get better. Blue is an AI, and yellow is a person. AI 1, AI 2
+and AI 3 are roles. Ideally they are different models from different companies. For checks, the scripts insist on it.
 
 ## Who sees a change
 
@@ -29,12 +30,12 @@ little. The aim is never to move claims up. It is to put each one where the evid
 
 ```mermaid
 flowchart TD
-  found["An AI finds a fact<br/>and opens the page"]
-  second["Another company's AI<br/>says what the page shows,<br/>then reads our summary"]
+  found["AI 1 finds a fact<br/>and opens the page"]
+  second["AI 2 opens it too,<br/>says what it shows,<br/>then reads our summary"]
   agree{"Is our summary<br/>fair to the page?"}
-  third["The third company decides"]
+  third["AI 3 decides"]
   verdict{"Is it fair?"}
-  fix["It corrects the words"]
+  fix["AI 3 corrects the words"]
   ready["Checked by two AIs"]
   gone["Deleted, with a note<br/>on the claim"]
 
@@ -44,7 +45,7 @@ flowchart TD
   verdict -->|"yes"| ready
   verdict -->|"no, but the page is good"| fix
   verdict -->|"no, and the page<br/>doesn't show it, or we<br/>corrected it before"| gone
-  fix -->|"another company<br/>checks the new text"| second
+  fix -->|"another AI checks<br/>the new text"| second
 
   classDef ai fill:#dbeafe,stroke:#2563eb,color:#111827
   classDef person fill:#fde68a,stroke:#b45309,color:#111827
@@ -79,7 +80,7 @@ from the records in `draft` and on the branches that wait, so there is no list t
 2. **Check old signals,** ten a day for each company, starting with the facts that the trends use.
 3. **Repair** what broke.
 4. **Read trends again** when their claims moved, and write the weekly page from Thursday on.
-5. **Argue** against each card, then go through them with Carlos.
+5. **Argue** against each card, then go through them with the human editor.
 6. **Test the checker** once a month.
 7. **Improve a skill,** when it went wrong in at least three different cases.
 8. **Search:** one search against a claim for each one that fills a gap. Nobody searches for the same
@@ -100,11 +101,11 @@ is a job for the third. Each answer is a small file in `answers/`, so two AIs ne
 
 ## The weekly page
 
-A script works out the page from the records, so no AI chooses what Carlos sees. It has at most ten cards.
+A script works out the page from the records, so no AI chooses what the human editor sees. It has at most ten cards.
 What waits for an answer comes first, and what more claims and trends rest on comes before the rest. One AI
 writes why each change makes sense. An AI from another company writes the best argument against it.
 
-Carlos opens any of the apps and says "Use the weekly-hour skill". The page is also in `pages/weeks/`. The
+The human editor opens any of the apps and says "Use the weekly-hour skill". The page is also in `pages/weeks/`. The
 repository is public, and so are the answers and notes.
 
 ## How it gets better
@@ -116,10 +117,10 @@ flowchart TD
   notes["Each run writes down<br/>what went wrong"]
   three{"Three different cases<br/>with one cause?"}
   wait["Nothing changes"]
-  propose["One AI changes one rule<br/>in one skill"]
-  try["Another company tries it<br/>on old cases"]
+  propose["AI 1 changes one rule<br/>in one skill"]
+  try["AI 2 tries it<br/>on old cases"]
   helps{"Did it help,<br/>and spoil nothing?"}
-  carlos["Carlos decides"]
+  editor["The human editor<br/>decides"]
   use["The new rule is in use"]
   back["After four weeks,<br/>an AI looks back"]
   drop["Dropped"]
@@ -128,27 +129,27 @@ flowchart TD
   three -->|"no"| wait
   three -->|"yes"| propose --> try --> helps
   helps -->|"no"| drop
-  helps -->|"yes"| carlos
-  carlos -->|"no"| drop
-  carlos -->|"yes"| use --> back
-  back -.->|"it got worse,<br/>so undo it"| carlos
+  helps -->|"yes"| editor
+  editor -->|"no"| drop
+  editor -->|"yes"| use --> back
+  back -.->|"it got worse,<br/>so undo it"| editor
 
   classDef ai fill:#dbeafe,stroke:#2563eb,color:#111827
   classDef person fill:#fde68a,stroke:#b45309,color:#111827
   classDef place fill:#e5e7eb,stroke:#6b7280,color:#111827
   class notes,propose,try,back ai
-  class carlos person
+  class editor person
   class three,helps,wait,use,drop place
 ```
 
 1. **Each run writes down what went wrong,** in a small file in `notes/`: a page that didn't open, an unclear
    rule, or a script that failed. A script adds a note when an AI says no to a new signal. Wrong signals that
-   Carlos found and mistakes that an exam missed count too.
+   the human editor found and mistakes that an exam missed count too.
 2. **One AI looks for one pattern a week.** It needs three different cases. It changes a few words in one skill,
    and says in `improvements/` what could get worse.
 3. **An AI from another company tries it** on at least three bad cases and three good ones. It must help half of
    the bad ones, and spoil none.
-4. **Carlos decides,** with one card in the weekly hour that shows the old and the new rule.
+4. **The human editor decides,** with one card in the weekly hour that shows the old and the new rule.
 5. **After four weeks, an AI looks back.** If it got worse, the next card undoes it. Until then, the same skill
    doesn't change again.
 
@@ -157,7 +158,7 @@ still be wrong. This loop can't change the exam, the levels, the scripts, `loop.
 its own rules. `src/improve.ts` refuses such a branch, also after a yes. No skill may have more than 1,200 words.
 
 **What it can't do.** It learns only from what somebody noticed. A mistake that all the AIs share shows up only in
-the exam and in the signals that Carlos looks at.
+the exam and in the signals that the human editor looks at.
 
 ## What closes the door
 
@@ -165,9 +166,9 @@ Work goes in by itself only when all of these are true. `src/exam.ts` checks the
 
 - `loop.json` says yes. Only a person changes it.
 - In the last exam, the checker caught at least nine in ten of the planted mistakes.
-- Carlos has found no wrong signal since that exam.
+- The human editor has found no wrong signal since that exam.
 
-A failed exam closes the door at once. A passed one opens it only after Carlos lets it in.
+A failed exam closes the door at once. A passed one opens it only after the human editor lets it in.
 
 ## How it runs
 
@@ -182,24 +183,24 @@ repository and says, for example, "Use the check-signals skill". That is all it 
 
 ## Who does what
 
-Proposed on 2026-12-29. Times are in Carlos's time zone, and will change after the trial. Searching and checking run
+Proposed on 2026-12-29. Times are in the editor's time zone, and will change after the trial. Searching and checking run
 every day, so that a new signal can be checked twice on the day it is found. If an app reaches its limit of use,
 search less often first. The old signals need checks more than we need new ones.
 
-| Job                                            | Who        | When                 | At most      | Skill                              |
-| ---------------------------------------------- | ---------- | -------------------- | ------------ | ---------------------------------- |
-| Open links and look for quotes                 | Codex      | Mondays, 05:10       | All links    | `check-links`                      |
-| Search: gaps, evidence against, odd news       | Gemini     | Every day, 06:10     | 5 signals    | `search-signals`                   |
-| Check signals                                  | Codex      | Every day, 08:10     | 20 signals   | `check-signals`                    |
-| Second answers and ties                        | Claude     | Every day, 10:10     | 20 signals   | `check-signals`                    |
-| Repair or withdraw signals                     | Claude     | Tue, 11:10           | 5 signals    | `repair-signals`                   |
-| Merge what goes in by itself                   | Any        | Every day, 12:10     |              | `merge-ready`                      |
-| Write the cards and the changed trend passages | Claude     | Thu, 14:10           | 10 cards     | `write-week`                       |
-| Argue against each card                        | Codex      | Thu, 18:10           | 10 cards     | `argue-against`                    |
-| **Decide, read, think and publish**            | **Carlos** | **Friday, one hour** | **10 cards** | `weekly-hour`, never on a schedule |
-| Find a pattern, and change one rule            | Claude     | Wed, 15:10           | 1 change     | `improve-skills`                   |
-| Try the new rule on old cases                  | Codex      | Wed, 18:10           | 6 cases      | `improve-skills`                   |
-| Hide known mistakes for Codex, count the catch | Claude     | Mon, 15:10           | 20 mistakes  | `test-checker`                     |
+| Job                                            | Who              | When                 | At most      | Skill                              |
+| ---------------------------------------------- | ---------------- | -------------------- | ------------ | ---------------------------------- |
+| Open links and look for quotes                 | Codex            | Mondays, 05:10       | All links    | `check-links`                      |
+| Search: gaps, evidence against, odd news       | Gemini           | Every day, 06:10     | 5 signals    | `search-signals`                   |
+| Check signals                                  | Codex            | Every day, 08:10     | 20 signals   | `check-signals`                    |
+| Second answers and ties                        | Claude           | Every day, 10:10     | 20 signals   | `check-signals`                    |
+| Repair or withdraw signals                     | Claude           | Tue, 11:10           | 5 signals    | `repair-signals`                   |
+| Merge what goes in by itself                   | Any              | Every day, 12:10     |              | `merge-ready`                      |
+| Write the cards and the changed trend passages | Claude           | Thu, 14:10           | 10 cards     | `write-week`                       |
+| Argue against each card                        | Codex            | Thu, 18:10           | 10 cards     | `argue-against`                    |
+| **Decide, read, think and publish**            | **Human editor** | **Friday, one hour** | **10 cards** | `weekly-hour`, never on a schedule |
+| Find a pattern, and change one rule            | Claude           | Wed, 15:10           | 1 change     | `improve-skills`                   |
+| Try the new rule on old cases                  | Codex            | Wed, 18:10           | 6 cases      | `improve-skills`                   |
+| Hide known mistakes for Codex, count the catch | Claude           | Mon, 15:10           | 20 mistakes  | `test-checker`                     |
 
 The two improvement jobs start after about four weeks, when there is enough to learn from.
 
@@ -210,23 +211,23 @@ repository.
 ## The trial
 
 1. **Scripts.** Done.
-2. **The checker's test.** The first monthly exam. Carlos also answers about 15 of the 50 signals on the
+2. **The checker's test.** The first monthly exam. The human editor also answers about 15 of the 50 signals on the
    checklist.
 3. **Four weeks that change nothing by themselves.** Every job runs, and the script only says what
-   it would merge. On Friday, Carlos can let all of that in with one yes.
-4. **Open the first two lanes** if the checker caught at least 18 of the 20 mistakes, and Carlos agreed
+   it would merge. On Friday, the human editor can let all of that in with one yes.
+4. **Open the first two lanes** if the checker caught at least 18 of the 20 mistakes, and the human editor agreed
    with at least nine in ten of its answers.
 
-To open them, Carlos sets `merge_by_itself` to `true` in `loop.json`.
+To open them, the human editor sets `merge_by_itself` to `true` in `loop.json`.
 
 ## What this doesn't solve
 
 - **AIs share mistakes,** also when they come from different companies. That is why we plant some, and
-  why Carlos looks at three random signals each week.
+  why the human editor looks at three random signals each week.
 - **Nothing proves who did a check.** All the AIs use one GitHub account, and each says its own
   name. Before a script merges anything, the checker needs an account of its own.
 - **A careful AI could spot the exam.** The branch has a dull name, but Git shows what changed. The skill
   for checking doesn't mention it.
-- **A person's yes is typed by an AI.** The script can't tell who said it. The commit names Carlos, so a
+- **A person's yes is typed by an AI.** The script can't tell who said it. The commit names the human editor, so a
   false one is easy to find, but nothing stops it.
 - **AIs miss what is new, small or local.** Ten minutes of the hour are for odd news.
