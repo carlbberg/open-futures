@@ -1,0 +1,28 @@
+{
+  "id": "sig-20241121-3kfs",
+  "status": "proposed",
+  "title": "Forward shut down after installing only 5 of its planned 3,200 AI CarePod kiosks",
+  "summary": "In November 2024, US primary care startup Forward abruptly shut down its clinics, disabled its app, and canceled scheduled visits after raising over $600 million. The Journal of Urgent Care Medicine, citing Business Insider, reported that Forward faced technical problems with automated testing and installed only 5 CarePod self-service kiosks out of 3,200 planned per year. The company used a cash-pay model and placed its kiosks in suburban retail areas rather than remote towns.",
+  "url": "https://www.jucm.com/forward-closes-up-shop-after-well-funded-push-into-primary-care/",
+  "source": "jucm",
+  "published": "2024-11-21",
+  "opened_on": "2026-12-29",
+  "places": ["US"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "forward-carepod-shutdown-2024",
+  "data_until": "2024-11-21",
+  "quote": "Only 5 kiosks were installed, even though Forward had initially announced plans to deploy 3,200 CarePods per year.",
+  "factors": ["ai", "economy"],
+  "claims": [
+    {
+      "id": "ai-clinics-for-rural-areas",
+      "effect": "weakens",
+      "why": "A heavily funded US startup trying to automate primary care with self-serve AI kiosks shut down after installing only five units."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

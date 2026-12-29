@@ -1,0 +1,12 @@
+{
+  "id": "sig-20241121-3kfs-google",
+  "signal": "sig-20241121-3kfs",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2026-12-29",
+  "of": "d11447661b38",
+  "shows": "The Journal of Urgent Care Medicine, citing Business Insider, reports that primary care startup Forward abruptly shut down in November 2024 after raising over 00 million and installing only 5 of its planned 3,200 annual AI CarePod kiosks.",
+  "claims": [{ "id": "ai-clinics-for-rural-areas", "effect": "weakens" }],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}

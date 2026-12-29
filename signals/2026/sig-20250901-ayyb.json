@@ -1,0 +1,29 @@
+{
+  "id": "sig-20250901-ayyb",
+  "status": "proposed",
+  "title": "Rural US hospitals lagged urban hospitals in using predictive AI",
+  "summary": "In a 2024 US survey of 2,080 acute care hospitals, 56% of rural hospitals used predictive AI in their health records, compared with 81% of urban hospitals. Rural use rose from 48% in 2023, but small, rural, independent, and critical access hospitals still lagged behind. The US health technology office also found that using predictive AI to monitor health or recommend treatments stayed relatively low, while billing and scheduling grew fastest.",
+  "url": "https://healthit.gov/data/data-briefs/hospital-trends-use-evaluation-and-governance-predictive-ai-2023-2024/",
+  "source": "astp-hhs",
+  "published": "2025-09-01",
+  "date_note": "Published September 2025; exact day not given.",
+  "opened_on": "2026-12-29",
+  "places": ["US"],
+  "language": "en",
+  "type": "survey",
+  "origin_id": "astp-hospital-predictive-ai-2023-2024",
+  "data_until": "2024-09-30",
+  "quote": "Small, rural, independent, government-owned, and critical access hospitals lagged in their adoption of predictive AI.",
+  "factors": ["ai", "economy"],
+  "claims": [
+    {
+      "id": "ai-clinics-for-rural-areas",
+      "effect": "weakens",
+      "why": "US rural hospitals adopted basic predictive AI far less than urban ones, and clinical uses lagged behind billing and scheduling."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}
