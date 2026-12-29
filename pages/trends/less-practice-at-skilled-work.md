@@ -46,6 +46,6 @@ We don't know why close neighbours like Sweden and Norway show different results
 
 ---
 
-A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. No person has approved the text yet. Last looked at on 2026-12-29.
+A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
 
 [All trends and claims](../README.md) · [The data behind this page](../../trends/less-practice-at-skilled-work.json)
