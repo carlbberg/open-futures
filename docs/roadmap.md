@@ -197,8 +197,9 @@ How it works, who does what and when: [weekly-loop.md](weekly-loop.md).
 - [ ] **W2. Test the checker.** Carlos answers about 15 of the 50 signals.
   - Needs: W1
   - Done when: two AIs checked the 50, and we know how many of 20 planted mistakes they caught.
-- [ ] **W3. The other skills.** Search, repair, merge, cards and the page for the weekly hour. The queue
-      also reads the branches that wait for checks.
+- [ ] **W3. The other skills.** Repair, merge, cards and the page for the weekly hour.
+  - Note: search is written, and the queue
+    also reads the branches that wait for checks.
   - Needs: W1
 - [ ] **W4. Four weeks that change nothing by themselves.** **Gate.**
   - Needs: W2, W3

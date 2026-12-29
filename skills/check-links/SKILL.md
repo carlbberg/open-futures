@@ -13,8 +13,8 @@ A script does the work. You only run it, and you don't judge anything.
 3. `npm run sources`. It takes about a minute. It ends with an error when a quote is gone. That is a
    result, not a fault.
 4. Run `npm run check`. Commit `checks/links.json` and `docs/source-check.md`, then
-   `git push origin HEAD:refs/heads/job/links-<today>`. If you can, open a pull request into `draft`.
-   Never push to `main` or `draft`, and never merge.
+   `npm run -s work -- finish`. If you can, open a pull request into `draft`. Never push to `main` or
+   `draft`, and never merge.
 
 If most links fail, the problem is your network. Commit nothing, and say so.
 

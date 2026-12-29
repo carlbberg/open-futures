@@ -4,6 +4,9 @@ import type { Signal } from "./records.js";
 
 /** One AI's look at a signal. It says what the page shows before it sees our summary. */
 export interface AiCheck {
+  /** The signal and the company, which is also the name of its file. */
+  id: string;
+  signal: string;
   ai: string;
   company: string;
   on: string;
@@ -52,6 +55,13 @@ export function standing(s: Signal): Standing {
   if (no === 1) return "disputed";
   return yes === 1 ? "one AI" : "nobody";
 }
+
+/** The same in plain words. */
+export const status = (s: Signal): string => {
+  const is = standing(s);
+  if (is === "nobody") return "not checked yet";
+  return is === "disputed" || is === "rejected" ? is : `checked by ${is}`;
+};
 
 /** Strong enough to go in without a person looking at it. */
 export const sound = (s: Signal): boolean =>

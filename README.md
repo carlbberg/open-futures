@@ -2,8 +2,8 @@
 
 Open signals about how life and work could change. **Nothing to do with trading.**
 
-> **Early draft.** The first 8 trends, 79 claims and 177 signals are here,
-> collected by an AI assistant. **No person has checked them yet**, so don't quote them. We aren't taking
+> **Early draft.** The first trends, claims and signals are here,
+> collected by AI assistants. **No person has checked them yet**, so don't quote them. We aren't taking
 > contributions yet.
 
 ![A subway map with one route branching into several possible futures.](docs/images/open-futures.webp)
@@ -37,16 +37,17 @@ What makes it different, if it works:
 
 ## Where things are
 
-| File                                         | What it is                                                 |
-| -------------------------------------------- | ---------------------------------------------------------- |
-| [docs/open-data.md](docs/open-data.md)       | How it works: records, rules for evidence, licences, risks |
-| [docs/roadmap.md](docs/roadmap.md)           | The steps to a first release, with checks                  |
-| [docs/levels.md](docs/levels.md)             | From sources to claims, and from speculative to likely     |
-| `trends/`, `claims/`, `signals/`, `sources/` | The records, one small file each                           |
-| `pages/`                                     | The same records as pages to read. The build writes them   |
-| [docs/source-check.md](docs/source-check.md) | Which links open, and whether our quotes are really there  |
-| [docs/weekly-loop.md](docs/weekly-loop.md)   | How AIs and a person keep it up to date                    |
-| [AGENTS.md](AGENTS.md)                       | How to run it, and rules for assistants                    |
+| File                                         | What it is                                                       |
+| -------------------------------------------- | ---------------------------------------------------------------- |
+| [docs/open-data.md](docs/open-data.md)       | How it works: records, rules for evidence, licences, risks       |
+| [docs/roadmap.md](docs/roadmap.md)           | The steps to a first release, with checks                        |
+| [docs/levels.md](docs/levels.md)             | From sources to claims, and from speculative to likely           |
+| `trends/`, `claims/`, `signals/`, `sources/` | The records, one small file each                                 |
+| `skills/`, `answers/`                        | What AIs do on a schedule, and what each one said about a signal |
+| `pages/`                                     | The same records as pages to read. The build writes them         |
+| [docs/source-check.md](docs/source-check.md) | Which links open, and whether our quotes are really there        |
+| [docs/weekly-loop.md](docs/weekly-loop.md)   | How AIs and a person keep it up to date                          |
+| [AGENTS.md](AGENTS.md)                       | How to run it, and rules for assistants                          |
 
 ## Running it
 

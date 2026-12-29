@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "answers",
+  "description": "What one AI said when it opened the page of a signal. One file each, so two AIs never edit the same file. Written by npm run work, never by hand.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "signal",
+    "ai",
+    "company",
+    "on",
+    "of",
+    "shows",
+    "claims",
+    "agrees",
+    "why"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The signal and the company."
+    },
+    "signal": {
+      "type": "string",
+      "pattern": "^sig-[0-9]{8}-[a-hjkmnp-z2-9]{4}$"
+    },
+    "ai": {
+      "type": "string",
+      "minLength": 1
+    },
+    "company": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+$",
+      "description": "Two AIs of one company count as one."
+    },
+    "on": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "of": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{12}$",
+      "description": "A code for the signal as it was. When the signal changes, the check ends."
+    },
+    "shows": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the page shows, written before it saw our summary."
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "effect"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "effect": {
+            "enum": ["supports", "weakens", "context", "expects"]
+          }
+        }
+      }
+    },
+    "agrees": {
+      "type": "boolean"
+    },
+    "why": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

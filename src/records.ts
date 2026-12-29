@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import type { ValidateFunction } from "ajv";
@@ -45,7 +45,7 @@ export interface Signal {
   claims: { id: string; effect: Effect; why: string }[];
   added_by: string;
   used_ai: boolean;
-  /** What each AI said when it opened the page. See src/checks.ts. */
+  /** What each AI said when it opened the page. Read from answers/. See src/checks.ts. */
   ai_checks?: AiCheck[];
   /** A person, never an assistant. */
   checked_by: string | null;
@@ -126,6 +126,7 @@ const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
 
 /** Every record of one kind, in the order of the file names, so two builds are the same. */
 function folder(root: string, kind: string): { file: string; data: unknown }[] {
+  if (!existsSync(join(root, kind))) return [];
   return readdirSync(join(root, kind), { recursive: true, encoding: "utf8" })
     .filter((f) => f.endsWith(".json"))
     .sort()
@@ -135,10 +136,12 @@ function folder(root: string, kind: string): { file: string; data: unknown }[] {
 function schemas(root: string): Record<string, ValidateFunction> {
   const ajv = new Ajv2020({ allErrors: true });
   return Object.fromEntries(
-    KINDS.map((k) => [
-      k,
-      ajv.compile(read(join(root, "schema", `${k}.json`)) as object),
-    ]),
+    [...KINDS, "answers"]
+      .filter((k) => existsSync(join(root, "schema", `${k}.json`)))
+      .map((k) => [
+        k,
+        ajv.compile(read(join(root, "schema", `${k}.json`)) as object),
+      ]),
   );
 }
 
@@ -274,12 +277,25 @@ export function problems(r: Records): string[] {
   return bad;
 }
 
+/** Puts each answer of an AI on its signal. */
+function attach(r: Records, answers: AiCheck[]): string[] {
+  const signals = new Map(r.signals.map((s) => [s.id, s]));
+  return answers.flatMap((a) => {
+    const s = signals.get(a.signal);
+    if (!s) return [`${a.id}: unknown signal ${a.signal}`];
+    if (a.id !== `${a.signal}-${a.company}`)
+      return [`${a.id}: the id isn't the signal and the company`];
+    s.ai_checks = [...(s.ai_checks ?? []), a];
+    return [];
+  });
+}
+
 /** Reads everything and stops with a list of problems if a single record is wrong. */
 export function load(root: string): Records {
   const check = schemas(root);
   const bad: string[] = [];
   const out: Record<string, unknown[]> = {};
-  for (const k of KINDS)
+  for (const k of [...KINDS, "answers"])
     out[k] = folder(root, k).map(({ file, data }) => {
       const ok = check[k];
       if (ok && !ok(data))
@@ -290,7 +306,11 @@ export function load(root: string): Records {
         bad.push(`${file}: the id is not the file name`);
       return data;
     });
-  if (bad.length === 0) bad.push(...problems(out as unknown as Records));
+  if (bad.length === 0) {
+    bad.push(...attach(out as unknown as Records, out.answers as AiCheck[]));
+    delete out.answers;
+    bad.push(...problems(out as unknown as Records));
+  }
   if (bad.length > 0) throw new Error(bad.join("\n"));
   return out as unknown as Records;
 }
