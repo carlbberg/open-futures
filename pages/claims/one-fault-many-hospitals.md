@@ -8,7 +8,7 @@
 
 ## Points towards it
 
-- **[One faulty update hit services at a third of US hospitals studied](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13747825/>)**\
+- **[A bad update affected online services at a third of US hospitals studied](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13747825/>)**\
   Dove Medical Press (commercial publisher. Authors pay to publish), 2026-11-05. On 19 July 2024, a security company sent out a bad update. Researchers saw 759 of 2,232 hospitals lose at least one online service. Some of those services watched over patients.\
   _In the source:_ "759 (34.0%) of 2232 hospitals in the United States stopped responding to internet scanning"\
   _Why it's here:_ One company's mistake reached hundreds of hospitals on the same day.

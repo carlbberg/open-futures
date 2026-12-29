@@ -13,7 +13,7 @@
   _In the source:_ "all open, free for governments, universities and companies to take and build on"\
   _Why it's here:_ A government now has an open model that it can run itself.
 - **[Ukraine is building a national AI model that will belong to the state](<https://digitalstate.gov.ua/news/govtech/ukraine-moves-toward-a-sovereign-ai-model-national-llm-to-enter-beta-in-2026>)**\
-  Digital State UA (news site about Ukraine's digital government, on a government address), 2026-01-07. A telephone company pays for the model and builds it on Google's open Gemma. It goes to the state when it is finished. A first test version was planned for spring 2026.\
+  Digital State UA (news site about Ukraine's digital government, on a government address), 2026-01-07. A telephone company pays for the model and builds it on Meta's open Llama. It goes to the state when it is finished. A first test version was planned for spring 2026.\
   _In the source:_ "Upon completion, the model will be transferred to the state"\
   _Why it's here:_ A government is getting a model of its own.
 

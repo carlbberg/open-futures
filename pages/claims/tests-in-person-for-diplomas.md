@@ -8,8 +8,8 @@
 
 ## Points towards it
 
-- **[The University of Sydney will test every student in person from 2027](<https://www.sydney.edu.au/students/exams-assessments/assessments.html>)**\
-  University of Sydney (describes its own exam rules), 2026-11-25. The university checks what students learned in supervised tests. It says that AI is the reason. From 2027 this includes online students, who must attend in person.\
+- **[The University of Sydney tests every student in person](<https://www.sydney.edu.au/students/exams-assessments/assessments.html>)**\
+  University of Sydney (describes its own exam rules), 2026-11-25. The university checks what students learned in supervised tests. It says that AI is the reason. This now includes online students, who attend in person.\
   _In the source:_ "students will be required to attend in-person supervised assessments from 2027"\
   _Why it's here:_ One large university now makes this a rule, because of AI.
 - **[England's regulator tells universities to consider exams in person](<https://www.timeshighereducation.com/news/return-person-exams-protect-sectors-reputation-ofs-says>)**\

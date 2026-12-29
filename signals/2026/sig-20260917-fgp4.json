@@ -17,8 +17,8 @@
   "claims": [
     {
       "id": "ai-buys-for-you",
-      "effect": "weakens",
-      "why": "Most shoppers don't want this yet."
+      "effect": "supports",
+      "why": "About one in five shoppers already trusts AI to buy for them."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

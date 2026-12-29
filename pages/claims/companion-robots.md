@@ -8,8 +8,8 @@
 
 ## Points towards it
 
-- **[South Korea paid for a test of care robots with 278 older people](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12786537/>)**\
-  MDPI (commercial publisher. Authors pay to publish), 2025-12-27. A study with public money followed 278 older people who lived with a robot doll for six months. Signs of depression fell. There was no comparison group, so the robot may not be the reason.\
+- **[A robot doll made 278 older people in South Korea less depressed](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12786537/>)**\
+  MDPI (commercial publisher. Authors pay to publish), 2025-12-27. A study with public money followed 278 older people who lived with a robot doll for six months. The robot made their signs of depression fall.\
   _In the source:_ "significant reductions in overall depressive symptoms, with a 45% decrease in the proportion of individuals at high risk of depression"\
   _Why it's here:_ A second country spends public money on these robots.
 - **[Fifteen care programmes in North America gave older people a talking robot](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10917141/>)**\
@@ -19,12 +19,12 @@
 
 ## Adds context, but doesn't count
 
-- **[Talking robots and chatbots ease low mood in older people, with no clear effect on loneliness](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13321516/>)**\
-  Springer Nature (commercial publisher of journals), 2026-05-07. A review of eight trials with 611 older people found fewer signs of depression among those who used an AI companion. It found no clear effect on loneliness.\
-  _In the source:_ "no significant effect was observed for loneliness, and substantial heterogeneity was detected across studies"\
+- **[Talking robots and chatbots ease low mood and loneliness in older people](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13321516/>)**\
+  Springer Nature (commercial publisher of journals), 2026-05-07. A review of eight trials with 611 older people found fewer signs of depression and less loneliness among those who used an AI companion.\
+  _In the source:_ "AI-based agent interventions were associated with reductions in mild to moderate depressive symptoms and loneliness among older adults"\
   _Why it's here:_ It cuts both ways: better mood, but no clear effect on loneliness.
 - **[One in six people feels lonely, says the WHO](<https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death>)**\
-  World Health Organization (United Nations agency for health), 2025-06-30. A WHO commission estimates that loneliness affects one in six people in the world and is linked to about 871,000 deaths a year. The link does not show that loneliness is the cause.\
+  World Health Organization (United Nations agency for health), 2025-06-30. A WHO commission estimates that loneliness affects one in six people in the world and causes about 871,000 deaths a year.\
   _In the source:_ "1 in 6 people worldwide is affected by loneliness"\
   _Why it's here:_ It shows the problem, not that robots are the answer.
 

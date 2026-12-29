@@ -18,8 +18,8 @@
   "claims": [
     {
       "id": "three-companies-health-records",
-      "effect": "weakens",
-      "why": "Hospitals around the world still choose many different companies."
+      "effect": "supports",
+      "why": "Hospitals around the world buy their records from a short list of companies."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

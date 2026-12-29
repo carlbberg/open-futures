@@ -4,7 +4,7 @@
 
 AI now finishes longer pieces of work than it could a year ago. In some jobs, people have stopped doing the task and started checking it. The change is clearest in programming.
 
-**Behind it:** 5 claims, with 7 independent facts for them and 2 against.
+**Behind it:** 5 claims, with 9 independent facts for them and 0 against.
 
 **It's wrong if:** AI's part of new code and of web visits stops growing for several years, or people go back to doing most of the work themselves.
 
@@ -38,9 +38,9 @@ We don't know how often people really check, and how often they just click yes. 
 | --- | --- | --- | --- |
 | [AI writes all code](<../claims/ai-writes-all-code.md>) | plausible | 3 / 0 | Programming is where the change is easiest to measure. |
 | [AI acts without asking](<../claims/ai-acts-without-asking.md>) | speculative | 1 / 0 | The next step, when AI stops asking before it acts. |
-| [AI does AI research](<../claims/ai-does-ai-research.md>) | speculative, contested | 1 / 1 | The same change in research. |
+| [AI does AI research](<../claims/ai-does-ai-research.md>) | early signs | 2 / 0 | The same change in research. |
 | [Most web visits by AI](<../claims/most-web-visits-by-ai.md>) | early signs | 2 / 0 | AI reads and searches in place of people. |
-| [AI buys for you](<../claims/ai-buys-for-you.md>) | speculative, contested | 0 / 1 | The same change at home, where people trust it less. |
+| [AI buys for you](<../claims/ai-buys-for-you.md>) | speculative | 1 / 0 | The same change at home, where people trust it less. |
 
 ---
 

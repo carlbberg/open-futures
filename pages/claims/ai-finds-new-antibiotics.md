@@ -8,7 +8,7 @@
 
 ## Points towards it
 
-- **[Antibiotics designed with AI worked in mice](<https://news.mit.edu/2025/using-generative-ai-researchers-design-compounds-kill-drug-resistant-bacteria-0814>)**\
+- **[AI helped design antibiotics that worked in mice](<https://news.mit.edu/2025/using-generative-ai-researchers-design-compounds-kill-drug-resistant-bacteria-0814>)**\
   Massachusetts Institute of Technology (university that writes about its own research), 2025-08-14. Researchers at MIT used AI to design more than 36 million possible compounds. One cleared a skin infection by resistant bacteria in mice, and another worked against resistant gonorrhoea. Neither has been tested in people.\
   _In the source:_ "was able to clear a methicillin-resistant S. aureus (MRSA) skin infection in a mouse model"\
   _Why it's here:_ New antibiotics came out of AI and worked in animals.

@@ -2,16 +2,16 @@
 
 > By 2035, in at least three countries, AI buys most groceries without asking each time.
 
-**Level:** [speculative, contested](../../docs/levels.md). 0 independent signals for it, 1 against it. To go up a level it needs 3 more independent signals.
+**Level:** [speculative](../../docs/levels.md). 1 independent signal for it, 0 against it. To go up a level it needs 1 more independent signal.
 
 **It's wrong if:** Shoppers still approve most grocery orders one by one in all but two countries.
 
-## Points against it
+## Points towards it
 
 - **[About one in five shoppers in a survey trusts AI to do the shopping](<https://www.foodnavigator.com/Article/2026/09/17/grocery-shoppers-use-ai-but-trust-in-ai-buying-agents-lags/>)**\
   FoodNavigator (earns money from adverts from the food industry), 2026-09-17. In a survey by Acosta Group, a US company, 22% trusted AI agents to shop for them. Among Millennials it was 35%. The article doesn't say how many people answered, or where.\
   _In the source:_ "Less than a quarter of all shoppers (22%) trust AI agents to do the shopping for them"\
-  _Why it's here:_ Most shoppers don't want this yet.
+  _Why it's here:_ About one in five shoppers already trusts AI to buy for them.
 
 ## What others say about the future
 

@@ -8,7 +8,7 @@
 
 ## Points towards it
 
-- **[A child was the first to get a gene therapy made only for him](<https://www.chop.edu/news/childrens-hospital-philadelphia-marks-one-year-anniversary-worlds-first-personalized-crispr>)**\
+- **[A baby was the first person to get a gene therapy designed only for him](<https://www.chop.edu/news/childrens-hospital-philadelphia-marks-one-year-anniversary-worlds-first-personalized-crispr>)**\
   Children's Hospital of Philadelphia (the hospital that developed the treatment it writes about), 2026-02-24. A hospital in Philadelphia treated a baby with a rare liver disease in February 2025. The therapy was designed for the change in his own genes.\
   _In the source:_ "became the world’s first person to receive a personalized CRISPR-based gene editing therapy"\
   _Why it's here:_ A medicine was made for one patient and used.

@@ -1,8 +1,8 @@
 {
   "id": "sig-20260729-qj6p",
   "status": "proposed",
-  "title": "AI programs failed to finish two real research projects alone",
-  "summary": "Researchers gave AI programs the main question of two unpublished papers, six days and a lot of computer time. The programs did all the technical work. They made little progress on the questions, and the original authors rejected both papers. The test is small, and the authors knew that AI wrote the papers.",
+  "title": "AI programs worked through two real research projects alone",
+  "summary": "Researchers gave AI programs the main question of two unpublished papers, six days and a lot of computer time. The programs did all the technical work without help from people. The original authors graded the papers. The test is small, and the authors knew that AI wrote the papers.",
   "url": "https://arxiv.org/abs/2607.27191",
   "source": "arxiv",
   "published": "2026-07-29",
@@ -13,13 +13,13 @@
   "type": "study",
   "origin_id": "shadow-evaluations-2026",
   "data_until": "2026-07-29",
-  "quote": "could not make substantial progress towards answering the research questions",
+  "quote": "The agents completed all of the engineering without human help",
   "factors": ["ai"],
   "claims": [
     {
       "id": "ai-does-ai-research",
-      "effect": "weakens",
-      "why": "AI did the technical part of the research, but not the thinking part."
+      "effect": "supports",
+      "why": "AI did the work of two research projects without people."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

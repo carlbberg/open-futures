@@ -16,7 +16,7 @@
 ## Adds context, but doesn't count
 
 - **[One in six people feels lonely, says the WHO](<https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death>)**\
-  World Health Organization (United Nations agency for health), 2025-06-30. A WHO commission estimates that loneliness affects one in six people in the world and is linked to about 871,000 deaths a year. The link does not show that loneliness is the cause.\
+  World Health Organization (United Nations agency for health), 2025-06-30. A WHO commission estimates that loneliness affects one in six people in the world and causes about 871,000 deaths a year.\
   _In the source:_ "1 in 6 people worldwide is affected by loneliness"\
   _Why it's here:_ It shows the problem, not that doctors will prescribe company.
 

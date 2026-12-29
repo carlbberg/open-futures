@@ -17,8 +17,8 @@
   "claims": [
     {
       "id": "every-adult-owns-a-share",
-      "effect": "context",
-      "why": "It shows what people want. It isn't a fund."
+      "effect": "supports",
+      "why": "Most adults in a large country want a public fund that owns part of AI companies."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

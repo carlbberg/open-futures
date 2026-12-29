@@ -12,14 +12,14 @@
   PPC Land (independent news site that earns money from adverts), 2026-12-09. New South Wales bans smart glasses in public schools from 2027. Western Australia and Victoria have announced similar bans.\
   _In the source:_ "Schools will implement the ban on smart glasses from Term 1, 2027"\
   _Why it's here:_ A government already bans a wearable AI device at school.
-- **[Utah bans smart glasses during school hours](<https://www.edweek.org/leadership/districts-expand-cellphone-bans-to-target-ai-smart-glasses-why-it-matters/2026/09>)**\
+- **[Smart glasses are banned during school hours in Utah](<https://www.edweek.org/leadership/districts-expand-cellphone-bans-to-target-ai-smart-glasses-why-it-matters/2026/09>)**\
   Education Week (non-profit news publisher that earns money from subscriptions and adverts), 2026-09-14. A law from July 2026 bans smart glasses during school hours, unless the local school board makes exceptions, such as for a health condition. School districts in other US states have made their own bans.\
   _In the source:_ "A Utah law enacted in July prohibits smart glasses during school hours"\
   _Why it's here:_ A law bans a wearable AI device at school.
 
 ## Adds context, but doesn't count
 
-- **[More than half of countries now ban phones at school](<https://world-education-blog.org/2026/03/19/phone-bans-in-schools-are-spreading-worldwide-as-the-policy-debate-rages-on/>)**\
+- **[Most countries now have a national ban on phones at school](<https://world-education-blog.org/2026/03/19/phone-bans-in-schools-are-spreading-worldwide-as-the-policy-debate-rages-on/>)**\
   UNESCO, Global Education Monitoring Report (United Nations report that argued for limits on phones in class), 2026-03-19. UNESCO counted 114 education systems with a national ban in March 2026. In June 2023, it was fewer than one in four countries.\
   _In the source:_ "114 education systems now have a national ban on mobile phones in schools, representing 58% of countries worldwide"\
   _Why it's here:_ It is about phones. It shows how fast such rules can spread.

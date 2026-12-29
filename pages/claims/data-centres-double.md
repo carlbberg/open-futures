@@ -12,7 +12,7 @@
   Statistics Netherlands (national statistics office, paid for by the state), 2026-11-18. The share grew every year from 2017 to 2025. The number of large data centres stayed about the same, but each used more. The figure for 2025 can still change.\
   _In the source:_ "This represents 5.0 percent of the Netherlands’ total electricity consumption, an increase from 4.6 percent in 2024"\
   _Why it's here:_ In one country, their use more than tripled in eight years, and still grew by 12% in 2025.
-- **[Data centres went from 5% to 23% of Ireland's electricity in ten years](<https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/>)**\
+- **[In ten years, data centres grew from 5% to 23% of Ireland's electricity use](<https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/>)**\
   Central Statistics Office Ireland (national statistics office, paid for by the state), 2026-07-07. Their use grew every year from 2015 to 2025, and tripled from 2019 to 2025. In 2025 it grew by 10%, while everyone else used 2% more.\
   _In the source:_ "The percentage share of total metered electricity consumption used by data centres rose to 23% in 2025 from 5% in 2015"\
   _Why it's here:_ In one country, their use tripled in six years. The claim needs the same in the whole world.

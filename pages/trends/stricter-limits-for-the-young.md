@@ -4,7 +4,7 @@
 
 Phones came first. Now the limits reach social media, smart glasses and exams. Writing a rule is turning out to be easier than making it work.
 
-**Behind it:** 3 claims, with 6 independent facts for them and 1 against.
+**Behind it:** 3 claims, with 7 independent facts for them and 1 against.
 
 **It's wrong if:** Fewer countries have such limits in 2035 than in 2026, or most of them take their bans back.
 
@@ -36,7 +36,7 @@ We have no study yet that shows what these bans do to learning or health. We als
 
 | Claim | Level | For / against | Why it's here |
 | --- | --- | --- | --- |
-| [No social media under 15](<../claims/no-social-media-under-15.md>) | early signs | 2 / 0 | The limit that reaches furthest outside school. |
+| [No social media under 15](<../claims/no-social-media-under-15.md>) | plausible | 3 / 0 | The limit that reaches furthest outside school. |
 | [School bans on AI devices](<../claims/school-bans-on-ai-devices.md>) | early signs | 2 / 0 | The next devices after phones. |
 | [Tests in person for diplomas](<../claims/tests-in-person-for-diplomas.md>) | speculative, contested | 2 / 1 | Universities limit AI at the moment that counts. |
 

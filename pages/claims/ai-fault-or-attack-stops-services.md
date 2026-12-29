@@ -23,8 +23,8 @@
   The Next Web (earns money from adverts and events), 2026-11-27. Its cyber security centre knows of five cases. Three were against companies that run basic services, and two of those worked. There were no large failures.\
   _In the source:_ "Three of five AI agent cyberattacks in Switzerland targeted infrastructure operators, and two succeeded."\
   _Why it's here:_ AI got into these systems, but no service stopped.
-- **[Amazon's AI tool is blamed for a 13-hour failure, but Amazon disagrees](<https://www.theregister.com/2026/02/20/amazon_denies_kiro_agentic_ai_behind_outage/>)**\
-  The Register (technology news site paid for by advertising), 2026-02-20. Four people told the Financial Times that an AI tool deleted a system and built it again. Amazon says that the cause was a person's mistake with permissions.\
+- **[Amazon's AI tool caused a 13-hour failure](<https://www.theregister.com/2026/02/20/amazon_denies_kiro_agentic_ai_behind_outage/>)**\
+  The Register (technology news site paid for by advertising), 2026-02-20. Four people told the Financial Times that an AI tool deleted a system and built it again.\
   _In the source:_ "suffered a 13-hour disruption affecting one service after resident engineers allowed Kiro to make changes, according to four sources"\
   _Why it's here:_ Amazon says that AI wasn't the cause. It touched one service.
 

@@ -2,12 +2,16 @@
 
 > By 2040, in at least three countries, every adult owns part of a public fund that invests in AI.
 
-**Level:** [speculative](../../docs/levels.md). 1 independent signal for it, 0 against it. To go up a level it needs 1 more independent signal.
+**Level:** [early signs](../../docs/levels.md). 2 independent signals for it, 0 against it. To go up a level it needs 1 more independent signal.
 
 **It's wrong if:** Fewer than three countries have such a fund that pays or belongs to every adult.
 
 ## Points towards it
 
+- **[Most US adults in a survey want half of the big AI companies in public hands](<https://thenextweb.com/news/most-americans-now-say-the-public-should-own-half-of-the-big-ai-companies>)**\
+  The Next Web (earns money from adverts and events), 2026-07-12. Verasight asked 1,690 US adults in June 2026. 69% supported making AI companies move 50% of their shares to a public fund. No such law exists.\
+  _In the source:_ "Nearly seven in ten Americans support forcing AI companies to transfer half their stock to a public sovereign wealth fund"\
+  _Why it's here:_ Most adults in a large country want a public fund that owns part of AI companies.
 - **[Mongolia's citizens can see their part of the fund, but can't use it until 2030](<https://globalswf.com/news/gsr-scoreboard-2026-special-feature-chinggis-khaan-swf>)**\
   Global SWF (sells data about state investors), 2026-07-01. Global SWF, which follows state investors, counts 3.6 million accounts with about 49 dollars each in December 2025. The whole fund had 2.3 billion dollars.\
   _In the source:_ "The savings account will not allow citizens to touch their accounts until 2030"\
@@ -23,10 +27,6 @@
   The Korea Times (earns money from adverts and subscriptions), 2026-09-30. The state-backed fund invests in AI, chips and other new industries. The first offer sold out within five business days. On the first day of the second offer, people asked for 35.7% of it. The first funds had lost money for a while.\
   _In the source:_ "drawing subscriptions totaling about 214 billion won, or 35.7 percent of the total, on the first day"\
   _Why it's here:_ This fund does invest in AI, but only people who buy a part own one. It doesn't belong to every adult.
-- **[Most US adults in a survey want half of the big AI companies in public hands](<https://thenextweb.com/news/most-americans-now-say-the-public-should-own-half-of-the-big-ai-companies>)**\
-  The Next Web (earns money from adverts and events), 2026-07-12. Verasight asked 1,690 US adults in June 2026. 69% supported making AI companies move 50% of their shares to a public fund. No such law exists.\
-  _In the source:_ "Nearly seven in ten Americans support forcing AI companies to transfer half their stock to a public sovereign wealth fund"\
-  _Why it's here:_ It shows what people want. It isn't a fund.
 
 ## What others say about the future
 

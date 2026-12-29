@@ -9,7 +9,7 @@
 ## Points towards it
 
 - **[Norway stops new data centres from joining the grid](<https://www.techradar.com/pro/we-want-data-centers-in-norway-but-we-cant-have-all-types-of-data-centers-norwegian-government-halts-new-grid-connections-as-it-looks-to-limit-ai-facility-construction-until-late-2027>)**\
-  TechRadar (earns money from adverts and shop links), 2026-11-10. The pause could last until late 2027, while the government writes new rules. It wants to put services such as health, police and defence first.\
+  TechRadar (earns money from adverts and shop links), 2026-11-10. The pause could last until late 2029, while the government writes new rules. It wants to put services such as health, police and defence first.\
   _In the source:_ "Norway has temporarily halted new data centers from connecting to its power grid"\
   _Why it's here:_ A second country limits them, and puts health and safety first.
 - **[Data centres use 23% of Ireland's electricity](<https://www.techradar.com/pro/irelands-data-center-electricity-consumption-rises-360-percent-in-ten-years-and-is-set-to-account-for-as-much-power-as-every-home-combined-23-percent-of-national-power-sent-to-servers-despite-moratorium-on-new-data-center-grid-connections>)**\

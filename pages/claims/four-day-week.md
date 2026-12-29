@@ -16,7 +16,7 @@
 ## Adds context, but doesn't count
 
 - **[Four-day work tripled among full-time workers in the US](<https://www.nber.org/papers/w30106>)**\
-  National Bureau of Economic Research (a non-profit research group. Its papers are early versions that other researchers haven't always checked), 2022-06-01. From 1973 to 2018, the share of full-time workers in the US with a four-day week tripled. The same growth happened in the Netherlands, Germany and South Korea. Four-day workers earned less, but the gap became smaller. The study counts days, and not whether people kept full pay.\
+  National Bureau of Economic Research (a non-profit research group. Its papers are early versions that other researchers haven't always checked), 2022-06-01. From 1973 to 2018, the share of full-time workers in the US with a four-day week tripled. The same growth happened in the Netherlands, Germany and South Korea.\
   _In the source:_ "Among full-time workers the incidence of four-day work tripled during this period"\
   _Why it's here:_ More people work four days, but often with less pay than others.
 

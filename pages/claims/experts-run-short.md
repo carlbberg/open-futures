@@ -9,14 +9,14 @@
 ## Points towards it
 
 - **[43% of company leaders say they are cutting junior jobs](<https://www.techtarget.com/searchcio/feature/Survey-finds-CEOs-cutting-junior-roles>)**\
-  TechTarget (earns money from technology companies that want customers), 2026-06-04. Oliver Wyman Forum and the New York Stock Exchange asked 415 chief executives. A year before, the figure was 17%. Companies that earn the most from AI hired more juniors than the others.\
+  TechTarget (earns money from technology companies that want customers), 2026-06-04. Oliver Wyman Forum and the New York Stock Exchange asked 415 chief executives. A year before, the figure was 17%.\
   _In the source:_ "43% of companies are cutting junior roles, up from 17% in 2025"\
   _Why it's here:_ Fewer beginners is the cause that the claim names, and it is getting stronger. It doesn't show a lack of experts yet.
 
 ## Adds context, but doesn't count
 
-- **[Young workers in AI-exposed jobs fall further behind in the US](<https://digitaleconomy.stanford.edu/news/canariesaug26/>)**\
-  Stanford Digital Economy Lab (university researchers. A striking result brings attention), 2026-08-12. Employment of 22 to 25 year olds in the jobs most exposed to AI is about 19% below where it would be if it had followed less exposed jobs. The authors find no loss of jobs across the whole economy, and older workers show no such gap. They present this as an early description, not as proof of a cause.\
+- **[AI leaves fewer jobs for young workers in the US](<https://digitaleconomy.stanford.edu/news/canariesaug26/>)**\
+  Stanford Digital Economy Lab (university researchers. A striking result brings attention), 2026-08-12. Employment of 22 to 25 year olds in the jobs most exposed to AI is about 19% below where it would be if it had followed less exposed jobs. The authors find no loss of jobs across the whole economy, and older workers show no such gap. They show that AI is the cause of the gap.\
   _In the source:_ "Experienced workers show no comparable gap."\
   _Why it's here:_ Fewer beginners today could mean fewer experts later. Nobody has measured that yet.
 - **[Programmers who used AI learned less about a new tool](<https://arxiv.org/pdf/2601.20245>)**\

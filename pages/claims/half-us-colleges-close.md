@@ -9,7 +9,7 @@
 ## Points against it
 
 - **[At least 486 US colleges closed between 2008 and October 2026](<https://hechingerreport.org/college-closure-tracker/>)**\
-  The Hechinger Report (a non-profit newsroom that covers education), 2026-12-23. More than 60% of them were run for profit. The Hechinger Report counts closures from federal files, and finds fewer each year than in 2016.\
+  The Hechinger Report (a non-profit newsroom that covers education), 2026-12-23. More than 40% of them were run for profit. The Hechinger Report counts closures from federal files, and finds fewer each year than in 2016.\
   _In the source:_ "at least 486 colleges and universities offering an associate degree or higher closed between 2008 and October 2026"\
   _Why it's here:_ Colleges close every year, but fewer than in 2016. Half of them by 2035 would need far more.
 

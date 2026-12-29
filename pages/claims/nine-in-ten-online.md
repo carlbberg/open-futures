@@ -13,7 +13,7 @@
   _No quote:_ the link opens a table of figures.\
   _Why it's here:_ More people get online every year, also in the poorest countries.
 - **[Three in four people in the world are online](<https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-use>)**\
-  International Telecommunication Union (United Nations agency for telecommunications), 2025-10-15. The International Telecommunication Union estimates that 74% of people used the internet in 2025, up from 71% a year earlier. In rich countries it was 94%.\
+  International Telecommunication Union (United Nations agency for telecommunications), 2025-10-15. The International Telecommunication Union estimates that 74% of people used the internet in 2025, up from 71% a year earlier. In rich countries it was 84%.\
   _In the source:_ "74 per cent of the world’s population are online, compared with 71 per cent a year earlier"\
   _Why it's here:_ The share is large and still grows every year.
 

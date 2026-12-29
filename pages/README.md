@@ -12,14 +12,14 @@ A trend is a direction that several claims point to. Each fact behind it counts 
 
 | Trend | What it says | Claims | Facts for / against |
 | --- | --- | --- | --- |
-| [AI does more, and people check](<trends/ai-does-more-people-check.md>) | AI does more of the work, and people move from doing it to checking it. | 5 | 7 / 2 |
+| [AI does more, and people check](<trends/ai-does-more-people-check.md>) | AI does more of the work, and people move from doing it to checking it. | 5 | 9 / 0 |
 | [Data centres use a growing share of electricity](<trends/data-centres-use-a-growing-share.md>) | Data centres use a growing share of the world's electricity, even as each AI task needs less. | 2 | 3 / 1 |
 | [Jobs hold up so far](<trends/jobs-hold-up-so-far.md>) | The numbers of jobs, doctors and teachers hold up while AI spreads. | 3 | 3 / 0 |
 | [Less practice at skilled work](<trends/less-practice-at-skilled-work.md>) | As AI does more of the work, beginners and experts get less practice. | 3 | 5 / 3 |
 | [More older people, fewer relatives to care](<trends/more-older-people-fewer-carers.md>) | There are more older people, and fewer relatives of the right age to care for each of them. | 4 | 5 / 0 |
-| [One failure, many places](<trends/one-failure-many-places.md>) | Services depend on the same few companies, so one failure reaches more places. | 3 | 7 / 1 |
+| [One failure, many places](<trends/one-failure-many-places.md>) | Services depend on the same few companies, so one failure reaches more places. | 3 | 8 / 0 |
 | [Shorter hours become rules](<trends/shorter-hours-become-rules.md>) | Shorter working hours are moving from trials into agreements and laws. | 3 | 4 / 1 |
-| [Stricter limits for the young](<trends/stricter-limits-for-the-young.md>) | Schools and governments set stricter limits on technology for young people. | 3 | 6 / 1 |
+| [Stricter limits for the young](<trends/stricter-limits-for-the-young.md>) | Schools and governments set stricter limits on technology for young people. | 3 | 7 / 1 |
 
 ## Work and money
 
@@ -31,7 +31,7 @@ A trend is a direction that several claims point to. Each fact behind it counts 
 | [Companies show off people](<claims/companies-show-off-people.md>) | By 2040, at least 50 of the world's 500 largest companies use their number of workers in adverts. | speculative | 0 / 0 |
 | [Company without people](<claims/company-without-people.md>) | By 2040, companies run by AI, with no workers, are legal and common in at least ten countries. | speculative | 1 / 0 |
 | [Daily orders from AI](<claims/daily-orders-from-ai.md>) | By 2035, one in five workers gets daily orders from AI, and not from a person. | speculative | 1 / 0 |
-| [Every adult owns a share](<claims/every-adult-owns-a-share.md>) | By 2040, in at least three countries, every adult owns part of a public fund that invests in AI. | speculative | 1 / 0 |
+| [Every adult owns a share](<claims/every-adult-owns-a-share.md>) | By 2040, in at least three countries, every adult owns part of a public fund that invests in AI. | early signs | 2 / 0 |
 | [Experts run short](<claims/experts-run-short.md>) | By 2040, most large companies say they can't find enough experienced experts, because they stopped hiring beginners. | speculative | 1 / 0 |
 | [Fewer first jobs](<claims/fewer-first-jobs.md>) | By 2035, in at least five rich countries, companies hire half as many beginners for office jobs as in 2022. | speculative, contested | 3 / 2 |
 | [Fewer jobs overall](<claims/fewer-jobs-overall.md>) | In 2040, a smaller share of adults has a job than in 2025 in most rich countries, and AI is a main reason. | speculative, contested | 0 / 1 |
@@ -60,7 +60,7 @@ A trend is a direction that several claims point to. Each fact behind it counts 
 
 | Claim | What it says | Level | For / against |
 | --- | --- | --- | --- |
-| [AI does AI research](<claims/ai-does-ai-research.md>) | By the end of 2027, AI does most of the research work at three or more of the largest AI companies. | speculative, contested | 1 / 1 |
+| [AI does AI research](<claims/ai-does-ai-research.md>) | By the end of 2027, AI does most of the research work at three or more of the largest AI companies. | early signs | 2 / 0 |
 | [AI fault or attack stops services](<claims/ai-fault-or-attack-stops-services.md>) | By 2030, a mistake in AI-written code, or an attack run by AI, stops services in ten countries on one day. | early signs | 2 / 0 |
 | [AI investment crash](<claims/ai-investment-crash.md>) | By 2030, the largest AI companies lose half their value within a year, and the world economy slows down. | speculative | 1 / 0 |
 | [AI programs carry id](<claims/ai-programs-carry-id.md>) | By 2035, at least ten countries require AI programs that act for someone to show who is responsible for them. | speculative | 0 / 0 |
@@ -78,7 +78,7 @@ A trend is a direction that several claims point to. Each fact behind it counts 
 | [Most web visits by AI](<claims/most-web-visits-by-ai.md>) | By 2035, AI programs make more visits to websites than people do. | early signs | 2 / 0 |
 | [One fault many hospitals](<claims/one-fault-many-hospitals.md>) | By 2040, one fault at one technology company stops services in more than 1,000 hospitals on the same day. | plausible | 3 / 0 |
 | [Strongest AI kept back](<claims/strongest-ai-kept-back.md>) | By 2035, at least 50 governments decide who may use the strongest AI models. | speculative | 1 / 0 |
-| [Three companies health records](<claims/three-companies-health-records.md>) | By 2040, three companies store the health records of more than half the people in rich countries. | speculative, contested | 2 / 1 |
+| [Three companies health records](<claims/three-companies-health-records.md>) | By 2040, three companies store the health records of more than half the people in rich countries. | plausible | 3 / 0 |
 
 ## Health
 
@@ -108,7 +108,7 @@ A trend is a direction that several claims point to. Each fact behind it counts 
 | [Half US colleges close](<claims/half-us-colleges-close.md>) | By 2035, half of the colleges and universities open in the United States in 2023 have closed. | speculative, contested | 0 / 1 |
 | [New rules to approve universities](<claims/new-rules-to-approve-universities.md>) | By 2035, at least 20 countries have new rules for approving universities, written because of AI. | speculative | 0 / 0 |
 | [Nine in ten online](<claims/nine-in-ten-online.md>) | By 2040, more than nine in ten people in the world use the internet. | speculative | 1 / 0 |
-| [No social media under 15](<claims/no-social-media-under-15.md>) | By 2035, at least 20 countries ban social media for children under 15. | early signs | 2 / 0 |
+| [No social media under 15](<claims/no-social-media-under-15.md>) | By 2035, at least 20 countries ban social media for children under 15. | plausible | 3 / 0 |
 | [School bans on AI devices](<claims/school-bans-on-ai-devices.md>) | By 2040, at least 20 countries ban AI glasses, AI implants and similar devices at school. | early signs | 2 / 0 |
 | [Teachers stay with AI](<claims/teachers-stay-with-ai.md>) | In 2040, no country has cut its number of teachers per student by more than 5% because of AI. | speculative | 1 / 0 |
 | [Tests in person for diplomas](<claims/tests-in-person-for-diplomas.md>) | By 2035, most universities in rich countries give a diploma only after tests done in person, without AI. | speculative, contested | 2 / 1 |
@@ -117,7 +117,7 @@ A trend is a direction that several claims point to. Each fact behind it counts 
 
 | Claim | What it says | Level | For / against |
 | --- | --- | --- | --- |
-| [AI buys for you](<claims/ai-buys-for-you.md>) | By 2035, in at least three countries, AI buys most groceries without asking each time. | speculative, contested | 0 / 1 |
+| [AI buys for you](<claims/ai-buys-for-you.md>) | By 2035, in at least three countries, AI buys most groceries without asking each time. | speculative | 1 / 0 |
 | [Clothes made after order](<claims/clothes-made-after-order.md>) | By 2040, in at least five countries, one in four new clothes is made only after someone orders it. | speculative | 0 / 0 |
 | [Few relatives to care](<claims/few-relatives-to-care.md>) | By 2040, the European Union has three people aged 45 to 64, or fewer, for each person aged 80 or over. | speculative | 1 / 0 |
 | [Home electricity limits](<claims/home-electricity-limits.md>) | By 2040, at least five rich countries limit how much electricity homes can use at busy hours. | speculative | 1 / 0 |

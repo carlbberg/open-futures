@@ -8,8 +8,8 @@
 
 ## Adds context, but doesn't count
 
-- **[Two in three small companies that use AI built a tool of their own](<https://thenextweb.com/news/shadow-ai-small-businesses-pax8-survey>)**\
-  The Next Web (earns money from adverts and events), 2026-10-13. Pax8 asked 1,150 leaders of small and mid-sized companies in the United States, the United Kingdom, Germany and Sweden. Pax8 sells AI and cloud software.\
+- **[Two in three small companies built an AI tool of their own](<https://thenextweb.com/news/shadow-ai-small-businesses-pax8-survey>)**\
+  The Next Web (earns money from adverts and events), 2026-10-13. Pax8 asked 1,150 leaders of small and mid-sized companies in the United States, the United Kingdom, Germany and Sweden. 67% of the companies had built one that they use regularly. Pax8 sells AI and cloud software.\
   _In the source:_ "Of the businesses that use AI, 67% have built at least one AI solution that is now in regular use."\
   _Why it's here:_ These are tools for companies, and not for one person.
 

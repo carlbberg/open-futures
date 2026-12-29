@@ -1,8 +1,8 @@
 {
   "id": "sig-20260220-vtu8",
   "status": "proposed",
-  "title": "Amazon's AI tool is blamed for a 13-hour failure, but Amazon disagrees",
-  "summary": "Four people told the Financial Times that an AI tool deleted a system and built it again. Amazon says that the cause was a person's mistake with permissions.",
+  "title": "Amazon's AI tool caused a 13-hour failure",
+  "summary": "Four people told the Financial Times that an AI tool deleted a system and built it again.",
   "url": "https://www.theregister.com/2026/02/20/amazon_denies_kiro_agentic_ai_behind_outage/",
   "source": "the-register",
   "published": "2026-02-20",

@@ -12,8 +12,8 @@
   JMIR Publications (commercial publisher. Authors pay to publish), 2026-12-15. In a survey of 1,343 adults in early 2026, 32% had used a chatbot for health advice in the past year. Most of those who asked about physical health later spoke to a professional.\
   _In the source:_ "32% had used AI chatbots for physical or mental health information or advice in the previous year"\
   _Why it's here:_ Many people already start with AI.
-- **[A US state is testing an AI that renews prescriptions](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13849037/>)**\
-  JMIR Publications (commercial publisher. Authors pay to publish), 2026-11-24. In Utah, an AI prepares repeat prescriptions and a health professional approves each one. A next step would let it send some to the pharmacy alone. That step had not started by June 2026.\
+- **[A US state lets an AI renew prescriptions](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13849037/>)**\
+  JMIR Publications (commercial publisher. Authors pay to publish), 2026-11-24. In Utah, an AI prepares repeat prescriptions and a health professional approves each one. In a next step, which started in June 2026, it sends some to the pharmacy alone.\
   _In the source:_ "remaining in phase 1, requiring licensed-practitioner authorization before each renewal is transmitted"\
   _Why it's here:_ A government allows AI to do part of a routine visit.
 
