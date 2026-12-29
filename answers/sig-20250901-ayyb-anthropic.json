@@ -1,0 +1,17 @@
+{
+  "id": "sig-20250901-ayyb-anthropic",
+  "signal": "sig-20250901-ayyb",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-29",
+  "of": "362e53b743e5",
+  "shows": "Rural US hospitals that used predictive AI went from 48% to 56% in one year, and urban ones from 77% to 81%. The AI predicts risks and helps with billing and scheduling. It doesn't examine patients.",
+  "claims": [
+    {
+      "id": "ai-clinics-for-rural-areas",
+      "effect": "context"
+    }
+  ],
+  "agrees": true,
+  "why": "It opened the page and corrected our record. The link is only context, because the software makes predictions and its use grew."
+}
