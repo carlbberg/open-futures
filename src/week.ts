@@ -5,6 +5,7 @@ import { PARTS, type Records, type Trend } from "./records.js";
 import { release } from "./release.js";
 
 export interface Passage {
+  /** The trend, or the skill. */
   trend: string;
   before: string;
   after: string;
@@ -55,20 +56,35 @@ export function passages(before: Trend[], after: Trend[]): Passage[] {
           ...PARTS.flatMap((p) => t.text[p]),
         ]
       : [];
-  return [...new Set([...before, ...after].map((t) => t.id))].flatMap((id) => {
-    const old = lines(before.find((t) => t.id === id));
-    const now = lines(after.find((t) => t.id === id));
-    const gone = old.filter((p) => !now.includes(p));
-    const come = now.filter((p) => !old.includes(p));
-    return Array.from(
-      { length: Math.max(gone.length, come.length) },
-      (_, i) => ({
-        trend: id,
-        before: gone[i] ?? "",
-        after: come[i] ?? "",
-      }),
-    );
-  });
+  return [...new Set([...before, ...after].map((t) => t.id))].flatMap((id) =>
+    differ(
+      id,
+      lines(before.find((t) => t.id === id)),
+      lines(after.find((t) => t.id === id)),
+    ),
+  );
+}
+function differ(name: string, old: string[], now: string[]): Passage[] {
+  const gone = old.filter((p) => !now.includes(p));
+  const come = now.filter((p) => !old.includes(p));
+  return Array.from({ length: Math.max(gone.length, come.length) }, (_, i) => ({
+    trend: name,
+    before: gone[i] ?? "",
+    after: come[i] ?? "",
+  }));
+}
+/** The points of a skill that differ, so a person sees the rule and not only the name of a file. */
+export function skillPassages(
+  name: string,
+  before: string,
+  after: string,
+): Passage[] {
+  const points = (text: string): string[] =>
+    text
+      .split(/\n\s*\n|\n(?=\s*(?:-|\d+\.) )/)
+      .map((p) => p.replace(/\s+/g, " ").trim())
+      .filter(Boolean);
+  return differ(name, points(before), points(after));
 }
 
 export interface Waiting {

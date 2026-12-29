@@ -43,6 +43,7 @@ Stop after an hour. What has no answer is `later`, and comes back next week.
    last for `week-<date>`: `npm run -s work -- merge <job> --approved --by "Carlos Rosemberg"`.
    This also approves the trend texts on that branch.
 4. **For each no,** take the job `fix-<name of the branch>`. Undo what Carlos refused, and keep the search log.
-   If a finding doesn't count, move it to `not_counted`. Then build, check, commit and `finish`. When the
+   If a finding doesn't count, move it to `not_counted`. For
+   a changed skill, bring back the old text, and set `status` to `refused` in `improvements/`. Then build, check, commit and `finish`. When the
    change was already in, use a new name, such as `fix-<claim>`.
 5. Say what went in, what didn't and why. The release from `draft` into `main` is for Carlos, on GitHub.

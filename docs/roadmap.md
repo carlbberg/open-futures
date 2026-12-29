@@ -207,6 +207,11 @@ How it works, who does what and when: [weekly-loop.md](weekly-loop.md).
 - [ ] **W5. Let the merge skill put the first two lanes into `draft`,** with one word in `loop.json`.
   - Needs: W4, and an account of its own for the checker.
 
+- [x] **W6. Learn from what went wrong.** Notes from each run, and a skill that proposes one change at a time.
+  - Needs: W3
+- [ ] **W7. Try the first improvement.** At the end of January 2027.
+  - Needs: W6, and at least three cases with the same cause.
+
 ### AI suggestions
 
 Optional. Nothing else waits for this part.
