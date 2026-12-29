@@ -153,8 +153,11 @@ will use this data. Nothing here waits for it.
   - Done when: any number leads to its original in two clicks, on a phone too.
 - [ ] **D19. Release `v0.1`, not announced.** **Gate.**
   - Needs: D7, D11, D16, D17, D18
-  - Done when: the "Done when" list in `open-data.md` is met, and Carlos has opened the
-    original behind every signal.
+  - Done when: the "Done when" list in `open-data.md` is met, and two AIs from different
+    companies, or a person, have checked every signal. Until 2026-12-29 this asked Carlos to
+    open every original.
+  - Note: the release file says `draft` until a person has checked every signal. Decide what it
+    should say now.
   - If not: release with fewer claims. Never lower the rule for the levels.
 - [ ] **D20. Weekly release that runs alone.** No AI.
   - Needs: D19
@@ -184,6 +187,27 @@ will use this data. Nothing here waits for it.
   - Needs: D20, D23
   - Done when: it is out and the game's sample check still passes.
 
+### The weekly loop
+
+How it works, who does what and when: [weekly-loop.md](weekly-loop.md).
+
+- [x] **W1. Queue, lanes and checks by AIs.**
+  - Done when: a script lists the jobs, only one assistant can take each, and a pull request says who
+    must see it.
+- [ ] **W2. Test the checker.** Carlos answers about 15 of the 50 signals.
+  - Needs: W1
+  - Done when: two AIs checked the 50, and we know how many of 20 planted mistakes they caught.
+- [ ] **W3. The other skills.** Search, repair, merge, cards and the page for the weekly hour. The queue
+      also reads the branches that wait for checks.
+  - Needs: W1
+- [ ] **W4. Four weeks that change nothing by themselves.** **Gate.**
+  - Needs: W2, W3
+  - Done when: the checker caught at least 18 of 20 mistakes, and Carlos agreed with at least nine
+    in ten of its answers.
+  - If not: nothing merges by itself.
+- [ ] **W5. Let the merge skill put the first two lanes into `draft`.**
+  - Needs: W4, and an account of its own for the checker.
+
 ### AI suggestions
 
 Optional. Nothing else waits for this part.
@@ -208,7 +232,9 @@ Optional. Nothing else waits for this part.
   - Done when: at least nine in ten suggested links are right, it finds most of what a
     person finds, and it beats always answering "no match".
   - If not: switch it off and match by hand.
-  - Note: 100 items is a smoke test, not proof. A person approves every match, always.
+  - Note: 100 items is a smoke test, not proof. Since 2026-12-29 a person no longer approves
+    every match. Two AIs do, and a person decides when a claim goes up. See
+    [weekly-loop.md](weekly-loop.md).
 
 ### Open to the world
 

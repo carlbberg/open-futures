@@ -23,4 +23,7 @@ back with a new meaning: a direction that several claims point to. Formats 1 and
 **Format 2,** 2026-12-26: what used to be called a claim is now a trend, and claims are about
 the future.
 
+On the same day, each signal got `checked` (who stands behind it) and maybe `ai_checks` (what each AI
+said). These are new fields, so the format is still 3.
+
 Missing for now: CSV, SQLite, checksums and an `llms.txt`.

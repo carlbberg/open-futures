@@ -3,3 +3,4 @@ package-lock.json
 dist/
 pages/
 docs/source-check.md
+checks/

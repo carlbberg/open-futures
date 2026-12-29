@@ -24,6 +24,8 @@ someone's imagination. Its level says how much we have found for it so far.
 - **A view never counts as evidence.** Twenty reports that say the same thing
   don't make it more likely. They may all have read the first one. Forecasts are
   asked for only at the last step, on top of the facts.
+- **Someone checks each signal.** Two AIs from different companies, or a person. That is enough up
+  to "plausible". Only a person can approve "likely". See [weekly-loop.md](weekly-loop.md).
 - **A level is not a percentage.** Nobody has tested yet how often each level comes true.
 
 ## From signals to claims

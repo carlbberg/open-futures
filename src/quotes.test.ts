@@ -21,13 +21,13 @@ describe("looking for a quote", () => {
     expect(judge(null, "anything")).toBe("did not open");
   });
 
-  it("lists what a person should look at", () => {
+  it("lists what an AI should look at", () => {
     const url = "https://example.org/a";
     const text = report(
       [{ id: "sig-1", url, result: "did not open" }],
       "2026-12-28",
     );
-    expect(text).toContain("a person should look");
+    expect(text).toContain("an AI tries another way");
     expect(text).toContain(`\`sig-1\`: <${url}>`);
   });
 });

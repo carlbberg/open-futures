@@ -1,3 +1,4 @@
+import { standing } from "./checks.js";
 import { isFact, rate } from "./level.js";
 import type { Claim, Records, Relation, Signal } from "./records.js";
 
@@ -122,7 +123,9 @@ export function clashes(
 }
 
 export function release(r: Records, today = asOf(r)) {
-  const signals = r.signals.filter((s) => s.status !== "withdrawn");
+  const signals = r.signals
+    .filter((s) => s.status !== "withdrawn")
+    .map((s) => ({ ...s, checked: standing(s) }));
   const checked = signals.filter((s) => s.checked_by !== null).length;
   const facts = signals.filter((s) => isFact(s.type)).length;
   const claims = claimsOf(r);
@@ -147,6 +150,8 @@ export function release(r: Records, today = asOf(r)) {
       facts,
       views: signals.length - facts,
       signals_checked_by_a_person: checked,
+      signals_checked_by_two_ais: signals.filter((s) => s.checked === "two AIs")
+        .length,
       unlinked_signals: signals.filter((s) => s.claims.length === 0).length,
     },
     trends: trendsOf(r),

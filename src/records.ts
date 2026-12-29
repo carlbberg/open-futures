@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import type { ValidateFunction } from "ajv";
+import type { AiCheck } from "./checks.js";
 import type { Effect, SignalType } from "./level.js";
 import { isFact } from "./level.js";
 
@@ -44,6 +45,9 @@ export interface Signal {
   claims: { id: string; effect: Effect; why: string }[];
   added_by: string;
   used_ai: boolean;
+  /** What each AI said when it opened the page. See src/checks.ts. */
+  ai_checks?: AiCheck[];
+  /** A person, never an assistant. */
   checked_by: string | null;
   checked_on: string | null;
 }

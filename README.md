@@ -45,6 +45,7 @@ What makes it different, if it works:
 | `trends/`, `claims/`, `signals/`, `sources/` | The records, one small file each                           |
 | `pages/`                                     | The same records as pages to read. The build writes them   |
 | [docs/source-check.md](docs/source-check.md) | Which links open, and whether our quotes are really there  |
+| [docs/weekly-loop.md](docs/weekly-loop.md)   | How AIs and a person keep it up to date                    |
 | [AGENTS.md](AGENTS.md)                       | How to run it, and rules for assistants                    |
 
 ## Running it
