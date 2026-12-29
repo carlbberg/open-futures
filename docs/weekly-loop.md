@@ -100,6 +100,13 @@ the same branch, and Git refuses the second. After a day without work, the job i
 **The records say what comes next.** A new signal with one answer is a job for another company. A dispute
 is a job for the third. Each answer is a small file in `answers/`, so two AIs never edit the same one.
 
+## Drop a link
+
+A person can send any AI app a link in a session on this repository, with nothing else. The skill `add-link` does
+the rest. It reads the page, finds the original, writes up to three signals and links them to the claims they
+support or weaken. From there, nothing is special: another company checks them, the levels follow, and trends whose
+claims moved are read again. A dropped link gets no shortcut, because we all share what we already believe.
+
 ## Claims and trends
 
 Signals say what happens now. Claims and trends say what it could mean, so a person decides every change.
@@ -243,6 +250,7 @@ search less often first. The old signals need checks more than we need new ones.
 | ---------------------------------------------- | ---------------- | -------------------- | ----------- | ---------------------------------- |
 | Open links and look for quotes                 | Codex            | Mondays, 05:10       | All links   | `check-links`                      |
 | Search: gaps, against, odd news, predictions   | Gemini           | Every day, 06:10     | 5 signals   | `search-signals`                   |
+| Add a link that a person sends                 | Any              | When it is sent      | 3 signals   | `add-link`                         |
 | Check signals                                  | Codex            | Every day, 08:10     | 20 signals  | `check-signals`                    |
 | Second answers and ties                        | Claude           | Every day, 10:10     | 20 signals  | `check-signals`                    |
 | Repair or withdraw signals                     | Claude           | Tue, 11:10           | 5 signals   | `repair-signals`                   |

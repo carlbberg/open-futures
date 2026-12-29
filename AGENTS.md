@@ -22,6 +22,7 @@ npm run build
 - Work goes into the `draft` branch through a pull request, or through the command `merge`, which decides
   by itself what may go in. Never change `loop.json`. Nothing goes into `main` without a yes from Carlos, and
   the command `publish` does it.
+- If a person sends only a link, or a link with a few words, use the skill `add-link`.
 - To see what needs doing, run `npm run -s work -- next --company <yours>`. Your company is
   `openai`, `google` or `anthropic`. Instructions for each job are in `skills/`, and
   `docs/weekly-loop.md` says how it all fits together.
