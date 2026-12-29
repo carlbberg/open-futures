@@ -1,4 +1,10 @@
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -306,5 +312,62 @@ describe("the records", () => {
     expect(sameLink("https://example.org/a?id=1")).not.toBe(
       sameLink("https://example.org/a?id=2"),
     );
+  });
+});
+
+/** A copy of the records on disk, so the files themselves are checked against schema/. */
+function onDisk(change: (s: Records["signals"][number]) => void): Records {
+  const root = mkdtempSync(join(tmpdir(), "views-"));
+  for (const k of [
+    ...["schema", "trends", "claims", "signals", "sources"],
+    ...["answers", "weeks", "notes", "improvements"],
+  ])
+    if (existsSync(k)) cpSync(k, join(root, k), { recursive: true });
+  const s = first(
+    structuredClone(load(root)).signals.filter((x) => x.type === "forecast"),
+  );
+  delete s.ai_checks;
+  change(s);
+  writeFileSync(
+    join(root, "signals", "2026", `${s.id}.json`),
+    JSON.stringify(s),
+  );
+  return load(root);
+}
+
+describe("a prediction on disk", () => {
+  it("may fit no claim yet", () => {
+    let id = "";
+    const r = onDisk((s) => {
+      id = s.id;
+      s.claims = [];
+    });
+    expect(r.signals.find((s) => s.id === id)?.claims).toEqual([]);
+  });
+
+  it("doesn't count as a forecast that agrees when it only adds context", () => {
+    const r = copy();
+    const id = first(
+      release(r).claims.filter((c) => c.level === "plausible"),
+    ).id;
+    const base = first(r.signals.filter((s) => s.type === "forecast"));
+    const missing = (effect: "expects" | "context"): string[] => {
+      const more = ["a", "b"].map((x) => ({
+        ...{ ...base, id: x, origin_id: x },
+        claims: [{ id, effect, why: "x" }],
+      }));
+      const now = release({ ...r, signals: [...r.signals, ...more] });
+      return now.claims.find((c) => c.id === id)?.missing ?? [];
+    };
+    expect(missing("expects").join()).not.toContain("forecasts");
+    expect(missing("context").join()).toContain("forecasts");
+  });
+
+  it("never supports a claim", () => {
+    expect(() =>
+      onDisk((s) => {
+        first(s.claims).effect = "supports";
+      }),
+    ).toThrow(/effect/);
   });
 });

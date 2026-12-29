@@ -13,8 +13,8 @@ beforeAll(() => {
   for (const s of real.signals) {
     delete s.ai_checks;
     s.checked_by = s.checked_on = null;
-    if (s.claims.length === 0) s.status = "withdrawn";
   }
+  real.signals = real.signals.filter((s) => s.claims.length > 0);
   for (const c of real.claims) delete c.outcome;
 });
 const copy = (): Records => structuredClone(real);
