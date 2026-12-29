@@ -92,7 +92,11 @@ export function merge(
     // Its work came in another way, for example through a pull request.
     if (git("diff", "--stat", "origin/draft").trim() === "" && !newFiles()[0]) {
       git("reset", "-q", "--hard", "origin/draft");
-      git("push", "-q", "origin", `:refs/heads/job/${job}`);
+      try {
+        git("push", "-q", "origin", `:refs/heads/job/${job}`);
+      } catch {
+        return `job/${job} was already in draft. Its branch can be deleted.`;
+      }
       return `job/${job} was already in draft, so its branch is gone.`;
     }
     if (v.blocked.length > 0 || (!yes && v.lane !== LANES[0]))
