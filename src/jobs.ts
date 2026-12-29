@@ -86,6 +86,9 @@ function pool(r: Records, open: OpenWork[]): Signal[] {
 /** The name says nothing, so the AI that takes the exam doesn't know that it is one. */
 const isExam = (job: string): boolean => job.startsWith("update-");
 
+/** A round of checks on signals that are already in draft. */
+const isRound = (job: string): boolean => job.startsWith("check-");
+
 /** Signals that still need this company's answer. */
 const wants = (s: Signal, company: string): boolean =>
   ["nobody", "one AI", "disputed"].includes(standing(s)) &&
@@ -120,8 +123,12 @@ export function jobs(
     r.trends.flatMap((t) => t.claims.map((c) => c.id)),
   );
 
-  // New signals first: other work waits for them.
-  const fresh = at.open.flatMap((o): Job[] => {
+  // New signals first: other work waits for them. A branch with only answers about old signals
+  // comes after them, or each day's round would push the new ones back.
+  const queue = [...at.open].sort(
+    (a, b) => Number(isRound(a.job)) - Number(isRound(b.job)),
+  );
+  const fresh = queue.flatMap((o): Job[] => {
     // In an exam, one company answers it all, or the result says nothing about either.
     const began = isExam(o.job)
       ? o.signals.find(
