@@ -11,6 +11,7 @@
   "language": "en",
   "type": "event",
   "origin_id": "utah-hb249-2024",
+  "data_until": "2024-05-01",
   "quote": "a governmental entity may not grant legal personhood to, nor recognize legal personhood in: (1) artificial intelligence",
   "factors": ["ai", "politics-trust"],
   "claims": [],
