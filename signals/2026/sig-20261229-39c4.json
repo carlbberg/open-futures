@@ -1,0 +1,22 @@
+{
+  "id": "sig-20261229-39c4",
+  "status": "proposed",
+  "title": "South Korea found 365 illegal AI video ads, 17 using banned fake doctors",
+  "summary": "On 29 December 2026, South Korea's food and drug safety ministry reported 365 illegal AI-made video ads for cosmetics, food, quasi-drugs and medical devices. Seventeen broke new laws that ban AI-generated doctors or other invented experts from recommending these products. Since August, officials have used a National Forensic Service deepfake detector instead of checking videos by eye.",
+  "url": "https://casrai.org/news/south-korea-365-illegal-ai-video-ads-fake-doctors-2026",
+  "source": "casrai",
+  "published": "2026-12-29",
+  "opened_on": "2026-12-29",
+  "places": ["KR"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "korea-mfds-fake-doctor-ai-ads-2026",
+  "data_until": "2026-12-29",
+  "quote": "found 365 illegal AI-made video ads on social media, 17 of them using fake doctors or other invented experts.",
+  "factors": ["ai", "politics-trust"],
+  "claims": [],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

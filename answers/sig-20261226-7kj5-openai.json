@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261226-7kj5-openai",
+  "signal": "sig-20261226-7kj5",
+  "ai": "GPT-6",
+  "company": "openai",
+  "on": "2026-12-29",
+  "of": "8a0921aed73e",
+  "shows": "Two Calcutta High Court judges used AI to map a murder scene from witness testimony. They cited the map in rejecting defence arguments but said it was not decisive in upholding nine life sentences.",
+  "claims": [],
+  "agrees": true,
+  "why": "CASRAI reports the nine life terms and repeated citations of the map despite the judges’ caveat. It says the ruling omits both the AI system and its instructions."
+}
