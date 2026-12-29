@@ -5,6 +5,7 @@ import type { ValidateFunction } from "ajv";
 import type { AiCheck } from "./checks.js";
 import type { Effect, SignalType } from "./level.js";
 import { isFact } from "./level.js";
+import { type Improvement, improvementProblems, type Note } from "./improve.js";
 import type { Week } from "./week.js";
 
 export interface Source {
@@ -122,9 +123,14 @@ export interface Records {
   trends: Trend[];
   /** The pages of the weekly hour. They aren't part of the release. */
   weeks: Week[];
+  /** What went wrong, and what we changed because of it. Not part of the release either. */
+  notes: Note[];
+  improvements: Improvement[];
 }
 
 const KINDS = ["sources", "signals", "claims", "trends"] as const;
+/** Read with the records, but never released. */
+const INSIDE = ["answers", "weeks", "notes", "improvements"] as const;
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
 
 /** Every record of one kind, in the order of the file names, so two builds are the same. */
@@ -139,7 +145,7 @@ function folder(root: string, kind: string): { file: string; data: unknown }[] {
 function schemas(root: string): Record<string, ValidateFunction> {
   const ajv = new Ajv2020({ allErrors: true });
   return Object.fromEntries(
-    [...KINDS, "answers", "weeks"]
+    [...KINDS, ...INSIDE]
       .filter((k) => existsSync(join(root, "schema", `${k}.json`)))
       .map((k) => [
         k,
@@ -276,7 +282,11 @@ export function problems(r: Records): string[] {
     for (const c of s.claims)
       if (!claims.has(c.id)) bad.push(`${s.id}: unknown claim ${c.id}`);
   }
-  bad.push(...claimProblems(r), ...trendProblems(r));
+  bad.push(
+    ...claimProblems(r),
+    ...trendProblems(r),
+    ...improvementProblems(r.notes, r.improvements),
+  );
   return bad;
 }
 
@@ -298,7 +308,7 @@ export function load(root: string): Records {
   const check = schemas(root);
   const bad: string[] = [];
   const out: Record<string, unknown[]> = {};
-  for (const k of [...KINDS, "answers", "weeks"])
+  for (const k of [...KINDS, ...INSIDE])
     out[k] = folder(root, k).map(({ file, data }) => {
       const ok = check[k];
       if (ok && !ok(data))

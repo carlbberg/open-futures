@@ -1,4 +1,5 @@
 import { about, answers, mark, sound, standing } from "./checks.js";
+import { type Improvement, type Lesson, ripe } from "./improve.js";
 import { isFact } from "./level.js";
 import type { Result } from "./quotes.js";
 import { cited, PARTS, type Records, type Signal } from "./records.js";
@@ -12,6 +13,7 @@ export const KINDS = [
   "argue",
   "hour",
   "test",
+  "improve",
   "search",
 ] as const;
 export interface Job {
@@ -33,6 +35,7 @@ export interface OpenWork extends Waiting {
   /** It is ready, and nobody has to see it. */
   alone: boolean;
   week: Week | null;
+  improvement: Improvement | null;
 }
 /** What the last visit to a page gave, and the last day that it was fine. */
 export type Links = Record<
@@ -103,6 +106,8 @@ export function jobs(
     stale: string[];
     /** The months that had an exam. */
     exams: string[];
+    /** What went wrong and isn't solved. */
+    lessons: Lesson[];
   },
 ): Job[] {
   const live = pool(r, at.open);
@@ -288,9 +293,38 @@ export function jobs(
             what: "Hide known mistakes among real signals, for another AI",
           },
         ];
+  // Another company tries a change on old cases before a person sees it.
+  const waiting = at.open.filter((o) => o.job.startsWith("improve-"));
+  const better: Job[] = waiting
+    .filter((o) => o.improvement?.status === "active" && !o.improvement.trial)
+    .filter((o) => o.by !== at.company)
+    .map((o) => ({
+      id: o.job.replace("improve-", "try-"),
+      kind: "improve",
+      what: `Try the new rule of job/${o.job} on old cases`,
+      onto: o.job,
+    }));
+  for (const i of r.improvements)
+    if (i.status === "active" && !i.result && i.look_back_on <= at.today)
+      better.push({
+        id: `review-${i.id}`,
+        kind: "improve",
+        what: `See if the change of ${i.id} to ${i.skill} helped`,
+      });
+  const skills = [...ripe(at.lessons, r.improvements).keys()];
+  if (
+    skills.length > 0 &&
+    waiting.length === 0 &&
+    !r.improvements.some((i) => i.id === hour)
+  )
+    better.push({
+      id: `improve-${hour}`,
+      kind: "improve",
+      what: `Find one pattern in what went wrong with ${skills.join(" or ")}`,
+    });
   const full = at.open.filter((o) => o.waits || o.alone).length > FULL;
   return [
-    ...[...fresh, ...round, ...broken, ...write, ...talk, ...test],
+    ...[...fresh, ...round, ...broken, ...write, ...talk, ...test, ...better],
     ...(full ? [] : [...open, ...pairs]),
   ];
 }

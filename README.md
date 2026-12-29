@@ -44,6 +44,7 @@ What makes it different, if it works:
 | [docs/levels.md](docs/levels.md)             | From sources to claims, and from speculative to likely           |
 | `trends/`, `claims/`, `signals/`, `sources/` | The records, one small file each                                 |
 | `skills/`, `answers/`                        | What AIs do on a schedule, and what each one said about a signal |
+| `notes/`, `improvements/`                    | What went wrong, and which rule changed because of it            |
 | `pages/`                                     | The same records as pages to read. The build writes them         |
 | [docs/source-check.md](docs/source-check.md) | Which links open, and whether our quotes are really there        |
 | [docs/weekly-loop.md](docs/weekly-loop.md)   | How AIs and a person keep it up to date                          |

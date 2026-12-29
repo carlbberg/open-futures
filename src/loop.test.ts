@@ -24,6 +24,8 @@ beforeAll(() => {
   real = load(".");
   // The tests must not depend on what the loop did since they were written.
   real.weeks = [];
+  real.notes = [];
+  real.improvements = [];
   for (const c of real.claims)
     c.search_log = c.search_log.filter((l) => l.on < "2026-12-29");
   for (const s of real.signals) {
@@ -148,7 +150,7 @@ describe("who stands behind a signal", () => {
     const open = (company: string): string[] =>
       jobs(branch, {
         ...{ today: "2026-12-29", company, links: {}, scans: [], open: [] },
-        ...{ stale: [], exams: ["2026-12"] },
+        ...{ stale: [], exams: ["2026-12"], lessons: [] },
       }).flatMap((j) => j.signals ?? []);
     expect(open("openai")).not.toContain(s.id);
     say(s, "anthropic", true);
@@ -289,6 +291,7 @@ describe("the queue", () => {
     open: [],
     stale: [],
     exams: ["2026-12"],
+    lessons: [],
   };
 
   const search = (r: Records, more: Partial<OpenWork> = {}): OpenWork => ({
@@ -301,6 +304,7 @@ describe("the queue", () => {
     changes: [],
     passages: [],
     week: null,
+    improvement: null,
     ...more,
   });
 
@@ -540,6 +544,7 @@ describe("the monthly exam", () => {
           scans: [],
           stale: [],
           exams: [],
+          lessons: [],
         },
         open: [
           {
@@ -549,7 +554,7 @@ describe("the monthly exam", () => {
               signals: branch.signals,
             },
             ...{ unchecked: [s.id], waits: false, alone: false },
-            ...{ changes: [], passages: [], week: null },
+            ...{ changes: [], passages: [], improvement: null, week: null },
           },
         ],
       }).find((j) => j.id.includes("2027-01") && !j.id.includes("-04"))?.id;
@@ -652,6 +657,7 @@ describe("the weekly hour", () => {
           scans: [],
           stale: [],
           exams: ["2026-12"],
+          lessons: [],
         },
         open: w
           ? [
@@ -668,6 +674,7 @@ describe("the weekly hour", () => {
                   changes: [],
                   passages: [],
                   week: w,
+                  improvement: null,
                 },
               },
             ]

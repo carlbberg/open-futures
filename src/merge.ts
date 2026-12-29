@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { guard } from "./improve.js";
 import { explain, judge, LANES } from "./lane.js";
 import { filesSince, git, lines, newFiles, recordsAt } from "./open.js";
 import { load } from "./records.js";
@@ -80,11 +81,9 @@ export function merge(
           approve(`trends/${t.id}.json`, yes.by, yes.on);
     npm("build");
     const files = [...new Set([...filesSince("origin/draft"), ...newFiles()])];
-    const v = judge(
-      release(recordsAt("origin/draft")),
-      release(load(".")),
-      files,
-    );
+    const now = load(".");
+    const v = judge(release(recordsAt("origin/draft")), release(now), files);
+    v.blocked.push(...guard(job, now.improvements, files));
     if (v.blocked.length > 0 || (!yes && v.lane !== LANES[0]))
       throw new Error(`It can't go in by itself now.\n${explain(v)}`);
     npm("check");

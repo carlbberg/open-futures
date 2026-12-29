@@ -28,4 +28,6 @@ npm run build
   through `npm run work`, and only for pages they opened.
 - `pages/` is written by `npm run build`. Change the records, then commit both. The checks fail
   if they don't match.
+- When a page, a rule or a script gets in your way during a job, write it down with the command `note`. It is
+  how the skills get better. Don't fix the skill yourself.
 - Never put a key in a file.

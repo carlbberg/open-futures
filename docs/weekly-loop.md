@@ -52,7 +52,8 @@ from the records in `draft` and on the branches that wait, so there is no list t
 4. **Read trends again** when their claims moved, and write the weekly page from Thursday on.
 5. **Argue** against each card, then go through them with Carlos.
 6. **Test the checker** once a month.
-7. **Search:** one search against a claim for each one that fills a gap. Nobody searches for the same
+7. **Improve a skill,** when it went wrong in at least three different cases.
+8. **Search:** one search against a claim for each one that fills a gap. Nobody searches for the same
    thing again for 90 days. When more than 20 finished changes wait to go in, searching stops. That
    includes the ones that only need a merge.
 
@@ -76,6 +77,28 @@ writes why each change makes sense. An AI from another company writes the best a
 
 Carlos opens any of the apps and says "Use the weekly-hour skill". The page is also in `pages/weeks/`. The
 repository is public, and so are the answers and notes.
+
+## How it gets better
+
+The same loop works on its own instructions. **AIs propose a change, and a person decides.**
+
+1. **Each run writes down what went wrong,** in a small file in `notes/`: a page that didn't open, an unclear
+   rule, or a script that failed. A script adds a note when an AI says no to a new signal. Wrong signals that
+   Carlos found and mistakes that an exam missed count too.
+2. **One AI looks for one pattern a week.** It needs three different cases. It changes a few words in one skill,
+   and says in `improvements/` what could get worse.
+3. **An AI from another company tries it** on at least three bad cases and three good ones. It must help half of
+   the bad ones, and spoil none.
+4. **Carlos decides,** with one card in the weekly hour that shows the old and the new rule.
+5. **After four weeks, an AI looks back.** If it got worse, the next card undoes it. Until then, the same skill
+   doesn't change again.
+
+**What keeps it honest.** Better means fewer wrong signals, not more agreement. AIs could learn to agree and
+still be wrong. This loop can't change the exam, the levels, the scripts, `loop.json`, who must see a change, or
+its own rules. `src/improve.ts` refuses such a branch, also after a yes. No skill may have more than 1,200 words.
+
+**What it can't do.** It learns only from what somebody noticed. A mistake that all the AIs share shows up only in
+the exam and in the signals that Carlos looks at.
 
 ## What closes the door
 
@@ -115,7 +138,11 @@ search less often first. The old signals need checks more than we need new ones.
 | Write the cards and the changed trend passages | Claude     | Thu, 14:10           | 10 cards     | `write-week`                       |
 | Argue against each card                        | Codex      | Thu, 18:10           | 10 cards     | `argue-against`                    |
 | **Decide, read, think and publish**            | **Carlos** | **Friday, one hour** | **10 cards** | `weekly-hour`, never on a schedule |
+| Find a pattern, and change one rule            | Claude     | Wed, 15:10           | 1 change     | `improve-skills`                   |
+| Try the new rule on old cases                  | Codex      | Wed, 18:10           | 6 cases      | `improve-skills`                   |
 | Hide known mistakes for Codex, count the catch | Claude     | Mon, 15:10           | 20 mistakes  | `test-checker`                     |
+
+The two improvement jobs start after about four weeks, when there is enough to learn from.
 
 No AI checks its own work: Gemini finds, Codex checks, and Claude decides ties and writes. The table
 is only a plan. To give a job to another AI, change its scheduled task, and nothing in this
