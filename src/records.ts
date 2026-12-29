@@ -5,6 +5,7 @@ import type { ValidateFunction } from "ajv";
 import type { AiCheck } from "./checks.js";
 import type { Effect, SignalType } from "./level.js";
 import { isFact } from "./level.js";
+import type { Week } from "./week.js";
 
 export interface Source {
   id: string;
@@ -119,6 +120,8 @@ export interface Records {
   signals: Signal[];
   claims: Claim[];
   trends: Trend[];
+  /** The pages of the weekly hour. They aren't part of the release. */
+  weeks: Week[];
 }
 
 const KINDS = ["sources", "signals", "claims", "trends"] as const;
@@ -136,7 +139,7 @@ function folder(root: string, kind: string): { file: string; data: unknown }[] {
 function schemas(root: string): Record<string, ValidateFunction> {
   const ajv = new Ajv2020({ allErrors: true });
   return Object.fromEntries(
-    [...KINDS, "answers"]
+    [...KINDS, "answers", "weeks"]
       .filter((k) => existsSync(join(root, "schema", `${k}.json`)))
       .map((k) => [
         k,
@@ -295,7 +298,7 @@ export function load(root: string): Records {
   const check = schemas(root);
   const bad: string[] = [];
   const out: Record<string, unknown[]> = {};
-  for (const k of [...KINDS, "answers"])
+  for (const k of [...KINDS, "answers", "weeks"])
     out[k] = folder(root, k).map(({ file, data }) => {
       const ok = check[k];
       if (ok && !ok(data))

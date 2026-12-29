@@ -2,27 +2,46 @@ import { execFileSync } from "node:child_process";
 import {
   existsSync,
   mkdirSync,
-  mkdtempSync,
   readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { type AiCheck, mark, status } from "./checks.js";
+import {
+  closed,
+  failed,
+  type Exam,
+  type Loop,
+  mark as markExam,
+  type Mistake,
+} from "./exam.js";
 import { isId, newId } from "./id.js";
 import { type Job, jobs, KINDS, type Links, type OpenWork } from "./jobs.js";
-import { explain, judge, LANES } from "./lane.js";
+import { explain, judge } from "./lane.js";
 import type { Effect } from "./level.js";
-import { load, type Records, type Signal } from "./records.js";
+import { approve, merge } from "./merge.js";
+import {
+  filesSince,
+  git,
+  inDraft,
+  lines,
+  newFiles,
+  openWork,
+  readAt,
+  recordsAt,
+  stale,
+} from "./open.js";
+import { load, type Signal } from "./records.js";
 import { release } from "./release.js";
 import { finish, free, take } from "./take.js";
+import { prepare, unargued, unwritten, type Week } from "./week.js";
 
 const HELP = `npm run -s work -- <command>
 
-  next    --company google [--kind check|repair|search] [--count 5]
+  next    --company google [--kind check|repair|write|argue|hour|test|search] [--count 5]
   take    <job> --company google            makes the branch job/<job>, or says it's taken
   finish                                    sends the committed work of this job
   id      <date>                            a new id for a signal published that day
@@ -30,7 +49,17 @@ const HELP = `npm run -s work -- <command>
   look    <signal>                          the link and the quote, without our summary
   answer  <signal> --ai Codex --company openai --shows "..." --claims "id:supports,id:context" (or none)
   agree   <signal> --yes | --no  --why "..."
-  lane    [--base origin/draft]             who must see the changes since then`;
+  lane    [--base origin/draft]             who must see the changes since then
+  merge                                     brings in what goes in by itself, if loop.json allows it
+  week    --company anthropic               prepares the page for the weekly hour
+  ready   [--argued]                        says what the page still lacks
+  score   <2027-01>                         counts what an exam caught
+
+Only when Carlos says so, in this conversation:
+  decide  <card> --answer yes|no|later [--why "..."]
+  sample  <signal> --answer right|wrong [--why "..."]
+  approve <trend or claim> --by "Name"
+  merge   <job> --approved --by "Name"`;
 
 const today = new Date().toISOString().slice(0, 10);
 const { values: v, positionals } = parseArgs({
@@ -46,17 +75,21 @@ const { values: v, positionals } = parseArgs({
     no: { type: "boolean" },
     why: { type: "string" },
     base: { type: "string", default: "origin/draft" },
+    answer: { type: "string" },
+    by: { type: "string" },
+    approved: { type: "boolean" },
+    argued: { type: "boolean" },
   },
 });
 const [command = "", id = ""] = positionals;
 
-const need = (name: "company" | "ai" | "shows" | "claims" | "why"): string => {
+const need = (
+  name: "company" | "ai" | "shows" | "claims" | "why" | "answer" | "by",
+): string => {
   const value = v[name]?.trim();
   if (!value) throw new Error(`--${name} is missing`);
   return value;
 };
-const git = (...args: string[]): string =>
-  execFileSync("git", args, { encoding: "utf8", maxBuffer: 1e8 });
 
 function signalFile(): string {
   if (!isId(id)) throw new Error("Which signal?");
@@ -86,78 +119,36 @@ function keep(a: AiCheck): void {
   console.log(`${id}: ${s ? status(s) : "gone"}`);
 }
 
-/** The records at one commit. */
-function recordsAt(commit: string): Records {
-  const dir = mkdtempSync(join(tmpdir(), "records-"));
-  try {
-    const tar = join(dir, "all.tar");
-    git("archive", "-o", tar, commit);
-    execFileSync("tar", ["-xf", tar, "-C", dir]);
-    return load(dir);
-  } finally {
-    rmSync(dir, { recursive: true });
-  }
-}
-const filesSince = (from: string, to: string[]): string[] =>
-  git("diff", "--name-only", "--no-renames", from, ...to)
-    .split("\n")
-    .filter(Boolean);
-
-/** Work that waits on the branches of jobs. A branch with broken records is left out, and named. */
-function openWork(): OpenWork[] {
-  git(
-    ...["fetch", "-q", "--prune", "origin"],
-    ...["+refs/heads/draft:refs/remotes/origin/draft"],
-    ...["+refs/heads/job/*:refs/remotes/origin/job/*"],
-  );
-  return git(
-    "for-each-ref",
-    "--format=%(refname:lstrip=4)%09%(objectname)%09%(subject)",
-    "refs/remotes/origin/job/",
-  )
-    .split("\n")
-    .filter(Boolean)
-    .flatMap((line) => {
-      const [job = "", commit = "", subject = ""] = line.split("\t");
-      if (subject.startsWith("Take the job ")) return [];
-      try {
-        const base = git("merge-base", "origin/draft", commit).trim();
-        const now = recordsAt(commit);
-        const verdict = judge(
-          release(recordsAt(base)),
-          release(now),
-          filesSince(base, [commit]),
-        );
-        return [
-          {
-            job,
-            signals: now.signals,
-            unchecked: verdict.blocked.map((b) => b.id),
-            waits: verdict.blocked.length === 0 && verdict.lane !== LANES[0],
-          },
-        ];
-      } catch (e) {
-        console.error(
-          `job/${job} can't be read: ${e instanceof Error ? e.message : ""}`,
-        );
-        return [];
-      }
-    });
-}
-function queue(): Job[] {
-  const open = openWork();
+const queue = (): Job[] => queueWith(openWork());
+function queueWith(open: OpenWork[]): Job[] {
   const draft = recordsAt("origin/draft");
-  const read = (path: string): string => git("show", `origin/draft:${path}`);
   return jobs(draft, {
     today,
     company: company(),
-    links: JSON.parse(read("checks/links.json")) as Links,
-    scans: git("ls-tree", "--name-only", "origin/draft", "scans/")
-      .split("\n")
-      .map((f) => f.replace("scans/", "").replace(".md", "")),
+    links: inDraft<Links>("checks/links.json", {}),
+    scans: lines(git("ls-tree", "--name-only", "origin/draft", "scans/")).map(
+      (f) => f.replace("scans/", "").replace(".md", ""),
+    ),
     open,
+    stale: stale(draft),
+    exams: inDraft<Exam[]>("checks/exams.json", []).map((e) => e.id),
   });
 }
+function save(file: string, data: unknown): void {
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`);
+  execFileSync("npx", ["prettier", "--write", file], { stdio: "pipe" });
+}
+const readList = <T>(file: string): T[] =>
+  existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as T[]) : [];
+/** The page of the week on this branch. */
+function thisWeek(): { file: string; week: Week } {
+  const week = load(".").weeks.at(-1);
+  if (!week) throw new Error("There is no page for a week here");
+  return { file: join("weeks", `${week.id}.json`), week };
+}
+const yesFrom = (): { by: string; on: string } | null =>
+  v.approved ? { by: need("by"), on: today } : null;
 
 const commands: Record<string, () => void> = {
   next() {
@@ -171,10 +162,14 @@ const commands: Record<string, () => void> = {
     console.log(`${String(list.length)} free, ${String(all.length)} in all`);
   },
   take() {
-    const job = queue().find((j) => j.id === id);
-    if (!job && !/^links-\d{4}-\d{2}-\d{2}$/.test(id))
+    const open = openWork();
+    const job = queueWith(open).find((j) => j.id === id);
+    // Something a person asked for on a branch that waits goes back to that branch.
+    const fixed = open.find((o) => id === `fix-${o.job}`)?.job;
+    // These two are never in the list: a check of the links, and something a person asked for.
+    if (!job && !/^(links-\d{4}-\d{2}-\d{2}|fix-[a-z0-9-]+)$/.test(id))
       throw new Error(`${id} isn't in the queue now. Use the command next`);
-    console.log(take(id, company(), ".", job?.onto));
+    console.log(take(id, company(), ".", job?.onto ?? fixed));
   },
   finish() {
     console.log(finish());
@@ -266,14 +261,135 @@ const commands: Record<string, () => void> = {
   },
   lane() {
     const base = git("merge-base", v.base, "HEAD").trim();
-    const files = [
-      ...filesSince(base, []),
-      ...git("ls-files", "--others", "--exclude-standard")
-        .split("\n")
-        .filter(Boolean),
-    ];
+    const files = [...filesSince(base), ...newFiles()];
     console.log(
       explain(judge(release(recordsAt(base)), release(load(".")), files)),
+    );
+  },
+  merge() {
+    const open = openWork();
+    // A failed exam counts at once. A passed one counts when a person has let it in.
+    const failure = open
+      .filter((o) => o.job.startsWith("score-"))
+      .flatMap((o) =>
+        readAt<Exam[]>(`origin/job/${o.job}`, "checks/exams.json", []),
+      )
+      .find(failed);
+    const shut = failure
+      ? `the exam ${failure.id} caught only ${String(failure.caught)} of ${String(failure.planted)}`
+      : closed(
+          inDraft<Loop>("loop.json", { merge_by_itself: false }),
+          inDraft<Exam[]>("checks/exams.json", []),
+          inDraft<Mistake[]>("checks/mistakes.json", []),
+        );
+    if (id) {
+      const yes = yesFrom();
+      const job = open.find((o) => o.job === id);
+      if (!job) throw new Error(`There is no work on job/${id}`);
+      if (!yes && shut) throw new Error(`Nothing goes in by itself: ${shut}`);
+      if (!yes && !job.alone) throw new Error("This one waits for a person");
+      console.log(merge(id, yes));
+      return;
+    }
+    const ready = open.filter((o) => o.alone && !o.job.startsWith("update-"));
+    if (shut) console.log(`Nothing goes in by itself: ${shut}.`);
+    for (const o of ready)
+      try {
+        console.log(shut ? `Would go in: job/${o.job}` : merge(o.job, null));
+      } catch (e) {
+        console.error(e instanceof Error ? e.message : e);
+      }
+    const rest = open.filter((o) => o.waits).length;
+    console.log(
+      `${String(ready.length)} ready, ${String(rest)} wait for a person, ${String(open.length - ready.length - rest)} wait for checks`,
+    );
+  },
+  week() {
+    const branch = git("branch", "--show-current").trim();
+    if (!branch.startsWith("job/week-"))
+      throw new Error("Take the job of the week first");
+    const name = branch.replace("job/week-", "");
+    const until = git("rev-parse", "origin/draft").trim();
+    const now = recordsAt(until);
+    const last = now.weeks.at(-1)?.until;
+    let since =
+      last ?? git("rev-list", "-1", "--before=7 days ago", until).trim();
+    let before = now;
+    try {
+      before = recordsAt(since);
+    } catch {
+      // The first week has nothing readable to compare with.
+      since = until;
+    }
+    const open = openWork().filter((o) => !/^(week|update)-/.test(o.job));
+    const week = prepare({
+      ...{ id: name, since, until, writtenBy: company() },
+      ...{ before, now, open, weeks: now.weeks },
+    });
+    if (since === until) {
+      week.numbers = {};
+      console.log(
+        "There is no older week to compare with, so there are no numbers.",
+      );
+    }
+    save(join("weeks", `${name}.json`), week);
+    console.log(
+      `weeks/${name}.json has ${String(week.cards.length)} cards. Write the summary, each reason and the odd news.`,
+    );
+  },
+  ready() {
+    const { week } = thisWeek();
+    const left = [...unwritten(week), ...(v.argued ? unargued(week) : [])];
+    if (left.length > 0) throw new Error(`Still missing: ${left.join(", ")}`);
+    console.log("Complete");
+  },
+  decide() {
+    const { file, week } = thisWeek();
+    const card = week.cards.find((c) => c.id === Number(id));
+    if (!card) throw new Error("Which card?");
+    const answer = need("answer");
+    if (answer !== "yes" && answer !== "no" && answer !== "later")
+      throw new Error("--answer is yes, no or later");
+    Object.assign(card, { answer, note: v.why ?? "" });
+    save(file, week);
+    console.log(`Card ${id}: ${answer}`);
+  },
+  sample() {
+    const { file, week } = thisWeek();
+    const one = week.sample.find((s) => s.signal === id);
+    if (!one) throw new Error("Which signal?");
+    const answer = need("answer");
+    if (answer !== "right" && answer !== "wrong")
+      throw new Error("--answer is right or wrong");
+    Object.assign(one, { answer, note: v.why ?? "" });
+    save(file, week);
+    if (answer === "wrong")
+      save("checks/mistakes.json", [
+        ...readList<Mistake>("checks/mistakes.json"),
+        { on: today, signal: id, why: need("why") },
+      ]);
+    console.log(`${id}: ${answer}`);
+  },
+  approve() {
+    const file = ["trends", "claims"]
+      .map((d) => join(d, `${id}.json`))
+      .find((f) => /^[a-z0-9-]+$/.test(id) && existsSync(f));
+    if (!file) throw new Error("Which trend or claim?");
+    approve(file, need("by"), today);
+    console.log(`${id}: approved by ${need("by")}`);
+  },
+  score() {
+    const exam = openWork().find((o) => o.job === `update-${id}`);
+    if (!exam) throw new Error(`There is no exam for ${id}`);
+    const commit = `origin/job/${exam.job}`;
+    const base = git("merge-base", "origin/draft", commit).trim();
+    const result = markExam(
+      ...([id, today, recordsAt(base).signals] as const),
+      ...([exam.signals, exam.by] as const),
+    );
+    save("checks/exams.json", [...readList<Exam>("checks/exams.json"), result]);
+    console.log(
+      `${result.company} caught ${String(result.caught)} of ${String(result.planted)}, with ${String(result.false_alarms)} false alarms in ${String(result.harmless)}`,
     );
   },
 };

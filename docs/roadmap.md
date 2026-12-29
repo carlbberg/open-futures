@@ -197,16 +197,14 @@ How it works, who does what and when: [weekly-loop.md](weekly-loop.md).
 - [ ] **W2. Test the checker.** Carlos answers about 15 of the 50 signals.
   - Needs: W1
   - Done when: two AIs checked the 50, and we know how many of 20 planted mistakes they caught.
-- [ ] **W3. The other skills.** Repair, merge, cards and the page for the weekly hour.
-  - Note: search is written, and the queue
-    also reads the branches that wait for checks.
+- [x] **W3. The other skills.** Search, repair, merge, the weekly page, the arguments against and the exam.
   - Needs: W1
 - [ ] **W4. Four weeks that change nothing by themselves.** **Gate.**
   - Needs: W2, W3
   - Done when: the checker caught at least 18 of 20 mistakes, and Carlos agreed with at least nine
     in ten of its answers.
   - If not: nothing merges by itself.
-- [ ] **W5. Let the merge skill put the first two lanes into `draft`.**
+- [ ] **W5. Let the merge skill put the first two lanes into `draft`,** with one word in `loop.json`.
   - Needs: W4, and an account of its own for the checker.
 
 ### AI suggestions

@@ -8,11 +8,24 @@ import { jobs, monday, type OpenWork } from "./jobs.js";
 import { explain, judge, type Verdict } from "./lane.js";
 import { cited, load, PARTS, type Records, type Signal } from "./records.js";
 import { release } from "./release.js";
+import { closed, type Exam, mark as markExam } from "./exam.js";
 import { finish, free, take } from "./take.js";
+import {
+  passages,
+  prepare,
+  unargued,
+  unwritten,
+  type Week,
+  weekPage,
+} from "./week.js";
 
 let real: Records;
 beforeAll(() => {
   real = load(".");
+  // The tests must not depend on what the loop did since they were written.
+  real.weeks = [];
+  for (const c of real.claims)
+    c.search_log = c.search_log.filter((l) => l.on < "2026-12-29");
   for (const s of real.signals) {
     delete s.ai_checks;
     s.checked_by = s.checked_on = null;
@@ -231,6 +244,8 @@ describe("the queue", () => {
     links: {},
     scans: [],
     open: [],
+    stale: [],
+    exams: ["2026-12"],
   };
 
   const search = (r: Records, more: Partial<OpenWork> = {}): OpenWork => ({
@@ -238,6 +253,11 @@ describe("the queue", () => {
     signals: r.signals,
     unchecked: [],
     waits: false,
+    alone: false,
+    by: "google",
+    changes: [],
+    passages: [],
+    week: null,
     ...more,
   });
 
@@ -414,5 +434,207 @@ describe("the answers of AIs", () => {
       "unknown",
     );
     expect(() => withAnswer({ company: "google" })).toThrow("the id isn't");
+  });
+});
+
+describe("the monthly exam", () => {
+  const exam = (caught: number, planted = 20): Exam => ({
+    ...{ id: "2027-01", on: "2027-01-05", company: "openai", planted, caught },
+    ...{ harmless: 10, false_alarms: 0, missed: [] },
+  });
+  const on = { merge_by_itself: true };
+
+  it("lets things in only after a pass, and closes again after a mistake", () => {
+    expect(closed({ merge_by_itself: false }, [exam(20)], [])).toContain(
+      "loop.json",
+    );
+    expect(closed(on, [], [])).toContain("no AI");
+    expect(closed(on, [exam(5, 5)], [])).toContain("too short");
+    expect(closed(on, [exam(17)], [])).toContain("17 of 20");
+    expect(closed(on, [exam(18)], [])).toBeNull();
+    const wrong = { on: "2027-01-08", signal: "sig-x", why: "x" };
+    expect(closed(on, [exam(18)], [wrong])).toContain("sig-x");
+    const next = { ...exam(20), on: "2027-02-02" };
+    expect(closed(on, [exam(18), next], [wrong])).toBeNull();
+  });
+
+  it("counts planted mistakes, and false alarms on harmless changes", () => {
+    const signals = copy().signals.slice(0, 4);
+    const [a, b, c] = signals;
+    must(a).summary = "Wrong.";
+    must(b).published = "2001-01-01";
+    must(c).title = "Another title";
+    say(must(a), "openai", false);
+    say(must(b), "openai", true);
+    say(must(c), "openai", false);
+    const result = markExam(
+      "2027-01",
+      "2027-01-05",
+      real.signals,
+      signals,
+      "anthropic",
+    );
+    expect(result).toMatchObject({
+      ...{ company: "openai", planted: 2, caught: 1 },
+      ...{ harmless: 1, false_alarms: 1 },
+    });
+    expect(result.missed.map((m) => m.signal)).toEqual([must(b).id]);
+  });
+
+  it("is never answered by the company that wrote it, or by two companies", () => {
+    const branch = copy();
+    const s = must(branch.signals[0]);
+    s.summary = "Wrong.";
+    const first = (company: string): string | undefined =>
+      jobs(real, {
+        ...{
+          today: "2027-01-04",
+          company,
+          links: {},
+          scans: [],
+          stale: [],
+          exams: [],
+        },
+        open: [
+          {
+            ...{
+              job: "update-2027-01",
+              by: "anthropic",
+              signals: branch.signals,
+            },
+            ...{ unchecked: [s.id], waits: false, alone: false },
+            ...{ changes: [], passages: [], week: null },
+          },
+        ],
+      }).find((j) => j.id.includes("2027-01") && !j.id.includes("-04"))?.id;
+    expect(first("anthropic")).toBeUndefined();
+    expect(first("openai")).toBe("check-update-2027-01-openai");
+    say(s, "openai", false);
+    expect(first("google")).toBe("score-2027-01");
+  });
+});
+
+describe("the weekly hour", () => {
+  const week = (
+    now: Records,
+    open: Parameters<typeof prepare>[0]["open"] = [],
+    weeks: Week[] = [],
+  ): Week =>
+    prepare({
+      ...{ id: "2027-01-01", since: "a".repeat(40), until: "b".repeat(40) },
+      ...{ writtenBy: "anthropic", before: real, now, open, weeks },
+    });
+
+  it("puts what waits first, then what went in by itself", () => {
+    const now = copy();
+    const s = must(
+      now.signals.find((x) => x.claims.some((c) => c.effect === "supports")),
+    );
+    now.signals = now.signals.filter((x) => x.id !== s.id);
+    const w = week(now, [
+      {
+        ...{ job: "gap-x", waits: true, passages: [] },
+        changes: [
+          {
+            what: "x: from speculative to early signs",
+            lane: "waits for a yes or no",
+          },
+        ],
+      },
+      { job: "gap-y", waits: false, changes: [], passages: [] },
+    ]);
+    expect(w.cards[0]).toMatchObject({ id: 1, job: "gap-x", kind: "decide" });
+    expect(w.cards.some((c) => c.job === "gap-y")).toBe(false);
+    expect(unwritten(w)).toContain("the summary");
+    expect(unargued(w)).toContain("card 1");
+    expect(weekPage(w, now)).toContain("x: from speculative to early signs");
+  });
+
+  it("has at most ten cards and three signals, and never the same signal twice", () => {
+    const now = copy();
+    for (const s of now.signals) {
+      say(s, "a", true);
+      say(s, "b", true);
+    }
+    const open = Array.from({ length: 12 }, (_, i) => ({
+      ...{ job: `gap-${String(i)}`, waits: true, passages: [] },
+      changes: [
+        {
+          what: `c${String(i)}: new claim`,
+          lane: "waits for a yes or no" as const,
+        },
+      ],
+    }));
+    const first = week(now, open);
+    expect(first.cards).toHaveLength(10);
+    expect(first.also).toHaveLength(2);
+    expect(first.sample).toHaveLength(3);
+    const seen = first.sample.map((s) => s.signal);
+    expect(
+      week(now, open, [first]).sample.some((s) => seen.includes(s.signal)),
+    ).toBe(false);
+  });
+
+  it("shows only the paragraphs that changed", () => {
+    const now = copy();
+    const t = must(now.trends[0]);
+    const old = must(t.text.now[0]);
+    t.text.now[0] = "New words.";
+    expect(passages(real.trends, now.trends)).toEqual([
+      { trend: t.id, before: old, after: "New words." },
+    ]);
+  });
+
+  it("goes from the writer to another company, and then to the person", () => {
+    const page = { ...week(copy()), written_by: "anthropic" };
+    page.cards = [
+      {
+        ...{ id: 1, job: null, kind: "told", changes: ["x"], passages: [] },
+        ...{ reason: "x", against: "", answer: null, note: "" },
+      },
+    ];
+    const next = (
+      company: string,
+      w: Week | null,
+      today = "2026-12-31",
+    ): string[] =>
+      jobs(real, {
+        ...{
+          today,
+          company,
+          links: {},
+          scans: [],
+          stale: [],
+          exams: ["2026-12"],
+        },
+        open: w
+          ? [
+              {
+                ...{
+                  job: `week-${w.id}`,
+                  by: "anthropic",
+                  signals: [],
+                  unchecked: [],
+                },
+                ...{
+                  waits: true,
+                  alone: false,
+                  changes: [],
+                  passages: [],
+                  week: w,
+                },
+              },
+            ]
+          : [],
+      })
+        .filter((j) => ["write", "argue", "hour"].includes(j.kind))
+        .map((j) => j.id);
+    expect(next("anthropic", null, "2026-12-30")).toEqual([]);
+    expect(next("anthropic", null)).toEqual(["week-2027-01-01"]);
+    expect(next("anthropic", page)).toEqual([]);
+    expect(next("openai", page)).toEqual(["argue-2027-01-01"]);
+    expect(next("openai", { ...page, argued_by: "openai" })).toEqual([
+      "hour-2027-01-01",
+    ]);
   });
 });
