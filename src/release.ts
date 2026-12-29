@@ -68,7 +68,7 @@ function claimsOf(r: Records) {
         signals: facts,
         lookedAgainst: c.search_log.some((l) => l.looked_for === "against"),
         forecasts: views
-          .filter((s) => s.type === "forecast")
+          .filter((s) => s.type === "forecast" && s.effect === "expects")
           .map((s) => s.origin),
         approved: c.approved_by !== null,
       }),
