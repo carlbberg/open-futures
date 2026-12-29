@@ -26,6 +26,10 @@
   Stanford Institute for Human-Centered AI (university institute that studies AI and speaks up for more oversight of it), 2026-12-18, forecast.\
   _In the source:_ "general acceptance that AI has impacts on early-career jobs"
 
+## Part of a trend
+
+- [Less practice at skilled work](<../trends/less-practice-at-skilled-work.md>)
+
 ## Connected claims
 
 - **Leads to:** [Experts run short](<experts-run-short.md>). People who never start can't become experts.
@@ -37,4 +41,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
 
-[All claims](../README.md) · [The data behind this page](../../claims/fewer-first-jobs.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/fewer-first-jobs.json)

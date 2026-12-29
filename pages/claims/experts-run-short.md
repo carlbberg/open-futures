@@ -24,6 +24,10 @@
   _In the source:_ "There is a 4.15 point difference between the means of the treatment and control groups"\
   _Why it's here:_ Beginners who learn less may not become experts. The claim is about companies that stop hiring them.
 
+## Part of a trend
+
+- [Less practice at skilled work](<../trends/less-practice-at-skilled-work.md>)
+
 ## Connected claims
 
 - **Follows from:** [AI writes all code](<ai-writes-all-code.md>). People who never write code may not learn to judge it.
@@ -40,4 +44,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All claims](../README.md) · [The data behind this page](../../claims/experts-run-short.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/experts-run-short.json)

@@ -30,4 +30,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
 
-[All claims](../README.md) · [The data behind this page](../../claims/nine-in-ten-online.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/nine-in-ten-online.json)

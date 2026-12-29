@@ -19,6 +19,10 @@
   Frontiers (commercial publisher. Authors pay to publish), 2026-09-30, opinion.\
   _In the source:_ "Overall job-loss expectations were low to moderate"
 
+## Part of a trend
+
+- [Jobs hold up so far](<../trends/jobs-hold-up-so-far.md>)
+
 ## Connected claims
 
 - **Contradicts:** [Fewer teachers because of AI](<fewer-teachers-because-of-ai.md>). One says that schools need fewer teachers. The other says that they keep them.
@@ -33,4 +37,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All claims](../README.md) · [The data behind this page](../../claims/teachers-stay-with-ai.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/teachers-stay-with-ai.json)

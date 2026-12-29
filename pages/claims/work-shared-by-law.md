@@ -35,6 +35,10 @@
   _In the source:_ "By the end of 2010, the net effect of STW on employment was negligible or may even have become negative."\
   _Why it's here:_ It points both ways: jobs were saved in the crisis, and the effect faded later.
 
+## Part of a trend
+
+- [Shorter hours become rules](<../trends/shorter-hours-become-rules.md>)
+
 ## Connected claims
 
 - **Leads to:** [Shorter week](<shorter-week.md>). A law that shares the hours makes the normal week shorter.
@@ -55,4 +59,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-28.
 
-[All claims](../README.md) · [The data behind this page](../../claims/work-shared-by-law.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/work-shared-by-law.json)

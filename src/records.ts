@@ -86,13 +86,38 @@ export interface Claim {
   approved_by: string | null;
   approved_on: string | null;
 }
+export const PARTS = [
+  "summary",
+  "now",
+  "why",
+  "against",
+  "meaning",
+  "unknown",
+] as const;
+/** A direction that several claims point to. It is a summary, and never evidence. */
+export interface Trend {
+  id: string;
+  status: "draft" | "frozen" | "withdrawn";
+  title: string;
+  statement: { en: string; "pt-BR": string };
+  wrong_if: string;
+  claims: { id: string; why: string }[];
+  /** Paragraphs. A signal id in curly brackets becomes a link to its source. */
+  text: Record<(typeof PARTS)[number], string[]>;
+  last_checked: string;
+  added_by: string;
+  used_ai: boolean;
+  approved_by: string | null;
+  approved_on: string | null;
+}
 export interface Records {
   sources: Source[];
   signals: Signal[];
   claims: Claim[];
+  trends: Trend[];
 }
 
-const KINDS = ["sources", "signals", "claims"] as const;
+const KINDS = ["sources", "signals", "claims", "trends"] as const;
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
 
 /** Every record of one kind, in the order of the file names, so two builds are the same. */
@@ -169,6 +194,47 @@ function claimProblems(r: Records): string[] {
   return bad;
 }
 
+/** The ids of the signals that a text points to. */
+export const cited = (text: string): string[] =>
+  [...text.matchAll(/\{([^{}]*)\}/g)].map(([, id = ""]) => id);
+
+/** A trend stays short: fewer words than this, without the links. */
+const LONGEST = 500;
+
+/** The rules for trends. */
+function trendProblems(r: Records): string[] {
+  const bad: string[] = [];
+  const claims = new Map(r.claims.map((c) => [c.id, c]));
+  const signals = new Map(r.signals.map((s) => [s.id, s]));
+  for (const t of r.trends) {
+    if ((t.approved_by === null) !== (t.approved_on === null))
+      bad.push(`${t.id}: an approval needs both a person and a date`);
+    const mine = t.claims.map((c) => c.id);
+    for (const id of repeated(mine)) bad.push(`${t.id}: ${id} is in it twice`);
+    for (const id of mine) {
+      const claim = claims.get(id);
+      if (!claim) bad.push(`${t.id}: unknown claim ${id}`);
+      for (const l of claim?.relations ?? [])
+        if (l.type === "contradicts" && mine.includes(l.claim))
+          bad.push(`${t.id}: ${id} and ${l.claim} contradict each other`);
+    }
+    const all = PARTS.flatMap((p) => t.text[p]).join(" ");
+    if (words(all.replace(/ ?\{[^{}]*\}/g, "")) >= LONGEST)
+      bad.push(`${t.id}: the text has ${String(LONGEST)} words or more`);
+    for (const id of cited(all)) {
+      const s = signals.get(id);
+      if (!s || s.status === "withdrawn")
+        bad.push(`${t.id}: unknown signal ${id}`);
+      else if (!isFact(s.type))
+        bad.push(`${t.id}: ${id} is a view, not a fact`);
+    }
+    for (const p of t.text.now)
+      if (cited(p).length === 0)
+        bad.push(`${t.id}: a paragraph about today has no source`);
+  }
+  return bad;
+}
+
 /** The rules that a format cannot express. Returns one line per problem. */
 export function problems(r: Records): string[] {
   const bad: string[] = [];
@@ -200,7 +266,7 @@ export function problems(r: Records): string[] {
     for (const c of s.claims)
       if (!claims.has(c.id)) bad.push(`${s.id}: unknown claim ${c.id}`);
   }
-  bad.push(...claimProblems(r));
+  bad.push(...claimProblems(r), ...trendProblems(r));
   return bad;
 }
 

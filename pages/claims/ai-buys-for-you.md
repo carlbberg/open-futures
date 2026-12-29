@@ -19,6 +19,10 @@
   Andreessen Horowitz (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, forecast.\
   _In the source:_ "A fridge reorders groceries as they run out."
 
+## Part of a trend
+
+- [AI does more, and people check](<../trends/ai-does-more-people-check.md>)
+
 ## Connected claims
 
 - **Leads to:** [Most web visits by AI](<most-web-visits-by-ai.md>). If AI does the shopping, it visits the shops' pages too.
@@ -34,4 +38,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All claims](../README.md) · [The data behind this page](../../claims/ai-buys-for-you.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/ai-buys-for-you.json)

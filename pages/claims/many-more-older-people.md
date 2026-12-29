@@ -22,6 +22,10 @@
   Springer Nature (commercial publisher of journals), 2025-07-11, forecast.\
   _In the source:_ "By 2050, the global population aged 65 and above will double relative to its 2021 figures"
 
+## Part of a trend
+
+- [More older people, fewer relatives to care](<../trends/more-older-people-fewer-carers.md>)
+
 ## Connected claims
 
 - **Leads to:** [Pension age 70](<pension-age-70.md>). More pensions to pay give governments a reason to raise the age.
@@ -34,4 +38,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
 
-[All claims](../README.md) · [The data behind this page](../../claims/many-more-older-people.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/many-more-older-people.json)

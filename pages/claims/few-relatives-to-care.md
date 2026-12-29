@@ -26,6 +26,10 @@
   MDPI (commercial publisher. Authors pay to publish), 2021-12-22, forecast. There were six in 2011.\
   _In the source:_ "The estimated CSR is expected to progressively decline from 6:1 (2011) to 2:1 (2050) for all countries"
 
+## Part of a trend
+
+- [More older people, fewer relatives to care](<../trends/more-older-people-fewer-carers.md>)
+
 ## Connected claims
 
 - **Leads to:** [Companion robots](<companion-robots.md>). Fewer relatives nearby leave more hours alone.
@@ -41,4 +45,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All claims](../README.md) · [The data behind this page](../../claims/few-relatives-to-care.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/few-relatives-to-care.json)

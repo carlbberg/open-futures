@@ -46,6 +46,10 @@
   PLOS (non-profit publisher. Authors pay to publish), 2026-03-11, forecast.\
   _In the source:_ "AI electricity consumption could reach up to 30% of global demand by 2050"
 
+## Part of a trend
+
+- [Data centres use a growing share of electricity](<../trends/data-centres-use-a-growing-share.md>)
+
 ## Connected claims
 
 - **Leads to:** [Home electricity limits](<home-electricity-limits.md>). A grid with little to spare has to ask someone to use less.
@@ -66,4 +70,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-28.
 
-[All claims](../README.md) · [The data behind this page](../../claims/ai-tenth-of-electricity.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/ai-tenth-of-electricity.json)

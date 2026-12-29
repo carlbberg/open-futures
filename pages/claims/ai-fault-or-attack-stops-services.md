@@ -34,6 +34,10 @@
   Forrester (sells research and advice about technology to companies), 2026-10-21, forecast.\
   _In the source:_ "An AI-generated bug or regression will cause a global outage across multiple industries."
 
+## Part of a trend
+
+- [One failure, many places](<../trends/one-failure-many-places.md>)
+
 ## Connected claims
 
 - **Leads to:** [One fault many hospitals](<one-fault-many-hospitals.md>). Hospitals depend on the same programs as everyone else.
@@ -48,4 +52,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All claims](../README.md) · [The data behind this page](../../claims/ai-fault-or-attack-stops-services.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/ai-fault-or-attack-stops-services.json)

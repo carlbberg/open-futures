@@ -28,6 +28,10 @@
   _In the source:_ "1 in 6 people worldwide is affected by loneliness"\
   _Why it's here:_ It shows the problem, not that robots are the answer.
 
+## Part of a trend
+
+- [More older people, fewer relatives to care](<../trends/more-older-people-fewer-carers.md>)
+
 ## Connected claims
 
 - **Leads to:** [AI ends health worker shortage](<ai-ends-health-worker-shortage.md>). Robots could cover hours that nobody is free to cover.
@@ -41,4 +45,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
 
-[All claims](../README.md) · [The data behind this page](../../claims/companion-robots.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/companion-robots.json)

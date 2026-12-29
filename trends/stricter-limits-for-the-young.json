@@ -1,0 +1,51 @@
+{
+  "id": "stricter-limits-for-the-young",
+  "status": "draft",
+  "title": "Stricter limits for the young",
+  "statement": {
+    "en": "Schools and governments set stricter limits on technology for young people.",
+    "pt-BR": "Escolas e governos põem limites mais rígidos à tecnologia para os jovens."
+  },
+  "wrong_if": "Fewer countries have such limits in 2035 than in 2026, or most of them take their bans back.",
+  "claims": [
+    {
+      "id": "no-social-media-under-15",
+      "why": "The limit that reaches furthest outside school."
+    },
+    {
+      "id": "school-bans-on-ai-devices",
+      "why": "The next devices after phones."
+    },
+    {
+      "id": "tests-in-person-for-diplomas",
+      "why": "Universities limit AI at the moment that counts."
+    }
+  ],
+  "text": {
+    "summary": [
+      "Phones came first. Now the limits reach social media, smart glasses and exams. Writing a rule is turning out to be easier than making it work."
+    ],
+    "now": [
+      "UNESCO counted 114 education systems with a national phone ban in March 2026 {sig-20260319-w4t6}. At the end of 2024, there were 79 {sig-20250123-t945}.",
+      "Australia has banned social media for under-16s since December 2025 {sig-20260619-y8wh}. The United Kingdom plans the same from 2027 {sig-20260616-3ygk}. Utah has banned smart glasses during school hours {sig-20260914-utg4}. The Australian state of New South Wales will do so in 2027 {sig-20261209-nsw7}.",
+      "Universities are changing their exams. The University of Sydney will test every student in person from 2027, because of AI {sig-20261125-5hjj}."
+    ],
+    "why": [
+      "Phones gave schools a model to copy. A ban is quick to write, easy to explain and popular with many adults. In a US survey, 56% supported a social media ban for under-16s {sig-20260701-tb4f}. New devices also arrive faster than anyone can study them."
+    ],
+    "against": [
+      "A rule is not the same as a change. In March 2026, about seven in ten Australians under 16 still had an active account {sig-20260619-y8wh}. In 2024, 78% of UK universities in one study used online exams from home for real marks {sig-20260818-v7kx}."
+    ],
+    "meaning": [
+      "Growing up could mean getting access in steps, as with driving or alcohol. That may protect children. It may also mean that every adult has to prove their age online. Schools would still have to decide when to teach these tools, and not only when to ban them."
+    ],
+    "unknown": [
+      "We have no study yet that shows what these bans do to learning or health. We also don't know if countries will keep them when today's devices look old."
+    ]
+  },
+  "last_checked": "2026-12-29",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

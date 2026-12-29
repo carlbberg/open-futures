@@ -23,6 +23,10 @@
   The Register (technology news site paid for by advertising), 2026-02-04, opinion.\
   _In the source:_ "Ultimately, AI will become the primary reader of the Internet."
 
+## Part of a trend
+
+- [AI does more, and people check](<../trends/ai-does-more-people-check.md>)
+
 ## Connected claims
 
 - **Follows from:** [AI buys for you](<ai-buys-for-you.md>). If AI does the shopping, it visits the shops' pages too.
@@ -33,4 +37,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All claims](../README.md) · [The data behind this page](../../claims/most-web-visits-by-ai.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/most-web-visits-by-ai.json)

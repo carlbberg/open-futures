@@ -1,10 +1,25 @@
-# All claims
+# Trends and claims
 
 Each claim is one thing that could happen by 2040, and could turn out wrong. There are 79 claims here.
 
 > Draft. Not every record has been checked by a person.
 
 **Level** goes from speculative to early signs, plausible and likely. **Contested** means that at least one signal points the other way. **For / against** counts independent signals. [How levels work](../docs/levels.md).
+
+## Trends
+
+A trend is a direction that several claims point to. Each fact behind it counts once.
+
+| Trend | What it says | Claims | Facts for / against |
+| --- | --- | --- | --- |
+| [AI does more, and people check](<trends/ai-does-more-people-check.md>) | AI does more of the work, and people move from doing it to checking it. | 5 | 7 / 1 |
+| [Data centres use a growing share of electricity](<trends/data-centres-use-a-growing-share.md>) | Data centres use a growing share of the world's electricity, even as each AI task needs less. | 2 | 3 / 1 |
+| [Jobs hold up so far](<trends/jobs-hold-up-so-far.md>) | The numbers of jobs, doctors and teachers hold up while AI spreads. | 3 | 3 / 0 |
+| [Less practice at skilled work](<trends/less-practice-at-skilled-work.md>) | As AI does more of the work, beginners and experts get less practice. | 3 | 4 / 1 |
+| [More older people, fewer relatives to care](<trends/more-older-people-fewer-carers.md>) | There are more older people, and fewer relatives of the right age to care for each of them. | 4 | 5 / 0 |
+| [One failure, many places](<trends/one-failure-many-places.md>) | Services depend on the same few companies, so one failure reaches more places. | 3 | 7 / 0 |
+| [Shorter hours become rules](<trends/shorter-hours-become-rules.md>) | Shorter working hours are moving from trials into agreements and laws. | 3 | 4 / 1 |
+| [Stricter limits for the young](<trends/stricter-limits-for-the-young.md>) | Schools and governments set stricter limits on technology for young people. | 3 | 6 / 1 |
 
 ## Work and money
 

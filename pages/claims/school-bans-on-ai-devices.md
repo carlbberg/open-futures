@@ -28,6 +28,10 @@
   _In the source:_ "bringing the total to 79 (or 40%)"\
   _Why it's here:_ It is about phones. It shows how fast such rules can spread.
 
+## Part of a trend
+
+- [Stricter limits for the young](<../trends/stricter-limits-for-the-young.md>)
+
 ## Connected claims
 
 - **Related:** [No social media under 15](<no-social-media-under-15.md>). Both limit what children can use, one at school and one everywhere.
@@ -44,4 +48,4 @@
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
 
-[All claims](../README.md) · [The data behind this page](../../claims/school-bans-on-ai-devices.json)
+[All trends and claims](../README.md) · [The data behind this page](../../claims/school-bans-on-ai-devices.json)

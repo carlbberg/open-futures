@@ -1,0 +1,51 @@
+{
+  "id": "one-failure-many-places",
+  "status": "draft",
+  "title": "One failure, many places",
+  "statement": {
+    "en": "Services depend on the same few companies, so one failure reaches more places.",
+    "pt-BR": "Os serviços dependem das mesmas poucas empresas, então uma falha chega a mais lugares."
+  },
+  "wrong_if": "The largest suppliers lose share for several years, or services keep running when one of them fails.",
+  "claims": [
+    {
+      "id": "one-fault-many-hospitals",
+      "why": "The clearest case, because hospitals can't wait."
+    },
+    {
+      "id": "ai-fault-or-attack-stops-services",
+      "why": "AI adds a new way to cause such a failure."
+    },
+    {
+      "id": "three-companies-health-records",
+      "why": "Fewer suppliers mean that each failure reaches more people."
+    }
+  ],
+  "text": {
+    "summary": [
+      "Many hospitals, banks and websites rely on the same few suppliers. That works well on most days. When one supplier fails, many places stop together."
+    ],
+    "now": [
+      "On 19 July 2024, a security company sent out a bad update. Researchers saw 759 of 2,232 US hospitals lose at least one online service {sig-20261105-5xju}. In October 2025, a fault in one Amazon region spread to many of its other services {sig-20251020-sufu}.",
+      "The suppliers are few. Three firms hold 61% of the world cloud market {sig-20261029-d4cu}. In the United States, two companies kept the health records for 72% of hospital beds in 2021. In 2012, it was 38% {sig-20221108-ngrv}.",
+      "Attacks now use AI too. After one of them, a company closed its online helpdesk service for every customer {sig-20261222-hefj}. In Bangladesh, at least 34 banks cut online services. The central bank's first view is that those attacks used AI {sig-20261225-85xv}."
+    ],
+    "why": [
+      "Large suppliers are often cheaper, and safer on a normal day. Each hospital or bank makes a sensible choice. Together, those choices put many of them on the same system. Nobody sees the risk until the day it fails."
+    ],
+    "against": [
+      "None of our facts counts against this trend, and we haven't searched enough to be sure. Two facts do ask for caution. In Switzerland, the first confirmed attacks by AI agents on basic services caused no large failure {sig-20261127-42zq}. And smaller firms that rent out AI computers are growing fast, which could spread the risk {sig-20261029-d4cu}."
+    ],
+    "meaning": [
+      "A backup has to come from somewhere else, or it fails too. Paper forms, a second supplier and trained staff cost money every year. They only look useful on the worst day. Governments may start to demand them, as they do with fire exits."
+    ],
+    "unknown": [
+      "We found no study that counts such failures over many years. So we can't say that they happen more often. The figures for health records are only from the United States."
+    ]
+  },
+  "last_checked": "2026-12-29",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

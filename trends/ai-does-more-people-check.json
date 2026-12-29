@@ -1,0 +1,59 @@
+{
+  "id": "ai-does-more-people-check",
+  "status": "draft",
+  "title": "AI does more, and people check",
+  "statement": {
+    "en": "AI does more of the work, and people move from doing it to checking it.",
+    "pt-BR": "A IA faz mais do trabalho, e as pessoas passam de fazer a conferir."
+  },
+  "wrong_if": "AI's part of new code and of web visits stops growing for several years, or people go back to doing most of the work themselves.",
+  "claims": [
+    {
+      "id": "ai-writes-all-code",
+      "why": "Programming is where the change is easiest to measure."
+    },
+    {
+      "id": "ai-acts-without-asking",
+      "why": "The next step, when AI stops asking before it acts."
+    },
+    {
+      "id": "ai-does-ai-research",
+      "why": "The same change in research."
+    },
+    {
+      "id": "most-web-visits-by-ai",
+      "why": "AI reads and searches in place of people."
+    },
+    {
+      "id": "ai-buys-for-you",
+      "why": "The same change at home, where people trust it less."
+    }
+  ],
+  "text": {
+    "summary": [
+      "AI now finishes longer pieces of work than it could a year ago. In some jobs, people have stopped doing the task and started checking it. The change is clearest in programming."
+    ],
+    "now": [
+      "Google says that AI writes 75% of its new code, up from 25% in October 2024. Its engineers still review it {sig-20260423-ggq8}. In a survey of more than 400 companies, programmers said AI wrote about half of their code {sig-20260630-dxq2}.",
+      "The tasks are getting longer too. One test looks at the longest software task that AI finishes half the time. At the end of 2023, that was four minutes. Two years later, it was almost six hours {sig-20260129-fxz6}.",
+      "It is spreading beyond code. One company counts visits to the websites of its customers. Early in 2025, there was one AI visit for every 200 by people. By the end of the year, it was one for every 31 {sig-20260204-dhem}. At work, one in five AI sessions ran without asking a person, says a security company {sig-20261214-a2ay}."
+    ],
+    "why": [
+      "Each step is small and saves time. Once AI is usually right, asking for approval feels slow. Companies also compete, so one that waits may fall behind."
+    ],
+    "against": [
+      "People trust AI less with their own money. In one survey, 22% of shoppers trusted it to shop for them {sig-20260917-fgp4}. Research isn't automatic yet either. One AI company says AI does most of the work in about half of its research tasks. A person still supervises, and people still have most of the important ideas {sig-20261221-anr4}."
+    ],
+    "meaning": [
+      "Checking becomes a job of its own, and a harder one than it sounds. It is easy to approve work that you didn't do and don't fully understand. Someone still has to answer for the mistakes. It could be the person who approved, the company or the maker of the AI."
+    ],
+    "unknown": [
+      "We don't know how often people really check, and how often they just click yes. Most of these figures come from companies that sell AI or services around it. They gain if the change looks large."
+    ]
+  },
+  "last_checked": "2026-12-29",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

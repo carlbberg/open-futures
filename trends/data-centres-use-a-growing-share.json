@@ -1,0 +1,46 @@
+{
+  "id": "data-centres-use-a-growing-share",
+  "status": "draft",
+  "title": "Data centres use a growing share of electricity",
+  "statement": {
+    "en": "Data centres use a growing share of the world's electricity, even as each AI task needs less.",
+    "pt-BR": "Data centers usam cada vez mais da eletricidade do mundo, mesmo com tarefas de IA que gastam menos."
+  },
+  "wrong_if": "The share of the world's electricity that data centres use stops growing for several years.",
+  "claims": [
+    {
+      "id": "data-centres-double",
+      "why": "The total for all data centres."
+    },
+    {
+      "id": "ai-tenth-of-electricity",
+      "why": "The part that belongs to AI, and how far it could go."
+    }
+  ],
+  "text": {
+    "summary": [
+      "Data centres run email, video, banking and AI. Their share of the world's electricity is still small, but it is growing. AI is a main reason, although each question needs less energy than before."
+    ],
+    "now": [
+      "Data centres used about 1.0% of the world's electricity in 2020, and 1.5% in 2025 {sig-20260630-suau}. In the Netherlands, their share went from 1.5% to 5% in eight years {sig-20261118-sjfe}. In Ireland, it went from 5% to 23% in ten years {sig-20260707-h7tz}.",
+      "AI alone used about 0.5% of the world's electricity in 2025, according to one estimate. Centres made for AI used about a third of what all data centres used {sig-20260720-f6kj}."
+    ],
+    "why": [
+      "When something gets cheaper, people often use much more of it. Google says a typical text question to its AI needs 33 times less energy than a year before {sig-20250821-qffx}. That makes it easier to put AI into more products. Companies have also spent a lot on new data centres, and they want to use them."
+    ],
+    "against": [
+      "Better machines can cancel out growth. From 2010 to 2020, internet traffic grew more than ten times. Data centres used only 6% more electricity {sig-20250129-z99z}. The same could happen with AI."
+    ],
+    "meaning": [
+      "The world figure hides the real pressure, which is local. Ireland shows how large it can get in one country. Places like that may have to choose who gets connected first. It could be a data centre, a factory or new homes. Those choices are political, so countries may answer in different ways."
+    ],
+    "unknown": [
+      "We found no measured figure for AI alone, only an estimate for one year. We don't know how fast the machines will improve. If companies spend less on AI, the growth could slow down."
+    ]
+  },
+  "last_checked": "2026-12-29",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

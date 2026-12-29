@@ -6,7 +6,11 @@ export const FORMAT = 3;
 
 /** The newest day any record was looked at. Used as "today", so two builds are the same. */
 export const asOf = (r: Records): string =>
-  [...r.signals.map((s) => s.opened_on), ...r.claims.map((c) => c.last_checked)]
+  [
+    ...r.signals.map((s) => s.opened_on),
+    ...r.claims.map((c) => c.last_checked),
+    ...r.trends.map((t) => t.last_checked),
+  ]
     .sort()
     .at(-1) ?? "1970-01-01";
 
@@ -75,6 +79,32 @@ function claimsOf(r: Records) {
   });
 }
 
+/**
+ * Adds up the facts behind the claims of each trend. Every study or event counts once,
+ * also when several claims use it. Nothing here goes back into a claim.
+ */
+function trendsOf(r: Records) {
+  const facts = r.signals.filter(
+    (s) => s.status !== "withdrawn" && isFact(s.type),
+  );
+  return r.trends.map((t) => {
+    const mine = new Set(t.claims.map((c) => c.id));
+    const origins = (effect: string): number =>
+      new Set(
+        facts
+          .filter((s) =>
+            s.claims.some((l) => l.effect === effect && mine.has(l.id)),
+          )
+          .map((s) => s.origin_id),
+      ).size;
+    return {
+      ...t,
+      facts_for: origins("supports"),
+      facts_against: origins("weakens"),
+    };
+  });
+}
+
 /** Two claims that can't both be true can't both be likely. */
 export function clashes(
   claims: { id: string; level: string; relations: Link[] }[],
@@ -110,6 +140,7 @@ export function release(r: Records, today = asOf(r)) {
     credit: "Open Futures, https://github.com/carlbberg/open-futures",
     counts: {
       claims: claims.length,
+      trends: r.trends.length,
       claims_from_an_idea: claims.filter((c) => c.started_from === "an idea")
         .length,
       signals: signals.length,
@@ -118,6 +149,7 @@ export function release(r: Records, today = asOf(r)) {
       signals_checked_by_a_person: checked,
       unlinked_signals: signals.filter((s) => s.claims.length === 0).length,
     },
+    trends: trendsOf(r),
     claims,
     signals,
     sources: r.sources,

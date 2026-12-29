@@ -42,13 +42,14 @@ place for opinions without a source.
 
 ## What a record looks like
 
-Three kinds, one small file each, so two people rarely edit the same file.
+Four kinds, one small file each, so two people rarely edit the same file.
 
 | Record     | Plain meaning                                  | Main fields                                                                                                                   |
 | ---------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | **Source** | Who says it                                    | Publisher, publisher country, licence and credit line, how we may use it, what they gain                                      |
 | **Signal** | One dated thing that happened or that was said | Type (a fact or a view), title, exact words, link, date, places, the study it rests on, who added it, who opened the original |
 | **Claim**  | One thing that could happen by 2040            | The claim itself, year, what would make it wrong, level, links to other claims, search log, a person's approval               |
+| **Trend**  | A direction that several claims point to       | Statement, its claims and why each is there, a short text with sources, what would make it wrong                              |
 
 - **`type` says if a signal is a fact or a view.** Facts are official figures, studies, surveys
   and events. Views are forecasts, plans, opinions, proposals and scenarios. A view never
@@ -105,9 +106,9 @@ Example, invented to show the shape:
 A script applies the rule in [levels.md](levels.md), so nobody can argue a claim upwards. A
 change to the rule is announced and applied to every claim at once.
 
-**Next, not built yet: trends.** A trend will join several claims that point the same way. It
-will count each fact behind them once, show what goes against it, and never raise the level of
-a claim.
+A **trend** is a direction that several claims point to. It counts each fact behind them once,
+shows what goes against it, and never changes the level of a claim. Its text has fewer than
+500 words, links every fact to its source, and marks what is only our reading. It has no score.
 
 Each claim also has a **search log:** where we looked, what for and against, and
 what was left out. Finding nothing against a claim is a valid result, and is
@@ -131,6 +132,7 @@ sources/        one file per source
 signals/2026/   one file per signal, by the year it was added
 claims/         one file per claim about the future, with text per language
 lenses/         interpretations, starting with four-futures
+trends/         one file per trend
 schema/         the rules every record must meet
 adapters/       one small script per automatic source
 site/           a simple browsable website

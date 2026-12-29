@@ -1,0 +1,55 @@
+{
+  "id": "more-older-people-fewer-carers",
+  "status": "draft",
+  "title": "More older people, fewer relatives to care",
+  "statement": {
+    "en": "There are more older people, and fewer relatives of the right age to care for each of them.",
+    "pt-BR": "Há mais pessoas idosas, e menos parentes na idade certa para cuidar de cada uma."
+  },
+  "wrong_if": "In 2040, the European Union has at least 4.5 people aged 45 to 64 for each person aged 80 or over, as in 2025.",
+  "claims": [
+    {
+      "id": "many-more-older-people",
+      "why": "The number of people who may need care."
+    },
+    {
+      "id": "few-relatives-to-care",
+      "why": "The number of relatives who could give it."
+    },
+    {
+      "id": "companion-robots",
+      "why": "One answer that some places are trying."
+    },
+    {
+      "id": "people-still-do-the-caring",
+      "why": "What machines have not changed so far."
+    }
+  ],
+  "text": {
+    "summary": [
+      "The world has more older people every year. In Europe, the group that usually cares for them isn't growing as fast. Robots help a little, but people still do the caring."
+    ],
+    "now": [
+      "The world had 733 million people aged 65 or over in 2020, and 855 million in 2025 {sig-20261216-afua}.",
+      "Many people care for a parent when they are between 45 and 64. In 2001, the European Union had 7.2 people of that age for each person aged 80 or over. In 2025, it had 4.5 {sig-20261210-g3tu}.",
+      "Some places are trying machines. South Korea paid for a test in which 278 older people lived with a robot doll {sig-20251227-ptk3}. In Japan, about one in four care providers had any care robot {sig-20260218-8zh5}."
+    ],
+    "why": [
+      "People live longer, and many families have fewer children than before. Relatives often live far apart, and more women have paid jobs. Care work is hard and often badly paid. So it isn't easy to fill the gap with workers."
+    ],
+    "against": [
+      "None of our facts counts against this trend. But it isn't the same everywhere. The working-age population shrank in 50 countries from 2020 to 2025, about as many as ten years before {sig-20261216-5q75}. Robots are not a full answer either. A review of eight trials found no clear effect on loneliness {sig-20260507-r5py}."
+    ],
+    "meaning": [
+      "Care could become one of the most needed jobs, at home and in health services. Someone has to pay for it: families, taxes or older people themselves. More people may have to choose between a job and a parent. Friends and neighbours may do more of what relatives did."
+    ],
+    "unknown": [
+      "Age is not the same as need. If people stay healthy for longer, fewer of them may need care at 80. We have no figure for that yet. Our count of relatives covers only the European Union."
+    ]
+  },
+  "last_checked": "2026-12-29",
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}
