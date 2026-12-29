@@ -43,8 +43,10 @@ export const newFiles = (): string[] =>
 
 /** Work that waits on the branches of jobs. A branch with broken records is left out, and named. */
 export function openWork(): OpenWork[] {
+  // Some apps clone only the newest commit. Then Git can't compare branches, and jobs would hide.
+  const all = git("rev-parse", "--is-shallow-repository").trim() === "true";
   git(
-    ...["fetch", "-q", "--prune", "origin"],
+    ...["fetch", "-q", "--prune", ...(all ? ["--unshallow"] : []), "origin"],
     ...["+refs/heads/draft:refs/remotes/origin/draft"],
     ...["+refs/heads/job/*:refs/remotes/origin/job/*"],
   );
