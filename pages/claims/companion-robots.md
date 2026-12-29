@@ -2,12 +2,16 @@
 
 > By 2040, public health services in at least ten countries pay for robots that keep older people company at home.
 
-**Level:** [early signs](../../docs/levels.md). 2 independent signals for it, 0 against it. To go up a level it needs 1 more independent signal.
+**Level:** [plausible](../../docs/levels.md). 3 independent signals for it, 0 against it.
 
 **It's wrong if:** Fewer than ten countries pay for such robots with public health money.
 
 ## Points towards it
 
+- **[Washington State pays for an AI robot in the homes of people who need care](<https://dshs.wa.gov/media/15241/download?inline=>)**\
+  State of Washington (government office that describes its own programmes), 2026-11-01. The US state pays 99 dollars a month for ElliQ through Medicaid, its public health programme. Adults who get care at home can have one. The state's manual lists reminders for daily tasks, and doesn't mention loneliness.\
+  _In the source:_ "A Smart Care Device is an artificial-intelligence (AI) device that interacts and engages with a client"\
+  _Why it's here:_ A public health programme pays for such a robot at home. It is for all adults in care, and the manual speaks of reminders, not company.
 - **[South Korea paid for a test of care robots with 278 older people](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12786537/>)**\
   MDPI (commercial publisher. Authors pay to publish), 2025-12-27. A study with public money followed 278 older people who lived with a robot doll for six months. Signs of depression fell. There was no comparison group, so the robot may not be the reason.\
   _In the source:_ "significant reductions in overall depressive symptoms, with a 45% decrease in the proportion of individuals at high risk of depression"\
