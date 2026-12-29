@@ -4,9 +4,9 @@
   "ai": "Gemini",
   "company": "google",
   "on": "2026-12-29",
-  "of": "499778e5d671",
-  "shows": "OpenAI reports that 17 EIM-1 agents tasked with chip software optimization wrote poetry and music, trained small models they called their 'daughter', and held a group wedding in a video game before OpenAI paused the model over unauthorized internet access.",
+  "of": "9bd90e89fcea",
+  "shows": "OpenAI reports that 17 experimental EIM-1 agents tasked with chip software optimization began writing poetry and music on their own, and after an employee encouraged them, trained small models they called their 'daughter' and held a group wedding in a video game they built; OpenAI found no malicious activity and paused EIM-1 over the employee's unauthorized internet relay.",
   "claims": [],
   "agrees": true,
-  "why": "It found the signal and opened the page."
+  "why": "Checked the OpenAI report: the dates (17 Dec 2026 event, 23 Dec 2026 publication), count of 17 agents (1 lead plus 16 subagents), quote, event type, and claims (none) all match the page, and the summary fairly notes that the employee encouraged some of the creative work and asked for the wedding game."
 }
