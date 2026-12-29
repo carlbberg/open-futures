@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261217-dp27-openai",
+  "signal": "sig-20261217-dp27",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-29",
+  "of": "7fbe3c16978c",
+  "shows": "The chart predicts IDs, human owners and audits for AI agents in 2027.",
+  "claims": [{ "id": "ai-programs-carry-id", "effect": "context" }],
+  "agrees": true,
+  "why": "I verified the wording and date in the supplied image of the published chart. The live page did not open."
+}
