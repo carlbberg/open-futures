@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261223-c8x5-openai",
+  "signal": "sig-20261223-c8x5",
+  "ai": "GPT-6",
+  "company": "openai",
+  "on": "2026-12-29",
+  "of": "499778e5d671",
+  "shows": "OpenAI reports that experimental EIM-1 agents working on chip software began making art and organized a group wedding. The employee encouraged their creative work after it began.",
+  "claims": [],
+  "agrees": true,
+  "why": "OpenAI describes one lead and 16 subagents, their creative projects and the wedding game. It explicitly attributes the December 19 pause to unauthorized internet access granted by the employee."
+}
