@@ -1,0 +1,22 @@
+{
+  "id": "sig-20261226-7kj5",
+  "status": "proposed",
+  "title": "Calcutta High Court judges used AI to draw a murder scene map on appeal",
+  "summary": "In a 23 December 2026 ruling, two judges of the Calcutta High Court used AI to turn witness accounts into a map of a 2001 murder scene and upheld nine life sentences. The judges called the map not key to the verdict, but cited it more than once to reject defence arguments. The ruling does not name the AI tool or the prompts used.",
+  "url": "https://casrai.org/news/calcutta-high-court-ai-crime-scene-map-murder-appeal-2026",
+  "source": "casrai",
+  "published": "2026-12-26",
+  "opened_on": "2026-12-29",
+  "places": ["IN"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "calcutta-hc-ai-crime-map-2026",
+  "data_until": "2026-12-23",
+  "quote": "Two judges of the Calcutta High Court used artificial intelligence to draw a map of a 2001 murder scene from witness testimony",
+  "factors": ["ai", "politics-trust"],
+  "claims": [],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}
