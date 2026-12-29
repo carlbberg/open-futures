@@ -26,6 +26,7 @@
     },
     "skill": {
       "enum": [
+        "add-link",
         "search-signals",
         "check-signals",
         "check-links",

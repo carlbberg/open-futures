@@ -73,6 +73,7 @@ Blue is an AI, and yellow is a person. AI 1 and AI 2 are roles, not products, an
 Ideally they are different models from different companies, so they are less likely to share a mistake. The
 scripts insist on it when a signal is checked. AIs also propose new claims, and say what happened when the
 year of a claim is over. Small changes go into `draft` by themselves, but only after an AI has passed an exam.
+A person can also send an AI a link, and it goes through the same checks.
 [How the weekly loop works](docs/weekly-loop.md) explains each step.
 
 ## Where things are

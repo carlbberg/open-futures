@@ -10,6 +10,7 @@ import {
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { type AiCheck, hard, lost, mark, status } from "./checks.js";
+import { dropJob, known } from "./drop.js";
 import {
   closed,
   failed,
@@ -52,6 +53,7 @@ const HELP = `npm run -s work -- <command>
 
   next    --company google [--kind check|repair|write|argue|hour|test|improve|review|search] [--count 5]
   take    <job> --company google            makes the branch job/<job>, or says it's taken
+  drop    <link>                            says if we have a link, and the job to take for it
   finish                                    sends the committed work of this job
   id      <date>                            a new id for a signal published that day
   found   <signal> --ai Gemini --company google --shows "..." [--why "..."]    you found or corrected it
@@ -202,12 +204,28 @@ const commands: Record<string, () => void> = {
     const job = queueWith(open).find((j) => j.id === id);
     // Something a person asked for on a branch that waits goes back to that branch.
     const fixed = open.find((o) => id === `fix-${o.job}`)?.job;
-    // These two are never in the list: a check of the links, and something a person asked for.
-    if (!job && !/^(links-\d{4}-\d{2}-\d{2}|fix-[a-z0-9-]+)$/.test(id))
+    // These are never in the list: a check of the links, and what a person asked for or dropped.
+    if (
+      !job &&
+      !/^(links-\d{4}-\d{2}-\d{2}|drop-[0-9a-f]{8}|fix-[a-z0-9-]+)$/.test(id)
+    )
       throw new Error(`${id} isn't in the queue now. Use the command next`);
     console.log(take(id, company(), ".", job?.onto ?? fixed));
     console.log(
       "If a page doesn't open, a rule is unclear or a script fails, use the command note before you commit. The command help shows how.",
+    );
+  },
+  drop() {
+    const open = openWork();
+    const found = known(id, recordsAt("origin/draft"), open);
+    if (found.length > 0)
+      console.log(["We already have this link:", ...found].join("\n  "));
+    if (found.some((f) => f.startsWith("sig-"))) return;
+    const job = dropJob(id);
+    console.log(
+      free([job]).has(job)
+        ? `The job for it is ${job}`
+        : `Somebody is adding it now, on job/${job}`,
     );
   },
   finish() {

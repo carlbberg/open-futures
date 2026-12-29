@@ -2,6 +2,7 @@ import type { Exam, Mistake } from "./exam.js";
 
 /** The skills that this loop may change. The others judge the work, or speak for a person. */
 export const OPEN_SKILLS = [
+  "add-link",
   "search-signals",
   "check-signals",
   "check-links",
