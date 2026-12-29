@@ -17,8 +17,8 @@
   "claims": [
     {
       "id": "visits-without-doctor",
-      "effect": "weakens",
-      "why": "A company that wanted care to rely more on AI and automation than on a doctor closed."
+      "effect": "context",
+      "why": "The kiosks were self-service, but the page doesn't say that no doctor was involved."
     },
     {
       "id": "ai-clinics-for-rural-areas",

@@ -97,7 +97,7 @@ A trend is a direction that several claims point to. Each fact behind it counts 
 | [People still do the caring](<claims/people-still-do-the-caring.md>) | In 2040, people still give most of the hands-on care that older people get, in every OECD country. | speculative | 1 / 0 |
 | [Same doctor costs extra](<claims/same-doctor-costs-extra.md>) | By 2040, in at least five countries, one in five adults pays a yearly fee to keep the same family doctor. | speculative | 1 / 0 |
 | [Small hospitals close](<claims/small-hospitals-close.md>) | By 2040, at least five European countries have half as many small hospitals as in 2025. | speculative | 0 / 0 |
-| [Visits without doctor](<claims/visits-without-doctor.md>) | By 2040, in at least three countries, most first visits for common illnesses happen with AI and without a doctor. | speculative, contested | 2 / 1 |
+| [Visits without doctor](<claims/visits-without-doctor.md>) | By 2040, in at least three countries, most first visits for common illnesses happen with AI and without a doctor. | early signs | 2 / 0 |
 
 ## Education
 

@@ -2,7 +2,7 @@
 
 > By 2040, in at least three countries, most first visits for common illnesses happen with AI and without a doctor.
 
-**Level:** [speculative, contested](../../docs/levels.md). 2 independent signals for it, 1 against it. To go up a level it needs 1 more independent signal.
+**Level:** [early signs](../../docs/levels.md). 2 independent signals for it, 0 against it. To go up a level it needs 1 more independent signal, and a signal from a second place, and a search for evidence against it.
 
 **It's wrong if:** Fewer than three countries report that more than half of first visits for common illnesses had no doctor.
 
@@ -17,13 +17,6 @@
   _In the source:_ "remaining in phase 1, requiring licensed-practitioner authorization before each renewal is transmitted"\
   _Why it's here:_ A government allows AI to do part of a routine visit.
 
-## Points against it
-
-- **[Forward began closing its clinics after installing 5 CarePod kiosks. It had planned 3,200 a year](<https://www.jucm.com/forward-closes-up-shop-after-well-funded-push-into-primary-care/>)**\
-  Journal of Urgent Care Medicine (official trade journal of the US Urgent Care Association, representing urgent care clinic operators and clinicians), 2024-11-21. Forward, a primary care company built on AI and automation, began closing its clinics in November 2024. It had raised more than \$600 million, and planned 3,200 self-service kiosks a year, but installed only 5. An expert says such kiosks cost a lot and stood in suburban shops, not in remote areas.\
-  _In the source:_ "Only 5 kiosks were installed, even though Forward had initially announced plans to deploy 3,200 CarePods per year."\
-  _Why it's here:_ A company that wanted care to rely more on AI and automation than on a doctor closed.
-
 ## Adds context, but doesn't count
 
 - **[Most US adults trust a professional more than a chatbot to explain their care](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13646972/>)**\
@@ -34,6 +27,10 @@
   Pew Research Center (non-profit polling organisation that takes no policy positions), 2026-09-17. In most of the places Pew surveyed in spring 2026, more adults are mainly concerned than mainly excited about AI in daily life. The gap is widest in Brazil, the United States, Canada and Australia. In Bangladesh, Ghana, Israel, Nigeria and South Korea it is the other way round, and in Sri Lanka they are equal.\
   _No quote:_ the link opens a table of figures.\
   _Why it's here:_ It is about AI in general, not about health.
+- **[Forward began closing its clinics after installing 5 CarePod kiosks. It had planned 3,200 a year](<https://www.jucm.com/forward-closes-up-shop-after-well-funded-push-into-primary-care/>)**\
+  Journal of Urgent Care Medicine (official trade journal of the US Urgent Care Association, representing urgent care clinic operators and clinicians), 2024-11-21. Forward, a primary care company built on AI and automation, began closing its clinics in November 2024. It had raised more than \$600 million, and planned 3,200 self-service kiosks a year, but installed only 5. An expert says such kiosks cost a lot and stood in suburban shops, not in remote areas.\
+  _In the source:_ "Only 5 kiosks were installed, even though Forward had initially announced plans to deploy 3,200 CarePods per year."\
+  _Why it's here:_ The kiosks were self-service, but the page doesn't say that no doctor was involved.
 
 ## What others say about the future
 
