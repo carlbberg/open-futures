@@ -3,7 +3,7 @@ import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { mark, standing } from "./checks.js";
+import { hard, mark, standing } from "./checks.js";
 import { jobs, monday, type OpenWork } from "./jobs.js";
 import { explain, judge, type Verdict } from "./lane.js";
 import { cited, load, PARTS, type Records, type Signal } from "./records.js";
@@ -50,6 +50,19 @@ function say(s: Signal, company: string, agrees: boolean): void {
     { ...check, shows: "x", claims: [], agrees, why: "x" },
   ];
 }
+
+describe("a summary", () => {
+  it("has at most three sentences of at most 18 words", () => {
+    expect(
+      hard(
+        "It has 2,080 hospitals. Use rose from 4.5 to 6.1 points. 'Yes.' It works.",
+      ),
+    ).toHaveLength(1);
+    expect(hard("One. Two. Three.")).toEqual([]);
+    expect(hard(`${"word ".repeat(19)}end.`)).toHaveLength(1);
+    expect(hard(`${"word ".repeat(17)}end.`)).toEqual([]);
+  });
+});
 
 describe("who stands behind a signal", () => {
   it.each<[string, [string, boolean][], string]>([
