@@ -44,7 +44,7 @@ export type Links = Record<
 const REST = 90;
 /** Signals in one round of checks. */
 const ROUND = 10;
-/** With more than this many decisions waiting for a person, nobody searches for more. */
+/** With more than this many finished changes waiting to go in, nobody searches for more. */
 const FULL = 20;
 const DAY = 86_400_000;
 
@@ -288,7 +288,7 @@ export function jobs(
             what: "Hide known mistakes among real signals, for another AI",
           },
         ];
-  const full = at.open.filter((o) => o.waits).length > FULL;
+  const full = at.open.filter((o) => o.waits || o.alone).length > FULL;
   return [
     ...[...fresh, ...round, ...broken, ...write, ...talk, ...test],
     ...(full ? [] : [...open, ...pairs]),
