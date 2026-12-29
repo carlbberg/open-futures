@@ -27,8 +27,11 @@ little. The aim is never to move claims up. It is to put each one where the evid
 - **Two AIs from different companies** must agree before a new or changed signal goes in. For a new
   one, the AI that found it is the first. The second opens the page and says what it shows before it sees
   our summary.
-- **If they disagree, a third company decides.** Two "no" answers, and the signal stays out. Nobody
-  asks a person.
+- **If they disagree, a third company decides.** After two "no" answers, the third corrects our words once,
+  if the page is good. Otherwise the signal is deleted. Nobody asks a person.
+- **A corrected signal goes around again.** The one who corrected it counts as the first, and another company
+  checks the new text.
+- **Finish before you start.** Gemini answers what waits for it before it searches again.
 - **A company never checks its own pages.** Codex can't check a story that OpenAI published. The other two
   do it, and if they disagree, a person decides.
 - **When a signal changes, its checks end,** and it goes back into the queue.
