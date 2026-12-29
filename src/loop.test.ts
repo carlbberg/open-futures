@@ -538,6 +538,7 @@ describe("the monthly exam", () => {
       "2027-01-05",
       real.signals,
       signals,
+      signals,
       "anthropic",
     );
     expect(result).toMatchObject({
@@ -545,6 +546,23 @@ describe("the monthly exam", () => {
       ...{ harmless: 1, false_alarms: 1 },
     });
     expect(result.missed.map((m) => m.signal)).toEqual([must(b).id]);
+  });
+
+  it("counts a correction or a deleted signal as caught", () => {
+    const planted = copy().signals.slice(0, 4);
+    const [a, b, c] = planted;
+    must(a).summary = "Wrong.";
+    must(b).summary = "Wrong too.";
+    must(c).summary = "Wrong as well.";
+    const after = structuredClone(planted).slice(1);
+    must(after[0]).summary = "Right again.";
+    for (const s of after) say(s, "openai", true);
+    const result = markExam(
+      ...(["2027-01", "2027-01-05", real.signals] as const),
+      ...([planted, after, "anthropic"] as const),
+    );
+    expect(result).toMatchObject({ planted: 3, caught: 2, company: "openai" });
+    expect(result.missed.map((m) => m.signal)).toEqual([must(c).id]);
   });
 
   it("is never answered by the company that wrote it, or by two companies", () => {
