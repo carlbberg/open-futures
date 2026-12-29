@@ -52,7 +52,9 @@ function claimChanges(before: Release, after: Release): Change[] {
     const step = ORDER.indexOf(c.level) - ORDER.indexOf(was.level);
     if (step !== 0) {
       const what = `${id}: from ${was.level} to ${c.level}`;
-      if (step < 0) out.push({ what, lane: ALONE, tell: true });
+      // Early signs says little yet, and two AIs checked each fact behind it.
+      if (step < 0 || c.level === "early signs")
+        out.push({ what, lane: ALONE, tell: true });
       else out.push({ what, lane: c.level === "likely" ? READ : ASK });
     }
     if (c.contested && !was.contested)

@@ -220,8 +220,23 @@ describe("the lane of a change", () => {
     expect([v.lane, v.blocked]).toEqual(["goes in by itself", []]);
   });
 
-  it("asks when a claim goes up, and only tells when it goes down", () => {
-    const up = after((r) => add(r, claimAt("speculative"), "supports"));
+  it("asks from plausible on, and only tells below that or when it goes down", () => {
+    const early = after((r) => add(r, claimAt("speculative"), "supports"));
+    expect(early.lane).toBe("goes in by itself");
+    expect(early.changes.filter((c) => c.tell).map((c) => c.what)).toEqual([
+      expect.stringContaining("to early signs"),
+    ]);
+    const up = after((r) => {
+      const id = claimAt("early signs");
+      must(r.claims.find((c) => c.id === id)).search_log.push({
+        ...{ on: "2026-12-29", looked_for: "against", where: "x", found: "x" },
+      });
+      for (const place of ["AA", "BB"])
+        Object.assign(add(r, id, "supports"), {
+          ...{ id: place, origin_id: place, places: [place] },
+        });
+    });
+    expect(up.changes.map((c) => c.what).join()).toContain("to plausible");
     expect(up.lane).toBe("waits for a yes or no");
     const down = after((r) => add(r, claimAt("early signs"), "weakens"));
     expect(down.lane).toBe("goes in by itself");
@@ -536,6 +551,7 @@ describe("the monthly exam", () => {
     const branch = copy();
     const s = must(branch.signals[0]);
     s.summary = "Wrong.";
+    const unchecked = [s.id];
     const first = (company: string): string | undefined =>
       jobs(real, {
         ...{
@@ -554,7 +570,7 @@ describe("the monthly exam", () => {
               by: "anthropic",
               signals: branch.signals,
             },
-            ...{ unchecked: [s.id], waits: false, alone: false },
+            ...{ unchecked, waits: false, alone: false },
             ...{ changes: [], passages: [], improvement: null, week: null },
           },
         ],
@@ -563,6 +579,12 @@ describe("the monthly exam", () => {
     expect(first("openai")).toBe("check-update-2027-01-openai");
     say(s, "openai", false);
     expect(first("google")).toBe("score-2027-01");
+    // When it is half done, only the company that began may go on.
+    const other = must(branch.signals[1]);
+    other.summary = "Wrong too.";
+    unchecked.push(other.id);
+    expect(first("google")).toBeUndefined();
+    expect(first("openai")).toBe("check-update-2027-01-openai");
   });
 });
 
@@ -577,12 +599,12 @@ describe("the weekly hour", () => {
       ...{ writtenBy: "anthropic", before: real, now, open, weeks },
     });
 
-  it("puts what waits first, then what went in by itself", () => {
+  it("has cards for what waits, and only a list of what went in by itself", () => {
     const now = copy();
-    const s = must(
-      now.signals.find((x) => x.claims.some((c) => c.effect === "supports")),
+    const early = must(
+      release(real).claims.find((c) => c.level === "early signs"),
     );
-    now.signals = now.signals.filter((x) => x.id !== s.id);
+    now.signals = now.signals.filter((s) => !early.facts.includes(s.id));
     const w = week(now, [
       {
         ...{ job: "gap-x", waits: true, passages: [] },
@@ -597,12 +619,15 @@ describe("the weekly hour", () => {
     ]);
     expect(w.cards[0]).toMatchObject({ id: 1, job: "gap-x", kind: "decide" });
     expect(w.cards.some((c) => c.job === "gap-y")).toBe(false);
+    expect(w.told.join()).toContain(`${early.id}: from early signs`);
+    expect(w.told.join()).toContain(early.statement.en);
+    expect(weekPage(w, now)).toContain("Already in");
     expect(unwritten(w)).toContain("the summary");
     expect(unargued(w)).toContain("card 1");
     expect(weekPage(w, now)).toContain("x: from speculative to early signs");
   });
 
-  it("has at most ten cards and three signals, and never the same signal twice", () => {
+  it("has at most five cards and three signals, and never the same signal twice", () => {
     const now = copy();
     for (const s of now.signals) {
       say(s, "a", true);
@@ -618,8 +643,8 @@ describe("the weekly hour", () => {
       ],
     }));
     const first = week(now, open);
-    expect(first.cards).toHaveLength(10);
-    expect(first.also).toHaveLength(2);
+    expect(first.cards).toHaveLength(5);
+    expect(first.also).toHaveLength(7);
     expect(first.sample).toHaveLength(3);
     const seen = first.sample.map((s) => s.signal);
     expect(
@@ -641,7 +666,7 @@ describe("the weekly hour", () => {
     const page = { ...week(copy()), written_by: "anthropic" };
     page.cards = [
       {
-        ...{ id: 1, job: null, kind: "told", changes: ["x"], passages: [] },
+        ...{ id: 1, job: null, kind: "decide", changes: ["x"], passages: [] },
         ...{ reason: "x", against: "", answer: null, note: "" },
       },
     ];

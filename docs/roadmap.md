@@ -199,13 +199,13 @@ How it works, who does what and when: [weekly-loop.md](weekly-loop.md).
   - Done when: two AIs checked the 50, and we know how many of 20 planted mistakes they caught.
 - [x] **W3. The other skills.** Search, repair, merge, the weekly page, the arguments against and the exam.
   - Needs: W1
-- [ ] **W4. Four weeks that change nothing by themselves.** **Gate.**
-  - Needs: W2, W3
-  - Done when: the checker caught at least 18 of 20 mistakes, and Carlos agreed with at least nine
-    in ten of its answers.
+- [ ] **W4. Pass the first exam.** **Gate.**
+  - Needs: W3
+  - Done when: the checker caught at least 18 of 20 mistakes, and Carlos let the result in.
   - If not: nothing merges by itself.
-- [ ] **W5. Let the merge skill put the first two lanes into `draft`,** with one word in `loop.json`.
-  - Needs: W4, and an account of its own for the checker.
+- [x] **W5. Let the merge skill put the first two lanes into `draft`,** with one word in `loop.json`.
+  - Note: Carlos said yes on 2026-12-29, without waiting four weeks. It starts to work after W4.
+- [ ] **W9. Give the checker an account of its own,** so that a script can tell who did a check.
 
 - [x] **W6. Learn from what went wrong.** Notes from each run, and a skill that proposes one change at a time.
   - Needs: W3
