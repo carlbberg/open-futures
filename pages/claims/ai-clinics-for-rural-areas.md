@@ -18,10 +18,12 @@
 - **[68% of Canadians would rather wait two weeks for a doctor than get an immediate AI diagnosis](<https://press.liaisonstrategies.ca/ai-in-health-care-canadians-using-ai-but-draw-the-line-at-autonomous-diagnosis/>)**\
   Liaison Strategies (canadian public opinion polling firm that publishes national surveys and sells research and monitoring services), 2026-05-27. In a May 2026 survey of 1,526 Canadian adults, 68% said they would rather wait two weeks for a human doctor than get an immediate AI diagnosis. Only 13% were comfortable with AI diagnosing and prescribing without a doctor involved. This held even though 47% rated their access to a family doctor or clinic as poor and 46% had used an AI chatbot for medical advice.\
   _In the source:_ "68% would rather wait two weeks for a human doctor than receive an immediate AI diagnosis"\
+  _Checked by:_ two AIs\
   _Why it's here:_ Most adults in Canada still prefer waiting for a human doctor over an autonomous AI diagnosis, even with poor clinic access.
 - **[Rural US hospitals lagged urban hospitals in using predictive AI](<https://healthit.gov/data/data-briefs/hospital-trends-use-evaluation-and-governance-predictive-ai-2023-2024/>)**\
   Office of the Assistant Secretary for Technology Policy (US HHS) (US federal health technology agency that tracks hospital IT adoption and promotes national health IT standards), 2025-09-01. In a 2024 US survey of 2,080 acute care hospitals, 56% of rural hospitals used predictive AI in their health records, compared with 81% of urban hospitals. Rural use rose from 48% in 2023, but small, rural, independent, and critical access hospitals still lagged behind. The US health technology office also found that using predictive AI to monitor health or recommend treatments stayed relatively low, while billing and scheduling grew fastest.\
   _In the source:_ "Small, rural, independent, government-owned, and critical access hospitals lagged in their adoption of predictive AI."\
+  _Checked by:_ two AIs\
   _Why it's here:_ US rural hospitals adopted basic predictive AI far less than urban ones, and clinical uses lagged behind billing and scheduling.
 - **[Forward shut down after installing only 5 of its planned 3,200 AI CarePod kiosks](<https://www.jucm.com/forward-closes-up-shop-after-well-funded-push-into-primary-care/>)**\
   Journal of Urgent Care Medicine (official trade journal of the US Urgent Care Association, representing urgent care clinic operators and clinicians), 2024-11-21. In November 2024, US primary care startup Forward abruptly shut down its clinics, disabled its app, and canceled scheduled visits after raising over \$600 million. The Journal of Urgent Care Medicine, citing Business Insider, reported that Forward faced technical problems with automated testing and installed only 5 CarePod self-service kiosks out of 3,200 planned per year. The company used a cash-pay model and placed its kiosks in suburban retail areas rather than remote towns.\
@@ -46,6 +48,6 @@
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-29.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 2 of 4 source records. Last looked at on 2026-12-29.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/ai-clinics-for-rural-areas.json)

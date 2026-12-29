@@ -1,0 +1,12 @@
+{
+  "id": "sig-20241121-3kfs-openai",
+  "signal": "sig-20241121-3kfs",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-29",
+  "of": "d11447661b38",
+  "shows": "Forward began closing its clinics after installing just five self-service CarePods against a plan for 3,200 per year. This illustrates rollout difficulties, but the article describes suburban retail settings and gives no rural trial results.",
+  "claims": [{ "id": "ai-clinics-for-rural-areas", "effect": "weakens" }],
+  "agrees": false,
+  "why": "The November 21 report confirms five installations and an annual target of 3,200. It says closures had begun, gives no country and discusses suburban sites across several kiosk projects."
+}

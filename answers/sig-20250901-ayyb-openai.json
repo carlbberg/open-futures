@@ -1,0 +1,12 @@
+{
+  "id": "sig-20250901-ayyb-openai",
+  "signal": "sig-20250901-ayyb",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-29",
+  "of": "40514041c1ac",
+  "shows": "In 2024, 56% of rural US non-federal acute care hospitals used predictive AI integrated with electronic health records, compared with 81% of urban hospitals. The survey measured prediction tools, not automated first exams.",
+  "claims": [{ "id": "ai-clinics-for-rural-areas", "effect": "weakens" }],
+  "agrees": true,
+  "why": "The September 2025 brief confirms 2,080 hospitals in 2024, rural use rising from 48% to 56% versus 81% urban, and fastest growth in billing and scheduling. The evidence for automated rural exams is indirect."
+}

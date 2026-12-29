@@ -1,0 +1,15 @@
+{
+  "id": "sig-20260527-9rhp-openai",
+  "signal": "sig-20260527-9rhp",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-29",
+  "of": "7c0bed571845",
+  "shows": "In a Canadian survey, 68% preferred waiting two weeks for a doctor to an immediate AI diagnosis. Only 13% were comfortable with AI diagnosing and prescribing without a doctor, though 42% accepted AI screening for cancer before a doctor.",
+  "claims": [
+    { "id": "ai-clinics-for-rural-areas", "effect": "weakens" },
+    { "id": "visits-without-doctor", "effect": "weakens" }
+  ],
+  "agrees": true,
+  "why": "The May 2026 poll of 1,526 Canadian adults confirms 68% would wait two weeks, 13% accepted autonomous diagnosis and prescribing, 47% rated access poor and 46% used chatbots. Greater acceptance of screening before a doctor does not change the finding about autonomous diagnosis."
+}
