@@ -118,7 +118,7 @@ function signalsOf(c: Claim, r: Release): string[] {
     section(
       title,
       mine
-        .filter((m) => m.effect === effect)
+        .filter((m) => m.effect === effect && c.facts.includes(m.s.id))
         .map(
           ({ s, why }) =>
             `- **${link(s.title, s.url)}**\\\n  ${publisherOf(s.source, r)}, ${s.published}. ${text(s.summary ?? "")}\\\n  ${s.quote === null ? "_No quote:_ the link opens a table of figures." : `_In the source:_ "${text(s.quote)}"`}${checkedBy(s)}\\\n  _Why it's here:_ ${text(why)}`,
