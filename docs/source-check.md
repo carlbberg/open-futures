@@ -9,9 +9,9 @@ A program opened every link on 2026-12-29 and looked for our quote, word for wor
 | The page opened, but the quote isn't there | 0 |
 | The page, or all of it, didn't open for a program | 7 |
 
-This finds dead links and invented quotes. It can't tell whether a summary is fair: a person has to read the page for that.
+This finds dead links and invented quotes. It can't tell whether a summary is fair: two AIs, or a person, read the page for that.
 
-## Didn't open, so a person should look
+## Didn't open, so an AI tries another way
 
 - `sig-20210601-z74d`: <https://autonomy.work/wp-content/uploads/2021/06/ICELAND_4DW.pdf>
 - `sig-20221108-ngrv`: <https://pmc.ncbi.nlm.nih.gov/articles/PMC10212829/>

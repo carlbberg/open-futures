@@ -1,8 +1,15 @@
 import { execFile } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
+import type { Links } from "./jobs.js";
 import { load } from "./records.js";
 import { type Found, judge, plain, report } from "./quotes.js";
 
@@ -81,6 +88,20 @@ await Promise.all(
 );
 found.sort((a, b) => a.id.localeCompare(b.id));
 const today = new Date().toISOString().slice(0, 10);
+const before: Links = existsSync("checks/links.json")
+  ? (JSON.parse(readFileSync("checks/links.json", "utf8")) as Links)
+  : {};
+const fine = (r: Found["result"]): boolean =>
+  r === "quote found" || r === "no quote";
+// A page that was fine once and is gone now isn't the same as one that nobody ever opened.
+const links: Links = Object.fromEntries(
+  found.map(({ id, url, result }) => {
+    const old = before[id]?.url === url ? before[id].last_fine : null;
+    return [id, { url, result, last_fine: fine(result) ? today : old }];
+  }),
+);
+mkdirSync("checks", { recursive: true });
+writeFileSync("checks/links.json", `${JSON.stringify(links, null, 2)}\n`);
 writeFileSync("docs/source-check.md", report(found, today));
 console.log(readFileSync("docs/source-check.md", "utf8"));
 if (found.some((f) => f.result === "quote not found")) process.exitCode = 1;

@@ -268,7 +268,9 @@ The weekly job in plain steps:
 2. A small model suggests which claim an item relates to. It has no tools and can
    only fill in a form. Quotes must match the source word for word.
 3. Code works out the levels again.
-4. Everything becomes a proposal and waits for a person. Items that fit no claim are kept as unlinked.
+4. Everything becomes a proposal. Two AIs check each signal, and the effect of the change decides
+   whether a person must see it: [weekly-loop.md](weekly-loop.md). Items that fit no claim are kept
+   as unlinked.
 5. A release is made, with a short note citing claim ids.
 
 **Public repositories with AI in their automation are being attacked.** In 2026

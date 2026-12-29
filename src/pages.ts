@@ -88,6 +88,12 @@ const gain = (interest: string): string =>
     .replace(/\.$/, "")
     .replace(/^(?!United )[A-Z](?=[a-z-]* )/, (l) => l.toLowerCase());
 
+/** Said only when it is true, and never so that an AI looks like a person. */
+const checkedBy = (s: Signal): string =>
+  s.checked === "a person" || s.checked === "two AIs"
+    ? `\\\n  _Checked by:_ ${s.checked}`
+    : "";
+
 /** Who published it, and what they may gain from it. */
 function publisherOf(id: string, r: Release): string {
   const s = r.sources.find((x) => x.id === id);
@@ -115,7 +121,7 @@ function signalsOf(c: Claim, r: Release): string[] {
         .filter((m) => m.effect === effect)
         .map(
           ({ s, why }) =>
-            `- **${link(s.title, s.url)}**\\\n  ${publisherOf(s.source, r)}, ${s.published}. ${text(s.summary ?? "")}\\\n  ${s.quote === null ? "_No quote:_ the link opens a table of figures." : `_In the source:_ "${text(s.quote)}"`}\\\n  _Why it's here:_ ${text(why)}`,
+            `- **${link(s.title, s.url)}**\\\n  ${publisherOf(s.source, r)}, ${s.published}. ${text(s.summary ?? "")}\\\n  ${s.quote === null ? "_No quote:_ the link opens a table of figures." : `_In the source:_ "${text(s.quote)}"`}${checkedBy(s)}\\\n  _Why it's here:_ ${text(why)}`,
         ),
     ),
   );
@@ -125,6 +131,7 @@ function claimPage(c: Claim, r: Release): string {
   const signals = r.signals.filter((s) => s.claims.some((l) => l.id === c.id));
   const views = signals.filter((s) => c.views.includes(s.id));
   const checked = signals.filter((s) => s.checked_by !== null);
+  const byAis = signals.filter((s) => s.checked === "two AIs").length;
   const next =
     c.level === "speculative" || c.level === "early signs"
       ? ` To go up a level it needs ${c.missing.map(text).join(", and ")}.`
@@ -140,7 +147,7 @@ function claimPage(c: Claim, r: Release): string {
       "What others say about the future",
       views.map(
         (s) =>
-          `- **${link(s.title, s.url)}**\\\n  ${publisherOf(s.source, r)}, ${s.published}, ${s.type}.${s.summary ? ` ${text(s.summary)}` : ""}\\\n  _In the source:_ "${text(s.quote ?? "")}"`,
+          `- **${link(s.title, s.url)}**\\\n  ${publisherOf(s.source, r)}, ${s.published}, ${s.type}.${s.summary ? ` ${text(s.summary)}` : ""}\\\n  _In the source:_ "${text(s.quote ?? "")}"${checkedBy(s)}`,
       ),
     ),
     ...section(
@@ -173,7 +180,7 @@ function claimPage(c: Claim, r: Release): string {
     ),
     `**Last search for evidence:** for it, ${lastSearch(c, "for")}; against it, ${lastSearch(c, "against")}.`,
     "---",
-    `${checked.length === 0 ? "An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one." : `A person has checked ${String(checked.length)} of ${plural(signals.length, "source record")}.`} Last looked at on ${c.last_checked}.`,
+    `${checked.length === 0 ? "An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one." : `A person has checked ${String(checked.length)} of ${plural(signals.length, "source record")}.`}${byAis === 0 ? "" : ` Two AIs from different companies have checked ${String(byAis)} of ${plural(signals.length, "source record")}.`} Last looked at on ${c.last_checked}.`,
     `[All trends and claims](../README.md) · [The data behind this page](../../claims/${c.id}.json)`,
   ].join("\n\n");
 }

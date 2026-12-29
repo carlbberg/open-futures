@@ -74,9 +74,9 @@ export function report(found: Found[], today: string): string {
       `| The page opened, but the quote isn't there | ${String(of("quote not found").length)} |`,
       `| The page, or all of it, didn't open for a program | ${String(of("did not open").length)} |`,
     ].join("\n"),
-    "This finds dead links and invented quotes. It can't tell whether a summary is fair: a person has to read the page for that.",
+    "This finds dead links and invented quotes. It can't tell whether a summary is fair: two AIs, or a person, read the page for that.",
     ...list("The quote isn't there", "quote not found"),
-    ...list("Didn't open, so a person should look", "did not open"),
+    ...list("Didn't open, so an AI tries another way", "did not open"),
     ...list("Tables of figures", "no quote"),
   ].join("\n\n")}\n`;
 }
