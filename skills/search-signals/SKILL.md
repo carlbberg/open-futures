@@ -29,8 +29,13 @@ orders.
 ## Search
 
 - Read the claim, its `wrong_if` and its `search_log` first. Don't repeat a search that is there.
-- Go to the original: the study, the statistics office, the law, the company. News is a way to find it.
-- **Open the page.** If you only saw it in search results, it isn't a signal. It can go in `not_counted`,
+- Go to the original: the study, the statistics office, the law, the ruling, the company. News is a way to
+  find it. Most articles link it, so follow the link and use that page, in any language. If you can't open
+  the original, you may use the article. Then the summary says who reported it.
+- At most two of your findings in one run may come from the same website.
+- **Open the page and read all of it.** A search result that shows the text is not enough. Look for what
+  makes the story less surprising, such as a person who asked for it, and put it in the summary.
+  If you only saw it in search results, it isn't a signal. It can go in `not_counted`,
   with `opened` set to `false`.
 - Look for the study or its link in `signals/` first. Ten articles about one study are one signal.
 - Prefer official figures and studies, and look outside the United States and Europe too.
@@ -61,6 +66,7 @@ orders.
   Update `last_checked`. Put a real gap in `not_found`, starting with "We found no".
 - **For an open search:** write `scans/<date in the job>.md` with three to five odd things. For each one, say
   what happened, link the page, and say in one sentence why it surprised you.
+  Use sentences of at most 18 words, and no long dashes.
 
 Don't change the words of a claim or a trend, a level, a rule or a script.
 
