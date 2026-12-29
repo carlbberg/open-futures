@@ -2,7 +2,7 @@
   "id": "sig-20251203-5u6x",
   "status": "proposed",
   "title": "Shanghai adds a companion robot to its subsidised rental list for older residents",
-  "summary": "Shanghai added a companion robot to its rehabilitation device rental catalogue in December 2025. Residents aged 60 and above can get subsidies of up to 70% on rentals. The city runs over 220 community rental stations, and the page republishes a Shanghai Observer report.",
+  "summary": "Shanghai added a companion robot to its list of devices that older people can rent. People aged 60 and above can get a subsidy of up to 70% on rentals. The page doesn't say how much the robot gets, or which public body pays.",
   "url": "https://english.shanghai.gov.cn/en-Public-Scitechcenter/20251203/862832b6dbd64530933663c380c4fa7f.html",
   "source": "shanghai-gov",
   "published": "2025-12-03",
@@ -17,8 +17,8 @@
   "claims": [
     {
       "id": "companion-robots",
-      "effect": "supports",
-      "why": "Shanghai subsidises up to 70% of home companion robot rentals for older residents, adding a third country."
+      "effect": "context",
+      "why": "A city helps older people rent such a robot. The page doesn't show that a public health service pays."
     }
   ],
   "added_by": "Gemini, for Carlos Rosemberg",

@@ -4,7 +4,7 @@
 
 The world has more older people every year. In Europe, the group that usually cares for them isn't growing as fast. Robots help a little, but people still do the caring.
 
-**Behind it:** 4 claims, with 6 independent facts for them and 0 against.
+**Behind it:** 4 claims, with 5 independent facts for them and 0 against.
 
 **It's wrong if:** In 2040, the European Union has at least 4.5 people aged 45 to 64 for each person aged 80 or over, as in 2025.
 
@@ -38,7 +38,7 @@ Age is not the same as need. If people stay healthy for longer, fewer of them ma
 | --- | --- | --- | --- |
 | [Many more older people](<../claims/many-more-older-people.md>) | speculative | 1 / 0 | The number of people who may need care. |
 | [Few relatives to care](<../claims/few-relatives-to-care.md>) | speculative | 1 / 0 | The number of relatives who could give it. |
-| [Companion robots](<../claims/companion-robots.md>) | plausible | 3 / 0 | One answer that some places are trying. |
+| [Companion robots](<../claims/companion-robots.md>) | early signs | 2 / 0 | One answer that some places are trying. |
 | [People still do the caring](<../claims/people-still-do-the-caring.md>) | speculative | 1 / 0 | What machines have not changed so far. |
 
 ---
