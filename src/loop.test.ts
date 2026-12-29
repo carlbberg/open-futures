@@ -112,6 +112,23 @@ describe("who stands behind a signal", () => {
     expect(standing(s)).toBe(result);
   });
 
+  it("never counts a company about its own page", () => {
+    const branch = copy();
+    const s = must(branch.signals[0]);
+    s.source = "openai-research";
+    say(s, "google", true);
+    say(s, "openai", true);
+    expect(standing(s)).toBe("one AI");
+    const open = (company: string): string[] =>
+      jobs(branch, {
+        ...{ today: "2026-12-29", company, links: {}, scans: [], open: [] },
+        ...{ stale: [], exams: ["2026-12"] },
+      }).flatMap((j) => j.signals ?? []);
+    expect(open("openai")).not.toContain(s.id);
+    say(s, "anthropic", true);
+    expect(standing(s)).toBe("two AIs");
+  });
+
   it("ends when the signal changes", () => {
     const s = must(copy().signals[0]);
     say(s, "a", true);
