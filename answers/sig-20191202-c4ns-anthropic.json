@@ -1,0 +1,12 @@
+{
+  "id": "sig-20191202-c4ns-anthropic",
+  "signal": "sig-20191202-c4ns",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-29",
+  "of": "57fa011941da",
+  "shows": "A review of existing empirical studies concludes that cutting working hours does not raise employment and cannot be seen as a solution to lasting unemployment. It is about the effect of shorter hours, not about whether countries pass such laws.",
+  "claims": [{ "id": "work-shared-by-law", "effect": "context" }],
+  "agrees": false,
+  "why": "The summary matches the abstract: the studies it compares do not show more employment. The link is the problem. The page speaks about the effect of shorter hours on jobs, not about countries passing or dropping such laws. Our reason, that governments then have less reason to do it, is our own step and is not in the abstract. It should be context."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sig-20240221-evdh-anthropic",
+  "signal": "sig-20240221-evdh",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-29",
+  "of": "b25d5b6194d3",
+  "shows": "Of the 61 organisations in the 2022 United Kingdom four-day week pilot, at least 54 were still running the policy a year later, and at least 31 had made it permanent. The organisations had chosen to join, and the publisher campaigns for shorter hours.",
+  "claims": [{ "id": "four-day-week", "effect": "supports" }],
+  "agrees": true,
+  "why": "I read the page of the report. The 61 organisations, at least 54 still running it and at least 31 permanent match, and the caution about volunteers is fair. I had not chosen shorter-week in my answer, but the page is about organisations that keep shorter working hours, so that link holds too."
+}
