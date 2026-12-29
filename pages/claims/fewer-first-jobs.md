@@ -38,7 +38,7 @@
   Wiley (commercial publisher of journals), 2026-08-20, opinion.\
   _In the source:_ "automation will reduce the need for medical physics trainees and entry‐level workforce"
 - **[Beginners may find it harder to get office jobs in 2027](<https://www.visualcapitalist.com/prediction-consensus-what-experts-think-will-happen-in-2027/>)**\
-  Visual Capitalist (visual Capitalist attracts readers and sponsors with its graphics. Inigo sponsors this chart), 2026-12-17, forecast. Visual Capitalist lists a forecast that employers may slow hiring for first office jobs in 2027.\
+  Visual Capitalist (its charts attract readers and sponsors. Inigo sponsors this one), 2026-12-17, forecast. Visual Capitalist lists a forecast that employers may slow hiring for first office jobs in 2027.\
   _In the source:_ "Entry-level white-collar hiring comes under pressure"
 - **[Most people will accept in 2027 that AI affects jobs for people who are starting out](<https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts>)**\
   Stanford Institute for Human-Centered AI (university institute that studies AI and speaks up for more oversight of it), 2026-12-18, forecast.\

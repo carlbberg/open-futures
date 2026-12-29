@@ -9,7 +9,7 @@
 ## What others say about the future
 
 - **[AI agents may get IDs and human owners in 2027](<https://www.visualcapitalist.com/prediction-consensus-what-experts-think-will-happen-in-2027/>)**\
-  Visual Capitalist (visual Capitalist attracts readers and sponsors with its graphics. Inigo sponsors this chart), 2026-12-17, forecast. One forecast for 2027 says AI agents will have IDs and human owners and face audits.\
+  Visual Capitalist (its charts attract readers and sponsors. Inigo sponsors this one), 2026-12-17, forecast. One forecast for 2027 says AI agents will have IDs and human owners and face audits.\
   _In the source:_ "AI agents get IDs, human owners, and audits"
 - **[People need to know who is responsible for an AI program that acts for someone](<https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts>)**\
   Stanford Institute for Human-Centered AI (university institute that studies AI and speaks up for more oversight of it), 2026-12-18, opinion.\

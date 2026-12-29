@@ -16,7 +16,7 @@
 ## What others say about the future
 
 - **[Sellers may promote goods as made by people in 2027](<https://www.visualcapitalist.com/prediction-consensus-what-experts-think-will-happen-in-2027/>)**\
-  Visual Capitalist (visual Capitalist attracts readers and sponsors with its graphics. Inigo sponsors this chart), 2026-12-17, forecast. Visual Capitalist lists human work as a reason shoppers may choose a product in 2027.\
+  Visual Capitalist (its charts attract readers and sponsors. Inigo sponsors this one), 2026-12-17, forecast. Visual Capitalist lists human work as a reason shoppers may choose a product in 2027.\
   _In the source:_ "Made-by-humans becomes a selling point"
 
 ## Connected claims
