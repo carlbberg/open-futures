@@ -3,8 +3,8 @@
 How Open Futures keeps itself up to date with one hour of a person's time a week. Scripts and
 AIs find and check the evidence. A person decides what it means.
 
-**Status on 2026-12-29:** every skill and script exists. Nothing runs on a schedule yet. Nothing merges by
-itself, because `loop.json` says no.
+**Status on 2026-12-29:** every skill and script exists. Nothing runs on a schedule yet. `loop.json` lets small
+changes merge by themselves, and that starts when an AI has passed the first exam.
 
 The [diagram in the README](../README.md#how-it-stays-up-to-date) shows the whole loop. The two below show how a
 signal is checked, and how the rules get better. Blue is an AI, and yellow is a person. AI 1, AI 2
@@ -19,8 +19,8 @@ whole proposal strict. `src/lane.ts` does exactly this.
 | Lane                      | What puts a change there                                                                                                                    |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Goes in by itself**     | A repaired link, a new year of a figure, a search that found nothing, a signal that moves no claim                                          |
-| **Goes in, then we tell** | A claim goes down a level, or gets its first evidence against. A person can undo it                                                         |
-| **Waits for a yes or no** | A claim goes up a level or stops being contested. A new claim, or one with new words or links                                               |
+| **Goes in, then we tell** | A claim goes down a level, goes up to early signs, or gets its first evidence against. A person can undo it                                 |
+| **Waits for a yes or no** | A claim goes up to plausible, or stops being contested. A new claim, or one with new words or links                                         |
 | **A person reads it**     | The text of a trend. A claim that becomes likely. An approval. The rules, the scripts and the instructions for AIs. The release into `main` |
 
 Moving down is quick and moving up is slow, because being too careful for a few days costs
@@ -149,12 +149,16 @@ flowchart TD
 
 ## The weekly page
 
-A script works out the page from the records, so no AI chooses what the human editor sees. It has at most ten cards.
+A script works out the page from the records, so no AI chooses what the human editor sees. It has at most five cards.
+What already went in is only a list, and a person can ask to undo any of it.
 What waits for an answer comes first, and what more claims and trends rest on comes before the rest. One AI
 writes why each change makes sense. An AI from another company writes the best argument against it.
 
 The human editor opens any of the apps and says "Use the weekly-hour skill". The page is also in `pages/weeks/`. The
 repository is public, and so are the answers and notes.
+
+**One yes at the end publishes the week.** The command `publish` then makes `main` the same as `draft`. If the human
+editor skips a week, the cards wait and the rest goes on.
 
 ## How it gets better
 
@@ -235,21 +239,21 @@ Proposed on 2026-12-29. Times are in the editor's time zone, and will change aft
 every day, so that a new signal can be checked twice on the day it is found. If an app reaches its limit of use,
 search less often first. The old signals need checks more than we need new ones.
 
-| Job                                            | Who              | When                 | At most      | Skill                              |
-| ---------------------------------------------- | ---------------- | -------------------- | ------------ | ---------------------------------- |
-| Open links and look for quotes                 | Codex            | Mondays, 05:10       | All links    | `check-links`                      |
-| Search: gaps, against, odd news, predictions   | Gemini           | Every day, 06:10     | 5 signals    | `search-signals`                   |
-| Check signals                                  | Codex            | Every day, 08:10     | 20 signals   | `check-signals`                    |
-| Second answers and ties                        | Claude           | Every day, 10:10     | 20 signals   | `check-signals`                    |
-| Repair or withdraw signals                     | Claude           | Tue, 11:10           | 5 signals    | `repair-signals`                   |
-| Merge what goes in by itself                   | Any              | Every day, 12:10     |              | `merge-ready`                      |
-| Write the cards and the changed trend passages | Claude           | Thu, 14:10           | 10 cards     | `write-week`                       |
-| Argue against each card                        | Codex            | Thu, 18:10           | 10 cards     | `argue-against`                    |
-| **Decide, read, think and publish**            | **Human editor** | **Friday, one hour** | **10 cards** | `weekly-hour`, never on a schedule |
-| Review claims and trends                       | Claude           | Wed, 13:10           | 2 changes    | `review-claims`                    |
-| Find a pattern, and change one rule            | Claude           | Wed, 15:10           | 1 change     | `improve-skills`                   |
-| Try the new rule on old cases                  | Codex            | Wed, 18:10           | 6 cases      | `improve-skills`                   |
-| Hide known mistakes for Codex, count the catch | Claude           | Mon, 15:10           | 20 mistakes  | `test-checker`                     |
+| Job                                            | Who              | When                 | At most     | Skill                              |
+| ---------------------------------------------- | ---------------- | -------------------- | ----------- | ---------------------------------- |
+| Open links and look for quotes                 | Codex            | Mondays, 05:10       | All links   | `check-links`                      |
+| Search: gaps, against, odd news, predictions   | Gemini           | Every day, 06:10     | 5 signals   | `search-signals`                   |
+| Check signals                                  | Codex            | Every day, 08:10     | 20 signals  | `check-signals`                    |
+| Second answers and ties                        | Claude           | Every day, 10:10     | 20 signals  | `check-signals`                    |
+| Repair or withdraw signals                     | Claude           | Tue, 11:10           | 5 signals   | `repair-signals`                   |
+| Merge what goes in by itself                   | Any              | Every day, 12:10     |             | `merge-ready`                      |
+| Write the cards and the changed trend passages | Claude           | Thu, 14:10           | 5 cards     | `write-week`                       |
+| Argue against each card                        | Codex            | Thu, 18:10           | 5 cards     | `argue-against`                    |
+| **Decide, read, think and publish**            | **Human editor** | **Friday, one hour** | **5 cards** | `weekly-hour`, never on a schedule |
+| Review claims and trends                       | Claude           | Wed, 13:10           | 2 changes   | `review-claims`                    |
+| Find a pattern, and change one rule            | Claude           | Wed, 15:10           | 1 change    | `improve-skills`                   |
+| Try the new rule on old cases                  | Codex            | Wed, 18:10           | 6 cases     | `improve-skills`                   |
+| Hide known mistakes for Codex, count the catch | Claude           | Mon, 15:10           | 20 mistakes | `test-checker`                     |
 
 The two improvement jobs start after about four weeks, when there is enough to learn from.
 
@@ -262,19 +266,21 @@ repository.
 1. **Scripts.** Done.
 2. **The checker's test.** The first monthly exam. The human editor also answers about 15 of the 50 signals on the
    checklist.
-3. **Four weeks that change nothing by themselves.** Every job runs, and the script only says what
-   it would merge. On Friday, the human editor can let all of that in with one yes.
-4. **Open the first two lanes** if the checker caught at least 18 of the 20 mistakes, and the human editor agreed
-   with at least nine in ten of its answers.
+3. **Small changes go in by themselves,** once an AI caught at least 18 of the 20 mistakes and the human editor let
+   the result in. They only go into `draft`.
+4. **Four weeks of looking closely.** Each Friday, the human editor looks at three random signals. One wrong signal
+   stops the automatic merges until the next exam.
 
-To open them, the human editor sets `merge_by_itself` to `true` in `loop.json`.
+On 2026-12-29, the human editor chose not to wait four weeks first. These changes are small, and Git can undo them.
+To stop everything at once, set `merge_by_itself` to `false` in `loop.json`.
 
 ## What this doesn't solve
 
 - **AIs share mistakes,** also when they come from different companies. That is why we plant some, and
   why the human editor looks at three random signals each week.
 - **Nothing proves who did a check.** All the AIs use one GitHub account, and each says its own
-  name. Before a script merges anything, the checker needs an account of its own.
+  name. An account for the checker would solve it. Until then, only small changes that can
+  be undone go in by themselves.
 - **A careful AI could spot the exam.** The branch has a dull name, but Git shows what changed. The skill
   for checking doesn't mention it.
 - **A person's yes is typed by an AI.** The script can't tell who said it. The commit names the human editor, so a

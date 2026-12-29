@@ -30,7 +30,7 @@ import {
 import { type Job, jobs, KINDS, type Links, type OpenWork } from "./jobs.js";
 import { explain, judge } from "./lane.js";
 import type { Effect } from "./level.js";
-import { approve, merge } from "./merge.js";
+import { approve, merge, publish } from "./merge.js";
 import {
   filesSince,
   git,
@@ -71,7 +71,8 @@ Only when Carlos says so, in this conversation:
   decide  <card> --answer yes|no|later [--why "..."]
   sample  <signal> --answer right|wrong [--why "..."]
   approve <trend or claim> --by "Name"
-  merge   <job> --approved --by "Name"`;
+  merge   <job> --approved --by "Name"
+  publish --approved --by "Name"            makes main the same as draft`;
 
 const today = new Date().toISOString().slice(0, 10);
 const { values: v, positionals } = parseArgs({
@@ -358,6 +359,12 @@ const commands: Record<string, () => void> = {
     console.log(
       `${String(ready.length)} ready, ${String(rest)} wait for a person, ${String(open.length - ready.length - rest)} wait for checks`,
     );
+  },
+  publish() {
+    const yes = yesFrom();
+    if (!yes) throw new Error("Only a person can say yes to this");
+    git("fetch", "-q", "origin", "main", "draft");
+    console.log(publish(yes));
   },
   week() {
     const branch = git("branch", "--show-current").trim();

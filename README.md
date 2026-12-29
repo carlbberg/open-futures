@@ -45,7 +45,7 @@ flowchart TD
   check["<b>2. Check</b><br/>AI 2 opens the page<br/>and compares"]
   change{"<b>3. What would<br/>it change?</b>"}
   page["<b>4. Prepare</b><br/>AI 1 explains it,<br/>AI 2 argues against it"]
-  editor["<b>5. Decide</b><br/>A human editor,<br/>one hour a week"]
+  editor["<b>5. Decide</b><br/>A human editor,<br/>once a week"]
   draft[("<b>draft</b><br/>work in progress")]
   main[("<b>main</b><br/>the released version")]
   learn["<b>6. Learn</b><br/>AI 1 proposes a better rule,<br/>AI 2 tries it"]
@@ -72,7 +72,7 @@ flowchart TD
 Blue is an AI, and yellow is a person. AI 1 and AI 2 are roles, not products, and can change from step to step.
 Ideally they are different models from different companies, so they are less likely to share a mistake. The
 scripts insist on it when a signal is checked. AIs also propose new claims, and say what happened when the
-year of a claim is over. For now, small changes also wait for a yes from the editor.
+year of a claim is over. Small changes go into `draft` by themselves, but only after an AI has passed an exam.
 [How the weekly loop works](docs/weekly-loop.md) explains each step.
 
 ## Where things are

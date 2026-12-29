@@ -15,7 +15,7 @@ export interface Card {
   id: number;
   /** The branch that waits for the answer. Null when the change is already in draft. */
   job: string | null;
-  kind: "decide" | "read" | "told";
+  kind: "decide" | "read";
   changes: string[];
   passages: Passage[];
   /** Why it changed, in plain words. Written by one AI. */
@@ -35,14 +35,16 @@ export interface Week {
   summary: string;
   numbers: Record<string, number>;
   cards: Card[];
-  /** Changes that didn't fit in the hour. */
+  /** What went in by itself and moved a claim. A person can undo it. */
+  told: string[];
+  /** Changes that didn't fit on the page. */
   also: string[];
   sample: { signal: string; answer: "right" | "wrong" | null; note: string }[];
   odd: string[];
 }
 
-/** An hour has room for this many. */
-const MOST = 10;
+/** The page stays short, so it gets read. The rest waits for the next week. */
+const MOST = 5;
 const SAMPLE = 3;
 
 /** The paragraphs of the trends that differ, old and new. */
@@ -167,10 +169,12 @@ export function prepare(at: {
         passages: o.passages,
       }),
     );
-  const told = new Map<string, string[]>();
-  for (const c of judge(release(at.before), now, []).changes)
-    if (c.tell)
-      told.set(about(c.what), [...(told.get(about(c.what)) ?? []), c.what]);
+  const told = judge(release(at.before), now, [])
+    .changes.filter((c) => c.tell)
+    .map((c) => {
+      const claim = now.claims.find((x) => x.id === about(c.what));
+      return `${c.what}. "${claim?.statement.en ?? ""}"`;
+    });
   const answered = new Set(
     at.weeks.flatMap((w) =>
       w.cards.filter((c) => c.answer === "no").flatMap((c) => c.changes),
@@ -187,14 +191,7 @@ export function prepare(at: {
     ...nearly.map((what) =>
       card({ job: null, kind: "decide", changes: [what] }),
     ),
-    ...[...told.values()].map((changes) =>
-      card({ job: null, kind: "told", changes }),
-    ),
-  ].sort(
-    (a, b) =>
-      Number(a.kind === "told") - Number(b.kind === "told") ||
-      weight(b.changes) - weight(a.changes),
-  );
+  ].sort((a, b) => weight(b.changes) - weight(a.changes));
 
   const seen = new Set(at.weeks.flatMap((w) => w.sample.map((s) => s.signal)));
   const order = (id: string): string =>
@@ -232,6 +229,7 @@ export function prepare(at: {
       "branches waiting": at.open.length,
     },
     cards: all.slice(0, MOST).map((c, i) => ({ ...c, id: i + 1 })),
+    told,
     also: all.slice(MOST).flatMap((c) => c.changes),
     sample,
     odd: [],
@@ -251,7 +249,6 @@ export const unargued = (w: Week): string[] =>
 const KIND = {
   decide: "Yes, no or later",
   read: "Read it, then yes, no or later",
-  told: "Already in. Say no to undo it",
 } as const;
 
 /** The page that a person reads in the weekly hour. */
@@ -287,6 +284,7 @@ export function weekPage(w: Week, r: Records): string {
           : []),
       ]),
     ),
+    ...part("Already in. Say which one to undo", bullets(w.told)),
     ...part(
       "Is this fair to the page?",
       w.sample.flatMap((x) => {
