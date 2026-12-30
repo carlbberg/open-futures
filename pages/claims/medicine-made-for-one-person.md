@@ -13,6 +13,12 @@
   _In the source:_ "became the world’s first person to receive a personalized CRISPR-based gene editing therapy"\
   _Why it's here:_ A medicine was made for one patient and used.
 
+## What others say about the future
+
+- **[AI will design biology breakthroughs faster than labs can test them in 2027](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
+  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman expects AI to design proteins, antibodies and gene therapies faster than labs can test them. He predicts a monthly wave of breakthroughs on paper in 2027 as wet labs automate. He notes that animal and patient studies will still take years to finish.\
+  _In the source:_ "AI will design proteins, antibodies and gene therapies faster than labs can test them."
+
 ## Connected claims
 
 - **Related:** [AI finds new antibiotics](<ai-finds-new-antibiotics.md>). In both, computers do part of the work of designing a medicine.

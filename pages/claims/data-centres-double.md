@@ -40,6 +40,9 @@
 - **[By 2030, the world's data centres will use more than twice as much electricity as today](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13503725/>)**\
   Springer Nature (commercial publisher of journals), 2026-08-24, forecast.\
   _In the source:_ "By 2030, DC electricity use is projected to more than double, reaching approximately 945 TWh"
+- **[Top AI labs will spend 3 to 4 gigawatts on training in 2027](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
+  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman expects the top three labs to spend 3 to 4 gigawatts on training in 2027. He says that equals 30 to 40 billion dollars in yearly running costs alone. He adds that models will exit 2027 using far more training and agent compute.\
+  _In the source:_ "The top 3 labs will spend at least 3-4 GW on training (that’s roughly \$30-40B on annual running costs alone)."
 
 ## Part of a trend
 

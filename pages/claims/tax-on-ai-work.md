@@ -6,6 +6,12 @@
 
 **It's wrong if:** Fewer than ten countries have such a tax in force.
 
+## What others say about the future
+
+- **[A tax on AI tokens will become contentious in 2027 and more settled by 2028](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
+  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman expects most financial gains from AI to keep going to capital owners. He argues the United States must invert its taxes on labor and software by taxing tokens. He expects the debate to heat up in 2027 and settle by 2028.\
+  _In the source:_ "America taxes labor at about 25%, and software at about 5%. That has to invert."
+
 ## Connected claims
 
 - **Follows from:** [Wages smaller share](<wages-smaller-share.md>). Countries that collect tax from salaries need another source.

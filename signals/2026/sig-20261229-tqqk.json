@@ -1,0 +1,33 @@
+{
+  "id": "sig-20261229-tqqk",
+  "status": "proposed",
+  "title": "AI will handle most digital knowledge-worker tasks by August 2027",
+  "summary": "Mustafa Suleyman says AI is on track by August 2027 to do most computer-based office tasks. He includes work done by lawyers, accountants and project managers. He notes that tasks are not jobs and expects job losses over five or more years.",
+  "url": "https://x.com/mustafasuleyman/status/2137942334503370810",
+  "source": "mustafa-suleyman",
+  "published": "2026-12-29",
+  "opened_on": "2026-12-29",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "suleyman-ai-predictions-2027",
+  "by": 2027,
+  "quote": "most of the tasks done by people who work at a computer, from lawyers and accountants to project managers, would be automated within 18 months",
+  "factors": ["ai", "economy"],
+  "claims": [
+    {
+      "id": "fewer-jobs-overall",
+      "effect": "expects",
+      "why": "He expects most digital knowledge-worker tasks to be automated by August 2027, with job losses unfolding over five or more years."
+    },
+    {
+      "id": "jobs-change-not-vanish",
+      "effect": "context",
+      "why": "He distinguishes tasks from jobs, expecting task automation first while still predicting job losses over five or more years."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

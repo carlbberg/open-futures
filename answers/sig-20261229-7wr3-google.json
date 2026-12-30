@@ -1,0 +1,16 @@
+{
+  "id": "sig-20261229-7wr3-google",
+  "signal": "sig-20261229-7wr3",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2026-12-30",
+  "of": "d03798ffa9b1",
+  "shows": "In a 29 December 2026 post on X, Mustafa Suleyman predicts a contentious debate over taxing AI tokens in 2027, settling by 2028, to invert labor and software taxes as a first step toward basic income.",
+  "claims": [
+    { "id": "tax-on-ai-work", "effect": "expects" },
+    { "id": "wages-smaller-share", "effect": "expects" },
+    { "id": "basic-income", "effect": "context" }
+  ],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}

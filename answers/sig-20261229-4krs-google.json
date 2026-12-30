@@ -1,0 +1,15 @@
+{
+  "id": "sig-20261229-4krs-google",
+  "signal": "sig-20261229-4krs",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2026-12-30",
+  "of": "6a930b7bd114",
+  "shows": "In a 29 December 2026 post on X, Mustafa Suleyman predicts AI will design proteins, antibodies and gene therapies faster than labs can test them in 2027, though animal and patient trials still take years.",
+  "claims": [
+    { "id": "ai-finds-new-antibiotics", "effect": "context" },
+    { "id": "medicine-made-for-one-person", "effect": "context" }
+  ],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}

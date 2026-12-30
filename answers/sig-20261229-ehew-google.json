@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261229-ehew-google",
+  "signal": "sig-20261229-ehew",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2026-12-30",
+  "of": "2121e938674a",
+  "shows": "In a 29 December 2026 post on X, Mustafa Suleyman predicts the top three AI labs will spend 3 to 4 gigawatts on training in 2027, costing roughly 30 to 40 billion dollars a year.",
+  "claims": [{ "id": "data-centres-double", "effect": "context" }],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}

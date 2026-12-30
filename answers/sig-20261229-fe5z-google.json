@@ -1,0 +1,14 @@
+{
+  "id": "sig-20261229-fe5z-google",
+  "signal": "sig-20261229-fe5z",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2026-12-30",
+  "of": "95176eb21185",
+  "shows": "In a 29 December 2026 post on X, Mustafa Suleyman predicts cyber incidents will surge in 2027 and hit critical national infrastructure with bigger, wider impact.",
+  "claims": [
+    { "id": "ai-fault-or-attack-stops-services", "effect": "expects" }
+  ],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}

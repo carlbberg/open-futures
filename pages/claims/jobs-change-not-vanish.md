@@ -21,6 +21,9 @@
 - **[AI will change jobs more often than it ends them](<https://www.ilo.org/resource/news/one-four-jobs-risk-being-transformed-genai-new-ilo%E2%80%93nask-global-index-shows>)**\
   International Labour Organization (United Nations agency for labour. Its members are governments, employers and workers), 2025-05-19, opinion.\
   _In the source:_ "GenAI’s effect is more likely to transform jobs than eliminate them"
+- **[AI will handle most digital knowledge-worker tasks by August 2027](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
+  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman says AI is on track by August 2027 to do most computer-based office tasks. He includes work done by lawyers, accountants and project managers. He notes that tasks are not jobs and expects job losses over five or more years.\
+  _In the source:_ "most of the tasks done by people who work at a computer, from lawyers and accountants to project managers, would be automated within 18 months"
 
 ## Part of a trend
 

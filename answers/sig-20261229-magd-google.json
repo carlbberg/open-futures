@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261229-magd-google",
+  "signal": "sig-20261229-magd",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2026-12-30",
+  "of": "f733a466250b",
+  "shows": "In a 29 December 2026 post on X, Mustafa Suleyman predicts open-weight AI models will fall behind in 2027 as top labs crack down on distillation from closed frontier models.",
+  "claims": [{ "id": "governments-run-own-ai", "effect": "context" }],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}

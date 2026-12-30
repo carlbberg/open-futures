@@ -28,6 +28,12 @@
   _In the source:_ "some 96 percent of commercial programs include some code created, tinkered with, or distributed for free"\
   _Why it's here:_ It is about free programs. It isn't about AI models.
 
+## What others say about the future
+
+- **[Open-weight AI models will fall behind closed frontier models in 2027](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
+  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman expects open-weight AI models to fall behind in 2027 as top labs curb distillation. He says recent open-weight progress relied heavily on copying closed frontier models. He adds that countries and startups still need safe open-weight models to avoid centralized control.\
+  _In the source:_ "The top labs are pulling up the ladder and will crack down on distillation."
+
 ## Connected claims
 
 - **Follows from:** [Strongest AI kept back](<strongest-ai-kept-back.md>). A country that can't get the strongest AI has a reason to run its own.

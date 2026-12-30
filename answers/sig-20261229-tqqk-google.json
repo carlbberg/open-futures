@@ -1,0 +1,15 @@
+{
+  "id": "sig-20261229-tqqk-google",
+  "signal": "sig-20261229-tqqk",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2026-12-30",
+  "of": "074fd4f8ac9c",
+  "shows": "In a 29 December 2026 post on X, Mustafa Suleyman predicts AI will be able to do most digital knowledge-worker tasks by August 2027, with job losses unfolding over five or more years.",
+  "claims": [
+    { "id": "fewer-jobs-overall", "effect": "expects" },
+    { "id": "jobs-change-not-vanish", "effect": "context" }
+  ],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}

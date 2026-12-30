@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261229-magd",
+  "status": "proposed",
+  "title": "Open-weight AI models will fall behind closed frontier models in 2027",
+  "summary": "Mustafa Suleyman expects open-weight AI models to fall behind in 2027 as top labs curb distillation. He says recent open-weight progress relied heavily on copying closed frontier models. He adds that countries and startups still need safe open-weight models to avoid centralized control.",
+  "url": "https://x.com/mustafasuleyman/status/2137942334503370810",
+  "source": "mustafa-suleyman",
+  "published": "2026-12-29",
+  "opened_on": "2026-12-29",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "suleyman-ai-predictions-2027",
+  "by": 2027,
+  "quote": "The top labs are pulling up the ladder and will crack down on distillation.",
+  "factors": ["ai", "geopolitics"],
+  "claims": [
+    {
+      "id": "governments-run-own-ai",
+      "effect": "context",
+      "why": "Weaker open-weight models would make it harder for governments to rely on free models instead of a few closed labs."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

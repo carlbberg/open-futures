@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261229-ehew",
+  "status": "proposed",
+  "title": "Top AI labs will spend 3 to 4 gigawatts on training in 2027",
+  "summary": "Mustafa Suleyman expects the top three labs to spend 3 to 4 gigawatts on training in 2027. He says that equals 30 to 40 billion dollars in yearly running costs alone. He adds that models will exit 2027 using far more training and agent compute.",
+  "url": "https://x.com/mustafasuleyman/status/2137942334503370810",
+  "source": "mustafa-suleyman",
+  "published": "2026-12-29",
+  "opened_on": "2026-12-29",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "suleyman-ai-predictions-2027",
+  "by": 2027,
+  "quote": "The top 3 labs will spend at least 3-4 GW on training (that’s roughly $30-40B on annual running costs alone).",
+  "factors": ["ai", "energy-climate"],
+  "claims": [
+    {
+      "id": "data-centres-double",
+      "effect": "context",
+      "why": "Training at the top three labs alone would add several gigawatts of power demand, though this is not a world total."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}
