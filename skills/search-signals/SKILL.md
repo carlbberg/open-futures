@@ -1,6 +1,6 @@
 ---
 name: search-signals
-description: Search the web for new facts for and against the predictions and ideas in this repository, for sources that predict something, and for odd news. Use it for a scheduled search, or when someone asks to look for signals.
+description: Search the web for new facts for and against the predictions in this repository, for sources that predict something, and for odd news. Use it for a scheduled search, or when someone asks to look for signals.
 ---
 
 # Search for signals
@@ -31,7 +31,7 @@ Other AIs may wait for your answer on their new signals, or on yours that somebo
 | Job         | What to look for                                                                                               |
 | ----------- | -------------------------------------------------------------------------------------------------------------- |
 | `against-…` | Facts that make it less likely. Search for the opposite, for failures and for "no effect"                      |
-| `gap-…`     | Facts about it, on either side. For an idea, first a source that predicts it                                   |
+| `gap-…`     | Facts about it, on either side. If only we predict it, look for a source that does too                         |
 | `open-…`    | News from the last weeks that fits nothing we have. Look for the new, the small and the local, in any language |
 | `views-…`   | What others predict for a year up to 2040                                                                      |
 
@@ -39,7 +39,7 @@ A fact becomes a signal. What somebody predicts becomes a quote: read [predictio
 
 ## Search
 
-- Read the prediction or idea, its `wrong_if` and its `search_log` first. Don't repeat a search that is there.
+- Read the prediction, its `test`, its `wrong_if` and its `search_log` first. Don't repeat a search that is there.
 - Go to the original: the study, the statistics office, the law, the ruling, the company. News is a way to
   find it. Most articles link it, so follow the link and use that page, in any language. If you can't open
   the original, you may use the article. Then the summary says who reported it.
@@ -77,7 +77,7 @@ A fact becomes a signal. What somebody predicts becomes a quote: read [predictio
 
 ## Write down the search
 
-- **For a prediction or an idea:** add one line to its `search_log` for each side you looked for, also when you found nothing.
+- **For a prediction:** add one line to its `search_log` for each side you looked for, also when you found nothing.
   Update `last_checked`. Put a real gap in `not_found`, starting with "We found no".
 - **For `views-…`:** write `scans/<job>.md`: where you looked, and one line for each prediction, also those that you
   left out.
@@ -85,11 +85,11 @@ A fact becomes a signal. What somebody predicts becomes a quote: read [predictio
   what happened, link the page, and say in one sentence why it surprised you.
   Use sentences of at most 18 words, and no long dashes.
 
-Don't change the words of a prediction, an idea or a trend, a level, a rule or a script.
+Don't change the words of a prediction or a trend, a level, a rule or a script.
 
 ## Send it
 
-1. `npx prettier --write answers ideas predictions quotes signals sources scans`, `npm run build`, then `npm run check`.
+1. `npx prettier --write answers predictions quotes signals sources scans`, `npm run build`, then `npm run check`.
 2. Commit, then `npm run -s work -- finish`. If you can, open a pull request into `draft`. Never push to
    `main` or `draft`, and never merge.
 3. Take the next job, until you have done three or added five signals or quotes.
