@@ -1,0 +1,29 @@
+{
+  "id": "sig-20260901-j3gh",
+  "status": "proposed",
+  "title": "US recent college graduates saw no unusual unemployment spike in summer 2026",
+  "summary": "Researchers tracked US college graduates aged 22 to 25 using official survey data through August 2026. Summer unemployment averaged 7.3%, similar to 2022 and below 2024, even counting graduates who wanted work. AI exposure showed no clear link, while jobs suited to remote work showed a weak one.",
+  "url": "https://www.nber.org/system/files/working_papers/w35796/w35796.pdf",
+  "source": "nber",
+  "published": "2026-09-01",
+  "date_note": "The paper gives only the month, September 2026.",
+  "opened_on": "2026-12-30",
+  "places": ["US"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "nber-w35796-recent-grads-2026",
+  "data_until": "2026-08-31",
+  "quote": "There is no evidence of any significant, widespread displacement or reduction in hiring of recent college graduates in absolute or relative levels.",
+  "factors": ["ai", "economy"],
+  "predictions": [
+    {
+      "id": "fewer-first-jobs",
+      "effect": "weakens",
+      "why": "US recent college graduates saw no unusual rise in unemployment in summer 2026 relative to prior summers, older graduates, or non-college youth."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

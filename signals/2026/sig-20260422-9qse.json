@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260422-9qse",
+  "status": "proposed",
+  "title": "Australian graduate job postings fell in AI-exposed roles but stayed above pre-pandemic levels",
+  "summary": "Australian graduate job postings fell almost 15% in 2025, then rose 6.4% in early 2026. High-AI-exposure graduate postings halved from their 2022 peak, yet low-exposure apprenticeships also fell 46% from 2023. In 2025, postings stayed 1.5 times 2019 levels, and high-exposure drops began in 2023.",
+  "url": "https://hiringlab.indeed.com/au/blog/2026/04/22/nice-try-ai-australian-graduates-are-still-getting-hired/",
+  "source": "indeed-hiring-lab",
+  "published": "2026-04-22",
+  "opened_on": "2026-12-30",
+  "places": ["AU"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "indeed-australia-graduates-2026",
+  "data_until": "2026-03-31",
+  "quote": "While graduate opportunities in jobs highly exposed to AI have declined more than average, the timing suggests that AI adoption is not the primary driver.",
+  "factors": ["ai", "economy"],
+  "predictions": [
+    {
+      "id": "fewer-first-jobs",
+      "effect": "context",
+      "why": "It shows Australian high-AI-exposure graduate postings halved from 2022, yet overall postings stayed above 2019 levels and low-exposure apprenticeships fell sharply too."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -25,7 +25,7 @@
       "why": "If companies hire fewer beginners, some start on their own."
     }
   ],
-  "last_checked": "2026-12-29",
+  "last_checked": "2026-12-30",
   "search_log": [
     {
       "on": "2026-12-26",
@@ -39,6 +39,12 @@
       "looked_for": "against",
       "where": "Web search, then the originals that opened",
       "found": "Studies in Finland and Norway found no clear effect of AI on young workers. A study in Sweden found one, so we added it on the other side."
+    },
+    {
+      "on": "2026-12-30",
+      "looked_for": "for",
+      "where": "Web search, then Bank of Korea, NBER, Indeed Hiring Lab Australia, and ICRIER",
+      "found": "Added three signals: Bank of Korea 2026 (supports; 94% of 285,000 youth job losses in AI-exposed industries, with caveats), NBER w35796 (weakens; no US recent-grad unemployment spike in summer 2026), and Indeed Australia (context; high-exposure graduate postings halved from 2022 peak, yet overall stayed 1.5x 2019 and apprenticeships fell 46%). Also opened ICRIER India 2026 (55% of 651 IT firms cut entry-level hiring, 35% grew; OpenAI supported the study; not added due to run cap). Banque de France blocked browsing."
     }
   ],
   "not_found": [
@@ -51,6 +57,13 @@
       "url": "https://www.naceweb.org/job-outlook/",
       "opened": false,
       "on": "2026-12-29"
+    },
+    {
+      "says": "Permanent contract hires in the occupational quintile most exposed to AI were around 28% below their November 2022 level in March 2026.",
+      "publisher": "Banque de France",
+      "url": "https://www.banque-france.fr/en/publications-and-statistics/publications/generative-ai-first-changes-labour-market-are-affecting-young-people",
+      "opened": false,
+      "on": "2026-12-30"
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",
