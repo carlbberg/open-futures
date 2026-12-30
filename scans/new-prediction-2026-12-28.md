@@ -35,5 +35,5 @@ Both numbers in the test are ours. Robots that ship don't always work, so the te
 - The new link ended the two earlier checks of the quote. X blocked me, but a person pasted the part about robots,
   and our quote matches it. Then Carlos confirmed that our quote and summary are fair to the post.
 - The count for 2025 could become a signal in the next search. I only wrote it down in `not_counted`.
-- The page of the prediction says that this could be common by 2027. A script takes that year from the quote. The quote
-  only says how many robots ship that year.
+- Fixed later the same day: the page said that this could be common by 2027. The quote only says how many robots ship
+  that year, so its `by` is now empty.

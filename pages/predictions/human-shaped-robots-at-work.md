@@ -4,7 +4,7 @@
 
 **Level:** [no signals yet](../../docs/levels.md). 0 independent signals for it, 0 against it. To go up a level it needs a first signal for it.
 
-**When could this be common?** By 2027, say the sources that predict it.
+**When could this be common?** No source gives a date.
 
 ## Who predicts it
 
