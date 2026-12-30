@@ -1,0 +1,12 @@
+{
+  "id": "sig-20251002-gzx3-anthropic",
+  "signal": "sig-20251002-gzx3",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "fc7372e0222d",
+  "shows": "WHO counted 90 antibacterials in clinical development in 2025, down from 97 in 2023, and only 15 of them are innovative. It also counts 232 preclinical programmes and 17 newly authorised agents since July 2017, and it doesn't mention AI.",
+  "predictions": [{ "id": "ai-finds-new-antibiotics", "effect": "context" }],
+  "agrees": true,
+  "why": "Compared 90 and 97, 17 approvals with two new classes, 232 programmes, 148 groups and the 90% of firms under 50 staff: all match. We leave out that only 15 of the 90 are innovative and that 40 are non-traditional, which doesn't change the story. AI isn't mentioned, so context is right."
+}

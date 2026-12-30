@@ -46,11 +46,12 @@ They don't predict it. They ask for it, plan it, imagine it, or speak about some
 - **[WHO reports fewer antibacterials in clinical trials and few new chemical classes](<https://www.who.int/news/item/02-10-2025-who-releases-new-reports-on-new-tests-and-treatments-in-development-for-bacterial-infections>)**\
   World Health Organization (United Nations agency for health), 2025-10-02. WHO counted 90 antibacterials in clinical testing in 2025, down from 97 in 2023. Since July 2017, 17 new priority antibacterials won approval, but only two are new chemical classes. Preclinical work had 232 programmes across 148 groups, and 90% of companies had under 50 staff.\
   _In the source:_ "the number of antibacterials in the clinical pipeline decreased from 97 in 2023 to 90 in 2025."\
+  _Checked by:_ two AIs\
   _Why it's here:_ It shows the overall antibacterial clinical pipeline shrank and rarely yields new chemical classes, without separating AI-discovered candidates.
-- **[Rat and lab tests find hurdles for the AI-discovered antibiotic halicin](<https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1389293/full>)**\
-  Frontiers (commercial publisher. Authors pay to publish), 2024-05-08. In rodent tests, halicin was poorly absorbed and left the body quickly. High 90-day doses caused lower body weight in male rats and slight kidney inflammation. Lower doses looked safe for oral gut treatment, but human safety tests remain ahead.\
+- **[AI-discovered antibiotic halicin treats gut infection in mice but is poorly absorbed](<https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1389293/full>)**\
+  Frontiers (commercial publisher. Authors pay to publish), 2024-05-09. In rats, little halicin reached the blood, which rules out infections of the whole body, the authors say. All mice with a gut infection survived on the higher dose, while 66% of untreated mice died. Very high doses caused slight kidney inflammation in rats, and tests in people are still needed.\
   _In the source:_ "Furthermore, drug metabolism experiments showed that halicin was poorly absorbed and quickly eliminated in vivo."\
-  _Why it's here:_ It tests the first AI-discovered antibiotic in animals and finds poor absorption, fast clearance, and high-dose kidney limits, while still calling oral gut use feasible.
+  _Why it's here:_ It tests the first AI-discovered antibiotic in animals and finds poor absorption, fast clearance, and high-dose kidney limits, while it protected mice from a gut infection.
 
 ## How we would check this
 
@@ -73,6 +74,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 7 source records. Last looked at on 2026-12-30.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 2 of 7 source records. Last looked at on 2026-12-30.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/ai-finds-new-antibiotics.json)

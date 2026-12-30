@@ -1,24 +1,24 @@
 {
   "id": "sig-20240508-dqrf",
   "status": "proposed",
-  "title": "Rat and lab tests find hurdles for the AI-discovered antibiotic halicin",
-  "summary": "In rodent tests, halicin was poorly absorbed and left the body quickly. High 90-day doses caused lower body weight in male rats and slight kidney inflammation. Lower doses looked safe for oral gut treatment, but human safety tests remain ahead.",
+  "title": "AI-discovered antibiotic halicin treats gut infection in mice but is poorly absorbed",
+  "summary": "In rats, little halicin reached the blood, which rules out infections of the whole body, the authors say. All mice with a gut infection survived on the higher dose, while 66% of untreated mice died. Very high doses caused slight kidney inflammation in rats, and tests in people are still needed.",
   "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1389293/full",
   "source": "frontiers",
-  "published": "2024-05-08",
+  "published": "2024-05-09",
   "opened_on": "2026-12-30",
   "places": ["CN"],
   "language": "en",
   "type": "study",
   "origin_id": "zhang-halicin-safety-2024",
-  "data_until": "2024-05-08",
+  "data_until": "2024-05-09",
   "quote": "Furthermore, drug metabolism experiments showed that halicin was poorly absorbed and quickly eliminated in vivo.",
   "factors": ["ai"],
   "predictions": [
     {
       "id": "ai-finds-new-antibiotics",
       "effect": "context",
-      "why": "It tests the first AI-discovered antibiotic in animals and finds poor absorption, fast clearance, and high-dose kidney limits, while still calling oral gut use feasible."
+      "why": "It tests the first AI-discovered antibiotic in animals and finds poor absorption, fast clearance, and high-dose kidney limits, while it protected mice from a gut infection."
     }
   ],
   "added_by": "Gemini, for Carlos Rosemberg",
