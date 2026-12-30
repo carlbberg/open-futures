@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260127-m84u-openai",
+  "signal": "sig-20260127-m84u",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "1bef2e0673cd",
+  "shows": "Finnish population data showed modest early-career declines but no systematic youth displacement associated with AI exposure. The authors point to demographics and find no lasting wage divergence by exposure.",
+  "claims": [],
+  "agrees": false,
+  "why": "The Finnish replication finds no systematic differences by AI exposure, alongside modest declines for young workers. This does not show a reversal in entry-level hiring. Ruling out any AI contribution goes beyond the reported lack of a systematic association."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260204-dhem-openai",
+  "signal": "sig-20260204-dhem",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "7f4d3bb1156b",
+  "shows": "TollBit reported about one AI bot visit per 31 human visits in Q4 2025 compared with one per 200 in Q1. Some bots may evade classification.",
+  "claims": [{ "id": "most-web-visits-by-ai", "effect": "supports" }],
+  "agrees": false,
+  "why": "The Q1 and Q4 ratios of one per 200 and one per 31 human visits match. The article does not identify the sample as TollBit customers. It also warns that human-like bots may be missed, so the ratios may undercount visits."
+}

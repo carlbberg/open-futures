@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260129-fxz6-openai",
+  "signal": "sig-20260129-fxz6",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "18504eaa5e13",
+  "shows": "METR estimates success probabilities for mainly software tasks by human expert completion time. It warns that estimates above 16 hours are unreliable and not measures of autonomous working time.",
+  "claims": [],
+  "agrees": false,
+  "why": "The 1.1 estimates match 0.6, 4.04, 38.83, 352 and 1,045 minutes, including the warning above 16 hours. They are fitted 50% success thresholds measured in human expert time, not maximum tasks completed. They do not measure company code authorship."
+}
