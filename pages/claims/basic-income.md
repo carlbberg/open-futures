@@ -15,6 +15,9 @@
 
 ## What others say about the future
 
+- **[Will any country have a basic income before 2040?](<https://manifold.markets/vicli/will-any-country-implement-a-ubi-un>)**\
+  Manifold (website where people bet play money. It gains when more people bet), 2023-05-29, forecast. On 29 December 2026, 50 people betting play money gave this a 56% chance. It must be a national law that covers all basic living costs. It must also be planned for five years or more.\
+  _In the source:_ "Will any country implement an UBI (universal basic income) before 2040?"
 - **[Governments should pay everyone a basic income](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13151498/>)**\
   BMJ Publishing Group (publisher owned by the British Medical Association, which represents doctors), 2026-01-16, proposal.\
   _In the source:_ "a good society should be built upon a UBI, paid by the government to citizens"
