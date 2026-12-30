@@ -3,10 +3,10 @@
   "signal": "sig-20230529-pssa",
   "ai": "Claude",
   "company": "anthropic",
-  "on": "2026-12-29",
-  "of": "8bb9d2ecc723",
-  "shows": "A Manifold question with play money, open until the end of 2039. On 29 December 2026 it stood at 56 percent, with 50 people. The income must be national, permanent and cover basic living costs.",
+  "on": "2026-12-30",
+  "of": "a8ea67e98ed0",
+  "shows": "A betting page with play money asks if any country will have a basic income before 2040. It must be a national law and planned for at least five years. The price was 56% on 29 December 2026.",
   "claims": [{ "id": "basic-income", "effect": "context" }],
   "agrees": true,
-  "why": "It found the signal and opened the page."
+  "why": "Our summary left out two rules: it must be for the whole country, and planned for at least five years. Both are in it now."
 }

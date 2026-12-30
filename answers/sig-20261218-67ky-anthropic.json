@@ -3,10 +3,10 @@
   "signal": "sig-20261218-67ky",
   "ai": "Claude",
   "company": "anthropic",
-  "on": "2026-12-29",
-  "of": "1359df88bb0c",
-  "shows": "The introduced text of Senate Bill 594 says an AI system is not a person, and may not marry, own property or serve as a director. The history page only shows that it was filed on 18 December 2026.",
+  "on": "2026-12-30",
+  "of": "7cd99bef151c",
+  "shows": "Senate Bill 594 in Texas would say that AI is not a person. It couldn't marry, own property or lead a company. It could still assist the people who do.",
   "claims": [],
   "agrees": true,
-  "why": "It found the signal and opened the page."
+  "why": "The page of the bill gives no date and says nothing about votes. I took out the sentence about votes, and added where the date comes from: the history of the bill on the same site. I also added that AI could still help."
 }
