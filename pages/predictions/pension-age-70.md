@@ -13,7 +13,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[By the late 2060s, five European countries will have a pension age of 70 or 71](<https://www.euronews.com/business/2026/07/31/retirement-ages-today-vs-the-future-how-long-will-europeans-work>)**\
   Euronews (news channel, paid by adverts and in part by the European Union), 2026-07-31, forecast.\
   _In the source:_ "By the late 2060s, it will reach 71 in Estonia and 70 in Italy, the Netherlands, Sweden and Cyprus."\
-  _Compared with our sentence:_ Same change, but almost 30 years later than in our check. We read the OECD's figures in a news article.
+  _Compared with our sentence:_ Same change, in five countries. We read the OECD's figures in a news article.
 
 ## Others who talk about it
 
@@ -42,9 +42,9 @@ They don't predict it. They ask for it, plan it, imagine it, or speak about some
 
 These numbers are ours, not the sources'.
 
-**It came true if:** By 2040, at least five countries have a pension age of 70 or more.
+**It came true if:** By 2070, at least five countries have a pension age of 70 or more.
 
-**It's wrong if:** Fewer than five countries have a pension age of 70 or more in 2040.
+**It's wrong if:** Fewer than five countries have a pension age of 70 or more in 2070.
 
 ## Connected predictions
 

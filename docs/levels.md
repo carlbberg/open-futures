@@ -1,6 +1,6 @@
 # How likely is a prediction?
 
-A **prediction** says what will or could happen by 2040. At least one source has said it, or we say it
+A **prediction** says what will or could happen, in most cases by 2040. At least one source has said it, or we say it
 ourselves. Its level says how
 many facts we have found for it so far.
 `src/level.ts` does exactly this, and its tests cover every row.

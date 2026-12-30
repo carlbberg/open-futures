@@ -10,13 +10,13 @@ Open signals about how life and work could change. **Nothing to do with trading.
 
 **[Read the trends and predictions](pages/README.md)**, one page each, with what points towards it and against it.
 
-| Record         | What it is                                                                                 |
-| -------------- | ------------------------------------------------------------------------------------------ |
-| **Trend**      | A direction that several predictions point to, in a short text with sources                |
-| **Prediction** | Something that could happen by 2040. At least one source predicts it, or we do             |
-| **Quote**      | What a source says about the future, in its own words, with its link                       |
-| **Signal**     | A fact for or against it: something that happened or was measured, with its link and quote |
-| **Source**     | Who published it, and what they may gain                                                   |
+| Record         | What it is                                                                                    |
+| -------------- | --------------------------------------------------------------------------------------------- |
+| **Trend**      | A direction that several predictions point to, in a short text with sources                   |
+| **Prediction** | Something that could happen, in most cases by 2040. At least one source predicts it, or we do |
+| **Quote**      | What a source says about the future, in its own words, with its link                          |
+| **Signal**     | A fact for or against it: something that happened or was measured, with its link and quote    |
+| **Source**     | Who published it, and what they may gain                                                      |
 
 We collect the predictions that others make, and compare them with facts. Some are our own, and their pages say so. The title
 is our wording, without numbers. Each page shows what the sources really said, when it could be common, and how we would

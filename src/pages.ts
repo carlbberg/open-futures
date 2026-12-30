@@ -338,7 +338,7 @@ function indexPage(r: Release): string {
     `${String(c.signals_for)} / ${String(c.signals_against)} |`;
   return [
     "# Trends and predictions",
-    `A prediction is something that could happen by 2040. At least one source predicts it, or we do. There are ${plural(r.counts.predictions, "prediction")} here.`,
+    `A prediction is something that could happen, in most cases by 2040. At least one source predicts it, or we do. There are ${plural(r.counts.predictions, "prediction")} here.`,
     `> ${text(r.notice)}`,
     "**Level** goes from no signals yet to speculative, early signs, plausible and likely. **Contested** means that at least one signal points the other way. **For / against** counts independent signals. [How levels work](../docs/levels.md).",
     "## Trends",

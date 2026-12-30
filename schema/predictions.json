@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "predictions",
-  "description": "One thing that could happen by 2040. At least one quote predicts it, or we do, or both. The statement is our wording.",
+  "description": "One thing that could happen. At least one quote predicts it, or we do, or both. The statement is our wording.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -86,7 +86,7 @@
     "by": {
       "type": "integer",
       "minimum": 2027,
-      "maximum": 2040,
+      "maximum": 2070,
       "description": "The year in our test. It isn't what a source says."
     },
     "wrong_if": {

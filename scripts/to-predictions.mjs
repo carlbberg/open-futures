@@ -8,7 +8,7 @@
  *
  * The titles come from scripts/predictions-text.json:
  *
- *   { "<id>": { "statement": {"en", "pt-BR"}, "test"?: {"en", "pt-BR"}, "wrong_if"?, "relations_note"?,
+ *   { "<id>": { "statement": {"en", "pt-BR"}, "test"?: {"en", "pt-BR"}, "wrong_if"?, "by"?, "relations_note"?,
  *       "ours"?: {"why", "since"}, "withdrawn"?: true, "quotes"?: { "<quote id>": {"effect"?, "why"?, "by"?} } } }
  *
  * A `test` or `wrong_if` there replaces the old one. `relations_note` is only for people. Any other key is a mistake.
@@ -132,6 +132,7 @@ if (todo.length > 0) {
       ...(t.ours ? { ours: t.ours } : {}),
       ...rest,
       ...(t.wrong_if ? { wrong_if: t.wrong_if } : {}),
+      ...(t.by ? { by: t.by } : {}),
     };
     f.text = print(f.data);
     for (const [quote, change] of Object.entries(t.quotes ?? {})) {
@@ -165,7 +166,7 @@ function mistakes(id, t) {
   const { ours, quotes = {} } = t;
   return [
     ...unknown(t, [
-      ...["statement", "test", "wrong_if", "relations_note"],
+      ...["statement", "test", "wrong_if", "by", "relations_note"],
       ...["ours", "withdrawn", "quotes"],
     ]),
     ...(both(t.statement) ? [] : [`${id}: statement needs en and pt-BR`]),
@@ -173,6 +174,7 @@ function mistakes(id, t) {
       ? [`${id}: the title has a number in it`]
       : []),
     ...("test" in t && !both(t.test) ? [`${id}: test needs en and pt-BR`] : []),
+    ...("by" in t && !Number.isInteger(t.by) ? [`${id}: by is one year`] : []),
     ...("wrong_if" in t && !words(t.wrong_if)
       ? [`${id}: wrong_if is empty`]
       : []),

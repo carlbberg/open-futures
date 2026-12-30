@@ -289,7 +289,13 @@
     "statement": {
       "en": "More countries raise the pension age to seventy or more.",
       "pt-BR": "Mais países sobem a idade de aposentadoria para setenta anos ou mais."
-    }
+    },
+    "test": {
+      "en": "By 2070, at least five countries have a pension age of 70 or more.",
+      "pt-BR": "Até 2070, pelo menos cinco países têm idade de aposentadoria de 70 anos ou mais."
+    },
+    "by": 2070,
+    "wrong_if": "Fewer than five countries have a pension age of 70 or more in 2070."
   },
   "same-doctor-costs-extra": {
     "statement": {

@@ -1,6 +1,6 @@
 # Trends and predictions
 
-A prediction is something that could happen by 2040. At least one source predicts it, or we do. There are 71 predictions here.
+A prediction is something that could happen, in most cases by 2040. At least one source predicts it, or we do. There are 71 predictions here.
 
 > Draft. Not every record has been checked by a person.
 
