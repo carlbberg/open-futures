@@ -30,6 +30,7 @@
 - **[People who practised writing with AI wrote better without it](<https://arxiv.org/abs/2502.02880>)**\
   arXiv (a free archive of papers that other researchers haven't always checked), 2025-02-05. Some people practised job letters with an AI tool, and others practised alone. Those with AI made less effort. In a later test without AI, they wrote better letters. The task was small, and it says nothing about years of work.\
   _In the source:_ "yet wrote better cover letters in no-AI writing tests"\
+  _Checked by:_ two AIs\
   _Why it's here:_ AI can also teach beginners, if they use it to learn.
 
 ## Part of a trend
@@ -54,6 +55,6 @@
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-29.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 5 source records. Last looked at on 2026-12-29.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/experts-run-short.json)

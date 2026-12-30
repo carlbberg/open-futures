@@ -33,6 +33,7 @@
 - **[Work sharing saved jobs in the crisis, but not for long](<https://www.oecd.org/content/dam/oecd/en/publications/reports/2012/12/the-role-of-short-time-working-schemes-during-the-global-financial-crisis-and-early-recovery_g17a2210/5k8x7gvx7247-en.pdf>)**\
   OECD (paid for by its member governments, and gives them advice), 2012-12-12. The OECD studied 23 countries from 2004 to 2010. Paying companies to cut hours saved many jobs during the crisis. By the end of 2010, the total effect was close to zero.\
   _In the source:_ "By the end of 2010, the net effect of STW on employment was negligible or may even have become negative."\
+  _Checked by:_ two AIs\
   _Why it's here:_ It points both ways: jobs were saved in the crisis, and the effect faded later.
 
 ## Part of a trend
@@ -57,6 +58,6 @@
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-28.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 5 source records. Last looked at on 2026-12-28.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/work-shared-by-law.json)
