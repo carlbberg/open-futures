@@ -1,0 +1,28 @@
+{
+  "id": "sig-20251002-gzx3",
+  "status": "proposed",
+  "title": "WHO reports fewer antibacterials in clinical trials and few new chemical classes",
+  "summary": "WHO counted 90 antibacterials in clinical testing in 2025, down from 97 in 2023. Since July 2017, 17 new priority antibacterials won approval, but only two are new chemical classes. Preclinical work had 232 programmes across 148 groups, and 90% of companies had under 50 staff.",
+  "url": "https://www.who.int/news/item/02-10-2025-who-releases-new-reports-on-new-tests-and-treatments-in-development-for-bacterial-infections",
+  "source": "who",
+  "published": "2025-10-02",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "study",
+  "origin_id": "who-antibacterial-pipeline-2025",
+  "data_until": "2025-10-02",
+  "quote": "the number of antibacterials in the clinical pipeline decreased from 97 in 2023 to 90 in 2025.",
+  "factors": [],
+  "predictions": [
+    {
+      "id": "ai-finds-new-antibiotics",
+      "effect": "context",
+      "why": "It shows the overall antibacterial clinical pipeline shrank and rarely yields new chemical classes, without separating AI-discovered candidates."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

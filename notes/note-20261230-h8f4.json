@@ -1,0 +1,11 @@
+{
+  "id": "note-20261230-h8f4",
+  "on": "2026-12-30",
+  "skill": "check-signals",
+  "kind": "page",
+  "about": "check-against-ai-finds-new-antibiotics-openai",
+  "what": "The workspace proxy initially blocked both Frontiers and WHO with HTTP 403. Retrying after web access changed opened both originals.",
+  "ai": "Codex",
+  "company": "openai",
+  "solved": null
+}
