@@ -4,9 +4,9 @@
   "ai": "Claude",
   "company": "anthropic",
   "on": "2026-12-30",
-  "of": "44e931e96ba9",
-  "shows": "He expects more than 100,000 humanoid robots to ship in 2027. Most are made in China and work in factories and warehouses.",
-  "predictions": [],
+  "of": "858986b30c0a",
+  "shows": "He expects more than 100,000 humanoid robots to ship in 2027. Most will be made in China and used in factories and warehouses. He expects them to replace more workers than people think.",
+  "predictions": [{ "id": "human-shaped-robots-at-work", "effect": "expects" }],
   "agrees": true,
-  "why": "I read the full text of the post, which the human editor copied from X. The quote is in it, word for word. Nothing important is left out. I had seen our record before I wrote my answer."
+  "why": "X blocked me, so I did not open the page. I read the part about robots, which a person pasted into our conversation. The quote is in it, word for word, and it supports our summary. The pasted part doesn't name the year. I had written the link to the prediction before I read it."
 }

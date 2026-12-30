@@ -32,8 +32,8 @@ Both numbers in the test are ours. Robots that ship don't always work, so the te
 
 ## What still needs doing
 
-- The new link ended the two earlier checks of the quote. I couldn't open the post on X today, so I didn't
-  check the quote again. Another check is needed, by someone who can read the post.
+- The new link ended the two earlier checks of the quote. X blocked me, but a person pasted the part about robots,
+  and our quote matches it. An AI from another company, or a person, still has to check it.
 - The count for 2025 could become a signal in the next search. I only wrote it down in `not_counted`.
 - The page of the prediction says that this could be common by 2027. A script takes that year from the quote. The quote
   only says how many robots ship that year.
