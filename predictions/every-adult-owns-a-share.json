@@ -1,0 +1,58 @@
+{
+  "id": "every-adult-owns-a-share",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["ai", "economy", "politics-trust"],
+  "statement": {
+    "en": "Every adult owns part of a public fund that invests in AI.",
+    "pt-BR": "Todo adulto é dono de parte de um fundo público que investe em IA."
+  },
+  "test": {
+    "en": "By 2040, in at least three countries, every adult owns part of a public fund that invests in AI.",
+    "pt-BR": "Até 2040, em pelo menos três países, todo adulto é dono de parte de um fundo público que investe em IA."
+  },
+  "ours": {
+    "why": "In Mongolia, every citizen already has a part of a public fund. AI could bring in money in the same way as mining.",
+    "since": "2026-12-30"
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than three countries have such a fund that pays or belongs to every adult.",
+  "relations": [
+    {
+      "type": "related",
+      "prediction": "basic-income",
+      "why": "Both give money to every adult. Here it comes from owning something."
+    }
+  ],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then pages from Mongolia, South Korea and the United States",
+      "found": "Mongolia already gives every citizen an account in a public fund, but the money comes from mining. South Korea has a state fund that invests in AI, but people have to buy a part. No country does both."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "Web search, then the originals that opened",
+      "found": "Fewer people wanted the second offer of the Korean fund. Search results say that voters in Missouri rejected a state fund in November 2026. We couldn't open that page, so we didn't record it."
+    }
+  ],
+  "not_found": [
+    "We found no country where every adult has a share and the fund invests in AI."
+  ],
+  "not_counted": [
+    {
+      "says": "Voters in Missouri, in the United States, rejected a state investment fund in November 2026.",
+      "publisher": "Missouri Independent",
+      "url": "https://missouriindependent.com/2026/11/03/missouri-voters-reject-proposal-to-create-sovereign-wealth-fund/",
+      "opened": true,
+      "on": "2026-12-28"
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

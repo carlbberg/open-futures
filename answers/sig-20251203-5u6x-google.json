@@ -6,7 +6,7 @@
   "on": "2026-12-29",
   "of": "ea424e4b3718",
   "shows": "Shanghai added a companion robot named youni to its rehabilitation assistive devices rental catalogue on December 1, 2025, with subsidies of up to 70% for residents aged 60 and above across more than 220 community rental stations. The government page republishes a report from Shanghai Observer.",
-  "claims": [{ "id": "companion-robots", "effect": "supports" }],
+  "predictions": [{ "id": "companion-robots", "effect": "supports" }],
   "agrees": true,
   "why": "It found the signal and opened the page."
 }

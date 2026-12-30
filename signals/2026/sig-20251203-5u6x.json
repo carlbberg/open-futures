@@ -14,7 +14,7 @@
   "data_until": "2025-12-01",
   "quote": "The latest edition of Shanghai's rehabilitation assistive devices catalogue came into effect on Dec 1, encompassing smart devices such as a companion robot",
   "factors": ["demography", "ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "companion-robots",
       "effect": "context",

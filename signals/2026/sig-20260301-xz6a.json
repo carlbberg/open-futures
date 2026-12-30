@@ -14,7 +14,7 @@
   "data_until": "2025-11-26",
   "quote": "82% of women entrepreneurs report using AI tools in their businesses",
   "factors": ["ai", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "street-sellers-use-ai",
       "effect": "context",

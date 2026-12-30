@@ -15,7 +15,7 @@
   "data_until": "2024-06-30",
   "quote": "86% of public schools had trouble hiring teachers",
   "factors": ["demography", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-teaches-people-cost-extra",
       "effect": "context",

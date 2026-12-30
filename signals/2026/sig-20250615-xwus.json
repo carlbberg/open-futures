@@ -14,7 +14,7 @@
   "data_until": "2025-06-15",
   "quote": "The Danish Ministry of Digitalization reportedly plans a phased migration to Linux operating systems and LibreOffice",
   "factors": ["geopolitics"],
-  "claims": [
+  "predictions": [
     {
       "id": "governments-run-own-ai",
       "effect": "context",

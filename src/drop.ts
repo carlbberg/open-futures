@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { OpenWork } from "./jobs.js";
-import type { Records } from "./records.js";
+import { checkable, type Records } from "./records.js";
 
 /** One form for each address, without the parts that only follow a reader around. */
 export function plain(link: string): string {
@@ -39,9 +39,10 @@ export function known(
       return false;
     }
   };
-  const old = new Set(draft.signals.map((s) => s.id));
+  const ours = checkable(draft);
+  const old = new Set(ours.map((s) => s.id));
   return [
-    ...draft.signals
+    ...ours
       .filter((s) => same(s.url))
       .map((s) => `${s.id}, in draft: ${s.title}`),
     ...open.flatMap((o) =>
@@ -49,7 +50,7 @@ export function known(
         .filter((s) => !old.has(s.id) && same(s.url))
         .map((s) => `${s.id}, on job/${o.job}: ${s.title}`),
     ),
-    ...draft.claims.flatMap((c) =>
+    ...draft.predictions.flatMap((c) =>
       c.not_counted
         .filter((n) => same(n.url))
         .map((n) => `seen for ${c.id}, but not counted: ${n.says}`),

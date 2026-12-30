@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "bd2f6e9b935f",
   "shows": "Epic and Cerner together covered 71.7% of US hospital beds in 2021 as the inpatient EHR market concentrated. The survey measured vendor coverage by beds, not individual patient records.",
-  "claims": [],
+  "predictions": [],
   "agrees": false,
   "why": "The Epic and Cerner figures for 2012 and 2021 match, including the combined 71.7% of beds. The study measures primary inpatient software by beds, not the share of individual records stored by vendors. That missing link makes this context."
 }

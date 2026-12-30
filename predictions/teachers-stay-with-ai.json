@@ -1,0 +1,47 @@
+{
+  "id": "teachers-stay-with-ai",
+  "status": "draft",
+  "area": "education",
+  "factors": ["ai"],
+  "statement": {
+    "en": "Schools use AI but keep their teachers.",
+    "pt-BR": "As escolas usam IA, mas mantêm os professores."
+  },
+  "test": {
+    "en": "In 2040, no country has cut its number of teachers per student by more than 5% because of AI.",
+    "pt-BR": "Em 2040, nenhum país cortou mais de 5% dos professores por aluno por causa da IA."
+  },
+  "by": 2040,
+  "wrong_if": "At least one country has cut teachers per student by more than 5% and says that AI is the reason.",
+  "relations": [],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "World Bank figures",
+      "found": "The world has more teachers per pupil than in 2005."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "Web search, then the originals that opened",
+      "found": "We found no country that cut teachers and gave AI as the reason."
+    }
+  ],
+  "not_found": [
+    "We found no country that cut teachers and gave AI as the reason."
+  ],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

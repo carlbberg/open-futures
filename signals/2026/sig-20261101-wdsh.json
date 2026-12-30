@@ -14,7 +14,7 @@
   "data_until": "2026-11-30",
   "quote": "A Smart Care Device is an artificial-intelligence (AI) device that interacts and engages with a client",
   "factors": ["demography", "ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "companion-robots",
       "effect": "context",

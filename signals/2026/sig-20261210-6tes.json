@@ -15,7 +15,7 @@
   "data_until": "2025-12-31",
   "quote": null,
   "factors": ["economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "start-own-company-first",
       "effect": "weakens",

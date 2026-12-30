@@ -1,14 +1,14 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { OpenWork } from "./jobs.js";
 import { judge, LANES } from "./lane.js";
-import { load, type Records } from "./records.js";
+import { checkable, load, type Records } from "./records.js";
 import { guard } from "./improve.js";
 import { release } from "./release.js";
 import { unfit } from "./review.js";
-import { claimPassages, passages, skillPassages } from "./week.js";
+import { predictionPassages, passages, skillPassages } from "./week.js";
 
 export const git = (...args: string[]): string =>
   execFileSync("git", args, {
@@ -19,6 +19,12 @@ export const git = (...args: string[]): string =>
 export const lines = (text: string): string[] =>
   text.split("\n").filter(Boolean);
 
+/** Brings records in the old layout to the new one, for older commits and branches. */
+export function modern(dir: string): void {
+  const script = "scripts/to-predictions.mjs";
+  if (existsSync(script))
+    execFileSync("node", [script, dir], { stdio: "pipe" });
+}
 /** The records at one commit. */
 export function recordsAt(commit: string): Records {
   const dir = mkdtempSync(join(tmpdir(), "records-"));
@@ -26,7 +32,12 @@ export function recordsAt(commit: string): Records {
     const tar = join(dir, "all.tar");
     git("archive", "-o", tar, commit);
     execFileSync("tar", ["-xf", tar, "-C", dir]);
-    return load(dir);
+    const old = ["claims", "ideas"].some((f) => existsSync(join(dir, f)));
+    if (old) {
+      modern(dir);
+      cpSync("schema", join(dir, "schema"), { recursive: true });
+    }
+    return load(dir, old);
   } finally {
     rmSync(dir, { recursive: true });
   }
@@ -43,7 +54,9 @@ const textAt = (commit: string, path: string): string =>
 export const inDraft = <T>(path: string, otherwise: T): T =>
   readAt("origin/draft", path, otherwise);
 export const filesSince = (from: string, ...to: string[]): string[] =>
-  lines(git("diff", "--name-only", "--no-renames", from, ...to));
+  lines(git("diff", "--name-only", "--no-renames", from, ...to))
+    // The old layout. What its records say is compared after `modern`.
+    .filter((f) => !/^(claims|ideas)\//.test(f));
 export const newFiles = (): string[] =>
   lines(git("ls-files", "--others", "--exclude-standard"));
 
@@ -84,13 +97,13 @@ export function openWork(): OpenWork[] {
         {
           job,
           by,
-          signals: now.signals,
+          signals: checkable(now),
           unchecked: v.blocked.map((b) => b.id),
           waits: v.blocked.length === 0 && v.lane !== LANES[0],
           alone: v.blocked.length === 0 && v.lane === LANES[0],
           changes: v.changes,
           passages: [
-            ...claimPassages(was.claims, now.claims),
+            ...predictionPassages(was.predictions, now.predictions),
             ...passages(was.trends, now.trends),
             ...skills.flatMap((f) =>
               skillPassages(f, textAt(base, f), textAt(commit, f)),
@@ -111,33 +124,35 @@ export function openWork(): OpenWork[] {
 }
 
 /**
- * The trends whose claims now stand differently than when a text was last looked at. Each one is
- * compared with the last commit that touched its file.
+ * The trends whose predictions now stand differently than when a text was last looked at. Each one is
+ * compared with the last commit where somebody looked at it: the day, the text or the approval changed.
  */
 export function stale(now: Records): string[] {
-  const claimsAt = new Map<string, Map<string, string>>();
-  const stand = (r: Records): Map<string, string> =>
-    new Map(
-      release(r).claims.map((c) => [
+  const predictionsAt = new Map<string, Map<string, string>>();
+  const stand = (r: Records): Map<string, string> => {
+    return new Map(
+      release(r).predictions.map((c) => [
         c.id,
         `${c.level} ${String(c.contested)} ${c.status} ${c.outcome?.answer ?? ""}`,
       ]),
     );
+  };
   const today = stand(now);
   return now.trends
     .filter((t) => t.status !== "withdrawn")
     .filter((t) => {
       const commit = git(
-        ...["log", "-1", "--format=%H", "origin/draft"],
+        ...["log", "-1", "--format=%H", "-E"],
+        ...["-G", '"(last_checked|approved_by|approved_on)":', "origin/draft"],
         ...["--", `trends/${t.id}.json`],
       ).trim();
       if (!commit) return false;
-      let then = claimsAt.get(commit);
+      let then = predictionsAt.get(commit);
       if (!then) {
         then = stand(recordsAt(commit));
-        claimsAt.set(commit, then);
+        predictionsAt.set(commit, then);
       }
-      return t.claims.some((c) => then.get(c.id) !== today.get(c.id));
+      return t.predictions.some((c) => then.get(c.id) !== today.get(c.id));
     })
     .map((t) => t.id);
 }

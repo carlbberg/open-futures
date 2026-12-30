@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "765f134cde0a",
   "shows": "At least 54 of 61 UK organisations kept the four-day week a year later, and at least 31 made it permanent.",
-  "claims": [
+  "predictions": [
     { "id": "shorter-week", "effect": "context" },
     { "id": "four-day-week", "effect": "supports" }
   ],

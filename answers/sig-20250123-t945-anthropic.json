@@ -6,7 +6,7 @@
   "on": "2026-12-29",
   "of": "9a493b2c2bbc",
   "shows": "By the end of 2024, 79 education systems, or 40%, had laws or policies that ban smartphones in school, up from 60 a year earlier. It is about smartphones, not AI glasses or implants, and Saudi Arabia reversed its ban.",
-  "claims": [{ "id": "school-bans-on-ai-devices", "effect": "context" }],
+  "predictions": [{ "id": "school-bans-on-ai-devices", "effect": "context" }],
   "agrees": true,
   "why": "I read the post. The 79 education systems, the 40%, the end of 2024 and the 60 a year before match. We leave out that Saudi Arabia reversed its ban, which does not change the total. Context is right, because it is about smartphones."
 }

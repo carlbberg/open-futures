@@ -15,7 +15,7 @@
   "data_until": "2026-11-16",
   "quote": "repeating this recovery would require four to five days of human work, compared with the months we would expect from manual reverse engineering",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "devices-without-maker",
       "effect": "supports",

@@ -14,7 +14,7 @@
   "data_until": "2026-09-30",
   "quote": "drawing subscriptions totaling about 214 billion won, or 35.7 percent of the total, on the first day",
   "factors": ["ai", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "every-adult-owns-a-share",
       "effect": "context",

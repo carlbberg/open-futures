@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ClaimEvidence, Sign } from "./level.js";
+import type { Evidence, Sign } from "./level.js";
 import { isFact, rate } from "./level.js";
 
 const sign = (n: number, more: Partial<Sign> = {}): Sign => ({
@@ -9,7 +9,7 @@ const sign = (n: number, more: Partial<Sign> = {}): Sign => ({
   places: ["BR"],
   ...more,
 });
-const claim = (more: Partial<ClaimEvidence> = {}): ClaimEvidence => ({
+const prediction = (more: Partial<Evidence> = {}): Evidence => ({
   signals: [],
   lookedAgainst: false,
   forecasts: [],
@@ -23,52 +23,62 @@ const three = [
 ];
 const series = (years: number): Sign =>
   sign(1, { type: "official_series", years });
-const likely = claim({
+const likely = prediction({
   signals: [series(5), ...three.slice(1)],
   lookedAgainst: true,
   forecasts: ["a", "b"],
   approved: true,
 });
 
-describe("how far a claim has moved from speculation", () => {
-  it.each<[string, ClaimEvidence, string]>([
-    ["nothing", claim(), "speculative"],
-    ["one signal", claim({ signals: [sign(1)] }), "speculative"],
+describe("how far a prediction has moved from speculation", () => {
+  it.each<[string, Evidence, string]>([
+    ["nothing", prediction(), "no signals yet"],
+    ["one signal", prediction({ signals: [sign(1)] }), "speculative"],
     [
       "ten articles about one study",
-      claim({ signals: Array.from({ length: 10 }, () => sign(1)) }),
+      prediction({ signals: Array.from({ length: 10 }, () => sign(1)) }),
       "speculative",
     ],
     [
       "many forecasts and no signal",
-      claim({ forecasts: ["a", "b", "c", "d"], approved: true }),
-      "speculative",
+      prediction({ forecasts: ["a", "b", "c", "d"], approved: true }),
+      "no signals yet",
     ],
     [
-      "views, whatever they say about the claim",
-      claim({
+      "views, whatever they say about the prediction",
+      prediction({
         signals: (
           ["forecast", "plan", "opinion", "proposal", "scenario"] as const
         ).map((type, i) => sign(i, { type })),
         lookedAgainst: true,
         approved: true,
       }),
+      "no signals yet",
+    ],
+    [
+      "only signals against it",
+      prediction({ signals: [sign(1, { effect: "weakens" })] }),
+      "no signals yet",
+    ],
+    [
+      "one signal for it and one against",
+      prediction({ signals: [sign(1), sign(2, { effect: "weakens" })] }),
       "speculative",
     ],
-    ["two signals", claim({ signals: [sign(1), sign(2)] }), "early signs"],
+    ["two signals", prediction({ signals: [sign(1), sign(2)] }), "early signs"],
     [
       "three signals, one of them measured, in two places",
-      claim({ signals: three, lookedAgainst: true }),
+      prediction({ signals: three, lookedAgainst: true }),
       "plausible",
     ],
     [
       "three signals, but nobody looked against it",
-      claim({ signals: three }),
+      prediction({ signals: three }),
       "early signs",
     ],
     [
       "three signals from one place",
-      claim({
+      prediction({
         signals: three.map((s) => ({ ...s, places: ["BR"] })),
         lookedAgainst: true,
       }),
@@ -76,7 +86,7 @@ describe("how far a claim has moved from speculation", () => {
     ],
     [
       "three events and nothing measured",
-      claim({
+      prediction({
         signals: three.map((s) => ({ ...s, type: "event" as const })),
         lookedAgainst: true,
       }),
@@ -110,7 +120,7 @@ describe("how far a claim has moved from speculation", () => {
 
   it("goes down when a signal points the other way, and says so", () => {
     const r = rate(
-      claim({
+      prediction({
         signals: [...three, sign(4, { effect: "weakens" })],
         lookedAgainst: true,
       }),
@@ -121,7 +131,7 @@ describe("how far a claim has moved from speculation", () => {
 
   it("does not count context", () => {
     expect(
-      rate(claim({ signals: [sign(1), sign(2, { effect: "context" })] })),
+      rate(prediction({ signals: [sign(1), sign(2, { effect: "context" })] })),
     ).toMatchObject({ level: "speculative", signals_for: 1 });
   });
 });

@@ -14,7 +14,7 @@
   "data_until": "2023-12-31",
   "quote": "when access is subsequently taken away, students actually perform worse than those who never had access (17% reduction in grades",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-teaches-people-cost-extra",
       "effect": "weakens",

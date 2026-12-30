@@ -14,7 +14,7 @@
   "data_until": "2025-09-24",
   "quote": "symbolically limits recreational use of smartphones to just two hours each day",
   "factors": ["politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-time-limits",
       "effect": "context",

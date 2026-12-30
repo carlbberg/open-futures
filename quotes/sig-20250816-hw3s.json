@@ -1,0 +1,26 @@
+{
+  "id": "sig-20250816-hw3s",
+  "status": "proposed",
+  "title": "Doctors will lose more skills as AI gets better, says a researcher",
+  "url": "https://www.yahoo.com/news/articles/skilling-danger-ai-boosts-detection-150021946.html",
+  "source": "yahoo-news",
+  "published": "2025-08-16",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "mori-deskilling-2025",
+  "by": null,
+  "quote": "believes the effects of de-skilling will become more pronounced as AI becomes more powerful",
+  "predictions": [
+    {
+      "id": "skills-lost-to-ai",
+      "effect": "expects",
+      "why": "It is only about doctors. The words are the reporter's summary."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

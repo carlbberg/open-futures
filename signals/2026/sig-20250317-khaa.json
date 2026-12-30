@@ -15,7 +15,7 @@
   "data_until": "2024-12-31",
   "quote": "eliminated loadshedding from April 2024 onwards",
   "factors": ["energy-climate"],
-  "claims": [
+  "predictions": [
     {
       "id": "home-electricity-limits",
       "effect": "context",

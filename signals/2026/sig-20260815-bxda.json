@@ -14,7 +14,7 @@
   "data_until": "2026-08-15",
   "quote": "The AI Basic Act took effect on January 22, 2026, and distinguishes high-impact AI",
   "factors": ["ai", "politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-tested-before-use",
       "effect": "context",

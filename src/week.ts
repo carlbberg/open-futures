@@ -1,11 +1,17 @@
 import { createHash } from "node:crypto";
 import { standing } from "./checks.js";
 import { type Change, judge, LANES } from "./lane.js";
-import { type Claim, PARTS, type Records, type Trend } from "./records.js";
+import {
+  checkable,
+  PARTS,
+  type Prediction,
+  type Records,
+  type Trend,
+} from "./records.js";
 import { release } from "./release.js";
 
 export interface Passage {
-  /** The trend, the claim or the skill. */
+  /** The trend, the prediction or the skill. */
   trend: string;
   before: string;
   after: string;
@@ -35,7 +41,7 @@ export interface Week {
   summary: string;
   numbers: Record<string, number>;
   cards: Card[];
-  /** What went in by itself and moved a claim. A person can undo it. */
+  /** What went in by itself and moved a prediction. A person can undo it. */
   told: string[];
   /** Changes that didn't fit on the page. */
   also: string[];
@@ -75,19 +81,25 @@ function differ(name: string, old: string[], now: string[]): Passage[] {
     after: come[i] ?? "",
   }));
 }
-/** What a person needs to read before saying yes to a claim. */
-export function claimPassages(before: Claim[], after: Claim[]): Passage[] {
-  const lines = (c: Claim | undefined): string[] =>
+/** What a person needs to read before saying yes to a prediction. */
+export function predictionPassages(
+  before: Prediction[],
+  after: Prediction[],
+): Passage[] {
+  const lines = (c: Prediction | undefined): string[] =>
     c
       ? [
           c.statement.en,
+          ...(c.ours ? [`Predicted by Open Futures: ${c.ours.why}`] : []),
+          `It came true if: ${c.test.en}`,
           `It's wrong if: ${c.wrong_if}`,
-          ...(c.status === "withdrawn" ? ["This claim is withdrawn."] : []),
+          ...(c.status === "withdrawn" ? ["This one is withdrawn."] : []),
           ...(c.outcome
             ? [`What happened: ${c.outcome.answer}. ${c.outcome.why}`]
             : []),
           ...c.relations.map(
-            (l) => `Link to ${l.claim} (${l.type.replace("_", " ")}): ${l.why}`,
+            (l) =>
+              `Link to ${l.prediction} (${l.type.replace("_", " ")}): ${l.why}`,
           ),
         ]
       : [];
@@ -138,12 +150,13 @@ export function prepare(at: {
 }): Week {
   const [, , READ] = LANES;
   const now = release(at.now);
-  // A change counts more when more claims and trends rest on it.
+  // A change counts more when more predictions and trends rest on it.
   const weight = (changes: string[]): number => {
     const ids = new Set(changes.map(about));
     return (
       ids.size +
-      at.now.trends.filter((t) => t.claims.some((c) => ids.has(c.id))).length
+      at.now.trends.filter((t) => t.predictions.some((c) => ids.has(c.id)))
+        .length
     );
   };
   const card = (
@@ -172,15 +185,15 @@ export function prepare(at: {
   const told = judge(release(at.before), now, [])
     .changes.filter((c) => c.tell)
     .map((c) => {
-      const claim = now.claims.find((x) => x.id === about(c.what));
-      return `${c.what}. "${claim?.statement.en ?? ""}"`;
+      const prediction = now.predictions.find((x) => x.id === about(c.what));
+      return `${c.what}. "${prediction?.statement.en ?? ""}"`;
     });
   const answered = new Set(
     at.weeks.flatMap((w) =>
       w.cards.filter((c) => c.answer === "no").flatMap((c) => c.changes),
     ),
   );
-  const nearly = now.claims
+  const nearly = now.predictions
     .filter(
       (c) => c.missing.length === 1 && c.missing[0] === "a person's approval",
     )
@@ -198,7 +211,7 @@ export function prepare(at: {
     createHash("sha256")
       .update(at.id + id)
       .digest("hex");
-  const sample = at.now.signals
+  const sample = checkable(at.now)
     .filter(
       (s) =>
         s.status !== "withdrawn" &&
@@ -209,12 +222,13 @@ export function prepare(at: {
     .slice(0, SAMPLE)
     .map((s) => ({ signal: s.id, answer: null, note: "" }));
 
-  const old = new Set(at.before.signals.map((s) => s.id));
+  const old = new Set(checkable(at.before).map((s) => s.id));
   const searches = (r: Records): number =>
-    r.claims.flatMap((c) => c.search_log.filter((l) => l.searched !== false))
-      .length;
+    r.predictions.flatMap((c) =>
+      c.search_log.filter((l) => l.searched !== false),
+    ).length;
   const looks = (r: Records): number =>
-    r.signals.flatMap((s) => s.ai_checks ?? []).length;
+    checkable(r).flatMap((s) => s.ai_checks ?? []).length;
   return {
     id: at.id,
     since: at.since,
@@ -223,7 +237,8 @@ export function prepare(at: {
     argued_by: null,
     summary: "",
     numbers: {
-      "new signals": at.now.signals.filter((s) => !old.has(s.id)).length,
+      "new signals and quotes": checkable(at.now).filter((s) => !old.has(s.id))
+        .length,
       searches: searches(at.now) - searches(at.before),
       "answers from AIs": looks(at.now) - looks(at.before),
       "branches waiting": at.open.length,
@@ -254,7 +269,7 @@ const KIND = {
 /** The page that a person reads in the weekly hour. */
 export function weekPage(w: Week, r: Records): string {
   const quote = (text: string): string => `> ${text || "(nothing)"}`;
-  const signals = new Map(r.signals.map((s) => [s.id, s]));
+  const signals = new Map(checkable(r).map((s) => [s.id, s]));
   const part = (title: string, items: string[]): string[] =>
     items.length === 0 ? [] : [`## ${title}`, ...items];
   const bullets = (items: string[]): string[] =>

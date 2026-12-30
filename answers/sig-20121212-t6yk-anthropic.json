@@ -6,7 +6,7 @@
   "on": "2026-12-29",
   "of": "d02670cb2da3",
   "shows": "An OECD paper on 23 countries finds that short-time work schemes saved many jobs during the 2008 to 2009 crisis, but that keeping them in the recovery may have slowed hiring. By the end of 2010 the net effect on employment was negligible or even negative, while the jobs saved per quarter added up to a large number in most countries.",
-  "claims": [{ "id": "work-shared-by-law", "effect": "context" }],
+  "predictions": [{ "id": "work-shared-by-law", "effect": "context" }],
   "agrees": true,
   "why": "I read the summary and the results section of the paper. The 23 countries, the years 2004 to 2010, the jobs saved in the crisis and the net effect near zero at the end of 2010 all match. We leave out that the jobs saved per quarter still add up to a large number in most countries, but we do say that many jobs were saved. Context is right."
 }

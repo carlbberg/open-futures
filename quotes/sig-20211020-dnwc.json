@@ -1,0 +1,26 @@
+{
+  "id": "sig-20211020-dnwc",
+  "status": "proposed",
+  "title": "By 2030, software will give people their tasks",
+  "url": "https://www.getapp.com/resources/future-of-workplace-the-rise-of-ai/",
+  "source": "getapp",
+  "published": "2021-10-20",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "getapp-smart-machines-2021",
+  "by": 2030,
+  "quote": "Algorithms that boss employees around, also known as robobosses, will be responsible for assigning work based on skill sets.",
+  "predictions": [
+    {
+      "id": "daily-orders-from-ai",
+      "effect": "expects",
+      "why": "Same change, with no share of workers. The site earns money from business software."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

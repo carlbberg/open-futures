@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "e4db18b06035",
   "shows": "In a randomized study of 52 developers, the AI group scored 4.15 points lower on a 27-point quiz about an unfamiliar library without significant overall time savings. Some interaction styles preserved learning.",
-  "claims": [],
+  "predictions": [],
   "agrees": true,
   "why": "The main trial with 52 developers found a 4.15-point gap out of 27 and preserved learning with some interaction styles. The lack of a significant speed gain does not change that comparison. The summary distinguishes new learning from loss of established skills."
 }

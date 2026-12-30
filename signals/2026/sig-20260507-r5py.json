@@ -14,7 +14,7 @@
   "data_until": "2025-11-15",
   "quote": "no significant effect was observed for loneliness, and substantial heterogeneity was detected across studies",
   "factors": ["demography", "ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "companion-robots",
       "effect": "context",

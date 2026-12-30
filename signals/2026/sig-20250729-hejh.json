@@ -15,7 +15,7 @@
   "data_until": "2025-07-29",
   "quote": "51% of professional developers use AI tools daily",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-writes-all-code",
       "effect": "context",

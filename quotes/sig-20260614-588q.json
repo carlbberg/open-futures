@@ -1,0 +1,26 @@
+{
+  "id": "sig-20260614-588q",
+  "status": "proposed",
+  "title": "By 2030, most office workers will ask AI for programs that they use once",
+  "url": "https://guptadeepak.com/future-tech/just-in-time-software/",
+  "source": "deepak-gupta",
+  "published": "2026-06-14",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "gupta-just-in-time-software-2026",
+  "by": 2030,
+  "quote": "By 2030, most knowledge workers will routinely generate disposable single-use applications from a prompt rather than license a standing product for the same task.",
+  "predictions": [
+    {
+      "id": "apps-made-for-one-person",
+      "effect": "expects",
+      "why": "It is about office workers. It is one person's blog."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

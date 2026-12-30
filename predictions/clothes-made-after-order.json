@@ -1,0 +1,45 @@
+{
+  "id": "clothes-made-after-order",
+  "status": "draft",
+  "area": "everyday-life",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "Many clothes are made only after someone orders them.",
+    "pt-BR": "Muitas roupas só são feitas depois que alguém encomenda."
+  },
+  "test": {
+    "en": "By 2040, in at least five countries, one in four new clothes is made only after someone orders it.",
+    "pt-BR": "Até 2040, em pelo menos cinco países, uma em cada quatro roupas novas só é feita depois que alguém encomenda."
+  },
+  "by": 2040,
+  "wrong_if": "Industry figures show less than one in four in all but four countries.",
+  "relations": [
+    {
+      "type": "related",
+      "prediction": "apps-made-for-one-person",
+      "why": "In both, a thing is made for one person and not for a market."
+    }
+  ],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The list of predictions, and the pages opened from it",
+      "found": "What sources predict, but no signals yet.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search",
+      "found": "We found only pages that sell market reports. Their figures don't agree, so we recorded none."
+    }
+  ],
+  "not_found": ["We found no figure that we can trust."],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

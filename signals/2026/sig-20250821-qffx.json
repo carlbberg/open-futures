@@ -14,7 +14,7 @@
   "data_until": "2025-05-31",
   "quote": "a 33x reduction in energy consumption and a 44x reduction in carbon footprint for the median Gemini Apps text prompt over one year",
   "factors": ["ai", "energy-climate"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-tenth-of-electricity",
       "effect": "context",

@@ -15,7 +15,7 @@
   "data_until": "2021-05-31",
   "quote": "feasible for providing effective breast examinations in rural and remote areas",
   "factors": ["ai", "demography"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-clinics-for-rural-areas",
       "effect": "supports",

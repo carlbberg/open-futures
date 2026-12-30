@@ -14,7 +14,7 @@
   "data_until": "2026-05-16",
   "quote": "68% would rather wait two weeks for a human doctor than receive an immediate AI diagnosis",
   "factors": ["ai", "politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-clinics-for-rural-areas",
       "effect": "context",

@@ -1,0 +1,57 @@
+{
+  "id": "ai-writes-all-code",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai"],
+  "statement": {
+    "en": "AI writes the code, and people decide what it should do.",
+    "pt-BR": "A IA escreve o código, e as pessoas decidem o que ele deve fazer."
+  },
+  "test": {
+    "en": "By 2040, AI writes all new code in most large companies, and people decide what it should do.",
+    "pt-BR": "Até 2040, a IA escreve todo o código novo na maioria das grandes empresas, e as pessoas decidem o que ele deve fazer."
+  },
+  "by": 2040,
+  "wrong_if": "Surveys in 2040 find that people still write some of the new code in most large companies.",
+  "relations": [
+    {
+      "type": "leads_to",
+      "prediction": "fewer-programmers",
+      "why": "If AI writes the code, companies may need fewer people to write it."
+    },
+    {
+      "type": "leads_to",
+      "prediction": "experts-run-short",
+      "why": "People who never write code may not learn to judge it."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Web search, then the pages themselves",
+      "found": "Shares given by one large company and by a survey of more than 400 companies."
+    },
+    {
+      "on": "2026-12-26",
+      "looked_for": "against",
+      "where": "Web search",
+      "found": "Early in 2026, the same survey company measured 27% on average. That is an earlier wave of data that we already count. A study from early 2025 found that AI made experienced programmers slower, and its follow-up in 2026 had no clear result."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "In early 2025, AI made experienced programmers about 19% slower. A later study had no clear result.",
+      "publisher": "METR",
+      "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+      "opened": true,
+      "on": "2026-12-28"
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

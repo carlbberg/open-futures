@@ -15,7 +15,7 @@
   "data_until": "2026-06-30",
   "quote": "on average, 51.9% of code is now AI-authored",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-writes-all-code",
       "effect": "supports",

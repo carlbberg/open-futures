@@ -14,7 +14,7 @@
   "data_until": "2026-06-04",
   "quote": "43% of companies are cutting junior roles, up from 17% in 2025",
   "factors": ["ai", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "experts-run-short",
       "effect": "supports",

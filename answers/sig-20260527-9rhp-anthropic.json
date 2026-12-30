@@ -6,7 +6,7 @@
   "on": "2026-12-29",
   "of": "dbb0fd4a8f67",
   "shows": "Most Canadians in the poll would wait two weeks for a doctor instead of an instant AI diagnosis. More of them, 42%, accept AI that checks scans before a doctor. The poll says nothing about rural clinics.",
-  "claims": [
+  "predictions": [
     {
       "id": "ai-clinics-for-rural-areas",
       "effect": "context"

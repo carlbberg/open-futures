@@ -1,0 +1,67 @@
+{
+  "id": "ai-tenth-of-electricity",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai", "energy-climate"],
+  "statement": {
+    "en": "AI uses a large part of the world's electricity.",
+    "pt-BR": "A IA usa uma grande parte da eletricidade do mundo."
+  },
+  "test": {
+    "en": "By 2040, AI uses more than 10% of the world's electricity.",
+    "pt-BR": "Até 2040, a IA usa mais de 10% da eletricidade do mundo."
+  },
+  "by": 2040,
+  "wrong_if": "The International Energy Agency puts the share of AI at 10% or less in 2040.",
+  "relations": [
+    {
+      "type": "leads_to",
+      "prediction": "home-electricity-limits",
+      "why": "A grid with little to spare has to ask someone to use less."
+    }
+  ],
+  "last_checked": "2026-12-28",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search",
+      "found": "The International Energy Agency has figures for all data centres, but its site didn't let us open them."
+    },
+    {
+      "on": "2026-12-28",
+      "looked_for": "for",
+      "where": "Web search, then the pages themselves",
+      "found": "An estimate for AI alone in 2025, and figures for all data centres."
+    },
+    {
+      "on": "2026-12-28",
+      "looked_for": "against",
+      "where": "Web search, then the pages themselves",
+      "found": "A study of the 2010s, when better machines cancelled out the growth."
+    }
+  ],
+  "not_found": [
+    "We found no measured figure for AI alone, only an estimate for one year."
+  ],
+  "not_counted": [
+    {
+      "says": "The world's data centres used 17% more electricity in 2025 than in 2024. That includes more than AI.",
+      "publisher": "International Energy Agency",
+      "url": "https://www.iea.org/reports/global-energy-review-2026/electricity-demand",
+      "opened": false,
+      "on": "2026-12-28"
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

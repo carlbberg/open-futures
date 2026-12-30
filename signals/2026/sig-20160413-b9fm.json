@@ -14,7 +14,7 @@
   "data_until": "2016-04-13",
   "quote": "Manual flying skills are subject to erosion due to a lack of practice on long-haul fleets",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "skills-lost-to-ai",
       "effect": "context",

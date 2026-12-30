@@ -1,0 +1,26 @@
+{
+  "id": "sig-20260311-gv3d",
+  "status": "proposed",
+  "title": "US states will have to tax the sale and use of robots, says a columnist",
+  "url": "https://www.cpapracticeadvisor.com/?p=179729",
+  "source": "cpa-practice-advisor",
+  "published": "2026-03-11",
+  "opened_on": "2026-12-30",
+  "places": ["US"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "miller-robo-taxes-2026",
+  "by": null,
+  "quote": "For their part, states will have little choice but to tax the sales and use of robotic devices by resident businesses and households.",
+  "predictions": [
+    {
+      "id": "tax-on-ai-work",
+      "effect": "expects",
+      "why": "It is about robots, and only about states in the United States."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

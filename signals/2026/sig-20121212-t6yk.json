@@ -14,7 +14,7 @@
   "data_until": "2010-12-31",
   "quote": "By the end of 2010, the net effect of STW on employment was negligible or may even have become negative.",
   "factors": ["economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "work-shared-by-law",
       "effect": "context",

@@ -15,7 +15,7 @@
   "data_until": "2025-06-30",
   "quote": "significant reductions in overall depressive symptoms, with a 45% decrease in the proportion of individuals at high risk of depression",
   "factors": ["demography", "ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "companion-robots",
       "effect": "supports",

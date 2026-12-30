@@ -6,7 +6,7 @@
   "on": "2026-12-29",
   "of": "a4fd16661525",
   "shows": "Shanghai's 2025 list of devices for rent includes a companion robot named youni. Residents aged 60 and above can get up to 70% off rentals. It names no payer and no rate for the robot.",
-  "claims": [{ "id": "companion-robots", "effect": "context" }],
+  "predictions": [{ "id": "companion-robots", "effect": "context" }],
   "agrees": true,
   "why": "The link was wrong, so it is now context. The claim is about public health services, and the page doesn't say who pays. The summary now says what the page leaves out."
 }

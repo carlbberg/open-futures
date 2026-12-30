@@ -1,0 +1,26 @@
+{
+  "id": "sig-20260512-ze28",
+  "status": "proposed",
+  "title": "Stock markets will probably depend even more on a few large companies",
+  "url": "https://www.zawya.com/en/news/insights/stock-market-concentration-a-feature-not-a-bug-mcgeever-byd64kqd",
+  "source": "zawya",
+  "published": "2026-05-12",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "mcgeever-concentration-2026",
+  "by": null,
+  "quote": "Market concentration is increasing globally, and there is reason to believe this will continue",
+  "predictions": [
+    {
+      "id": "largest-companies-get-larger",
+      "effect": "expects",
+      "why": "It speaks of each country's market, and not one list for the world."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

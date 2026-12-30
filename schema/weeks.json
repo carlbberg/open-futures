@@ -118,7 +118,7 @@
     },
     "told": {
       "type": "array",
-      "description": "What went in by itself and moved a claim.",
+      "description": "What went in by itself and moved a prediction.",
       "items": {
         "type": "string"
       }

@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "b13fac6a1076",
   "shows": "He expects the strongest AI to be opened only after checks on who the user is. Limits spread from cyber models to biology and large general models.",
-  "claims": [{ "id": "strongest-ai-kept-back", "effect": "context" }],
+  "predictions": [{ "id": "strongest-ai-kept-back", "effect": "context" }],
   "agrees": true,
   "why": "I read the full text of the post, which the human editor copied from X. The quote is in it, word for word. Left out: labs will be pushed to keep access broad. That doesn't change the story. I had seen our record before I wrote my answer."
 }

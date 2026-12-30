@@ -14,7 +14,7 @@
   "data_until": "2025-09-30",
   "quote": "we find no systematic displacement effects linked to AI exposure among youth in Finland",
   "factors": ["ai", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "fewer-first-jobs",
       "effect": "context",

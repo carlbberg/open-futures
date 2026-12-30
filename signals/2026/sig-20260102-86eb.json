@@ -14,7 +14,7 @@
   "data_until": "2024-12-31",
   "quote": "Mapping resulted in a sample of 74 CAs that were organized between 2010 and 2024",
   "factors": ["politics-trust", "energy-climate"],
-  "claims": [
+  "predictions": [
     {
       "id": "lasting-citizens-assemblies",
       "effect": "context",

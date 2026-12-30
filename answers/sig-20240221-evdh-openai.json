@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "b25d5b6194d3",
   "shows": "At least 54 of the 61 UK organisations continued their four-day week a year after the 2022 pilot, and at least 31 made it permanent. Only 28 participated in the detailed follow-up.",
-  "claims": [{ "id": "four-day-week", "effect": "supports" }],
+  "predictions": [{ "id": "four-day-week", "effect": "supports" }],
   "agrees": false,
   "why": "The 54 continuing and 31 permanent out of 61 match. The page says 28 opted into detailed follow-up, but does not establish that the original 61 volunteered or were unrepresentative. It gives no 35-hour threshold."
 }

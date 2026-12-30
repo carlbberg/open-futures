@@ -15,7 +15,7 @@
   "data_until": "2025-10-15",
   "quote": "74 per cent of the world’s population are online, compared with 71 per cent a year earlier",
   "factors": ["economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "nine-in-ten-online",
       "effect": "supports",

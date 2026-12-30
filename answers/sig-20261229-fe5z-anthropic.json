@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "d5c7fbe60841",
   "shows": "Mustafa Suleyman expects cyber attacks to grow fast in 2027, because they get cheaper and more people know how. He expects a bigger one on critical infrastructure.",
-  "claims": [
+  "predictions": [
     { "id": "ai-fault-or-attack-stops-services", "effect": "context" }
   ],
   "agrees": true,

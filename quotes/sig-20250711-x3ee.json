@@ -1,0 +1,27 @@
+{
+  "id": "sig-20250711-x3ee",
+  "status": "proposed",
+  "title": "By 2050, there will be twice as many people aged 65 or over as in 2021",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12254036/",
+  "source": "springer-nature",
+  "published": "2025-07-11",
+  "date_note": "The article quotes a UN report from 2023.",
+  "opened_on": "2026-12-26",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "un-world-population-prospects",
+  "by": 2050,
+  "quote": "By 2050, the global population aged 65 and above will double relative to its 2021 figures",
+  "predictions": [
+    {
+      "id": "many-more-older-people",
+      "effect": "expects",
+      "why": "Same change, counted from 65 and not from 60. It rests on the same UN figures, so it counts once."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

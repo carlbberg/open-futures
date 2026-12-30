@@ -14,7 +14,7 @@
   "data_until": "2026-11-10",
   "quote": "Norway has temporarily halted new data centers from connecting to its power grid",
   "factors": ["ai", "energy-climate"],
-  "claims": [
+  "predictions": [
     {
       "id": "data-centre-limits",
       "effect": "supports",

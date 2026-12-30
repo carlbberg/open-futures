@@ -14,7 +14,7 @@
   "data_until": "2026-11-25",
   "quote": "students will be required to attend in-person supervised assessments from 2027",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "tests-in-person-for-diplomas",
       "effect": "supports",

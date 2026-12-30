@@ -14,7 +14,7 @@
   "data_until": "2024-01-31",
   "quote": "Penicillin V and amoxicillin emerged as the drugs most seriously affected by drug supply shortage",
   "factors": ["geopolitics", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-finds-new-antibiotics",
       "effect": "context",

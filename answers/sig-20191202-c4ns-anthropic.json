@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "e30ee8f4a2c4",
   "shows": "A review of earlier studies finds that shorter hours did not lead to more jobs.",
-  "claims": [{ "id": "work-shared-by-law", "effect": "context" }],
+  "predictions": [{ "id": "work-shared-by-law", "effect": "context" }],
   "agrees": true,
   "why": "The facts match the page. We disagreed on whether they count, so the link is context now."
 }

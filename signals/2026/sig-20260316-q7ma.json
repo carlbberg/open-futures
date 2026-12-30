@@ -14,7 +14,7 @@
   "data_until": "2026-03-16",
   "quote": "BBC News has counted at least eight different initiatives trying to come up with a label",
   "factors": ["ai", "politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "made-by-people-label",
       "effect": "supports",

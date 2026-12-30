@@ -43,7 +43,7 @@ import {
   recordsAt,
   stale,
 } from "./open.js";
-import { load, type Records, type Signal } from "./records.js";
+import { checkable, load, type Records, type Signal } from "./records.js";
 import { release } from "./release.js";
 import { hints } from "./review.js";
 import { finish, free, take } from "./take.js";
@@ -55,10 +55,10 @@ const HELP = `npm run -s work -- <command>
   take    <job> --company google            makes the branch job/<job>, or says it's taken
   drop    <link>                            says if we have a link, and the job to take for it
   finish                                    sends the committed work of this job
-  id      <date>                            a new id for a signal published that day
+  id      <date>                            a new id for a signal or a quote published that day
   found   <signal> --ai Gemini --company google --shows "..." [--why "..."]    you found or corrected it
   look    <signal>                          the link and the quote, without our summary
-  answer  <signal> --ai Codex --company openai --shows "..." --claims "id:supports,id:context" (or none)
+  answer  <signal> --ai Codex --company openai --shows "..." --predictions "id:supports,id:context" (or none)
   agree   <signal> --yes | --no  --why "..."
   lane    [--base origin/draft]             who must see the changes since then
   merge                                     brings in what goes in by itself, if loop.json allows it
@@ -66,13 +66,13 @@ const HELP = `npm run -s work -- <command>
   ready   [--argued]                        says what the page still lacks
   note    --skill check-signals --kind page|rule|script --what "..." --ai Codex --company openai
   lessons [<improvement>]                   what went wrong, or the days before and after a change
-  hints                                     claims and signals that don't fit well yet
+  hints                                     predictions and signals that don't fit well yet
   score   <2027-01>                         counts what an exam caught
 
 Only when Carlos says so, in this conversation:
   decide  <card> --answer yes|no|later [--why "..."]
   sample  <signal> --answer right|wrong [--why "..."]
-  approve <trend or claim> --by "Name"
+  approve <trend or prediction> --by "Name"
   merge   <job> --approved --by "Name"
   publish --approved --by "Name"            makes main the same as draft`;
 
@@ -85,7 +85,7 @@ const { values: v, positionals } = parseArgs({
     count: { type: "string", default: "5" },
     ai: { type: "string" },
     shows: { type: "string" },
-    claims: { type: "string" },
+    predictions: { type: "string" },
     yes: { type: "boolean" },
     no: { type: "boolean" },
     why: { type: "string" },
@@ -109,7 +109,14 @@ for (const name of ["shows", "why", "what"] as const)
 
 const need = (
   name:
-    "company" | "ai" | "shows" | "claims" | "why" | "answer" | "by" | "what",
+    | "company"
+    | "ai"
+    | "shows"
+    | "predictions"
+    | "why"
+    | "answer"
+    | "by"
+    | "what",
 ): string => {
   const value = v[name]?.trim();
   if (!value) throw new Error(`--${name} is missing`);
@@ -118,8 +125,12 @@ const need = (
 
 function signalFile(): string {
   if (!isId(id)) throw new Error("Which signal?");
-  const file = readdirSync("signals", { recursive: true, encoding: "utf8" })
-    .map((f) => join("signals", f))
+  const file = ["signals", "quotes"]
+    .flatMap((d) =>
+      readdirSync(d, { recursive: true, encoding: "utf8" }).map((f) =>
+        join(d, f),
+      ),
+    )
     .find((f) => f.endsWith(`${id}.json`));
   if (!file) throw new Error(`There is no signal ${id}`);
   return file;
@@ -140,7 +151,7 @@ function keep(a: AiCheck): void {
   const file = join("answers", `${a.id}.json`);
   writeFileSync(file, JSON.stringify(a));
   execFileSync("npx", ["prettier", "--write", file]);
-  const s = load(".").signals.find((x) => x.id === a.signal);
+  const s = checkable(load(".")).find((x) => x.id === a.signal);
   console.log(`${id}: ${s ? status(s) : "gone"}`);
 }
 
@@ -238,7 +249,7 @@ const commands: Record<string, () => void> = {
   },
   found() {
     const s = signal();
-    // An older summary keeps its words when only a link to a claim changes.
+    // An older summary keeps its words when only a link to a prediction changes.
     const was = readAt<Signal | null>("origin/draft", signalFile(), null);
     const faults = was?.summary === s.summary ? [] : hard(s.summary ?? "");
     if (faults.length > 0)
@@ -250,7 +261,7 @@ const commands: Record<string, () => void> = {
       ...{ ai: need("ai"), company: company(), on: today, of: mark(s) },
       ...{
         shows: need("shows"),
-        claims: s.claims.map(({ id, effect }) => ({ id, effect })),
+        predictions: s.predictions.map(({ id, effect }) => ({ id, effect })),
       },
       ...{
         agrees: true,
@@ -265,22 +276,24 @@ const commands: Record<string, () => void> = {
         `Link: ${s.url}`,
         `Quote: ${s.quote ?? "none, because the link opens a table of figures"}`,
         "",
-        "Open the page. Say what it shows, and choose the claims it speaks about, or none:",
-        ...load(".").claims.map((c) => `- ${c.id}: ${c.statement.en}`),
+        "Open the page. Say what it shows, and choose the predictions it speaks about, or none:",
+        ...load(".").predictions.map((c) => `- ${c.id}: ${c.statement.en}`),
       ].join("\n"),
     );
   },
   answer() {
-    const known = new Set(load(".").claims.map((c) => c.id));
-    const claims = need("claims") === "none" ? [] : need("claims").split(",");
-    const chosen = claims.map((c) => {
-      const [claim = "", effect = ""] = c.trim().split(":");
-      if (!known.has(claim)) throw new Error(`There is no claim ${claim}`);
+    const known = new Set(load(".").predictions.map((c) => c.id));
+    const predictions =
+      need("predictions") === "none" ? [] : need("predictions").split(",");
+    const chosen = predictions.map((c) => {
+      const [prediction = "", effect = ""] = c.trim().split(":");
+      if (!known.has(prediction))
+        throw new Error(`There is no prediction ${prediction}`);
       if (!["supports", "weakens", "context", "expects"].includes(effect))
         throw new Error(
-          `${claim}: say supports, weakens, context or expects after a colon`,
+          `${prediction}: say supports, weakens, context or expects after a colon`,
         );
-      return { id: claim, effect: effect as Effect };
+      return { id: prediction, effect: effect as Effect };
     });
     const s = signal();
     const mine = {
@@ -291,7 +304,7 @@ const commands: Record<string, () => void> = {
       on: today,
       of: mark(s),
       shows: need("shows"),
-      claims: chosen,
+      predictions: chosen,
     };
     mkdirSync(".work", { recursive: true });
     writeFileSync(waiting(), JSON.stringify(mine));
@@ -307,8 +320,8 @@ const commands: Record<string, () => void> = {
         `Title: ${s.title}`,
         `Summary: ${s.summary ?? ""}`,
         `Type: ${s.type}, published ${s.published}, places ${s.places.join(", ")}`,
-        `Claims that count: ${counted(s.claims)}`,
-        `You chose:         ${counted(chosen)}`,
+        `Links that count: ${counted(s.predictions)}`,
+        `You chose:        ${counted(chosen)}`,
         "Is all of it fair to the page? Use the command agree, with --yes or --no.",
       ].join("\n"),
     );
@@ -451,10 +464,10 @@ const commands: Record<string, () => void> = {
     console.log(`${id}: ${answer}`);
   },
   approve() {
-    const file = ["trends", "claims"]
+    const file = ["trends", "predictions"]
       .map((d) => join(d, `${id}.json`))
       .find((f) => /^[a-z0-9-]+$/.test(id) && existsSync(f));
-    if (!file) throw new Error("Which trend or claim?");
+    if (!file) throw new Error("Which trend or prediction?");
     approve(file, need("by"), today);
     console.log(`${id}: approved by ${need("by")}`);
   },
@@ -484,7 +497,7 @@ const commands: Record<string, () => void> = {
     if (id) {
       const one = r.improvements.find((i) => i.id === id);
       if (!one) throw new Error("Which improvement?");
-      const runs = r.signals.flatMap((s) => s.ai_checks ?? []);
+      const runs = checkable(r).flatMap((s) => s.ai_checks ?? []);
       console.log(compare(one, today, r.notes, runs).join("\n"));
       for (const n of r.notes.filter(
         (n) => n.skill === one.skill && n.on > one.on,
@@ -520,8 +533,8 @@ const commands: Record<string, () => void> = {
       ?.slice(0, 40);
     if (!planted) throw new Error("Nothing was planted");
     const result = markExam(
-      ...([id, today, recordsAt(base).signals] as const),
-      ...([recordsAt(planted).signals, exam.signals, exam.by] as const),
+      ...([id, today, checkable(recordsAt(base))] as const),
+      ...([checkable(recordsAt(planted)), exam.signals, exam.by] as const),
     );
     save("checks/exams.json", [...readList<Exam>("checks/exams.json"), result]);
     console.log(

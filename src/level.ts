@@ -8,8 +8,19 @@ export type Effect = "supports" | "weakens" | "context" | "expects";
 
 export const isFact = (t: SignalType): t is Fact =>
   (FACTS as readonly string[]).includes(t);
+/** Only these say that something will, may or could happen. A plan or a wish doesn't. */
+export const predicts = (t: SignalType, effect: Effect): boolean =>
+  effect === "expects" && (t === "forecast" || t === "opinion");
 
-export type Level = "speculative" | "early signs" | "plausible" | "likely";
+/** From the lowest to the highest. */
+export const LEVELS = [
+  "no signals yet",
+  "speculative",
+  "early signs",
+  "plausible",
+  "likely",
+] as const;
+export type Level = (typeof LEVELS)[number];
 
 export interface Sign {
   type: SignalType;
@@ -21,10 +32,10 @@ export interface Sign {
   /** How many years of change official figures show. */
   years?: number;
 }
-export interface ClaimEvidence {
+export interface Evidence {
   signals: Sign[];
   lookedAgainst: boolean;
-  /** The origins of the forecasts that say the same. Opinions and scenarios are left out. */
+  /** The origins of the forecasts that say the same. Opinions, scenarios and what we predict ourselves are left out. */
   forecasts: string[];
   approved: boolean;
 }
@@ -43,10 +54,10 @@ const MEASURED: SignalType[] = ["official_series", "study", "survey"];
 const LASTING = 5;
 
 /**
- * How far a claim has moved from pure speculation. docs/levels.md says the same in plain
- * words. How many sources repeat a claim never raises it.
+ * How far a prediction has moved from pure speculation. docs/levels.md says the same in plain
+ * words. How many sources repeat a prediction never raises it.
  */
-export function rate(e: ClaimEvidence): Rating {
+export function rate(e: Evidence): Rating {
   const facts = e.signals.filter((s) => isFact(s.type));
   const pro = facts.filter((s) => s.effect === "supports");
   const origins = (items: Sign[]): number =>
@@ -61,6 +72,7 @@ export function rate(e: ClaimEvidence): Rating {
     `${String(n - net)} more independent signal${n - net === 1 ? "" : "s"}`,
   ];
   const steps: [Level, [boolean, string][]][] = [
+    ["speculative", [[signals_for > 0, "a first signal for it"]]],
     ["early signs", [enough(2)]],
     [
       "plausible",
@@ -92,7 +104,7 @@ export function rate(e: ClaimEvidence): Rating {
     ],
   ];
 
-  let level: Level = "speculative";
+  let level: Level = "no signals yet";
   let missing: string[] = [];
   for (const [next, needs] of steps) {
     missing = needs.filter(([ok]) => !ok).map(([, what]) => what);

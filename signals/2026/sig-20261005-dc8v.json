@@ -14,7 +14,7 @@
   "data_until": "2025-12-04",
   "quote": "88.4% reported a provider would better help them understand their care plan than a chatbot",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "visits-without-doctor",
       "effect": "context",

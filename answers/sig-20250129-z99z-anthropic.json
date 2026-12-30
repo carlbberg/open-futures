@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "1afff8cb0e13",
   "shows": "Internet traffic grew more than ten times from 2010 to 2020, and data centres used only 6% more electricity.",
-  "claims": [
+  "predictions": [
     { "id": "data-centres-double", "effect": "context" },
     { "id": "ai-tenth-of-electricity", "effect": "context" }
   ],

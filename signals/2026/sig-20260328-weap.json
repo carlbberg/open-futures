@@ -15,7 +15,7 @@
   "data_until": "2023-12-31",
   "quote": "the total number of reports, which increased from 441 in 2014 to 4 925 in 2023",
   "factors": ["geopolitics", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-finds-new-antibiotics",
       "effect": "context",

@@ -15,7 +15,7 @@
   "data_until": "2025-06-20",
   "quote": "batteries which can withstand at least 800 charge and discharge cycles while retaining at least 80% of their initial capacity",
   "factors": ["energy-climate"],
-  "claims": [
+  "predictions": [
     {
       "id": "devices-without-maker",
       "effect": "context",

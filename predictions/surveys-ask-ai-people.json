@@ -1,0 +1,39 @@
+{
+  "id": "surveys-ask-ai-people",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "Most market surveys ask AI versions of people, not real people.",
+    "pt-BR": "A maioria das pesquisas de mercado pergunta a versões de pessoas feitas por IA, e não a pessoas reais."
+  },
+  "test": {
+    "en": "By 2035, most market surveys ask AI versions of people, and not real people.",
+    "pt-BR": "Até 2035, a maioria das pesquisas de mercado pergunta a versões de pessoas feitas por IA, e não a pessoas reais."
+  },
+  "by": 2035,
+  "wrong_if": "Industry figures show that most surveys still ask real people.",
+  "relations": [],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The list of predictions only",
+      "found": "Nobody has looked for signals yet.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "69% of market researchers in a survey had used answers made by AI. We found no share of all surveys."
+    }
+  ],
+  "not_found": ["We found no figure for all market surveys."],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

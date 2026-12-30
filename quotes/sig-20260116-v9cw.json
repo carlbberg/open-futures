@@ -1,0 +1,26 @@
+{
+  "id": "sig-20260116-v9cw",
+  "status": "proposed",
+  "title": "Citizens chosen by lottery could shape how the European Union spends its money",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13151498/",
+  "source": "bmj",
+  "published": "2026-01-16",
+  "opened_on": "2026-12-26",
+  "places": ["EU"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "good-society-2026",
+  "by": 2035,
+  "quote": "This assembly has the potential to influence the priorities and spending of a budget of more than €1 trillion between 2028 and 2035",
+  "predictions": [
+    {
+      "id": "lasting-citizens-assemblies",
+      "effect": "context",
+      "why": "Same tool with real influence. It is one panel, not a permanent one."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

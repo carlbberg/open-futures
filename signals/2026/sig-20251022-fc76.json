@@ -14,7 +14,7 @@
   "data_until": "2025-10-22",
   "quote": "left their smart beds overheating and even stuck in an upright position",
   "factors": ["geopolitics"],
-  "claims": [
+  "predictions": [
     {
       "id": "devices-without-maker",
       "effect": "context",

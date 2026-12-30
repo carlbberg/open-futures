@@ -14,7 +14,7 @@
   "data_until": "2026-12-22",
   "quote": "Ivanti has shut down its entire cloud-hosted IT service management platform after an AI-driven attack.",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-fault-or-attack-stops-services",
       "effect": "supports",

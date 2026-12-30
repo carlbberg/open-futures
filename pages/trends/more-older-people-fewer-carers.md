@@ -4,7 +4,7 @@
 
 The world has more older people every year. In Europe, the group that usually cares for them isn't growing as fast. Robots help a little, but people still do the caring.
 
-**Behind it:** 4 claims, with 4 independent facts for them and 0 against.
+**Behind it:** 4 predictions, with 4 independent facts for them and 0 against.
 
 **It's wrong if:** In 2040, the European Union has at least 4.5 people aged 45 to 64 for each person aged 80 or over, as in 2025.
 
@@ -32,17 +32,17 @@ Care could become one of the most needed jobs, at home and in health services. S
 
 Age is not the same as need. If people stay healthy for longer, fewer of them may need care at 80. We have no figure for that yet. Our count of relatives covers only the European Union.
 
-## The claims behind it
+## The predictions behind it
 
-| Claim | Level | For / against | Why it's here |
+| Prediction | Level | For / against | Why it's here |
 | --- | --- | --- | --- |
-| [Many more older people](<../claims/many-more-older-people.md>) | speculative | 1 / 0 | The number of people who may need care. |
-| [Few relatives to care](<../claims/few-relatives-to-care.md>) | speculative | 1 / 0 | The number of relatives who could give it. |
-| [Companion robots](<../claims/companion-robots.md>) | early signs | 2 / 0 | One answer that some places are trying. |
-| [People still do the caring](<../claims/people-still-do-the-caring.md>) | speculative | 0 / 0 | What machines have not changed so far. |
+| [Many more older people](<../predictions/many-more-older-people.md>) | speculative | 1 / 0 | The number of people who may need care. |
+| [Few relatives to care](<../predictions/few-relatives-to-care.md>) | speculative | 1 / 0 | The number of relatives who could give it. |
+| [Companion robots](<../predictions/companion-robots.md>) | early signs | 2 / 0 | One answer that some places are trying. |
+| [People still do the caring](<../predictions/people-still-do-the-caring.md>) | no signals yet | 0 / 0 | What machines have not changed so far. |
 
 ---
 
-A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
+A trend sums up what its predictions have in common. It isn't extra proof, and it never changes the level of a prediction. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
 
-[All trends and claims](../README.md) · [The data behind this page](../../trends/more-older-people-fewer-carers.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../trends/more-older-people-fewer-carers.json)

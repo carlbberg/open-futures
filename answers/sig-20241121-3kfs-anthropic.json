@@ -6,7 +6,7 @@
   "on": "2026-12-29",
   "of": "89ed3426e2f8",
   "shows": "Forward, a primary care company built on AI and automation, began closing its clinics in November 2024. It had raised more than 600 million dollars and planned 3,200 self-service kiosks a year, but installed 5. An expert says such kiosks have high costs and a small market, and stood in suburban shops, not in remote areas.",
-  "claims": [
+  "predictions": [
     {
       "id": "visits-without-doctor",
       "effect": "context"

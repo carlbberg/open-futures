@@ -1,38 +1,5 @@
 # Company without people
 
-> By 2040, companies run by AI, with no workers, are legal and common in at least ten countries.
+> AI runs whole companies, with no workers.
 
-**Level:** [speculative](../../docs/levels.md). 1 independent signal for it, 0 against it. To go up a level it needs 1 more independent signal.
-
-**It's wrong if:** In fewer than ten countries, the law allows them and at least one in 100 new companies is of this kind.
-
-## Points towards it
-
-- **[Argentina's government wants to allow companies run by AI](<https://thenextweb.com/news/argentina-ai-non-human-corporation-still-needs-humans>)**\
-  The Next Web (earns money from adverts and events), 2026-07-03. Argentina's government sent Congress a bill that would allow companies run by AI, with no person in charge. Each one would still need a person who represents it by law. The bill was not law when this was published.\
-  _In the source:_ "let a company trade with no person in charge of it, and it has sent Congress a bill to make that legal"\
-  _Why it's here:_ A government wants to make such companies legal. It's a bill, not a law.
-
-## What others say about the future
-
-- **[Self-sustaining AI agents that run whole companies will arrive in 2027](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
-  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman expects self-sustaining AI agents that can run whole companies to arrive in 2027. He says they will earn money and buy their own compute, making them hard to shut off. He argues that agents earning and spending their own income should be banned.\
-  _In the source:_ "Self-sustaining agents (SSAs) that can run whole companies will autonomously earn money and spend it on the compute they need"\
-  _Checked by:_ two AIs
-
-## Connected claims
-
-- **Follows from:** [AI acts without asking](<ai-acts-without-asking.md>). A company can only run without people if its AI may act alone.
-- **Related:** [AI programs carry id](<ai-programs-carry-id.md>). When AI runs a company, others need to know who is responsible for it.
-
-## Seen, but not counted
-
-- Delaware, in the United States, has a draft of a law for companies run by AI. [Columbia Law School](<https://clsbluesky.law.columbia.edu/2026/12/16/delaware-needs-to-make-a-better-case-for-ai-managed-companies/>) _(not opened: we only saw this in search results)_
-
-**Last search for evidence:** for it, 2026-12-26; against it, not yet.
-
----
-
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 2 source records. Last looked at on 2026-12-26.
-
-[All trends and claims](../README.md) · [The data behind this page](../../claims/company-without-people.json)
+This page has moved. What we used to call a claim is now a prediction. **[Read the new page](<../predictions/company-without-people.md>)**.

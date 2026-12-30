@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "cb2d00221140",
   "shows": "In pooled Japanese long-term care survey data from 2020–2022, 1,250 of 4,688 providers adopted at least one type of care robot. A roughly 50% response rate limits representativeness and adoption does not measure care hours.",
-  "claims": [],
+  "predictions": [],
   "agrees": false,
   "why": "The 2020–2022 survey confirms 1,250 of 4,688 providers adopted robots. The authors warn that roughly 50% response may limit representativeness. Provider adoption does not measure the share of hands-on care people perform, so this is context."
 }

@@ -14,7 +14,7 @@
   "data_until": "2026-11-20",
   "quote": "time horizons are doubling roughly every 3.6 months",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-writes-all-code",
       "effect": "context",

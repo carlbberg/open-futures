@@ -1,0 +1,26 @@
+{
+  "id": "sig-20250403-d48r",
+  "status": "proposed",
+  "title": "About half of US adults, and of AI experts, expect AI to leave fewer jobs for programmers within 20 years",
+  "url": "https://www.pewresearch.org/internet/2025/04/03/how-the-us-public-and-ai-experts-view-artificial-intelligence/",
+  "source": "pew-research-center",
+  "published": "2025-04-03",
+  "opened_on": "2026-12-26",
+  "places": ["US"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "pew-ai-experts-2024",
+  "by": 2044,
+  "quote": "About half or more also say this for journalists, software engineers and factory workers",
+  "predictions": [
+    {
+      "id": "fewer-programmers",
+      "effect": "expects",
+      "why": "Same change, in the same country, a few years later."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,47 @@
+{
+  "id": "small-social-networks",
+  "status": "draft",
+  "area": "everyday-life",
+  "factors": ["politics-trust", "ai"],
+  "statement": {
+    "en": "People spend more time in small online groups than on large social networks.",
+    "pt-BR": "As pessoas passam mais tempo em grupos pequenos na internet do que nas grandes redes sociais."
+  },
+  "test": {
+    "en": "By 2035, people spend more time in small online groups than on the largest social networks.",
+    "pt-BR": "Até 2035, as pessoas passam mais tempo em grupos pequenos na internet do que nas maiores redes sociais."
+  },
+  "by": 2035,
+  "wrong_if": "Surveys of time online still show more time on the public pages of the largest networks.",
+  "relations": [
+    {
+      "type": "related",
+      "prediction": "no-social-media-under-15",
+      "why": "Both move people away from the largest networks."
+    }
+  ],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The list of predictions, and the pages opened from it",
+      "found": "What sources predict, but no signals yet.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search",
+      "found": "We found articles that say this, and no survey that measures time in small groups."
+    }
+  ],
+  "not_found": [
+    "We found no survey that measures time in small online groups."
+  ],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

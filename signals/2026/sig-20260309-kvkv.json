@@ -14,7 +14,7 @@
   "data_until": "2026-03-09",
   "quote": "14 percent (around 208) agreed that they had experienced AI brain fry as defined in the study",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-supervision-burnout",
       "effect": "supports",

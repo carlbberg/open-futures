@@ -6,7 +6,7 @@
   "on": "2026-12-29",
   "of": "7c0bed571845",
   "shows": "Liaison Strategies reports from a May 2026 survey of 1,526 Canadian adults that 68% would rather wait two weeks for a human doctor than receive an immediate AI diagnosis and only 13% are comfortable with AI diagnosing and prescribing without a doctor.",
-  "claims": [{ "id": "ai-clinics-for-rural-areas", "effect": "weakens" }],
+  "predictions": [{ "id": "ai-clinics-for-rural-areas", "effect": "weakens" }],
   "agrees": true,
   "why": "It found the signal and opened the page."
 }

@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "184d21116a80",
   "shows": "In Finland, jobs for young people fell a little. The authors link it to the age of the workers, and not to AI.",
-  "claims": [
+  "predictions": [
     { "id": "fewer-first-jobs", "effect": "context" },
     { "id": "experts-run-short", "effect": "context" }
   ],
