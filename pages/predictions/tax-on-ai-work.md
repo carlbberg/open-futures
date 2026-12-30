@@ -31,6 +31,7 @@ These numbers are ours, not the sources'.
 ## Connected predictions
 
 - **Follows from:** [Wages smaller share](<wages-smaller-share.md>). Countries that collect tax from salaries need another source.
+- **Related:** [Human shaped robots at work](<human-shaped-robots-at-work.md>). More robots at work could make a tax on their work more tempting.
 
 ## What we didn't find
 

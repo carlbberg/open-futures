@@ -50,6 +50,7 @@ These numbers are ours, not the sources'.
 - **Includes:** [Fewer teachers because of AI](<fewer-teachers-because-of-ai.md>). Teaching is one of the jobs in the wider prediction.
 - **Leads to:** [Basic income](<basic-income.md>). With fewer jobs, people need another source of income.
 - **Leads to:** [Work shared by law](<work-shared-by-law.md>). With less work for people, sharing the hours becomes a way to keep more of them in a job.
+- **Follows from:** [Human shaped robots at work](<human-shaped-robots-at-work.md>). If robots do more of the lifting and packing, companies may need fewer people for it.
 - **Contradicts:** [Jobs change not vanish](<jobs-change-not-vanish.md>). One says that there is less work for people. The other says that the work changes.
 
 ## What we didn't find
