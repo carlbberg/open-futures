@@ -2,7 +2,7 @@
   "id": "sig-20260901-j3gh",
   "status": "proposed",
   "title": "US recent college graduates saw no unusual unemployment spike in summer 2026",
-  "summary": "Researchers tracked US college graduates aged 22 to 25 using official survey data through August 2026. Summer unemployment averaged 7.3%, similar to 2022 and below 2024, even counting graduates who wanted work. AI exposure showed no clear link, while jobs suited to remote work showed a weak one.",
+  "summary": "US college graduates aged 22 to 25 averaged 7.3% unemployment in summer 2026, down from 7.8% in 2024. Counting those outside the workforce who wanted jobs raised it to 10.4%, above 10.1% in 2024. Researchers found no clear link to AI exposure and a weak link to remote work options.",
   "url": "https://www.nber.org/system/files/working_papers/w35796/w35796.pdf",
   "source": "nber",
   "published": "2026-09-01",
@@ -18,8 +18,8 @@
   "predictions": [
     {
       "id": "fewer-first-jobs",
-      "effect": "weakens",
-      "why": "US recent college graduates saw no unusual rise in unemployment in summer 2026 relative to prior summers, older graduates, or non-college youth."
+      "effect": "context",
+      "why": "The study measured unemployment among recent graduates across occupations. It did not count new hires for entry-level office jobs."
     }
   ],
   "added_by": "Gemini, for Carlos Rosemberg",

@@ -2,7 +2,7 @@
 
 > Companies hire far fewer beginners for office jobs.
 
-**Level:** [early signs, contested](../../docs/levels.md). 4 independent signals for it, 2 against it. To go up a level it needs 1 more independent signal.
+**Level:** [plausible, contested](../../docs/levels.md). 4 independent signals for it, 1 against it.
 
 **When could this be common?** By 2027, say the sources that predict it.
 
@@ -46,10 +46,6 @@ The sentence at the top is our wording. These sources say it in their own words.
 
 ## Points against it
 
-- **[US recent college graduates saw no unusual unemployment spike in summer 2026](<https://www.nber.org/system/files/working_papers/w35796/w35796.pdf>)**\
-  National Bureau of Economic Research (a non-profit research group. Its papers are early versions that other researchers haven't always checked), 2026-09-01. Researchers tracked US college graduates aged 22 to 25 using official survey data through August 2026. Summer unemployment averaged 7.3%, similar to 2022 and below 2024, even counting graduates who wanted work. AI exposure showed no clear link, while jobs suited to remote work showed a weak one.\
-  _In the source:_ "There is no evidence of any significant, widespread displacement or reduction in hiring of recent college graduates in absolute or relative levels."\
-  _Why it's here:_ US recent college graduates saw no unusual rise in unemployment in summer 2026 relative to prior summers, older graduates, or non-college youth.
 - **[In Norway, young workers in AI-exposed jobs keep up with the others](<https://docs.iza.org/dp18767.pdf>)**\
   IZA (a network of labour economists. Its papers are early versions that other researchers haven't always checked), 2026-06-01. Researchers followed all private jobs in Norway until February 2026. Young workers in the most exposed jobs did about as well as those in the least exposed jobs. The result is not exact. When the authors looked only at ages 22 to 25, a gap appeared late, but that test was weak.\
   _In the source:_ "the relative decline of the most exposed quintile is estimated as an imprecise zero"\
@@ -57,6 +53,10 @@ The sentence at the top is our wording. These sources say it in their own words.
 
 ## Adds context, but doesn't count
 
+- **[US recent college graduates saw no unusual unemployment spike in summer 2026](<https://www.nber.org/system/files/working_papers/w35796/w35796.pdf>)**\
+  National Bureau of Economic Research (a non-profit research group. Its papers are early versions that other researchers haven't always checked), 2026-09-01. US college graduates aged 22 to 25 averaged 7.3% unemployment in summer 2026, down from 7.8% in 2024. Counting those outside the workforce who wanted jobs raised it to 10.4%, above 10.1% in 2024. Researchers found no clear link to AI exposure and a weak link to remote work options.\
+  _In the source:_ "There is no evidence of any significant, widespread displacement or reduction in hiring of recent college graduates in absolute or relative levels."\
+  _Why it's here:_ The study measured unemployment among recent graduates across occupations. It did not count new hires for entry-level office jobs.
 - **[Australian graduate job postings fell in AI-exposed roles but stayed above pre-pandemic levels](<https://hiringlab.indeed.com/au/blog/2026/04/22/nice-try-ai-australian-graduates-are-still-getting-hired/>)**\
   Indeed Hiring Lab (research arm of Indeed, a commercial job board), 2026-04-22. Australian graduate job postings fell almost 15% in 2025, then rose 6.4% in early 2026. High-AI-exposure graduate postings halved from their 2022 peak, yet low-exposure apprenticeships also fell 46% from 2023. In 2025, postings stayed 1.5 times 2019 levels, and high-exposure drops began in 2023.\
   _In the source:_ "While graduate opportunities in jobs highly exposed to AI have declined more than average, the timing suggests that AI adoption is not the primary driver."\

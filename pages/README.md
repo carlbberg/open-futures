@@ -15,7 +15,7 @@ A trend is a direction that several predictions point to. Each fact behind it co
 | [AI does more, and people check](<trends/ai-does-more-people-check.md>) | AI does more of the work, and people move from doing it to checking it. | 5 | 6 / 2 |
 | [Data centres use a growing share of electricity](<trends/data-centres-use-a-growing-share.md>) | Data centres use a growing share of the world's electricity, even as each AI task needs less. | 2 | 3 / 0 |
 | [Jobs hold up so far](<trends/jobs-hold-up-so-far.md>) | The numbers of jobs, doctors and teachers hold up while AI spreads. | 3 | 3 / 0 |
-| [Less practice at skilled work](<trends/less-practice-at-skilled-work.md>) | As AI does more of the work, beginners and experts get less practice. | 3 | 6 / 3 |
+| [Less practice at skilled work](<trends/less-practice-at-skilled-work.md>) | As AI does more of the work, beginners and experts get less practice. | 3 | 6 / 2 |
 | [More older people, fewer relatives to care](<trends/more-older-people-fewer-carers.md>) | There are more older people, and fewer relatives of the right age to care for each of them. | 4 | 4 / 0 |
 | [One failure, many places](<trends/one-failure-many-places.md>) | Services depend on the same few companies, so one failure reaches more places. | 3 | 5 / 1 |
 | [Shorter hours become rules](<trends/shorter-hours-become-rules.md>) | Shorter working hours are moving from trials into agreements and laws. | 3 | 4 / 0 |
@@ -35,7 +35,7 @@ The sentences are ours. Each page shows who predicts it, when it could be common
 | [Daily orders from AI](<predictions/daily-orders-from-ai.md>) | Many workers get their daily orders from AI, not from a person. | speculative | 1 / 0 |
 | [Every adult owns a share](<predictions/every-adult-owns-a-share.md>) | Every adult owns part of a public fund that invests in AI. | speculative | 1 / 0 |
 | [Experts run short](<predictions/experts-run-short.md>) | Companies can't find enough experienced experts, because they stopped hiring beginners. | speculative | 1 / 0 |
-| [Fewer first jobs](<predictions/fewer-first-jobs.md>) | Companies hire far fewer beginners for office jobs. | early signs, contested | 4 / 2 |
+| [Fewer first jobs](<predictions/fewer-first-jobs.md>) | Companies hire far fewer beginners for office jobs. | plausible, contested | 4 / 1 |
 | [Fewer jobs overall](<predictions/fewer-jobs-overall.md>) | Fewer adults have a job, and AI is a main reason. | no signals yet, contested | 0 / 1 |
 | [Four day week](<predictions/four-day-week.md>) | A four-day week with full pay becomes common. | speculative | 1 / 0 |
 | [Group matters more than job](<predictions/group-matters-more-than-job.md>) | A group or a hobby says more about people than their job does. | no signals yet | 0 / 0 |
