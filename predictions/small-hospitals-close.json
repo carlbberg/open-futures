@@ -4,6 +4,10 @@
   "area": "health",
   "factors": ["economy", "demography"],
   "statement": {
+    "en": "Many small hospitals close in Europe.",
+    "pt-BR": "Muitos hospitais pequenos fecham na Europa."
+  },
+  "test": {
     "en": "By 2040, at least five European countries have half as many small hospitals as in 2025.",
     "pt-BR": "Até 2040, pelo menos cinco países da Europa têm metade dos hospitais pequenos que tinham em 2025."
   },

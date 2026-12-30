@@ -4,6 +4,10 @@
   "area": "technology",
   "factors": ["ai", "economy"],
   "statement": {
+    "en": "Fewer people work as programmers in the United States.",
+    "pt-BR": "Menos pessoas trabalham como programadores nos Estados Unidos."
+  },
+  "test": {
     "en": "In 2040, the United States has fewer people working as programmers than in 2025.",
     "pt-BR": "Em 2040, os Estados Unidos têm menos pessoas trabalhando como programadores do que em 2025."
   },

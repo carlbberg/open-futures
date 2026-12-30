@@ -1,5 +1,5 @@
 # AI supervision burnout
 
-> By 2035, at least five countries list exhaustion from supervising AI as a work-related health problem.
+> Exhaustion from supervising AI is recognised as a health problem at work.
 
-This page has moved. What we used to call a claim is now a prediction or an idea. **[Read the new page](<../ideas/ai-supervision-burnout.md>)**.
+This page has moved. What we used to call a claim is now a prediction. **[Read the new page](<../predictions/ai-supervision-burnout.md>)**.

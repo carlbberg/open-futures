@@ -4,6 +4,10 @@
   "area": "work-and-money",
   "factors": ["ai", "economy"],
   "statement": {
+    "en": "Fewer adults have a job, and AI is a main reason.",
+    "pt-BR": "Menos adultos têm emprego, e a IA é um dos principais motivos."
+  },
+  "test": {
     "en": "In 2040, a smaller share of adults has a job than in 2025 in most rich countries, and AI is a main reason.",
     "pt-BR": "Em 2040, na maioria dos países ricos, uma parcela menor dos adultos tem emprego do que em 2025, e a IA é um dos principais motivos."
   },

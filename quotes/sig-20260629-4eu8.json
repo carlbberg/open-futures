@@ -1,0 +1,26 @@
+{
+  "id": "sig-20260629-4eu8",
+  "status": "proposed",
+  "title": "More universities will go back to some tests in person, says a professor",
+  "url": "https://www.timeshighereducation.com/depth/are-universities-returning-person-exams-combat-ai-cheating",
+  "source": "times-higher-education",
+  "published": "2026-06-29",
+  "opened_on": "2026-12-30",
+  "places": ["GB"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "draper-exams-2026",
+  "by": null,
+  "quote": "more universities will inevitably return to having at least some in-person exams to protect integrity",
+  "predictions": [
+    {
+      "id": "tests-in-person-for-diplomas",
+      "effect": "expects",
+      "why": "Same change, but only for some tests."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

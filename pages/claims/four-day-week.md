@@ -1,5 +1,5 @@
 # Four day week
 
-> By 2040, one in ten full-time workers in OECD countries has a four-day week with full pay.
+> A four-day week with full pay becomes common.
 
-This page has moved. What we used to call a claim is now a prediction or an idea. **[Read the new page](<../ideas/four-day-week.md>)**.
+This page has moved. What we used to call a claim is now a prediction. **[Read the new page](<../predictions/four-day-week.md>)**.

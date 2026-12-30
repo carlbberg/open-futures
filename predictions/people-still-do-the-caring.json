@@ -4,6 +4,10 @@
   "area": "health",
   "factors": ["ai", "demography"],
   "statement": {
+    "en": "People, not robots, still give most of the care that older people get.",
+    "pt-BR": "Pessoas, e não robôs, ainda fazem a maior parte dos cuidados com idosos."
+  },
+  "test": {
     "en": "In 2040, people still give most of the hands-on care that older people get, in every OECD country.",
     "pt-BR": "Em 2040, em todos os países da OCDE, ainda são pessoas que fazem a maior parte dos cuidados físicos com idosos."
   },

@@ -1,0 +1,582 @@
+{
+  "ai-buys-for-you": {
+    "statement": {
+      "en": "AI does most of the grocery shopping without asking each time.",
+      "pt-BR": "A IA faz a maior parte das compras de mercado sem perguntar a cada vez."
+    }
+  },
+  "ai-fault-or-attack-stops-services": {
+    "statement": {
+      "en": "A mistake in AI-written code, or an attack run by AI, stops services in many countries at once.",
+      "pt-BR": "Um erro em código escrito por IA, ou um ataque feito por IA, para serviços em muitos países ao mesmo tempo."
+    }
+  },
+  "ai-replaces-doctors": {
+    "statement": {
+      "en": "There are far fewer family doctors, because AI does their work.",
+      "pt-BR": "Há muito menos médicos de família, porque a IA faz o trabalho deles."
+    }
+  },
+  "ai-tenth-of-electricity": {
+    "statement": {
+      "en": "AI uses a large part of the world's electricity.",
+      "pt-BR": "A IA usa uma grande parte da eletricidade do mundo."
+    }
+  },
+  "ai-writes-all-code": {
+    "statement": {
+      "en": "AI writes the code, and people decide what it should do.",
+      "pt-BR": "A IA escreve o código, e as pessoas decidem o que ele deve fazer."
+    }
+  },
+  "clothes-made-after-order": {
+    "statement": {
+      "en": "Many clothes are made only after someone orders them.",
+      "pt-BR": "Muitas roupas só são feitas depois que alguém encomenda."
+    }
+  },
+  "data-centres-double": {
+    "statement": {
+      "en": "Data centres use much more electricity than today.",
+      "pt-BR": "Os data centers usam muito mais eletricidade do que hoje."
+    }
+  },
+  "data-centres-raise-bills": {
+    "statement": {
+      "en": "Data centres make electricity bills go up in the United States.",
+      "pt-BR": "Os data centers aumentam a conta de luz nos Estados Unidos."
+    }
+  },
+  "doctors-stay-with-ai": {
+    "statement": {
+      "en": "AI helps doctors but doesn't replace them.",
+      "pt-BR": "A IA ajuda os médicos, mas não os substitui."
+    }
+  },
+  "few-relatives-to-care": {
+    "statement": {
+      "en": "There are fewer relatives to care for each older person in Europe.",
+      "pt-BR": "Há menos parentes para cuidar de cada pessoa idosa na Europa."
+    }
+  },
+  "fewer-first-jobs": {
+    "statement": {
+      "en": "Companies hire far fewer beginners for office jobs.",
+      "pt-BR": "As empresas contratam bem menos iniciantes para trabalho de escritório."
+    }
+  },
+  "fewer-jobs-overall": {
+    "statement": {
+      "en": "Fewer adults have a job, and AI is a main reason.",
+      "pt-BR": "Menos adultos têm emprego, e a IA é um dos principais motivos."
+    }
+  },
+  "fewer-programmers": {
+    "statement": {
+      "en": "Fewer people work as programmers in the United States.",
+      "pt-BR": "Menos pessoas trabalham como programadores nos Estados Unidos."
+    }
+  },
+  "fewer-teachers-because-of-ai": {
+    "statement": {
+      "en": "There are fewer teachers, because AI does part of the teaching.",
+      "pt-BR": "Há menos professores, porque a IA dá parte das aulas."
+    }
+  },
+  "half-us-colleges-close": {
+    "statement": {
+      "en": "Many colleges and universities close in the United States.",
+      "pt-BR": "Muitas faculdades e universidades fecham nos Estados Unidos."
+    }
+  },
+  "jobs-change-not-vanish": {
+    "statement": {
+      "en": "Most people still have a job, but the tasks are different.",
+      "pt-BR": "A maioria das pessoas ainda tem emprego, mas as tarefas são outras."
+    }
+  },
+  "many-more-older-people": {
+    "statement": {
+      "en": "There are many more older people in the world.",
+      "pt-BR": "Há muito mais pessoas idosas no mundo."
+    }
+  },
+  "most-web-visits-by-ai": {
+    "statement": {
+      "en": "AI programs visit more websites than people do.",
+      "pt-BR": "Programas de IA visitam mais sites do que as pessoas."
+    }
+  },
+  "people-still-do-the-caring": {
+    "statement": {
+      "en": "People, not robots, still give most of the care that older people get.",
+      "pt-BR": "Pessoas, e não robôs, ainda fazem a maior parte dos cuidados com idosos."
+    }
+  },
+  "small-hospitals-close": {
+    "statement": {
+      "en": "Many small hospitals close in Europe.",
+      "pt-BR": "Muitos hospitais pequenos fecham na Europa."
+    }
+  },
+  "small-social-networks": {
+    "statement": {
+      "en": "People spend more time in small online groups than on large social networks.",
+      "pt-BR": "As pessoas passam mais tempo em grupos pequenos na internet do que nas grandes redes sociais."
+    }
+  },
+  "surveys-ask-ai-people": {
+    "statement": {
+      "en": "Most market surveys ask AI versions of people, not real people.",
+      "pt-BR": "A maioria das pesquisas de mercado pergunta a versões de pessoas feitas por IA, e não a pessoas reais."
+    }
+  },
+  "teachers-stay-with-ai": {
+    "statement": {
+      "en": "Schools use AI but keep their teachers.",
+      "pt-BR": "As escolas usam IA, mas mantêm os professores."
+    }
+  },
+  "visits-without-doctor": {
+    "statement": {
+      "en": "For common illnesses, people see AI first and not a doctor.",
+      "pt-BR": "Em doenças comuns, as pessoas passam primeiro pela IA, e não por um médico."
+    }
+  },
+  "ai-acts-without-asking": {
+    "statement": {
+      "en": "Companies let AI act on its own, without asking a person.",
+      "pt-BR": "As empresas deixam a IA agir sozinha, sem perguntar a uma pessoa."
+    }
+  },
+  "ai-does-ai-research": {
+    "statement": {
+      "en": "AI does most of the research work at the largest AI companies.",
+      "pt-BR": "A IA faz a maior parte do trabalho de pesquisa nas maiores empresas de IA."
+    }
+  },
+  "ai-ends-health-worker-shortage": {
+    "statement": {
+      "en": "The world is no longer short of health workers, because AI does part of the work.",
+      "pt-BR": "Não faltam mais profissionais de saúde no mundo, porque a IA faz parte do trabalho."
+    }
+  },
+  "ai-investment-crash": {
+    "statement": {
+      "en": "The largest AI companies lose much of their value, and the economy slows down.",
+      "pt-BR": "As maiores empresas de IA perdem boa parte do valor, e a economia desacelera."
+    }
+  },
+  "ai-programs-carry-id": {
+    "statement": {
+      "en": "AI programs that act for someone must show who is responsible for them.",
+      "pt-BR": "Programas de IA que agem por alguém têm que mostrar quem é o responsável."
+    }
+  },
+  "ai-sold-by-intelligence": {
+    "statement": {
+      "en": "People and companies buy AI by the meter, the way they buy electricity.",
+      "pt-BR": "Pessoas e empresas compram IA pelo consumo, como compram eletricidade."
+    },
+    "test": {
+      "en": "By 2040, most people and companies that pay for AI pay for how much of it they use.",
+      "pt-BR": "Até 2040, a maioria das pessoas e empresas que pagam por IA paga pelo quanto usa."
+    },
+    "wrong_if": "Most of them still pay a fixed price per month."
+  },
+  "ai-teaches-people-cost-extra": {
+    "statement": {
+      "en": "AI teaches most lessons, and families pay extra for a human teacher.",
+      "pt-BR": "A IA dá a maioria das aulas, e as famílias pagam à parte por um professor humano."
+    }
+  },
+  "apps-made-for-one-person": {
+    "statement": {
+      "en": "People use programs that AI made only for them.",
+      "pt-BR": "As pessoas usam programas que a IA fez só para elas."
+    }
+  },
+  "basic-income": {
+    "statement": {
+      "en": "Countries pay every adult a monthly income, with no conditions.",
+      "pt-BR": "Países pagam a cada adulto uma renda mensal, sem condições."
+    }
+  },
+  "company-without-people": {
+    "statement": {
+      "en": "AI runs whole companies, with no workers.",
+      "pt-BR": "A IA toca empresas inteiras, sem funcionários."
+    }
+  },
+  "daily-orders-from-ai": {
+    "statement": {
+      "en": "Many workers get their daily orders from AI, not from a person.",
+      "pt-BR": "Muitos trabalhadores recebem as ordens do dia da IA, e não de uma pessoa."
+    }
+  },
+  "data-centre-limits": {
+    "statement": {
+      "en": "Governments limit how much electricity data centres can take.",
+      "pt-BR": "Governos limitam a eletricidade que os data centers podem usar."
+    }
+  },
+  "experts-run-short": {
+    "statement": {
+      "en": "Companies can't find enough experienced experts, because they stopped hiring beginners.",
+      "pt-BR": "As empresas não encontram especialistas experientes, porque pararam de contratar iniciantes."
+    }
+  },
+  "four-day-week": {
+    "statement": {
+      "en": "A four-day week with full pay becomes common.",
+      "pt-BR": "A semana de quatro dias com salário integral vira algo comum."
+    }
+  },
+  "group-matters-more-than-job": {
+    "statement": {
+      "en": "A group or a hobby says more about people than their job does.",
+      "pt-BR": "Um grupo ou hobby fala mais sobre as pessoas do que o emprego."
+    }
+  },
+  "jobs-go-to-people-they-know": {
+    "statement": {
+      "en": "Getting a job depends more on who you know.",
+      "pt-BR": "Conseguir um emprego depende mais de quem você conhece."
+    },
+    "test": {
+      "en": "By 2035, large companies hire a bigger share of their new workers through people they know than in 2025.",
+      "pt-BR": "Até 2035, as grandes empresas contratam por indicação uma parcela maior dos novos funcionários do que em 2025."
+    },
+    "wrong_if": "Surveys of large companies show the same share as in 2025, or a smaller one."
+  },
+  "largest-companies-get-larger": {
+    "statement": {
+      "en": "The largest companies become an even bigger part of the world's stock markets.",
+      "pt-BR": "As maiores empresas viram uma parte ainda maior das bolsas do mundo."
+    }
+  },
+  "medicine-made-for-one-person": {
+    "statement": {
+      "en": "Public health services pay for medicines made for one person.",
+      "pt-BR": "A saúde pública paga por remédios feitos para uma única pessoa."
+    }
+  },
+  "most-workers-without-contract": {
+    "statement": {
+      "en": "Most of the world's workers still have no contract or protection.",
+      "pt-BR": "A maioria dos trabalhadores do mundo continua sem contrato nem proteção."
+    }
+  },
+  "nine-in-ten-online": {
+    "statement": {
+      "en": "Nearly everyone in the world uses the internet.",
+      "pt-BR": "Quase todo mundo no planeta usa a internet."
+    }
+  },
+  "no-social-media-under-15": {
+    "statement": {
+      "en": "More countries ban social media for children.",
+      "pt-BR": "Mais países proíbem redes sociais para crianças."
+    }
+  },
+  "one-person-billion": {
+    "statement": {
+      "en": "A company with only one worker is worth a billion dollars.",
+      "pt-BR": "Uma empresa com uma só pessoa vale um bilhão de dólares."
+    }
+  },
+  "pension-age-70": {
+    "statement": {
+      "en": "More countries raise the pension age to seventy or more.",
+      "pt-BR": "Mais países sobem a idade de aposentadoria para setenta anos ou mais."
+    }
+  },
+  "same-doctor-costs-extra": {
+    "statement": {
+      "en": "More people pay a yearly fee to keep the same family doctor.",
+      "pt-BR": "Mais pessoas pagam uma taxa anual para ter sempre o mesmo médico de família."
+    }
+  },
+  "school-bans-on-ai-devices": {
+    "statement": {
+      "en": "More countries ban AI glasses and similar devices at school.",
+      "pt-BR": "Mais países proíbem na escola óculos com IA e aparelhos parecidos."
+    }
+  },
+  "shorter-week": {
+    "statement": {
+      "en": "Full-time workers work fewer days or hours a week.",
+      "pt-BR": "Quem trabalha em tempo integral trabalha menos dias ou horas por semana."
+    }
+  },
+  "skills-lost-to-ai": {
+    "statement": {
+      "en": "Experienced workers lose skills when they lean on AI.",
+      "pt-BR": "Profissionais experientes perdem habilidade quando se apoiam na IA."
+    }
+  },
+  "start-own-company-first": {
+    "statement": {
+      "en": "More young people start out by working for themselves.",
+      "pt-BR": "Mais jovens começam a vida profissional trabalhando por conta própria."
+    }
+  },
+  "strongest-ai-kept-back": {
+    "statement": {
+      "en": "Governments decide who may use the strongest AI models.",
+      "pt-BR": "Governos decidem quem pode usar os modelos de IA mais fortes."
+    }
+  },
+  "tax-on-ai-work": {
+    "statement": {
+      "en": "Governments tax the work that AI and robots do.",
+      "pt-BR": "Governos cobram imposto sobre o trabalho feito por IA e robôs."
+    }
+  },
+  "tests-in-person-for-diplomas": {
+    "statement": {
+      "en": "Universities go back to tests in person, to stop cheating with AI.",
+      "pt-BR": "As universidades voltam a fazer provas presenciais, para evitar fraude com IA."
+    }
+  },
+  "wages-smaller-share": {
+    "statement": {
+      "en": "Wages become a smaller part of what the economy earns.",
+      "pt-BR": "Os salários viram uma parte menor do que a economia ganha."
+    }
+  },
+  "work-without-needing-money": {
+    "statement": {
+      "en": "With a basic income, most people still choose to work.",
+      "pt-BR": "Com uma renda básica, a maioria das pessoas ainda escolhe trabalhar."
+    }
+  },
+  "ai-clinics-for-rural-areas": {
+    "statement": {
+      "en": "In rural areas, AI and robots do the first exam at the clinic.",
+      "pt-BR": "Em áreas rurais, IA e robôs fazem o primeiro exame na clínica."
+    },
+    "ours": {
+      "why": "A robot has already examined people on an island while the doctor was far away. Rural towns struggle to find doctors.",
+      "since": "2026-12-30"
+    }
+  },
+  "ai-finds-new-antibiotics": {
+    "statement": {
+      "en": "Doctors prescribe new antibiotics that AI helped to find.",
+      "pt-BR": "Médicos receitam antibióticos novos que a IA ajudou a descobrir."
+    },
+    "ours": {
+      "why": "Antibiotics designed with AI have already worked in animals. Tests in people are the next step.",
+      "since": "2026-12-30"
+    }
+  },
+  "ai-supervision-burnout": {
+    "statement": {
+      "en": "Exhaustion from supervising AI is recognised as a health problem at work.",
+      "pt-BR": "O esgotamento por supervisionar IA é reconhecido como problema de saúde do trabalho."
+    },
+    "ours": {
+      "why": "Workers already say that checking AI exhausts them. Countries have added new work illnesses to their lists before.",
+      "since": "2026-12-30"
+    }
+  },
+  "ai-tested-before-use": {
+    "statement": {
+      "en": "Countries require a safety test before hospitals and schools use AI.",
+      "pt-BR": "Países exigem um teste de segurança antes que hospitais e escolas usem IA."
+    },
+    "ours": {
+      "why": "New medicines are tested before use. We think that people will ask the same of AI.",
+      "since": "2026-12-30",
+      "before_rule": true
+    }
+  },
+  "ai-time-limits": {
+    "statement": {
+      "en": "Governments ask adults to limit their daily time with AI.",
+      "pt-BR": "Governos pedem que adultos limitem o tempo diário com IA."
+    },
+    "ours": {
+      "why": "Many countries already limit screens for children. We think that some will turn to adults next.",
+      "since": "2026-12-30",
+      "before_rule": true
+    }
+  },
+  "companies-must-prove-ai-works": {
+    "statement": {
+      "en": "Companies must prove what they say about their AI.",
+      "pt-BR": "As empresas têm que provar o que dizem sobre a sua IA."
+    },
+    "ours": {
+      "why": "Companies already have to prove what they say about food and medicine. We think that AI comes next.",
+      "since": "2026-12-30",
+      "before_rule": true
+    }
+  },
+  "companies-show-off-people": {
+    "statement": {
+      "en": "Big companies show off how many people work for them.",
+      "pt-BR": "Grandes empresas exibem quantas pessoas trabalham para elas."
+    },
+    "ours": {
+      "why": "If AI does more of the work, having many people could become something to be proud of.",
+      "since": "2026-12-30",
+      "before_rule": true
+    }
+  },
+  "companion-robots": {
+    "statement": {
+      "en": "Public health services pay for robots that keep older people company at home.",
+      "pt-BR": "Os serviços públicos de saúde pagam por robôs que fazem companhia a idosos em casa."
+    },
+    "ours": {
+      "why": "Public money already pays for these robots in some places. More older people live alone.",
+      "since": "2026-12-30"
+    }
+  },
+  "devices-without-maker": {
+    "statement": {
+      "en": "AI keeps medical implants working after their makers stop supporting them.",
+      "pt-BR": "A IA mantém implantes médicos funcionando depois que os fabricantes deixam de atendê-los."
+    },
+    "ours": {
+      "why": "AI has already helped people take over a device that its maker had left.",
+      "since": "2026-12-30"
+    }
+  },
+  "doctors-prescribe-company": {
+    "statement": {
+      "en": "Doctors prescribe a club, a walk or a visit, and the health service pays.",
+      "pt-BR": "Médicos receitam um clube, uma caminhada ou uma visita, e o serviço de saúde paga."
+    },
+    "ours": {
+      "why": "England already pays for this. Loneliness is linked to illness, so other countries have a reason to follow.",
+      "since": "2026-12-30"
+    }
+  },
+  "every-adult-owns-a-share": {
+    "statement": {
+      "en": "Every adult owns part of a public fund that invests in AI.",
+      "pt-BR": "Todo adulto é dono de parte de um fundo público que investe em IA."
+    },
+    "ours": {
+      "why": "In Mongolia, every citizen already has a part of a public fund. AI could bring in money in the same way as mining.",
+      "since": "2026-12-30"
+    }
+  },
+  "governments-run-own-ai": {
+    "statement": {
+      "en": "Governments run public services on AI that they own or that is free for all.",
+      "pt-BR": "Governos usam nos serviços públicos uma IA própria ou livre para todos."
+    },
+    "ours": {
+      "why": "Ukraine and Portugal are already making AI models of their own.",
+      "since": "2026-12-30"
+    }
+  },
+  "home-electricity-limits": {
+    "statement": {
+      "en": "Rich countries limit how much electricity homes can use at busy hours.",
+      "pt-BR": "Países ricos limitam a eletricidade que as casas podem usar nos horários de pico."
+    },
+    "ours": {
+      "why": "Germany can already limit heat pumps and car chargers in homes at busy hours.",
+      "since": "2026-12-30"
+    }
+  },
+  "lasting-citizens-assemblies": {
+    "statement": {
+      "en": "Permanent citizens' assemblies, chosen by lottery, help decide on public money.",
+      "pt-BR": "Assembleias permanentes de cidadãos, escolhidos por sorteio, ajudam a decidir sobre o dinheiro público."
+    },
+    "ours": {
+      "why": "Permanent assemblies already exist in several countries. Few of them have a say on public money so far.",
+      "since": "2026-12-30"
+    }
+  },
+  "made-by-people-label": {
+    "statement": {
+      "en": "The law protects a \"made by people\" label, as it does for organic food.",
+      "pt-BR": "A lei protege um selo \"feito por pessoas\", como já faz com alimentos orgânicos."
+    },
+    "ours": {
+      "why": "At least eight groups are already making such a label. Organic food also had many labels before the law stepped in.",
+      "since": "2026-12-30"
+    }
+  },
+  "meetings-for-company": {
+    "statement": {
+      "en": "People go to work meetings mainly to be with other people.",
+      "pt-BR": "As pessoas vão a reuniões de trabalho principalmente para estar com gente."
+    },
+    "ours": {
+      "why": "If AI writes the notes and the plans, being with people is what is left of a meeting.",
+      "since": "2026-12-30",
+      "before_rule": true
+    }
+  },
+  "new-rules-to-approve-universities": {
+    "statement": {
+      "en": "Countries write new rules for approving universities because of AI.",
+      "pt-BR": "Países criam novas regras para aprovar universidades por causa da IA."
+    },
+    "ours": {
+      "why": "Approval looks at teachers, tests and hours of class. AI changes all three.",
+      "since": "2026-12-30",
+      "before_rule": true
+    }
+  },
+  "one-fault-many-hospitals": {
+    "statement": {
+      "en": "One fault at one technology company stops services in many hospitals on the same day.",
+      "pt-BR": "Uma falha em uma empresa de tecnologia para serviços de muitos hospitais no mesmo dia."
+    },
+    "ours": {
+      "why": "One faulty update already hit hundreds of hospitals on the same day. More hospitals now rely on the same few companies.",
+      "since": "2026-12-30"
+    }
+  },
+  "paid-when-ai-learns-from-you": {
+    "statement": {
+      "en": "Companies must pay workers when AI learns from their work.",
+      "pt-BR": "As empresas têm que pagar quando a IA aprende com o trabalho das pessoas."
+    },
+    "ours": {
+      "why": "Artists and writers already ask for this. We think that other workers will too.",
+      "since": "2026-12-30",
+      "before_rule": true
+    }
+  },
+  "street-sellers-use-ai": {
+    "statement": {
+      "en": "Street sellers use AI to buy stock and set prices.",
+      "pt-BR": "Vendedores de rua usam IA para comprar mercadoria e definir preços."
+    },
+    "ours": {
+      "why": "Many street sellers already have a phone. AI tools on phones get cheaper and work by voice.",
+      "since": "2026-12-30",
+      "before_rule": true
+    }
+  },
+  "three-companies-health-records": {
+    "statement": {
+      "en": "A few companies store most people's health records in rich countries.",
+      "pt-BR": "Poucas empresas guardam os dados de saúde da maioria das pessoas dos países ricos."
+    },
+    "ours": {
+      "why": "In the United States, two companies already run the records for most hospital beds.",
+      "since": "2026-12-30"
+    }
+  },
+  "work-shared-by-law": {
+    "statement": {
+      "en": "The law cuts everyone's working hours so that more people can have a job.",
+      "pt-BR": "A lei reduz as horas de trabalho de todos para que mais gente tenha emprego."
+    },
+    "ours": {
+      "why": "Governments have already paid companies to cut hours, not jobs, in a crisis.",
+      "since": "2026-12-30"
+    }
+  }
+}

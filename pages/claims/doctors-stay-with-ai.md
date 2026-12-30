@@ -1,5 +1,5 @@
 # Doctors stay with AI
 
-> In 2040, every OECD country has at least as many doctors per person as in 2025, although AI helps in most visits.
+> AI helps doctors but doesn't replace them.
 
-This page has moved. What we used to call a claim is now a prediction or an idea. **[Read the new page](<../predictions/doctors-stay-with-ai.md>)**.
+This page has moved. What we used to call a claim is now a prediction. **[Read the new page](<../predictions/doctors-stay-with-ai.md>)**.

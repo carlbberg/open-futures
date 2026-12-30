@@ -1,0 +1,32 @@
+{
+  "id": "sig-20220901-ehpv",
+  "status": "proposed",
+  "title": "Most workers in a British survey expect a four-day week with full pay by 2030",
+  "url": "https://www.accaglobal.com/uk/en/technical-activities/uk-tech/in-practice-ezine-archive/in-practice-archive_2022/September/Four-day-work-week-norm-2030.html",
+  "source": "acca",
+  "published": "2022-09-01",
+  "date_note": "The page gives only the month.",
+  "opened_on": "2026-12-30",
+  "places": ["GB"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "natwest-four-day-week-2022",
+  "by": 2030,
+  "quote": "70% of employees and 79% of recruiters expect that a four-day week, with no loss of pay, will be in place by 2030",
+  "predictions": [
+    {
+      "id": "four-day-week",
+      "effect": "expects",
+      "why": "Same change, but only in the United Kingdom. We read the survey in ACCA's report."
+    },
+    {
+      "id": "shorter-week",
+      "effect": "expects",
+      "why": "Same change, counted in days. Only in the United Kingdom."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

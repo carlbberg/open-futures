@@ -1,5 +1,5 @@
 # Tests in person for diplomas
 
-> By 2035, most universities in rich countries give a diploma only after tests done in person, without AI.
+> Universities go back to tests in person, to stop cheating with AI.
 
-This page has moved. What we used to call a claim is now a prediction or an idea. **[Read the new page](<../ideas/tests-in-person-for-diplomas.md>)**.
+This page has moved. What we used to call a claim is now a prediction. **[Read the new page](<../predictions/tests-in-person-for-diplomas.md>)**.

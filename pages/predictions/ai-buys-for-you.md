@@ -1,14 +1,14 @@
 # AI buys for you
 
-> By 2035, in at least three countries, AI buys most groceries without asking each time.
+> AI does most of the grocery shopping without asking each time.
 
-**Level:** [speculative, contested](../../docs/levels.md). 0 independent signals for it, 1 against it. To go up a level it needs 3 more independent signals.
+**Level:** [no signals yet, contested](../../docs/levels.md). 0 independent signals for it, 1 against it. To go up a level it needs a first signal for it.
 
-**It's wrong if:** Shoppers still approve most grocery orders one by one in all but two countries.
+**When could this be common?** By 2027, say the sources that predict it.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[Devices will start purchases before a person asks for anything](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)**\
   Andreessen Horowitz (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, forecast.\
@@ -22,14 +22,22 @@ The sentence at the top is our wording, so that it can be checked. These sources
   _In the source:_ "Less than a quarter of all shoppers (22%) trust AI agents to do the shopping for them"\
   _Why it's here:_ Most shoppers don't want this yet.
 
+## How we would check this
+
+These numbers are ours, not the sources'.
+
+**It came true if:** By 2035, in at least three countries, AI buys most groceries without asking each time.
+
+**It's wrong if:** Shoppers still approve most grocery orders one by one in all but two countries.
+
 ## Part of a trend
 
 - [AI does more, and people check](<../trends/ai-does-more-people-check.md>)
 
-## Connected predictions and ideas
+## Connected predictions
 
-- **Leads to:** [Most web visits by AI](<../predictions/most-web-visits-by-ai.md>). If AI does the shopping, it visits the shops' pages too.
-- **Related:** [AI programs carry id](<../ideas/ai-programs-carry-id.md>). A shop needs to know who pays when an AI buys.
+- **Leads to:** [Most web visits by AI](<most-web-visits-by-ai.md>). If AI does the shopping, it visits the shops' pages too.
+- **Related:** [AI programs carry id](<ai-programs-carry-id.md>). A shop needs to know who pays when an AI buys.
 
 ## What we didn't find
 
@@ -41,4 +49,4 @@ The sentence at the top is our wording, so that it can be checked. These sources
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/ai-buys-for-you.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/ai-buys-for-you.json)

@@ -4,6 +4,10 @@
   "area": "technology",
   "factors": ["ai", "energy-climate"],
   "statement": {
+    "en": "Data centres use much more electricity than today.",
+    "pt-BR": "Os data centers usam muito mais eletricidade do que hoje."
+  },
+  "test": {
     "en": "By 2030, the world's data centres use twice as much electricity as in 2024.",
     "pt-BR": "Até 2030, os data centers do mundo usam o dobro da eletricidade que usavam em 2024."
   },

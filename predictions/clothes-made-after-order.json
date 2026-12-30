@@ -4,6 +4,10 @@
   "area": "everyday-life",
   "factors": ["ai", "economy"],
   "statement": {
+    "en": "Many clothes are made only after someone orders them.",
+    "pt-BR": "Muitas roupas só são feitas depois que alguém encomenda."
+  },
+  "test": {
     "en": "By 2040, in at least five countries, one in four new clothes is made only after someone orders it.",
     "pt-BR": "Até 2040, em pelo menos cinco países, uma em cada quatro roupas novas só é feita depois que alguém encomenda."
   },

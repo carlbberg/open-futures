@@ -1,0 +1,26 @@
+{
+  "id": "sig-20260504-zru5",
+  "status": "proposed",
+  "title": "A founder of an AI company sees a 60% chance that AI can train its own successor by the end of 2028",
+  "url": "https://jack-clark.net/2026/05/04/",
+  "source": "import-ai",
+  "published": "2026-05-04",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "clark-automating-ai-research-2026",
+  "by": 2028,
+  "quote": "there's a ~60% chance we see automated AI R&D (where a frontier model is able to autonomously train a successor version of itself)",
+  "predictions": [
+    {
+      "id": "ai-does-ai-research",
+      "effect": "expects",
+      "why": "It means research with no people involved. He gives only 30% for 2027."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

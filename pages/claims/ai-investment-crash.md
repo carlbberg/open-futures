@@ -1,5 +1,5 @@
 # AI investment crash
 
-> By 2030, the largest AI companies lose half their value within a year, and the world economy slows down.
+> The largest AI companies lose much of their value, and the economy slows down.
 
-This page has moved. What we used to call a claim is now a prediction or an idea. **[Read the new page](<../ideas/ai-investment-crash.md>)**.
+This page has moved. What we used to call a claim is now a prediction. **[Read the new page](<../predictions/ai-investment-crash.md>)**.

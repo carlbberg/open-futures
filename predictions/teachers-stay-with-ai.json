@@ -4,6 +4,10 @@
   "area": "education",
   "factors": ["ai"],
   "statement": {
+    "en": "Schools use AI but keep their teachers.",
+    "pt-BR": "As escolas usam IA, mas mantêm os professores."
+  },
+  "test": {
     "en": "In 2040, no country has cut its number of teachers per student by more than 5% because of AI.",
     "pt-BR": "Em 2040, nenhum país cortou mais de 5% dos professores por aluno por causa da IA."
   },

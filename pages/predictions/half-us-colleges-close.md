@@ -1,14 +1,14 @@
 # Half US colleges close
 
-> By 2035, half of the colleges and universities open in the United States in 2023 have closed.
+> Many colleges and universities close in the United States.
 
-**Level:** [speculative, contested](../../docs/levels.md). 0 independent signals for it, 1 against it. To go up a level it needs 3 more independent signals.
+**Level:** [no signals yet, contested](../../docs/levels.md). 0 independent signals for it, 1 against it. To go up a level it needs a first signal for it.
 
-**It's wrong if:** More than half of those colleges and universities are still open in 2035.
+**When could this be common?** By 2035, say the sources that predict it.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[One expert bets that half of US colleges and universities will close by 2035](<https://www.pewresearch.org/internet/2023/06/21/as-ai-spreads-experts-predict-the-best-and-worst-changes-in-digital-life-by-2035/>)**\
   Pew Research Center (non-profit polling organisation that takes no policy positions), 2023-06-21, opinion.\
@@ -29,10 +29,18 @@ The sentence at the top is our wording, so that it can be checked. These sources
   _In the source:_ "That decline represents an overall loss of about 100 Title IV institutions"\
   _Why it's here:_ The number falls, but much more slowly than the prediction needs.
 
+## How we would check this
+
+These numbers are ours, not the sources'.
+
+**It came true if:** By 2035, half of the colleges and universities open in the United States in 2023 have closed.
+
+**It's wrong if:** More than half of those colleges and universities are still open in 2035.
+
 **Last search for evidence:** for it, 2026-12-27; against it, 2026-12-27.
 
 ---
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/half-us-colleges-close.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/half-us-colleges-close.json)

@@ -1,14 +1,14 @@
 # Visits without doctor
 
-> By 2040, in at least three countries, most first visits for common illnesses happen with AI and without a doctor.
+> For common illnesses, people see AI first and not a doctor.
 
 **Level:** [early signs](../../docs/levels.md). 2 independent signals for it, 0 against it. To go up a level it needs 1 more independent signal, and a signal from a second place, and a search for evidence against it.
 
-**It's wrong if:** Fewer than three countries report that more than half of first visits for common illnesses had no doctor.
+**When could this be common?** By 2032, say the sources that predict it.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[One idea put to hospital experts: by 2032, nobody needs to talk to a doctor for a first conversation or a common diagnosis](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11572004/>)**\
   Springer Nature (commercial publisher of journals), 2024-11-18, forecast. They leaned towards yes, but did not agree.\
@@ -42,11 +42,19 @@ The sentence at the top is our wording, so that it can be checked. These sources
   _Checked by:_ two AIs\
   _Why it's here:_ The kiosks were self-service, but the page doesn't say that no doctor was involved.
 
-## Connected predictions and ideas
+## How we would check this
 
-- **Leads to:** [AI replaces doctors](<../predictions/ai-replaces-doctors.md>). If the first visit works without a doctor, more of the job may follow.
-- **Leads to:** [Same doctor costs extra](<../ideas/same-doctor-costs-extra.md>). When AI is the normal start, time with one doctor can become something to pay for.
-- **Leads to:** [AI ends health worker shortage](<../ideas/ai-ends-health-worker-shortage.md>). If AI takes the first visits, the same doctors can see more people.
+These numbers are ours, not the sources'.
+
+**It came true if:** By 2040, in at least three countries, most first visits for common illnesses happen with AI and without a doctor.
+
+**It's wrong if:** Fewer than three countries report that more than half of first visits for common illnesses had no doctor.
+
+## Connected predictions
+
+- **Leads to:** [AI replaces doctors](<ai-replaces-doctors.md>). If the first visit works without a doctor, more of the job may follow.
+- **Leads to:** [Same doctor costs extra](<same-doctor-costs-extra.md>). When AI is the normal start, time with one doctor can become something to pay for.
+- **Leads to:** [AI ends health worker shortage](<ai-ends-health-worker-shortage.md>). If AI takes the first visits, the same doctors can see more people.
 
 **Last search for evidence:** for it, not yet; against it, not yet.
 
@@ -54,4 +62,4 @@ The sentence at the top is our wording, so that it can be checked. These sources
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 6 source records. Last looked at on 2026-12-26.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/visits-without-doctor.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/visits-without-doctor.json)

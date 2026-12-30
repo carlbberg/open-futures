@@ -4,6 +4,10 @@
   "area": "everyday-life",
   "factors": ["politics-trust", "ai"],
   "statement": {
+    "en": "People spend more time in small online groups than on large social networks.",
+    "pt-BR": "As pessoas passam mais tempo em grupos pequenos na internet do que nas grandes redes sociais."
+  },
+  "test": {
     "en": "By 2035, people spend more time in small online groups than on the largest social networks.",
     "pt-BR": "Até 2035, as pessoas passam mais tempo em grupos pequenos na internet do que nas maiores redes sociais."
   },

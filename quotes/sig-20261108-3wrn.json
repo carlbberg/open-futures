@@ -1,0 +1,26 @@
+{
+  "id": "sig-20261108-3wrn",
+  "status": "proposed",
+  "title": "Shares will fall and AI investment will drop in 2028, says an economist",
+  "url": "https://fortune.com/2026/11/08/stock-market-outlook-sp500-ai-capex-gdp-growth-productivity/",
+  "source": "fortune",
+  "published": "2026-11-08",
+  "opened_on": "2026-12-30",
+  "places": ["US"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "capital-economics-ai-2026",
+  "by": 2028,
+  "quote": "Stocks will tumble much further as AI investment will slow next year then fall in 2028 and drag GDP down too, economist predicts",
+  "predictions": [
+    {
+      "id": "ai-investment-crash",
+      "effect": "expects",
+      "why": "The fall is smaller: 12% for the whole US market. The economy grows less, mostly in Taiwan and South Korea."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

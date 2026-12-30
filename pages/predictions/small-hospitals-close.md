@@ -1,14 +1,14 @@
 # Small hospitals close
 
-> By 2040, at least five European countries have half as many small hospitals as in 2025.
+> Many small hospitals close in Europe.
 
-**Level:** [speculative](../../docs/levels.md). 0 independent signals for it, 0 against it. To go up a level it needs 2 more independent signals.
+**Level:** [no signals yet](../../docs/levels.md). 0 independent signals for it, 0 against it. To go up a level it needs a first signal for it.
 
-**It's wrong if:** Fewer than five European countries have lost half of their small hospitals since 2025.
+**When could this be common?** By 2042, say the sources that predict it.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[By 2042, most small hospitals will be gone](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11572004/>)**\
   Springer Nature (commercial publisher of journals), 2024-11-18, forecast.\
@@ -22,10 +22,18 @@ The sentence at the top is our wording, so that it can be checked. These sources
   _No quote:_ the link opens a table of figures.\
   _Why it's here:_ It counts beds. It doesn't say if small hospitals closed.
 
-## Connected predictions and ideas
+## How we would check this
 
-- **Held back by:** [AI ends health worker shortage](<../ideas/ai-ends-health-worker-shortage.md>). A small hospital can stay open when it needs fewer people.
-- **Related:** [AI clinics for rural areas](<../ideas/ai-clinics-for-rural-areas.md>). One brings care closer to small towns and the other takes it away.
+These numbers are ours, not the sources'.
+
+**It came true if:** By 2040, at least five European countries have half as many small hospitals as in 2025.
+
+**It's wrong if:** Fewer than five European countries have lost half of their small hospitals since 2025.
+
+## Connected predictions
+
+- **Held back by:** [AI ends health worker shortage](<ai-ends-health-worker-shortage.md>). A small hospital can stay open when it needs fewer people.
+- **Related:** [AI clinics for rural areas](<ai-clinics-for-rural-areas.md>). One brings care closer to small towns and the other takes it away.
 
 ## What we didn't find
 
@@ -37,4 +45,4 @@ The sentence at the top is our wording, so that it can be checked. These sources
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/small-hospitals-close.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/small-hospitals-close.json)

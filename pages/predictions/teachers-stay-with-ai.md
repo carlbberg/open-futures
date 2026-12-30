@@ -1,14 +1,14 @@
 # Teachers stay with AI
 
-> In 2040, no country has cut its number of teachers per student by more than 5% because of AI.
+> Schools use AI but keep their teachers.
 
 **Level:** [speculative](../../docs/levels.md). 1 independent signal for it, 0 against it. To go up a level it needs 1 more independent signal.
 
-**It's wrong if:** At least one country has cut teachers per student by more than 5% and says that AI is the reason.
+**When could this be common?** By 2036, say the sources that predict it.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[People who work with schools and AI don't expect many teachers to lose their jobs within ten years](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13661954/>)**\
   Frontiers (commercial publisher. Authors pay to publish), 2026-09-30, opinion.\
@@ -22,13 +22,21 @@ The sentence at the top is our wording, so that it can be checked. These sources
   _No quote:_ the link opens a table of figures.\
   _Why it's here:_ Schools have more teachers per pupil, and not fewer. Most of these years came before AI in schools.
 
+## How we would check this
+
+These numbers are ours, not the sources'.
+
+**It came true if:** In 2040, no country has cut its number of teachers per student by more than 5% because of AI.
+
+**It's wrong if:** At least one country has cut teachers per student by more than 5% and says that AI is the reason.
+
 ## Part of a trend
 
 - [Jobs hold up so far](<../trends/jobs-hold-up-so-far.md>)
 
-## Connected predictions and ideas
+## Connected predictions
 
-- **Contradicts:** [Fewer teachers because of AI](<../predictions/fewer-teachers-because-of-ai.md>). One says that schools need fewer teachers. The other says that they keep them.
+- **Contradicts:** [Fewer teachers because of AI](<fewer-teachers-because-of-ai.md>). One says that schools need fewer teachers. The other says that they keep them.
 
 ## What we didn't find
 
@@ -40,4 +48,4 @@ The sentence at the top is our wording, so that it can be checked. These sources
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/teachers-stay-with-ai.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/teachers-stay-with-ai.json)

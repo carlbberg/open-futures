@@ -4,6 +4,10 @@
   "area": "health",
   "factors": ["ai", "economy"],
   "statement": {
+    "en": "There are far fewer family doctors, because AI does their work.",
+    "pt-BR": "Há muito menos médicos de família, porque a IA faz o trabalho deles."
+  },
+  "test": {
     "en": "By 2040, at least one OECD country has half as many family doctors per person as in 2025, because AI does their work.",
     "pt-BR": "Até 2040, pelo menos um país da OCDE tem metade dos médicos de família por habitante que tinha em 2025, porque a IA faz o trabalho deles."
   },

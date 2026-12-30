@@ -4,6 +4,10 @@
   "area": "work-and-money",
   "factors": ["ai", "economy"],
   "statement": {
+    "en": "Most market surveys ask AI versions of people, not real people.",
+    "pt-BR": "A maioria das pesquisas de mercado pergunta a versões de pessoas feitas por IA, e não a pessoas reais."
+  },
+  "test": {
     "en": "By 2035, most market surveys ask AI versions of people, and not real people.",
     "pt-BR": "Até 2035, a maioria das pesquisas de mercado pergunta a versões de pessoas feitas por IA, e não a pessoas reais."
   },

@@ -1,0 +1,26 @@
+{
+  "id": "sig-20260526-8zqx",
+  "status": "proposed",
+  "title": "People will buy intelligence on a meter, like electricity or water, says the head of OpenAI",
+  "url": "https://www.tomsguide.com/ai/people-will-buy-intelligence-from-us-on-a-meter-chatgpts-ceo-sam-altman-has-critics-worried-with-his-ai-vision",
+  "source": "toms-guide",
+  "published": "2026-05-26",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "altman-meter-2026",
+  "by": null,
+  "quote": "We see a future where intelligence is a utility, like electricity or water, and people buy it from us on a meter.",
+  "predictions": [
+    {
+      "id": "ai-sold-by-intelligence",
+      "effect": "expects",
+      "why": "Same change. He sells AI, so he gains if it happens."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

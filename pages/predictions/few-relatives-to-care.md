@@ -1,14 +1,14 @@
 # Few relatives to care
 
-> By 2040, the European Union has three people aged 45 to 64, or fewer, for each person aged 80 or over.
+> There are fewer relatives to care for each older person in Europe.
 
 **Level:** [speculative](../../docs/levels.md). 1 independent signal for it, 0 against it. To go up a level it needs 1 more independent signal.
 
-**It's wrong if:** European figures for 2040 show more than three.
+**When could this be common?** By 2050, say the sources that predict it.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[In Europe, there will be two people aged 45 to 64 for each person aged 80 or over in 2050](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8775661/>)**\
   MDPI (commercial publisher. Authors pay to publish), 2021-12-22, forecast. There were six in 2011.\
@@ -29,14 +29,22 @@ The sentence at the top is our wording, so that it can be checked. These sources
   _No quote:_ the link opens a table of figures.\
   _Why it's here:_ It counts all adults of working age, not relatives.
 
+## How we would check this
+
+These numbers are ours, not the sources'.
+
+**It came true if:** By 2040, the European Union has three people aged 45 to 64, or fewer, for each person aged 80 or over.
+
+**It's wrong if:** European figures for 2040 show more than three.
+
 ## Part of a trend
 
 - [More older people, fewer relatives to care](<../trends/more-older-people-fewer-carers.md>)
 
-## Connected predictions and ideas
+## Connected predictions
 
-- **Leads to:** [Companion robots](<../ideas/companion-robots.md>). Fewer relatives nearby leave more hours alone.
-- **Follows from:** [Many more older people](<../predictions/many-more-older-people.md>). More people reach 80, while families are smaller.
+- **Leads to:** [Companion robots](<companion-robots.md>). Fewer relatives nearby leave more hours alone.
+- **Follows from:** [Many more older people](<many-more-older-people.md>). More people reach 80, while families are smaller.
 
 ## What we didn't find
 
@@ -48,4 +56,4 @@ The sentence at the top is our wording, so that it can be checked. These sources
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/few-relatives-to-care.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/few-relatives-to-care.json)

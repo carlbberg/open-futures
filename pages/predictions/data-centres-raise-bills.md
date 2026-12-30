@@ -1,14 +1,14 @@
 # Data centres raise bills
 
-> By 2030, data centres add at least 8% to the average electricity bill in the United States.
+> Data centres make electricity bills go up in the United States.
 
 **Level:** [speculative, contested](../../docs/levels.md). 1 independent signal for it, 1 against it. To go up a level it needs 2 more independent signals.
 
-**It's wrong if:** Studies of US bills in 2030 find that data centres added less than 8%.
+**When could this be common?** By 2030, say the sources that predict it.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[Data centres and digital currencies could raise the average US electricity bill by 8% by 2030](<https://www.pewresearch.org/short-reads/2025/10/24/what-we-know-about-energy-use-at-us-data-centers-amid-the-ai-boom/>)**\
   Pew Research Center (non-profit polling organisation that takes no policy positions), 2025-10-24, forecast.\
@@ -29,10 +29,18 @@ The sentence at the top is our wording, so that it can be checked. These sources
   _In the source:_ "there is no evidence that data centers have been historically subsidized by other customers under existing rate structures"\
   _Why it's here:_ It finds many other reasons for higher prices. The companies it studied paid for it.
 
-## Connected predictions and ideas
+## How we would check this
 
-- **Follows from:** [Data centres double](<../predictions/data-centres-double.md>). New power stations and lines cost money, and customers pay part of it.
-- **Related:** [AI sold by intelligence](<../ideas/ai-sold-by-intelligence.md>). In both, the cost of AI becomes a bill that people can see.
+These numbers are ours, not the sources'.
+
+**It came true if:** By 2030, data centres add at least 8% to the average electricity bill in the United States.
+
+**It's wrong if:** Studies of US bills in 2030 find that data centres added less than 8%.
+
+## Connected predictions
+
+- **Follows from:** [Data centres double](<data-centres-double.md>). New power stations and lines cost money, and customers pay part of it.
+- **Related:** [AI sold by intelligence](<ai-sold-by-intelligence.md>). In both, the cost of AI becomes a bill that people can see.
 
 **Last search for evidence:** for it, 2026-12-27; against it, 2026-12-27.
 
@@ -40,4 +48,4 @@ The sentence at the top is our wording, so that it can be checked. These sources
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/data-centres-raise-bills.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/data-centres-raise-bills.json)

@@ -1,14 +1,14 @@
 # AI fault or attack stops services
 
-> By 2030, a mistake in AI-written code, or an attack run by AI, stops services in ten countries on one day.
+> A mistake in AI-written code, or an attack run by AI, stops services in many countries at once.
 
 **Level:** [early signs](../../docs/levels.md). 2 independent signals for it, 0 against it. To go up a level it needs 1 more independent signal, and a signal with measured data.
 
-**It's wrong if:** No official report by the end of 2030 names either one as the cause of such a failure.
+**When could this be common?** By 2027, say the sources that predict it.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[A fault in code made by AI will cause a failure in several industries around the world in 2027](<https://www.forrester.com/press-newsroom/forresters-2027-technology-and-security-predictions-ai-will-account-for-20-of-all-business-technology-spend/>)**\
   Forrester (sells research and advice about technology to companies), 2026-10-21, forecast.\
@@ -37,13 +37,21 @@ The sentence at the top is our wording, so that it can be checked. These sources
   _In the source:_ "suffered a 13-hour disruption affecting one service after resident engineers allowed Kiro to make changes, according to four sources"\
   _Why it's here:_ Amazon says that AI wasn't the cause. It touched one service.
 
+## How we would check this
+
+These numbers are ours, not the sources'.
+
+**It came true if:** By 2030, a mistake in AI-written code, or an attack run by AI, stops services in ten countries on one day.
+
+**It's wrong if:** No official report by the end of 2030 names either one as the cause of such a failure.
+
 ## Part of a trend
 
 - [One failure, many places](<../trends/one-failure-many-places.md>)
 
-## Connected predictions and ideas
+## Connected predictions
 
-- **Leads to:** [One fault many hospitals](<../ideas/one-fault-many-hospitals.md>). Hospitals depend on the same programs as everyone else.
+- **Leads to:** [One fault many hospitals](<one-fault-many-hospitals.md>). Hospitals depend on the same programs as everyone else.
 
 ## What we didn't find
 
@@ -55,4 +63,4 @@ The sentence at the top is our wording, so that it can be checked. These sources
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/ai-fault-or-attack-stops-services.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/ai-fault-or-attack-stops-services.json)

@@ -1,14 +1,14 @@
 # AI tenth of electricity
 
-> By 2040, AI uses more than 10% of the world's electricity.
+> AI uses a large part of the world's electricity.
 
-**Level:** [speculative, contested](../../docs/levels.md). 0 independent signals for it, 1 against it. To go up a level it needs 3 more independent signals.
+**Level:** [no signals yet, contested](../../docs/levels.md). 0 independent signals for it, 1 against it. To go up a level it needs a first signal for it.
 
-**It's wrong if:** The International Energy Agency puts the share of AI at 10% or less in 2040.
+**When could this be common?** By 2050, say the sources that predict it.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[By 2050, AI could use almost a third of the world's electricity, if nothing changes](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12978478/>)**\
   PLOS (non-profit publisher. Authors pay to publish), 2026-03-11, forecast.\
@@ -49,15 +49,23 @@ The sentence at the top is our wording, so that it can be checked. These sources
   _In the source:_ "a 33x reduction in energy consumption and a 44x reduction in carbon footprint for the median Gemini Apps text prompt over one year"\
   _Why it's here:_ Each question needs less, but people may ask many more. Google sells this AI and measured it itself.
 
+## How we would check this
+
+These numbers are ours, not the sources'.
+
+**It came true if:** By 2040, AI uses more than 10% of the world's electricity.
+
+**It's wrong if:** The International Energy Agency puts the share of AI at 10% or less in 2040.
+
 ## Part of a trend
 
 - [Data centres use a growing share of electricity](<../trends/data-centres-use-a-growing-share.md>)
 
-## Connected predictions and ideas
+## Connected predictions
 
-- **Leads to:** [Home electricity limits](<../ideas/home-electricity-limits.md>). A grid with little to spare has to ask someone to use less.
-- **Follows from:** [Data centres double](<../predictions/data-centres-double.md>). AI is a main reason for new data centres.
-- **Held back by:** [Data centre limits](<../ideas/data-centre-limits.md>). Limits in enough countries would keep AI below that share.
+- **Leads to:** [Home electricity limits](<home-electricity-limits.md>). A grid with little to spare has to ask someone to use less.
+- **Follows from:** [Data centres double](<data-centres-double.md>). AI is a main reason for new data centres.
+- **Held back by:** [Data centre limits](<data-centre-limits.md>). Limits in enough countries would keep AI below that share.
 
 ## What we didn't find
 
@@ -73,4 +81,4 @@ The sentence at the top is our wording, so that it can be checked. These sources
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-28.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/ai-tenth-of-electricity.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/ai-tenth-of-electricity.json)

@@ -1,14 +1,14 @@
 # Surveys ask AI people
 
-> By 2035, most market surveys ask AI versions of people, and not real people.
+> Most market surveys ask AI versions of people, not real people.
 
 **Level:** [speculative](../../docs/levels.md). 1 independent signal for it, 0 against it. To go up a level it needs 1 more independent signal.
 
-**It's wrong if:** Industry figures show that most surveys still ask real people.
+**When could this be common?** By 2027, say the sources that predict it.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[Most market researchers in a survey expect AI to answer most of their questions by 2027](<https://www.research-live.com/article/news/researchers-predict-synthetic-responses-will-dominate-in-coming-years/id/5131923>)**\
   Research Live (belongs to a professional body for market researchers), 2024-10-24, opinion.\
@@ -22,6 +22,14 @@ The sentence at the top is our wording, so that it can be checked. These sources
   _In the source:_ "69% claim to have used synthetic responses in their research in the last year"\
   _Why it's here:_ Many researchers have tried it. It doesn't say what share of surveys they replaced.
 
+## How we would check this
+
+These numbers are ours, not the sources'.
+
+**It came true if:** By 2035, most market surveys ask AI versions of people, and not real people.
+
+**It's wrong if:** Industry figures show that most surveys still ask real people.
+
 ## What we didn't find
 
 - We found no figure for all market surveys.
@@ -32,4 +40,4 @@ The sentence at the top is our wording, so that it can be checked. These sources
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/surveys-ask-ai-people.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/surveys-ask-ai-people.json)

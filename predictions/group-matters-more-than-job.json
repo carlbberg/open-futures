@@ -1,0 +1,48 @@
+{
+  "id": "group-matters-more-than-job",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["economy", "politics-trust"],
+  "statement": {
+    "en": "A group or a hobby says more about people than their job does.",
+    "pt-BR": "Um grupo ou hobby fala mais sobre as pessoas do que o emprego."
+  },
+  "test": {
+    "en": "By 2040, most young adults in rich countries say a group or hobby says more about them than their job.",
+    "pt-BR": "Até 2040, a maioria dos jovens adultos em países ricos diz que um grupo ou hobby fala mais sobre eles do que o emprego."
+  },
+  "by": 2040,
+  "wrong_if": "Surveys show that most still name their job first.",
+  "relations": [
+    {
+      "type": "contradicts",
+      "prediction": "work-without-needing-money",
+      "why": "One says that work keeps its place in people's lives. The other says that it loses it."
+    }
+  ],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search",
+      "found": "One US survey asks how much a job says about people. It doesn't compare a job with a group or hobby, and its page didn't open."
+    }
+  ],
+  "not_found": [
+    "We found no survey that compares a job with a group or hobby."
+  ],
+  "not_counted": [
+    {
+      "says": "In a US survey, 39% of workers said their job is very important to who they are.",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/social-trends/2023/03/30/how-americans-view-their-jobs/",
+      "opened": true,
+      "on": "2026-12-28"
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

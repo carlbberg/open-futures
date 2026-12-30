@@ -1,5 +1,5 @@
 # AI finds new antibiotics
 
-> By 2040, doctors prescribe at least three new antibiotics that AI helped to find.
+> Doctors prescribe new antibiotics that AI helped to find.
 
-This page has moved. What we used to call a claim is now a prediction or an idea. **[Read the new page](<../ideas/ai-finds-new-antibiotics.md>)**.
+This page has moved. What we used to call a claim is now a prediction. **[Read the new page](<../predictions/ai-finds-new-antibiotics.md>)**.

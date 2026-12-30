@@ -1,0 +1,26 @@
+{
+  "id": "sig-20200508-2z86",
+  "status": "proposed",
+  "title": "Most US workers in a poll would work as much as now with 2,000 dollars a month",
+  "url": "https://www.zippia.com/advice/?p=20908",
+  "source": "zippia",
+  "published": "2020-05-08",
+  "opened_on": "2026-12-30",
+  "places": ["US"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "zippia-basic-income-2020",
+  "by": null,
+  "quote": "Only 72% of workers would maintain their current work habits.",
+  "predictions": [
+    {
+      "id": "work-without-needing-money",
+      "effect": "expects",
+      "why": "People say what they would do. Only people in one country, and only those who work."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

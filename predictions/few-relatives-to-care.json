@@ -4,6 +4,10 @@
   "area": "everyday-life",
   "factors": ["demography"],
   "statement": {
+    "en": "There are fewer relatives to care for each older person in Europe.",
+    "pt-BR": "Há menos parentes para cuidar de cada pessoa idosa na Europa."
+  },
+  "test": {
     "en": "By 2040, the European Union has three people aged 45 to 64, or fewer, for each person aged 80 or over.",
     "pt-BR": "Até 2040, a União Europeia tem no máximo três pessoas de 45 a 64 anos para cada pessoa de 80 anos ou mais."
   },

@@ -1,0 +1,26 @@
+{
+  "id": "sig-20160128-t38d",
+  "status": "proposed",
+  "title": "With a basic income, 2% of Swiss workers say they would stop working",
+  "url": "https://basicincome.org/?p=9590",
+  "source": "bien",
+  "published": "2016-01-28",
+  "opened_on": "2026-12-30",
+  "places": ["CH"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "demoscope-basic-income-2016",
+  "by": null,
+  "quote": "only 2% said they would stop working completely, while another 8% said they would ‘rather’ stop working",
+  "predictions": [
+    {
+      "id": "work-without-needing-money",
+      "effect": "expects",
+      "why": "People say what they would do. Only people in one country, and only those who work."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

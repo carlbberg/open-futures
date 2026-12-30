@@ -4,6 +4,10 @@
   "area": "work-and-money",
   "factors": ["ai", "economy"],
   "statement": {
+    "en": "Most people still have a job, but the tasks are different.",
+    "pt-BR": "A maioria das pessoas ainda tem emprego, mas as tarefas são outras."
+  },
+  "test": {
     "en": "In 2040, the share of adults with a job is as high as in 2025 in most rich countries, but the tasks are different.",
     "pt-BR": "Em 2040, na maioria dos países ricos, a parcela de adultos com emprego é tão alta quanto em 2025, mas as tarefas são outras."
   },

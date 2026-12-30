@@ -1,0 +1,27 @@
+{
+  "id": "sig-20260101-mq6w",
+  "status": "proposed",
+  "title": "More countries will probably set a minimum age for social media",
+  "url": "https://research.contrary.com/cutting-edges/2026/countries-setting-minimum-ages-social-media-led-australias-ban",
+  "source": "contrary-research",
+  "published": "2026-01-01",
+  "date_note": "The page gives only the year.",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "contrary-cutting-edges-2026",
+  "by": null,
+  "quote": "More countries are likely to follow, pushing platforms to verify users' ages.",
+  "predictions": [
+    {
+      "id": "no-social-media-under-15",
+      "effect": "expects",
+      "why": "Same change. The ages differ: under 15 in some countries, under 16 in others."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

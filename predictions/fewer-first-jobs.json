@@ -4,6 +4,10 @@
   "area": "work-and-money",
   "factors": ["ai", "economy"],
   "statement": {
+    "en": "Companies hire far fewer beginners for office jobs.",
+    "pt-BR": "As empresas contratam bem menos iniciantes para trabalho de escritório."
+  },
+  "test": {
     "en": "By 2035, in at least five rich countries, companies hire half as many beginners for office jobs as in 2022.",
     "pt-BR": "Até 2035, em pelo menos cinco países ricos, as empresas contratam metade dos iniciantes que contratavam em 2022 para trabalho de escritório."
   },

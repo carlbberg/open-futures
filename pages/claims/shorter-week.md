@@ -1,5 +1,5 @@
 # Shorter week
 
-> By 2040, full-time work means 35 hours a week or less in at least ten countries.
+> Full-time workers work fewer days or hours a week.
 
-This page has moved. What we used to call a claim is now a prediction or an idea. **[Read the new page](<../ideas/shorter-week.md>)**.
+This page has moved. What we used to call a claim is now a prediction. **[Read the new page](<../predictions/shorter-week.md>)**.

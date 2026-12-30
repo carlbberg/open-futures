@@ -1,0 +1,26 @@
+{
+  "id": "sig-20261221-kq3x",
+  "status": "proposed",
+  "title": "Wealthy people will pay for a personal doctor, and others will get a chatbot",
+  "url": "https://hsph.harvard.edu/advanced-learning-academy/news/can-ai-deliver-person-centered-care/",
+  "source": "harvard-chan",
+  "published": "2026-12-21",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "panch-person-centred-2026",
+  "by": null,
+  "quote": "rapid inflation in artisanal concierge medicine for the wealthy alongside bots for everyone else looks almost inevitable",
+  "predictions": [
+    {
+      "id": "same-doctor-costs-extra",
+      "effect": "expects",
+      "why": "It speaks of wealthy people. The author also describes a better future."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

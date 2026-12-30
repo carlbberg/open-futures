@@ -1,0 +1,27 @@
+{
+  "id": "sig-20260501-g79s",
+  "status": "proposed",
+  "title": "Over half of the staff managers asked expect too few senior leaders within five years",
+  "url": "https://www.d2l.com/resources/assets/future-of-work-and-learning/the-ai-displacement-theory/",
+  "source": "d2l",
+  "published": "2026-05-01",
+  "date_note": "The page gives only the month.",
+  "opened_on": "2026-12-30",
+  "places": ["US"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "d2l-ai-displacement-2026",
+  "by": 2031,
+  "quote": "58% recognize that this will create a shortage of qualified senior leaders within just five years",
+  "predictions": [
+    {
+      "id": "experts-run-short",
+      "effect": "expects",
+      "why": "It asks only managers who expect to hire fewer beginners. It speaks of leaders, not all experts."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

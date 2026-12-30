@@ -30,15 +30,15 @@ The world figure hides the real pressure, which is local. Ireland shows how larg
 
 We found no measured figure for AI alone, only an estimate for one year. We don't know how fast the machines will improve. If companies spend less on AI, the growth could slow down.
 
-## The predictions and ideas behind it
+## The predictions behind it
 
-| Prediction or idea | Level | For / against | Why it's here |
+| Prediction | Level | For / against | Why it's here |
 | --- | --- | --- | --- |
 | [Data centres double](<../predictions/data-centres-double.md>) | early signs, contested | 3 / 1 | The total for all data centres. |
-| [AI tenth of electricity](<../predictions/ai-tenth-of-electricity.md>) | speculative, contested | 0 / 1 | The part that belongs to AI, and how far it could go. |
+| [AI tenth of electricity](<../predictions/ai-tenth-of-electricity.md>) | no signals yet, contested | 0 / 1 | The part that belongs to AI, and how far it could go. |
 
 ---
 
-A trend sums up what its predictions and ideas have in common. It isn't extra proof, and it never changes the level of a prediction. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
+A trend sums up what its predictions have in common. It isn't extra proof, and it never changes the level of a prediction. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../trends/data-centres-use-a-growing-share.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../trends/data-centres-use-a-growing-share.json)

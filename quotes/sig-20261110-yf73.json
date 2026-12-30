@@ -1,0 +1,26 @@
+{
+  "id": "sig-20261110-yf73",
+  "status": "proposed",
+  "title": "A group of forecasters says AI could replace all researchers at an AI company in 2027",
+  "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
+  "source": "ai-futures-project",
+  "published": "2026-11-10",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "ai-futures-timelines-q3-2026",
+  "by": 2027,
+  "quote": "all of us forecast that Superhuman AI Researcher (SAR) will likely arrive at some point in 2027 (assuming no substantial deliberate slowdown)",
+  "predictions": [
+    {
+      "id": "ai-does-ai-research",
+      "effect": "expects",
+      "why": "It goes further than our sentence: AI does all of the work, and not most of it."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

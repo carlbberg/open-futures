@@ -4,6 +4,10 @@
   "area": "everyday-life",
   "factors": ["demography"],
   "statement": {
+    "en": "There are many more older people in the world.",
+    "pt-BR": "Há muito mais pessoas idosas no mundo."
+  },
+  "test": {
     "en": "By 2040, more than 1.6 billion people in the world are 60 or older.",
     "pt-BR": "Até 2040, mais de 1,6 bilhão de pessoas no mundo têm 60 anos ou mais."
   },

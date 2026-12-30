@@ -1,0 +1,26 @@
+{
+  "id": "sig-20261115-mx54",
+  "status": "proposed",
+  "title": "More places will ban AI glasses",
+  "url": "https://www.engadget.com/2313707/ai-glasses-banned-places-list-keeps-growing/",
+  "source": "engadget",
+  "published": "2026-11-15",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "engadget-ai-glasses-2026",
+  "by": null,
+  "quote": "In many other countries and states, AI glasses are banned in specific places — and expect the list to continue to grow.",
+  "predictions": [
+    {
+      "id": "school-bans-on-ai-devices",
+      "effect": "expects",
+      "why": "It speaks of many kinds of places. Schools are one of them."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

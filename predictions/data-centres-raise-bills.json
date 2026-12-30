@@ -4,6 +4,10 @@
   "area": "technology",
   "factors": ["energy-climate", "economy"],
   "statement": {
+    "en": "Data centres make electricity bills go up in the United States.",
+    "pt-BR": "Os data centers aumentam a conta de luz nos Estados Unidos."
+  },
+  "test": {
     "en": "By 2030, data centres add at least 8% to the average electricity bill in the United States.",
     "pt-BR": "Até 2030, os data centers aumentam em pelo menos 8% a conta de luz média nos Estados Unidos."
   },

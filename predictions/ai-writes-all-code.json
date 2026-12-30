@@ -4,6 +4,10 @@
   "area": "technology",
   "factors": ["ai"],
   "statement": {
+    "en": "AI writes the code, and people decide what it should do.",
+    "pt-BR": "A IA escreve o código, e as pessoas decidem o que ele deve fazer."
+  },
+  "test": {
     "en": "By 2040, AI writes all new code in most large companies, and people decide what it should do.",
     "pt-BR": "Até 2040, a IA escreve todo o código novo na maioria das grandes empresas, e as pessoas decidem o que ele deve fazer."
   },

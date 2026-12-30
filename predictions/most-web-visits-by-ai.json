@@ -4,6 +4,10 @@
   "area": "technology",
   "factors": ["ai", "economy"],
   "statement": {
+    "en": "AI programs visit more websites than people do.",
+    "pt-BR": "Programas de IA visitam mais sites do que as pessoas."
+  },
+  "test": {
     "en": "By 2035, AI programs make more visits to websites than people do.",
     "pt-BR": "Até 2035, programas de IA visitam mais sites do que as pessoas."
   },

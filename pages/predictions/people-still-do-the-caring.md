@@ -1,14 +1,14 @@
 # People still do the caring
 
-> In 2040, people still give most of the hands-on care that older people get, in every OECD country.
+> People, not robots, still give most of the care that older people get.
 
 **Level:** [speculative](../../docs/levels.md). 1 independent signal for it, 0 against it. To go up a level it needs 1 more independent signal.
 
-**It's wrong if:** In at least one OECD country, machines give more hours of hands-on care to older people than people do.
+**When could this be common?** No source gives a date.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[People will keep caring for older people, with robots beside them](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12254036/>)**\
   Springer Nature (commercial publisher of journals), 2025-07-11, opinion.\
@@ -22,14 +22,22 @@ The sentence at the top is our wording, so that it can be checked. These sources
   _In the source:_ "Of the 4,688 LTC providers, 1,250 (26.7%) adopted care robots."\
   _Why it's here:_ Even in a country that promotes care robots, most providers had none.
 
+## How we would check this
+
+These numbers are ours, not the sources'.
+
+**It came true if:** In 2040, people still give most of the hands-on care that older people get, in every OECD country.
+
+**It's wrong if:** In at least one OECD country, machines give more hours of hands-on care to older people than people do.
+
 ## Part of a trend
 
 - [More older people, fewer relatives to care](<../trends/more-older-people-fewer-carers.md>)
 
-## Connected predictions and ideas
+## Connected predictions
 
-- **Works against:** [AI ends health worker shortage](<../ideas/ai-ends-health-worker-shortage.md>). If people still do most of the care, AI saves less work.
-- **Related:** [Companion robots](<../ideas/companion-robots.md>). Both can be true: a robot for company and a person for care.
+- **Works against:** [AI ends health worker shortage](<ai-ends-health-worker-shortage.md>). If people still do most of the care, AI saves less work.
+- **Related:** [Companion robots](<companion-robots.md>). Both can be true: a robot for company and a person for care.
 
 ## What we didn't find
 
@@ -41,4 +49,4 @@ The sentence at the top is our wording, so that it can be checked. These sources
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/people-still-do-the-caring.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/people-still-do-the-caring.json)

@@ -1,0 +1,26 @@
+{
+  "id": "sig-20261013-chwr",
+  "status": "proposed",
+  "title": "More European governments will step in over the electricity of data centres, says Moody's",
+  "url": "https://www.theregister.com/a/5302583",
+  "source": "the-register",
+  "published": "2026-10-13",
+  "opened_on": "2026-12-30",
+  "places": ["EU"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "moodys-data-centres-2026",
+  "by": null,
+  "quote": "Moody's expects more European governments to follow the US and Ireland in intervening over datacenter power demand if expansion continues on its current trajectory.",
+  "predictions": [
+    {
+      "id": "data-centre-limits",
+      "effect": "expects",
+      "why": "It depends on data centres growing as fast as now. We read it in a news article."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

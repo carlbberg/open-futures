@@ -4,6 +4,10 @@
   "area": "everyday-life",
   "factors": ["ai", "economy"],
   "statement": {
+    "en": "AI does most of the grocery shopping without asking each time.",
+    "pt-BR": "A IA faz a maior parte das compras de mercado sem perguntar a cada vez."
+  },
+  "test": {
     "en": "By 2035, in at least three countries, AI buys most groceries without asking each time.",
     "pt-BR": "Até 2035, em pelo menos três países, a IA compra a maior parte do mercado sem perguntar a cada vez."
   },

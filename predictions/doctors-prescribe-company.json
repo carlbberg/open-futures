@@ -1,0 +1,37 @@
+{
+  "id": "doctors-prescribe-company",
+  "status": "draft",
+  "area": "health",
+  "factors": ["demography", "politics-trust"],
+  "statement": {
+    "en": "Doctors prescribe a club, a walk or a visit, and the health service pays.",
+    "pt-BR": "Médicos receitam um clube, uma caminhada ou uma visita, e o serviço de saúde paga."
+  },
+  "test": {
+    "en": "By 2040, doctors in at least 20 countries can prescribe a club, a walk or a visit, and the health service pays.",
+    "pt-BR": "Até 2040, médicos de pelo menos 20 países podem receitar um clube, uma caminhada ou uma visita, e o serviço de saúde paga."
+  },
+  "ours": {
+    "why": "England already pays for this. Loneliness is linked to illness, so other countries have a reason to follow.",
+    "since": "2026-12-30"
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than 20 health services pay for prescriptions of this kind.",
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    }
+  ],
+  "not_found": [],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

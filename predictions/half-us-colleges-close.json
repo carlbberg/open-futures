@@ -4,6 +4,10 @@
   "area": "education",
   "factors": ["ai", "economy"],
   "statement": {
+    "en": "Many colleges and universities close in the United States.",
+    "pt-BR": "Muitas faculdades e universidades fecham nos Estados Unidos."
+  },
+  "test": {
     "en": "By 2035, half of the colleges and universities open in the United States in 2023 have closed.",
     "pt-BR": "Até 2035, metade das faculdades e universidades que existiam nos Estados Unidos em 2023 fechou."
   },

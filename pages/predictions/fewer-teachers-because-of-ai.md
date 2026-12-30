@@ -1,14 +1,14 @@
 # Fewer teachers because of AI
 
-> By 2040, at least three countries have 20% fewer teachers per student than in 2025, because AI does part of the teaching.
+> There are fewer teachers, because AI does part of the teaching.
 
-**Level:** [speculative, contested](../../docs/levels.md). 0 independent signals for it, 1 against it. To go up a level it needs 3 more independent signals.
+**Level:** [no signals yet, contested](../../docs/levels.md). 0 independent signals for it, 1 against it. To go up a level it needs a first signal for it.
 
-**It's wrong if:** Fewer than three countries show this fall, or the ones that do give another reason.
+**When could this be common?** By 2044, say the sources that predict it.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[Less than half of US adults, and a third of AI experts, expect AI to leave fewer jobs for teachers](<https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/>)**\
   Pew Research Center (non-profit polling organisation that takes no policy positions), 2025-04-03, opinion.\
@@ -31,11 +31,19 @@ They don't predict it. They ask for it, plan it, imagine it, or speak about some
   _No quote:_ the link opens a table of figures.\
   _Why it's here:_ The number of teachers per pupil moves the other way.
 
-## Connected predictions and ideas
+## How we would check this
 
-- **Part of:** [Fewer jobs overall](<../predictions/fewer-jobs-overall.md>). Teaching is one of the jobs in the wider prediction.
-- **Follows from:** [AI teaches people cost extra](<../ideas/ai-teaches-people-cost-extra.md>). If AI gives most lessons, public schools need fewer teachers.
-- **Contradicts:** [Teachers stay with AI](<../predictions/teachers-stay-with-ai.md>). One says that schools need fewer teachers. The other says that they keep them.
+These numbers are ours, not the sources'.
+
+**It came true if:** By 2040, at least three countries have 20% fewer teachers per student than in 2025, because AI does part of the teaching.
+
+**It's wrong if:** Fewer than three countries show this fall, or the ones that do give another reason.
+
+## Connected predictions
+
+- **Part of:** [Fewer jobs overall](<fewer-jobs-overall.md>). Teaching is one of the jobs in the wider prediction.
+- **Follows from:** [AI teaches people cost extra](<ai-teaches-people-cost-extra.md>). If AI gives most lessons, public schools need fewer teachers.
+- **Contradicts:** [Teachers stay with AI](<teachers-stay-with-ai.md>). One says that schools need fewer teachers. The other says that they keep them.
 
 ## What we didn't find
 
@@ -51,4 +59,4 @@ They don't predict it. They ask for it, plan it, imagine it, or speak about some
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/fewer-teachers-because-of-ai.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/fewer-teachers-because-of-ai.json)

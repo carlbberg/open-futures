@@ -4,6 +4,10 @@
   "area": "health",
   "factors": ["ai"],
   "statement": {
+    "en": "For common illnesses, people see AI first and not a doctor.",
+    "pt-BR": "Em doenças comuns, as pessoas passam primeiro pela IA, e não por um médico."
+  },
+  "test": {
     "en": "By 2040, in at least three countries, most first visits for common illnesses happen with AI and without a doctor.",
     "pt-BR": "Até 2040, em pelo menos três países, a maioria das primeiras consultas de doenças comuns acontece com IA e sem médico."
   },

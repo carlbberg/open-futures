@@ -1,0 +1,27 @@
+{
+  "id": "sig-20190101-hz7c",
+  "status": "proposed",
+  "title": "Most young Africans will have to create their own work",
+  "url": "https://www.brookings.edu/wp-content/uploads/2019/01/BLS18234_BRO_book_007_CH3.pdf",
+  "source": "brookings",
+  "published": "2019-01-01",
+  "date_note": "The page gives only the month.",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "brookings-africa-youth-2019",
+  "by": null,
+  "quote": "The majority of African youth, of all skills levels, will have to seize opportunities and create their own living through self-employment",
+  "predictions": [
+    {
+      "id": "start-own-company-first",
+      "effect": "expects",
+      "why": "It is only about Africa. There, people do it because there are too few jobs."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

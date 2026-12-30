@@ -1,5 +1,5 @@
 # Tax on AI work
 
-> By 2040, at least ten countries tax work done by AI.
+> Governments tax the work that AI and robots do.
 
-This page has moved. What we used to call a claim is now a prediction or an idea. **[Read the new page](<../ideas/tax-on-ai-work.md>)**.
+This page has moved. What we used to call a claim is now a prediction. **[Read the new page](<../predictions/tax-on-ai-work.md>)**.

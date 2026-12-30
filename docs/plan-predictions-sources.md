@@ -1,7 +1,8 @@
 # Who predicts it? The search for the 55
 
 AI 1 searched on 2026-12-30, and opened every page. A second check found 66 of the 72 quotes on their pages again. The other
-six pages refused that check, and are marked. Nothing here is in the records yet. A person decides first.
+six pages refused that check, and are marked. It compares sources with the old
+sentences, which had our own numbers. The new sentences are in [predictions-to-read.md](predictions-to-read.md).
 
 | Result                                          | How many |
 | ----------------------------------------------- | -------: |

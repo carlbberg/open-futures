@@ -1,14 +1,14 @@
 # Jobs change not vanish
 
-> In 2040, the share of adults with a job is as high as in 2025 in most rich countries, but the tasks are different.
+> Most people still have a job, but the tasks are different.
 
 **Level:** [speculative](../../docs/levels.md). 1 independent signal for it, 0 against it. To go up a level it needs 1 more independent signal.
 
-**It's wrong if:** In most rich countries, the share of adults with a job in 2040 is lower than in 2025.
+**When could this be common?** No source gives a date.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[AI will change jobs more often than it ends them](<https://www.ilo.org/resource/news/one-four-jobs-risk-being-transformed-genai-new-ilo%E2%80%93nask-global-index-shows>)**\
   International Labour Organization (United Nations agency for labour. Its members are governments, employers and workers), 2025-05-19, opinion.\
@@ -31,14 +31,22 @@ They don't predict it. They ask for it, plan it, imagine it, or speak about some
   _No quote:_ the link opens a table of figures.\
   _Why it's here:_ The share with a job kept rising while AI spread. It doesn't show how the tasks changed.
 
+## How we would check this
+
+These numbers are ours, not the sources'.
+
+**It came true if:** In 2040, the share of adults with a job is as high as in 2025 in most rich countries, but the tasks are different.
+
+**It's wrong if:** In most rich countries, the share of adults with a job in 2040 is lower than in 2025.
+
 ## Part of a trend
 
 - [Jobs hold up so far](<../trends/jobs-hold-up-so-far.md>)
 
-## Connected predictions and ideas
+## Connected predictions
 
-- **Contradicts:** [Fewer jobs overall](<../predictions/fewer-jobs-overall.md>). One says that there is less work for people. The other says that the work changes.
-- **Related:** [AI supervision burnout](<../ideas/ai-supervision-burnout.md>). If jobs turn into checking AI, more people face this.
+- **Contradicts:** [Fewer jobs overall](<fewer-jobs-overall.md>). One says that there is less work for people. The other says that the work changes.
+- **Related:** [AI supervision burnout](<ai-supervision-burnout.md>). If jobs turn into checking AI, more people face this.
 
 ## What we didn't find
 
@@ -50,4 +58,4 @@ They don't predict it. They ask for it, plan it, imagine it, or speak about some
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/jobs-change-not-vanish.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/jobs-change-not-vanish.json)

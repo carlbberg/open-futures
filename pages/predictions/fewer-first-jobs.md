@@ -1,14 +1,14 @@
 # Fewer first jobs
 
-> By 2035, in at least five rich countries, companies hire half as many beginners for office jobs as in 2022.
+> Companies hire far fewer beginners for office jobs.
 
 **Level:** [speculative, contested](../../docs/levels.md). 3 independent signals for it, 2 against it. To go up a level it needs 1 more independent signal.
 
-**It's wrong if:** Fewer than five rich countries show a fall of half in the hiring of beginners for office jobs.
+**When could this be common?** By 2027, say the sources that predict it.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[Most people will accept in 2027 that AI affects jobs for people who are starting out](<https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts>)**\
   Stanford Institute for Human-Centered AI (university institute that studies AI and speaks up for more oversight of it), 2026-12-18, forecast.\
@@ -45,14 +45,22 @@ The sentence at the top is our wording, so that it can be checked. These sources
   _In the source:_ "we find no systematic displacement effects linked to AI exposure among youth in Finland"\
   _Why it's here:_ Young workers in Finland don't lose more ground in jobs exposed to AI.
 
+## How we would check this
+
+These numbers are ours, not the sources'.
+
+**It came true if:** By 2035, in at least five rich countries, companies hire half as many beginners for office jobs as in 2022.
+
+**It's wrong if:** Fewer than five rich countries show a fall of half in the hiring of beginners for office jobs.
+
 ## Part of a trend
 
 - [Less practice at skilled work](<../trends/less-practice-at-skilled-work.md>)
 
-## Connected predictions and ideas
+## Connected predictions
 
-- **Leads to:** [Experts run short](<../ideas/experts-run-short.md>). People who never start can't become experts.
-- **Leads to:** [Start own company first](<../ideas/start-own-company-first.md>). If companies hire fewer beginners, some start on their own.
+- **Leads to:** [Experts run short](<experts-run-short.md>). People who never start can't become experts.
+- **Leads to:** [Start own company first](<start-own-company-first.md>). If companies hire fewer beginners, some start on their own.
 
 ## What we didn't find
 
@@ -68,4 +76,4 @@ The sentence at the top is our wording, so that it can be checked. These sources
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-29.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/fewer-first-jobs.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/fewer-first-jobs.json)

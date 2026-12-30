@@ -1,14 +1,14 @@
 # Fewer jobs overall
 
-> In 2040, a smaller share of adults has a job than in 2025 in most rich countries, and AI is a main reason.
+> Fewer adults have a job, and AI is a main reason.
 
-**Level:** [speculative, contested](../../docs/levels.md). 0 independent signals for it, 1 against it. To go up a level it needs 3 more independent signals.
+**Level:** [no signals yet, contested](../../docs/levels.md). 0 independent signals for it, 1 against it. To go up a level it needs a first signal for it.
 
-**It's wrong if:** In most rich countries, the share of adults with a job in 2040 is the same as in 2025 or higher.
+**When could this be common?** Between 2035 and 2044. The sources that predict it give different years.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[Most US adults expect AI to leave fewer jobs within 20 years](<https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/>)**\
   Pew Research Center (non-profit polling organisation that takes no policy positions), 2025-04-03, opinion. Among AI experts, 39% do.\
@@ -26,13 +26,21 @@ The sentence at the top is our wording, so that it can be checked. These sources
   _No quote:_ the link opens a table of figures.\
   _Why it's here:_ The share is going up, and not down.
 
-## Connected predictions and ideas
+## How we would check this
 
-- **Includes:** [Fewer programmers](<../predictions/fewer-programmers.md>). Programming is one of the jobs in the wider prediction.
-- **Includes:** [Fewer teachers because of AI](<../predictions/fewer-teachers-because-of-ai.md>). Teaching is one of the jobs in the wider prediction.
-- **Leads to:** [Basic income](<../ideas/basic-income.md>). With fewer jobs, people need another source of income.
-- **Leads to:** [Work shared by law](<../ideas/work-shared-by-law.md>). With less work for people, sharing the hours becomes a way to keep more of them in a job.
-- **Contradicts:** [Jobs change not vanish](<../predictions/jobs-change-not-vanish.md>). One says that there is less work for people. The other says that the work changes.
+These numbers are ours, not the sources'.
+
+**It came true if:** In 2040, a smaller share of adults has a job than in 2025 in most rich countries, and AI is a main reason.
+
+**It's wrong if:** In most rich countries, the share of adults with a job in 2040 is the same as in 2025 or higher.
+
+## Connected predictions
+
+- **Includes:** [Fewer programmers](<fewer-programmers.md>). Programming is one of the jobs in the wider prediction.
+- **Includes:** [Fewer teachers because of AI](<fewer-teachers-because-of-ai.md>). Teaching is one of the jobs in the wider prediction.
+- **Leads to:** [Basic income](<basic-income.md>). With fewer jobs, people need another source of income.
+- **Leads to:** [Work shared by law](<work-shared-by-law.md>). With less work for people, sharing the hours becomes a way to keep more of them in a job.
+- **Contradicts:** [Jobs change not vanish](<jobs-change-not-vanish.md>). One says that there is less work for people. The other says that the work changes.
 
 ## What we didn't find
 
@@ -44,4 +52,4 @@ The sentence at the top is our wording, so that it can be checked. These sources
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/fewer-jobs-overall.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/fewer-jobs-overall.json)

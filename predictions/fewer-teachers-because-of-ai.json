@@ -4,6 +4,10 @@
   "area": "education",
   "factors": ["ai", "economy"],
   "statement": {
+    "en": "There are fewer teachers, because AI does part of the teaching.",
+    "pt-BR": "Há menos professores, porque a IA dá parte das aulas."
+  },
+  "test": {
     "en": "By 2040, at least three countries have 20% fewer teachers per student than in 2025, because AI does part of the teaching.",
     "pt-BR": "Até 2040, pelo menos três países têm 20% menos professores por aluno do que em 2025, porque a IA dá parte das aulas."
   },

@@ -4,6 +4,10 @@
   "area": "technology",
   "factors": ["ai"],
   "statement": {
+    "en": "A mistake in AI-written code, or an attack run by AI, stops services in many countries at once.",
+    "pt-BR": "Um erro em código escrito por IA, ou um ataque feito por IA, para serviços em muitos países ao mesmo tempo."
+  },
+  "test": {
     "en": "By 2030, a mistake in AI-written code, or an attack run by AI, stops services in ten countries on one day.",
     "pt-BR": "Até 2030, um erro em código escrito por IA, ou um ataque feito por IA, para serviços em dez países no mesmo dia."
   },

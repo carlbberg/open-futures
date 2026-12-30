@@ -1,0 +1,26 @@
+{
+  "id": "sig-20260125-nn66",
+  "status": "proposed",
+  "title": "Each person will have their own version of an app, made by AI",
+  "url": "https://huaijiang.substack.com/p/the-end-of-the-average-app",
+  "source": "proprioception",
+  "published": "2026-01-25",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "huaijiang-average-app-2026",
+  "by": null,
+  "quote": "There will only be my app and your app, each one delivered on-the-fly by a generative system.",
+  "predictions": [
+    {
+      "id": "apps-made-for-one-person",
+      "effect": "expects",
+      "why": "It goes further: shared apps disappear. It is one person's blog."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

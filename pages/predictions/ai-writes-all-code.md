@@ -1,14 +1,14 @@
 # AI writes all code
 
-> By 2040, AI writes all new code in most large companies, and people decide what it should do.
+> AI writes the code, and people decide what it should do.
 
 **Level:** [plausible](../../docs/levels.md). 3 independent signals for it, 0 against it.
 
-**It's wrong if:** Surveys in 2040 find that people still write some of the new code in most large companies.
+**When could this be common?** By 2027, say the sources that predict it.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[AI will write the steps of a program, and people will describe what it should do](<https://a16z.com/newsletter/big-ideas-2027-part-2/>)**\
   Andreessen Horowitz (invests in technology companies, many of them in AI, and earns money if they grow), 2026-12-16, forecast.\
@@ -41,16 +41,24 @@ The sentence at the top is our wording, so that it can be checked. These sources
   _In the source:_ "51% of professional developers use AI tools daily"\
   _Why it's here:_ Using AI every day isn't the same as AI writing the code.
 
+## How we would check this
+
+These numbers are ours, not the sources'.
+
+**It came true if:** By 2040, AI writes all new code in most large companies, and people decide what it should do.
+
+**It's wrong if:** Surveys in 2040 find that people still write some of the new code in most large companies.
+
 ## Part of a trend
 
 - [AI does more, and people check](<../trends/ai-does-more-people-check.md>)
 
-## Connected predictions and ideas
+## Connected predictions
 
-- **Leads to:** [Fewer programmers](<../predictions/fewer-programmers.md>). If AI writes the code, companies may need fewer people to write it.
-- **Leads to:** [Experts run short](<../ideas/experts-run-short.md>). People who never write code may not learn to judge it.
-- **Follows from:** [AI does AI research](<../ideas/ai-does-ai-research.md>). Better AI would write more of the code.
-- **Related:** [Apps made for one person](<../ideas/apps-made-for-one-person.md>). In both, people say what they want and AI writes the program.
+- **Leads to:** [Fewer programmers](<fewer-programmers.md>). If AI writes the code, companies may need fewer people to write it.
+- **Leads to:** [Experts run short](<experts-run-short.md>). People who never write code may not learn to judge it.
+- **Follows from:** [AI does AI research](<ai-does-ai-research.md>). Better AI would write more of the code.
+- **Related:** [Apps made for one person](<apps-made-for-one-person.md>). In both, people say what they want and AI writes the program.
 
 ## Seen, but not counted
 
@@ -62,4 +70,4 @@ The sentence at the top is our wording, so that it can be checked. These sources
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/ai-writes-all-code.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/ai-writes-all-code.json)

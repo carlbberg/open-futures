@@ -4,6 +4,10 @@
   "area": "health",
   "factors": ["ai"],
   "statement": {
+    "en": "AI helps doctors but doesn't replace them.",
+    "pt-BR": "A IA ajuda os médicos, mas não os substitui."
+  },
+  "test": {
     "en": "In 2040, every OECD country has at least as many doctors per person as in 2025, although AI helps in most visits.",
     "pt-BR": "Em 2040, todos os países da OCDE têm pelo menos tantos médicos por habitante quanto em 2025, embora a IA ajude na maioria das consultas."
   },

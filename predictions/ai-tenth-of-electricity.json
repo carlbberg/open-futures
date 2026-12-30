@@ -4,6 +4,10 @@
   "area": "technology",
   "factors": ["ai", "energy-climate"],
   "statement": {
+    "en": "AI uses a large part of the world's electricity.",
+    "pt-BR": "A IA usa uma grande parte da eletricidade do mundo."
+  },
+  "test": {
     "en": "By 2040, AI uses more than 10% of the world's electricity.",
     "pt-BR": "Até 2040, a IA usa mais de 10% da eletricidade do mundo."
   },

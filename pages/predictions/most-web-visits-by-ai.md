@@ -1,14 +1,14 @@
 # Most web visits by AI
 
-> By 2035, AI programs make more visits to websites than people do.
+> AI programs visit more websites than people do.
 
 **Level:** [early signs](../../docs/levels.md). 2 independent signals for it, 0 against it. To go up a level it needs 1 more independent signal.
 
-**It's wrong if:** Large companies that measure web traffic still count more visits by people, or most automatic visits aren't by AI.
+**When could this be common?** No source gives a date.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[A company that measures AI visits expects AI to read more of the web than people do](<https://www.theregister.com/2026/02/04/ai_bot_traffic_web_browsers/>)**\
   The Register (technology news site paid for by advertising), 2026-02-04, opinion.\
@@ -26,13 +26,21 @@ The sentence at the top is our wording, so that it can be checked. These sources
   _In the source:_ "there was roughly one AI bot visit for every 31 human visits to a site"\
   _Why it's here:_ Visits by AI grew about six times in one year. People still make far more.
 
+## How we would check this
+
+These numbers are ours, not the sources'.
+
+**It came true if:** By 2035, AI programs make more visits to websites than people do.
+
+**It's wrong if:** Large companies that measure web traffic still count more visits by people, or most automatic visits aren't by AI.
+
 ## Part of a trend
 
 - [AI does more, and people check](<../trends/ai-does-more-people-check.md>)
 
-## Connected predictions and ideas
+## Connected predictions
 
-- **Follows from:** [AI buys for you](<../predictions/ai-buys-for-you.md>). If AI does the shopping, it visits the shops' pages too.
+- **Follows from:** [AI buys for you](<ai-buys-for-you.md>). If AI does the shopping, it visits the shops' pages too.
 
 **Last search for evidence:** for it, 2026-12-27; against it, 2026-12-27.
 
@@ -40,4 +48,4 @@ The sentence at the top is our wording, so that it can be checked. These sources
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/most-web-visits-by-ai.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/most-web-visits-by-ai.json)

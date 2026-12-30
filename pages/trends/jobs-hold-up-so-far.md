@@ -30,9 +30,9 @@ The total can look fine while some people lose. A steady number of teachers says
 
 The figures for doctors end between 2017 and 2023, so they say little about today's AI ([World Bank](<https://api.worldbank.org/v2/country/all/indicator/SH.MED.PHYS.ZS?format=json&per_page=8000&date=2010:2024>)). We found no country that cut teachers and gave AI as the reason. We need the same figures again in a few years.
 
-## The predictions and ideas behind it
+## The predictions behind it
 
-| Prediction or idea | Level | For / against | Why it's here |
+| Prediction | Level | For / against | Why it's here |
 | --- | --- | --- | --- |
 | [Jobs change not vanish](<../predictions/jobs-change-not-vanish.md>) | speculative | 1 / 0 | The total number of jobs. |
 | [Doctors stay with AI](<../predictions/doctors-stay-with-ai.md>) | speculative | 1 / 0 | One job that many people expected AI to change first. |
@@ -40,6 +40,6 @@ The figures for doctors end between 2017 and 2023, so they say little about toda
 
 ---
 
-A trend sums up what its predictions and ideas have in common. It isn't extra proof, and it never changes the level of a prediction. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
+A trend sums up what its predictions have in common. It isn't extra proof, and it never changes the level of a prediction. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../trends/jobs-hold-up-so-far.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../trends/jobs-hold-up-so-far.json)

@@ -1,5 +1,5 @@
 # AI clinics for rural areas
 
-> By 2040, in at least ten OECD countries, most rural towns have a clinic where AI and robots do the first exam.
+> In rural areas, AI and robots do the first exam at the clinic.
 
-This page has moved. What we used to call a claim is now a prediction or an idea. **[Read the new page](<../ideas/ai-clinics-for-rural-areas.md>)**.
+This page has moved. What we used to call a claim is now a prediction. **[Read the new page](<../predictions/ai-clinics-for-rural-areas.md>)**.

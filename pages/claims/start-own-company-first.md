@@ -1,5 +1,5 @@
 # Start own company first
 
-> By 2040, in at least five countries, one in four young people starts working by opening a business of their own.
+> More young people start out by working for themselves.
 
-This page has moved. What we used to call a claim is now a prediction or an idea. **[Read the new page](<../ideas/start-own-company-first.md>)**.
+This page has moved. What we used to call a claim is now a prediction. **[Read the new page](<../predictions/start-own-company-first.md>)**.

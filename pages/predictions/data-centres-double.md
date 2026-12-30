@@ -1,14 +1,14 @@
 # Data centres double
 
-> By 2030, the world's data centres use twice as much electricity as in 2024.
+> Data centres use much more electricity than today.
 
 **Level:** [early signs, contested](../../docs/levels.md). 3 independent signals for it, 1 against it. To go up a level it needs 1 more independent signal.
 
-**It's wrong if:** The world's data centres use less than 830 terawatt-hours in 2030.
+**When could this be common?** By 2030, say the sources that predict it.
 
 ## Who predicts it
 
-The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+The sentence at the top is our wording. These sources say it in their own words.
 
 - **[By 2030, the world's data centres will use more than twice as much electricity as today](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13503725/>)**\
   Springer Nature (commercial publisher of journals), 2026-08-24, forecast.\
@@ -44,16 +44,24 @@ The sentence at the top is our wording, so that it can be checked. These sources
   _In the source:_ "U.S. data centers consumed 183 terawatt-hours (TWh) of electricity in 2024, according to IEA estimates"\
   _Why it's here:_ It gives the use of one country for one year.
 
+## How we would check this
+
+These numbers are ours, not the sources'.
+
+**It came true if:** By 2030, the world's data centres use twice as much electricity as in 2024.
+
+**It's wrong if:** The world's data centres use less than 830 terawatt-hours in 2030.
+
 ## Part of a trend
 
 - [Data centres use a growing share of electricity](<../trends/data-centres-use-a-growing-share.md>)
 
-## Connected predictions and ideas
+## Connected predictions
 
-- **Leads to:** [Data centres raise bills](<../predictions/data-centres-raise-bills.md>). New power stations and lines cost money, and customers pay part of it.
-- **Leads to:** [Data centre limits](<../ideas/data-centre-limits.md>). When the grid is full, governments start to choose who gets connected.
-- **Leads to:** [AI tenth of electricity](<../predictions/ai-tenth-of-electricity.md>). AI is a main reason for new data centres.
-- **Held back by:** [AI investment crash](<../ideas/ai-investment-crash.md>). Less money for AI means fewer new data centres.
+- **Leads to:** [Data centres raise bills](<data-centres-raise-bills.md>). New power stations and lines cost money, and customers pay part of it.
+- **Leads to:** [Data centre limits](<data-centre-limits.md>). When the grid is full, governments start to choose who gets connected.
+- **Leads to:** [AI tenth of electricity](<ai-tenth-of-electricity.md>). AI is a main reason for new data centres.
+- **Held back by:** [AI investment crash](<ai-investment-crash.md>). Less money for AI means fewer new data centres.
 
 ## What we didn't find
 
@@ -71,4 +79,4 @@ The sentence at the top is our wording, so that it can be checked. These sources
 
 An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-28.
 
-[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/data-centres-double.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../predictions/data-centres-double.json)
