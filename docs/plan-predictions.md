@@ -1,50 +1,58 @@
 # Plan: from claims to predictions
 
-**Status:** started on 2026-12-30. The two questions under "To decide" are open. Nothing goes into `draft` before the first test
-of a checker ends.
+**Status:** started on 2026-12-30. The human editor decided the open questions on the same day, and this plan now says so.
+Nothing goes into `draft` before the first test of a checker ends.
 
 ## Why
 
 Today a "claim" is a sentence that we wrote, and a "signal" can be a fact or something that somebody expects.
-Readers can't be asked to keep those apart. We also don't want to make predictions ourselves. We collect the
-ones that others make, and we compare them with facts.
+Readers can't be asked to keep those apart. We collect the predictions that others make, and we compare them with facts.
 
 ## The new words
 
-| Word           | What it is                                                                                      |
-| -------------- | ----------------------------------------------------------------------------------------------- |
-| **Prediction** | Something that at least one source says will happen. Its page shows who said it, in their words |
-| **Signal**     | A fact for or against a prediction. It happened, or somebody measured it                        |
-| **Idea**       | Something that could happen, but we haven't found anyone who predicts it                        |
-| **Trend**      | A direction that several of them point to. This stays as it is                                  |
+| Word           | What it is                                                               |
+| -------------- | ------------------------------------------------------------------------ |
+| **Prediction** | Something that could happen. At least one source predicts it, or we do   |
+| **Quote**      | What a source says about the future, in its own words                    |
+| **Signal**     | A fact for or against a prediction. It happened, or somebody measured it |
+| **Trend**      | A direction that several predictions point to. This stays as it is       |
 
-The word "claim" goes away.
+The word "claim" goes away. A first version of this plan also had "ideas", for what nobody predicts. The human editor
+dropped them: all 79 are predictions.
 
 ## What a prediction looks like
 
-> **By 2040, more than 1.6 billion people in the world are 60 or older.**
+An example, invented to show the shape:
+
+> **Many more older people live alone.**
 >
-> _Our wording, so that it can be checked. The sources say it like this:_
+> **Level:** speculative. **When could this be common?** Between 2030 and 2035.
 >
-> - **World Health Organization:** "This number will increase to 1.4 billion by 2030 and 2.1 billion by 2050".
->   _Our number sits between these two._
-> - **Springer Nature:** "By 2050, the global population aged 65 and above will double relative to its 2021
->   figures". _It counts from 65, not from 60._
+> **Who predicts it.** _The sentence at the top is our wording. These sources say it in their own words:_
 >
-> Both use the same figures from the United Nations, so this is one prediction told twice.
+> - **A statistics office:** "..." _It counts from 65._
+> - **Predicted by Open Futures.** We expect it because families are smaller.
+>
+> **How we would check this.** _These numbers are ours, not the sources'._
+>
+> - **It came true if:** By 2040, more than 100 million people over 60 live alone.
+> - **It's wrong if:** Official figures show fewer.
 
 ## The rules
 
-1. **No source, no prediction.** New ones start from something that a source said, never from us.
-2. **The main sentence is ours, and the page says so.** Each quote has a note on what is different, such as the
-   year, the place or the number.
-3. **We count where a prediction started,** not how many times it was repeated.
-4. **These are predictions:** the source says that it will happen, or that it is likely, or that it could. A survey of what people
-   expect counts too. The page says which of these it is.
-5. **These are not:** a wish, a proposal, a plan or an imagined future. A bill or a government's plan can be a signal, because
+1. **Somebody has to predict it.** One source is enough: a forecast or an opinion. Or we predict it ourselves, with a reason
+   and at least one fact that supports it. Records from before this rule may miss the fact, and are marked.
+2. **The title is ours, without numbers or years.** The old sentence, word for word, says how we would check it. The page says
+   that these numbers are ours.
+3. **When it could be common comes only from the sources.** If none gives a year, the page says so.
+4. **We count where a prediction started,** not how many times it was repeated. Our own prediction is never counted.
+5. **These are predictions:** the source says that it will happen, or that it is likely, or that it could. A survey of what people
+   expect counts too.
+6. **These are not:** a wish, a proposal, a plan or an imagined future. A bill or a government's plan can be a signal, because
    somebody really proposed it. The summary then says that it is only a proposal.
-6. **Levels don't change.** They still come from facts. Ten people who predict the same thing don't make it more
-   likely.
+7. **Levels still come only from facts.** There is one new first step, "no signals yet", for a prediction without a fact for
+   it. "Speculative" now needs one fact. The other steps don't change.
+8. **A person says yes to each new prediction.**
 
 ## What we have today
 
@@ -56,50 +64,48 @@ All 79 claims were sorted by one AI, which read their quotes. Someone else has t
 | A source is linked, but it doesn't really predict it |     10 |
 | No source predicts it                                |     45 |
 
-So 55 of the 79 need a source. Facts are a different question: many of the 55 have signals behind them.
+So 55 of the 79 needed a source. Facts are a different question: many of the 55 have signals behind them.
 
-## What happens to the 55
+## What happened to the 55
 
-1. An AI searches for a source that predicts each one. The search is written down, also when it finds nothing.
-2. If a source says it, the prediction gets its quote. If the source says something a little different, our sentence
-   changes to fit the source, never the other way around.
-3. If nobody says it, it becomes an idea. It keeps its page, its signals and its links. It gets no level, and it isn't
-   counted as a prediction.
+1. An AI searched for a source that predicts each one: [the full list](plan-predictions-sources.md).
+2. If a source says it, the prediction gets its quote.
+3. If nobody says it, we predict it ourselves and say why.
 4. The human editor sees the full result once, as one list.
 
 ## What changes in the files
 
-| Today                                   | After                                                                 |
-| --------------------------------------- | --------------------------------------------------------------------- |
-| `claims/`                               | `predictions/` and `ideas/`. The names of the files stay the same     |
-| 40 signals that are views               | Quotes inside the prediction. Each keeps its id, so its checks stay   |
-| `signals/`                              | Facts only                                                            |
-| `pages/claims/`                         | `pages/predictions/` and `pages/ideas/`                               |
-| Release file, format 3                  | Format 4                                                              |
-| Skills, commands and checks say "claim" | They say "prediction". The rule "no source, no prediction" is a check |
+| Today                                   | After                                                                      |
+| --------------------------------------- | -------------------------------------------------------------------------- |
+| `claims/`                               | `predictions/`. The names of the files stay the same                       |
+| 40 signals that are views               | `quotes/`. Each keeps its id, so its checks stay                           |
+| `signals/`                              | Facts only                                                                 |
+| `pages/claims/`                         | `pages/predictions/`                                                       |
+| Release file, format 3                  | Format 4                                                                   |
+| Skills, commands and checks say "claim" | They say "prediction". The rule that somebody has to predict it is a check |
 
 **Two things can break:**
 
 - **The game links to `pages/claims/`.** It uses 39 of the 79. Those pages stay, each with a link to the new one,
   until the game is updated.
-- **Six of the eight trends** use at least one of the 55. A trend may keep an idea if the page marks it as one, because
-  a trend gets its strength from facts. The texts of the trends need a new look and a new yes.
+- **Checks can end.** When the link or the year of a quote changes, its old answers end. The script names each one.
+
+The texts of the trends don't change, so their approvals stay.
 
 ## Steps
 
 1. **Search for sources** for the 55. This can start now, because it changes no files.
 2. **Build the change on its own branch,** with a script that moves the files. The script can run again if the
-   records change before the end. No sentence changes in this step.
+   records change before the end. The new titles are in one data file.
 3. **Finish what is open.** The first test of a checker ends, and the waiting branches go in or are closed. They use
    the old names.
 4. **Pause the scheduled tasks,** run the script again and merge, so nobody works on files that move.
-5. **Show the sources that were found** to the human editor. What has no source moves to `ideas/`.
+5. **Show the sources and the new titles** to the human editor, as one list.
 6. **Update the game,** with its own pull request.
 
-## To decide
+## The lists below
 
-1. **The word for the 55 without a source.** This plan says "idea".
-2. **Levels for ideas.** This plan gives them none. The other choice is to keep the level, because the facts are still there.
+They show the start, before the search for sources. The levels are those of that day.
 
 ## The 45 that no source predicts
 

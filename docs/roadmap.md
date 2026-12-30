@@ -4,7 +4,7 @@ What has to happen, in order, before the first public release. The reasons are i
 [open-data.md](open-data.md). Names such as P15 or K1, where they appear, belong to a separate project that
 will use this data. Nothing here waits for it.
 
-Until 2026-12-30, predictions and ideas were called claims. Older notes still use that word.
+Until 2026-12-30, predictions were called claims. Older notes still use that word.
 
 | Mark        | Meaning                                                                                                                                                                              |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

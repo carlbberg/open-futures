@@ -42,26 +42,27 @@ place for opinions without a source.
 
 ## What a record looks like
 
-Six kinds, one small file each, so two people rarely edit the same file.
+Five kinds, one small file each, so two people rarely edit the same file.
 
-| Record         | Plain meaning                                                         | Main fields                                                                                                             |
-| -------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| **Source**     | Who says it                                                           | Publisher, publisher country, licence and credit line, how we may use it, what they gain                                |
-| **Signal**     | One dated fact that happened or was measured                          | Type, title, exact words, link, date, places, the study it rests on, who added it, who opened the original              |
-| **Quote**      | What someone says about the future                                    | The same as a signal, and the year it gives                                                                             |
-| **Prediction** | Something that at least one source says will or could happen by 2040  | Our sentence, year, what would make it wrong, links to others, search log, a person's approval. The level is worked out |
-| **Idea**       | Something that could happen, but nobody predicts it as far as we know | The same as a prediction, without a level                                                                               |
-| **Trend**      | A direction that several predictions and ideas point to               | Statement, its predictions and ideas, why each is there, a short text with sources, what would make it wrong            |
+| Record         | Plain meaning                                                       | Main fields                                                                                                                                                                          |
+| -------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Source**     | Who says it                                                         | Publisher, publisher country, licence and credit line, how we may use it, what they gain                                                                                             |
+| **Signal**     | One dated fact that happened or was measured                        | Type, title, exact words, link, date, places, the study it rests on, who added it, who opened the original                                                                           |
+| **Quote**      | What someone says about the future                                  | The same as a signal, and the year it gives for the change, if any                                                                                                                   |
+| **Prediction** | Something that could happen by 2040. A source predicts it, or we do | A title without numbers, our own reason if we predict it, how we would check it, what would make it wrong, links to others, search log, a person's approval. The level is worked out |
+| **Trend**      | A direction that several predictions point to                       | Statement, its predictions, why each is there, a short text with sources, what would make it wrong                                                                                   |
 
 - **`type` says what kind of fact or quote it is.** Facts are official figures, studies, surveys
   and events. Quotes are forecasts, plans, opinions, proposals and scenarios. A quote never
   changes a level.
-- **No source, no prediction.** Only a forecast or an opinion that says the same as our sentence makes a prediction.
-  The checks refuse a file in the wrong folder.
+- **Somebody has to predict it.** That is a forecast or an opinion that says the same as our title. Or we predict it
+  ourselves, with a reason and at least one fact. The checks refuse a prediction without either.
+- **The title has no number and no year.** Our `test` has them, and the page says that they are ours. `common_by` in the
+  release gives the years of the sources, and nothing else.
 - **One field for exact words, `quote`.** A fact may go without one only when the link opens a
   table of figures.
 - **The signal or quote holds the link,** in `predictions`: a fact supports, weakens or adds context, and a quote
-  expects or adds context. One sentence says why. The link may point to an idea too. The prediction's own list is generated, so the two can never
+  expects or adds context. One sentence says why. The prediction's own list is generated, so the two can never
   disagree.
 - **`origin_id`** names the study or dataset an item rests on. Ten articles about
   one study share one origin.
@@ -73,7 +74,7 @@ Six kinds, one small file each, so two people rarely edit the same file.
 - **Identifiers** use the date and a short random ending. They never change and are
   never reused.
 - **Languages:** a signal keeps its original language, plus an English summary.
-  Predictions and ideas exist in English and Brazilian Portuguese.
+  Predictions exist in English and Brazilian Portuguese.
 
 Example, invented to show the shape:
 
@@ -110,11 +111,11 @@ Example, invented to show the shape:
 A script applies the rule in [levels.md](levels.md), so nobody can argue a prediction upwards. A
 change to the rule is announced and applied to every prediction at once.
 
-A **trend** is a direction that several predictions and ideas point to. It counts each fact behind them once,
+A **trend** is a direction that several predictions point to. It counts each fact behind them once,
 shows what goes against it, and never changes the level of a prediction. Its text has fewer than
 500 words, links every fact to its source, and marks what is only our reading. It has no score.
 
-Each prediction and idea also has a **search log:** where we looked, what for and against, and
+Each prediction also has a **search log:** where we looked, what for and against, and
 what was left out. Finding nothing against a prediction is a valid result, and is
 stated. The log stays in the JSON. The page shows only what we didn't find, what we
 saw but didn't count, and the day of the last search.
@@ -136,7 +137,6 @@ sources/        one file per source
 signals/2026/   one file per fact, by the year it was added
 quotes/         one file per quote about the future
 predictions/    one file per prediction, with text per language
-ideas/          one file per idea, in the same shape
 lenses/         interpretations, starting with four-futures
 trends/         one file per trend
 schema/         the rules every record must meet
@@ -297,10 +297,9 @@ So from day one:
 
 **Every three months,** a person looks through the unlinked signals for new patterns.
 At least a third of that time goes outside the fixed feeds: local press, patents,
-court rulings, job adverts, sources not in English. Three signals or quotes with different
-origins, from at least two places or fields, can become a new prediction. At least one of them must predict it, and one must
-be a fact. Between those times, AIs propose new predictions from the same records. See
-[weekly-loop.md](weekly-loop.md#predictions-ideas-and-trends).
+court rulings, job adverts, sources not in English. One quote that predicts something can become a new
+prediction, with a person's yes. Between those times, AIs propose new predictions from the same quotes. See
+[weekly-loop.md](weekly-loop.md#predictions-and-trends).
 
 **If it breaks,** the last good release stays up with its date shown. A fixed set of
 pre-labelled items runs weekly, and AI suggestions pause if accuracy drops.

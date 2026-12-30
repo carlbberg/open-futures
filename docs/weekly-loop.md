@@ -16,12 +16,12 @@ and AI 3 are roles. Ideally they are different models from different companies. 
 The effect sets the lane, not the size of the change or who made it. One strict change makes the
 whole proposal strict. `src/lane.ts` does exactly this.
 
-| Lane                      | What puts a change there                                                                                                                                                            |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Goes in by itself**     | A repaired link, a new year of a figure, a search that found nothing, a signal or quote that moves no prediction                                                                    |
-| **Goes in, then we tell** | A prediction goes down a level, goes up to early signs, or gets its first evidence against. A person can undo it                                                                    |
-| **Waits for a yes or no** | A prediction goes up to plausible, or stops being contested. A new prediction, or one with new words or links. An idea that somebody predicts now, or a prediction without a source |
-| **A person reads it**     | The text of a trend. A prediction that becomes likely. An approval. The rules, the scripts and the instructions for AIs. The release into `main`                                    |
+| Lane                      | What puts a change there                                                                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Goes in by itself**     | A repaired link, a new year of a figure, a search that found nothing, a signal or quote that moves no prediction                                 |
+| **Goes in, then we tell** | A prediction goes down a level, goes up to speculative or early signs, or gets its first evidence against. A person can undo it                  |
+| **Waits for a yes or no** | A prediction goes up to plausible, or stops being contested. A new prediction, or one with new words or links. A reason of ours                  |
+| **A person reads it**     | The text of a trend. A prediction that becomes likely. An approval. The rules, the scripts and the instructions for AIs. The release into `main` |
 
 Moving down is quick and moving up is slow, because being too careful for a few days costs
 little. The aim is never to move predictions up. It is to put each one where the evidence puts it.
@@ -83,9 +83,8 @@ from the records in `draft` and on the branches that wait, so there is no list t
 5. **Argue** against each card, then go through them with the human editor.
 6. **Test the checker** once a month.
 7. **Improve a skill,** when it went wrong in at least three different cases.
-8. **Review predictions, ideas and trends,** with at most three cards waiting at once.
-9. **Search:** one search against a prediction for each one that fills a gap. For an idea, the gap is a source that
-   predicts it. Nobody searches for the same
+8. **Review predictions and trends,** with at most three cards waiting at once.
+9. **Search:** one search against a prediction for each one that fills a gap. If only we predict it, the search is also for a source. Nobody searches for the same
    thing again for 90 days. When more than 20 finished changes wait to go in, searching stops. That
    includes the ones that only need a merge.
 
@@ -104,21 +103,21 @@ is a job for the third. Each answer is a small file in `answers/`, so two AIs ne
 ## Drop a link
 
 A person can send any AI app a link in a session on this repository, with nothing else. The skill `add-link` does
-the rest. It reads the page, finds the original, writes up to three signals or quotes and links them to the predictions and
-ideas they are about. From there, nothing is special: another company checks them, the levels follow, and trends whose
+the rest. It reads the page, finds the original, writes up to three signals or quotes and links them to the predictions
+they are about. A list of predictions may hold more than three. From there, nothing is special: another company checks them, the levels follow, and trends whose
 predictions moved are read again. A dropped link gets no shortcut, because we all share what we already believe.
 
-## Predictions, ideas and trends
+## Predictions and trends
 
-Signals say what happens now, and quotes say what others expect. We never predict anything ourselves. A person decides every
-change to a prediction, an idea or a trend.
+Signals say what happens now, and quotes say what others expect. A person decides every
+change to a prediction or a trend.
 
 ```mermaid
 flowchart TD
   quotes["AI 1 collects quotes:<br/>what others predict"]
   news["AI 1 collects facts<br/>and odd news"]
   loose["Checked quotes and signals<br/>that fit nowhere"]
-  new["AI 1 proposes a new prediction,<br/>from a quote that predicts it<br/>and at least one fact"]
+  new["AI 1 proposes a new prediction,<br/>from one quote<br/>that predicts it"]
   test["Searches for and against it<br/>move its level"]
   tidy["Once a month, AI 1 proposes<br/>one better prediction<br/>and one better trend"]
   over["When its year is over,<br/>AI 1 finds out<br/>what happened"]
@@ -142,16 +141,16 @@ flowchart TD
   class loose place
 ```
 
-- **No source, no prediction.** Once a week, one AI collects what others predict, as quotes. A new prediction starts from a
-  quote that fits nowhere. It needs three checked quotes or signals with different origins, and one of them must be a fact.
-- **An idea is something that nobody predicts,** as far as we know. It has no level. When a quote predicts it, it becomes a
-  prediction. When the last quote is withdrawn, a prediction becomes an idea.
+- **One source is enough for a new prediction.** Once a week, one AI collects what others predict, as quotes. A checked quote
+  that fits nowhere can become a new prediction. It starts at "no signals yet", or higher if we have facts.
+- **We can predict something too,** when at least one fact supports it. The page says so, and says why.
+- **When the last quote is withdrawn,** and we don't predict it ourselves, the prediction is withdrawn too. It keeps its page.
 - **A prediction market is a place to find ideas, not proof.** People bet there on what will happen, sometimes
   with play money. Prices can be pushed, and they are weak for dates far away. So a script never lets a price
   move a prediction.
 - **When the year of a prediction is over, we say what happened,** also when it turned out wrong. It keeps its
   words, and its page shows the answer.
-- **Once a month, one better prediction or idea and one better trend.** An AI may merge, link, reword, split or withdraw.
+- **Once a month, one better prediction and one better trend.** An AI may merge, link, reword, split or withdraw.
   It never deletes. This starts when two AIs have checked at least half of the signals.
 - **At most three of these cards wait at once.** Each shows the old and the new words. An AI from another company
   argues against it, as for any card.

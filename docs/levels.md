@@ -1,22 +1,23 @@
 # How likely is a prediction?
 
-A **prediction** says what will or could happen by 2040. At least one source has said it. Its level says how
+A **prediction** says what will or could happen by 2040. At least one source has said it, or we say it
+ourselves. Its level says how
 many facts we have found for it so far.
 `src/level.ts` does exactly this, and its tests cover every row.
 
-| Level           | What it needs                                                                                                                                                                                    |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Speculative** | It says what happens, where, by when, and what would prove it wrong                                                                                                                              |
-| **Early signs** | Two independent facts                                                                                                                                                                            |
-| **Plausible**   | Three independent facts, at least one of them measured, from at least two places. Someone also searched for evidence against it                                                                  |
-| **Likely**      | All of that, plus official figures that support it over at least five years, two independent forecasts that agree, and a person's approval. Two predictions that contradict can't both be likely |
+| Level              | What it needs                                                                                                                                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **No signals yet** | Somebody predicts it, and we have no fact for it                                                                                                                                                 |
+| **Speculative**    | One fact that supports it                                                                                                                                                                        |
+| **Early signs**    | Two independent facts                                                                                                                                                                            |
+| **Plausible**      | Three independent facts, at least one of them measured, from at least two places. Someone also searched for evidence against it                                                                  |
+| **Likely**         | All of that, plus official figures that support it over at least five years, two independent forecasts that agree, and a person's approval. Two predictions that contradict can't both be likely |
 
-- **Speculative doesn't mean unlikely.** It often means that nobody has looked enough yet.
+- **"No signals yet" and "speculative" don't mean unlikely.** It often means that nobody has looked enough yet.
 - **Only facts count.** A signal is a fact. It happened or was measured: official figures,
   a study, a survey or an event. A quote is what someone expects or wants: a forecast, a
   plan, an opinion, a proposal or a scenario.
-- **An idea has no level.** We haven't found anyone who predicts it. We still count the facts for and against it,
-  because trends rest on facts.
+- **What we predict ourselves counts for nothing here.** It isn't a quote, a fact or a forecast that agrees.
 - **A fact counts for a prediction** when the change is already happening somewhere, or when
   one of its direct causes is getting stronger. Anything else is context, and isn't counted.
 - **Independent** means a different study, dataset or event. Ten articles about one study
@@ -34,14 +35,20 @@ many facts we have found for it so far.
 ## From quotes to predictions
 
 1. **Quote:** what one source says about the future, in its exact words and with its link.
-2. **Prediction:** quotes that say the same are put together. We write one sentence that can be checked, and
-   each quote says what is different from it.
+2. **Prediction:** quotes that say the same are put together. We write one title for them, without
+   numbers or years. Each quote says what is different from it.
 3. **Signals:** then we look for facts that support it or weaken it.
 4. **Relationships:** predictions that are close but not the same stay apart, with a link.
 
-**No source, no prediction.** `src/records.ts` checks it. Each prediction needs a forecast or an opinion that says that it
+**Somebody has to predict it.** `src/records.ts` checks it. One source is enough: a forecast or an opinion that says that it
 will, may or could happen. A survey of what people expect counts too. A plan, a proposal, a wish or an imagined
-future doesn't. Something that nobody predicts is an **idea**, with a page but without a level.
+future doesn't.
+
+**We can predict something too,** if at least one fact supports it. The page then says "Predicted by Open Futures", and why.
+A few older records have no such fact. The data marks them with `before_rule`.
+
+**The numbers are ours.** Under "How we would check this", each page says what would have to be true, and by when. The sources
+didn't say these numbers. When it could be common is a different thing: those years come only from the sources.
 
 **We count where a prediction started.** When two quotes rest on the same study, it is one prediction, told twice.
 
@@ -58,5 +65,5 @@ different.
 | **Contradicts**   | They can't both be true                    | Contradicts         |
 | **Related**       | They touch the same subject in another way | Related             |
 
-A relationship is written once, in either file. It may join predictions and ideas. The release shows it in both. It says how
+A relationship is written once, in either file. The release shows it in both. It says how
 the ideas connect. It isn't evidence, and it never changes a level.

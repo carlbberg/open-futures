@@ -1,7 +1,7 @@
 # The release file
 
 `npm run build` writes `dist/data/open-futures.json`. It holds every trend, every prediction with its
-level and relationships, every idea, quote, signal and source, and the credits that must travel with them.
+level and relationships, every quote, signal and source, and the credits that must travel with them.
 
 - **`format`** is a whole number. Adding a field doesn't change it. Removing or renaming a
   field, or changing what one means, adds one, and the old number is kept for six months.
@@ -11,20 +11,23 @@ level and relationships, every idea, quote, signal and source, and the credits t
   that day, so two builds of the same records are identical.
 - **`credit`** on a source must be shown wherever its figures are shown.
 
-**Format 4,** 2026-12-30: a claim is now a prediction or an idea.
+**Format 4,** 2026-12-30: a claim is now a prediction, and its title has no numbers.
 
-- `predictions` and `ideas` replace `claims`. The ids are the same, and so are most fields. At least one source says that a
-  prediction will or could happen. Nobody predicts an idea, as far as we know.
-- An idea has `level: null`. It still has `signals_for`, `signals_against` and `contested`, because trends rest on facts.
-  Its `missing` says that it needs a source that predicts it.
+- `predictions` replaces `claims`. The ids are the same, and so are most fields.
+- `statement` is now a title without a number or a year. The old sentence is in the new field `test`. Its numbers are ours, and
+  `by` is the year in it.
+- `common_by` is new: `{ "from": 2030, "to": 2035 }`, the first and the last year that the sources who predict it give. It is
+  `null` when none gives a year. Never show `by` as if a source said it.
+- `ours` is new, and only there when we predict it ourselves: `why`, and `since` which day. `before_rule` marks an older one
+  that may not have a fact yet.
+- `level` has a new first step, `no signals yet`. `speculative` now means that at least one fact supports it.
 - `signals` holds facts only. What used to be a view is now in `quotes`, with the same id and the same fields.
-- In a signal, a quote and a trend, `claims` is now `predictions`. In a relationship, `claim` is now `prediction`. These ids
-  can point to a prediction or to an idea, so look in both lists.
-- In a prediction or an idea, `signals` and `quotes` list the ids of what it rests on. They replace `facts` and `views`.
-- `started_from` is gone. A prediction always starts from a source.
-- A quote makes a prediction only when its `type` is `forecast` or `opinion` and its `effect` is `expects`. Quotes with the
+- In a signal, a quote and a trend, `claims` is now `predictions`. In a relationship, `claim` is now `prediction`.
+- In a prediction, `signals` and `quotes` list the ids of what it rests on. They replace `facts` and `views`.
+- `started_from` is gone.
+- A quote predicts something only when its `type` is `forecast` or `opinion` and its `effect` is `expects`. Quotes with the
   same `origin_id` tell one prediction more than once.
-- `counts` has new names: `predictions`, `ideas`, `signals`, `quotes`, `unlinked_signals` and `unlinked_quotes`.
+- `counts` has new names: `predictions`, `signals`, `quotes`, `unlinked_signals` and `unlinked_quotes`.
   `checked_by_a_person` and `checked_by_two_ais` count signals and quotes together.
 
 **Format 3,** 2026-12-28: there are two kinds of signal, and `type` says which. Facts are
