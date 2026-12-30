@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261217-fvwh-anthropic",
+  "signal": "sig-20261217-fvwh",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-29",
+  "of": "0f0b671dbef0",
+  "shows": "Visual Capitalist sorted over 8,000 expert predictions for 2027 into 25 themes. One theme is that made-by-humans becomes a selling point, as experts expect more appetite for human creators and products of human origin. It is a forecast and doesn't mention a protected label or a law.",
+  "claims": [{ "id": "made-by-people-label", "effect": "context" }],
+  "agrees": true,
+  "why": "I opened the live page and its bingo card image, where the quote stands. The year and the selling point match, and the text speaks of products whose human origins are part of their appeal. Context is right because no protected label is named."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261101-wdsh",
+  "status": "proposed",
+  "title": "Washington State pays for an AI robot in the homes of people who need care",
+  "summary": "The US state pays 99 dollars a month for ElliQ through Medicaid, its public health programme. Adults who get care at home can have one. The state's manual lists reminders for daily tasks, and doesn't mention loneliness.",
+  "url": "https://dshs.wa.gov/media/15241/download?inline=",
+  "source": "state-of-washington",
+  "published": "2026-11-01",
+  "opened_on": "2026-12-29",
+  "places": ["US"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "washington-medicaid-elliq",
+  "data_until": "2026-11-30",
+  "quote": "A Smart Care Device is an artificial-intelligence (AI) device that interacts and engages with a client",
+  "factors": ["demography", "ai"],
+  "claims": [
+    {
+      "id": "companion-robots",
+      "effect": "context",
+      "why": "A public health programme pays for a robot at home. But it pays for reminders, for adults of any age, and not for company."
+    }
+  ],
+  "added_by": "Claude, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

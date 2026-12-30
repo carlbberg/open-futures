@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261101-wdsh-openai",
+  "signal": "sig-20261101-wdsh",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "adc3a1a227ab",
+  "shows": "Washington’s November 2026 Medicaid manual explains how to authorize ElliQ at 99 dollars a month for eligible adults at home who need reminders for daily or health tasks. It requires approval and does not list companionship alone as a qualifying need.",
+  "claims": [],
+  "agrees": true,
+  "why": "The November 2026 revision gives the month only. Pages 7b.32–33 name ElliQ and set the monthly rate at 99 dollars. Adults receiving care at home can qualify with approval and an unmet reminder need. The summary correctly distinguishes daily reminders from loneliness, so this does not count toward the companionship claim."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sig-20251203-5u6x-openai",
+  "signal": "sig-20251203-5u6x",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "a4fd16661525",
+  "shows": "Shanghai added the conversational companion robot youni to its assistive device rental catalogue effective December 1, 2025. Residents aged 60 and over can receive rental subsidies of up to 70%, though the page gives no uptake figures.",
+  "claims": [{ "id": "companion-robots", "effect": "supports" }],
+  "agrees": true,
+  "why": "The December 3 report confirms the December 1 listing and up to 70% off rentals for residents aged 60 and over. On rereading, the general ceiling identifies neither a robot-specific rate nor a health service payer, so context is right. The omitted features and rental station counts add nothing material."
+}
