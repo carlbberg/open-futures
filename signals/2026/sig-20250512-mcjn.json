@@ -14,7 +14,7 @@
   "data_until": "2023-12-31",
   "quote": "reducing the nursing workforce shortage from 6.2 million in 2020 to 5.8 million in 2023",
   "factors": ["demography", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-ends-health-worker-shortage",
       "effect": "context",

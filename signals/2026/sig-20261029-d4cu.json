@@ -14,7 +14,7 @@
   "data_until": "2026-09-30",
   "quote": "Q3’s worldwide market share for these companies was 26%, 19%, and 16%, respectively.",
   "factors": ["geopolitics", "ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "one-fault-many-hospitals",
       "effect": "supports",

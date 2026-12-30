@@ -15,7 +15,7 @@
   "data_until": "2026-04-07",
   "quote": "Measurements above 16 hrs are unreliable with our current task suite",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-writes-all-code",
       "effect": "context",

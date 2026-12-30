@@ -15,7 +15,7 @@
   "data_until": "2026-02-24",
   "quote": "became the world’s first person to receive a personalized CRISPR-based gene editing therapy",
   "factors": ["ai", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "medicine-made-for-one-person",
       "effect": "supports",

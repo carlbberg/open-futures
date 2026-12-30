@@ -14,7 +14,7 @@
   "data_until": "2026-06-30",
   "quote": "Experienced workers show no comparable gap.",
   "factors": ["ai", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "fewer-first-jobs",
       "effect": "supports",

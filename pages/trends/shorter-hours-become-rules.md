@@ -4,7 +4,7 @@
 
 Working less for the same pay was mostly an idea to test. Now some places have made it an agreement, or voted for it. The change is real but small, and it may not create jobs.
 
-**Behind it:** 3 claims, with 4 independent facts for them and 0 against.
+**Behind it:** 3 predictions, with 4 independent facts for them and 0 against.
 
 **It's wrong if:** In 2035, full-time workers in most rich countries work as many hours a week as in 2025.
 
@@ -30,16 +30,16 @@ Time could become one way to share what AI saves. But not everyone would get it.
 
 The UK study only covers organisations that joined a trial, so they may not be typical ([Autonomy Institute](<https://autonomy.work/portfolio/making-it-stick/>)). The authors of the Iceland study support a shorter week ([Autonomy Institute](<https://autonomy.work/wp-content/uploads/2021/06/ICELAND_4DW.pdf>)). We have no figure for all rich countries.
 
-## The claims behind it
+## The predictions behind it
 
-| Claim | Level | For / against | Why it's here |
+| Prediction | Level | For / against | Why it's here |
 | --- | --- | --- | --- |
-| [Shorter week](<../claims/shorter-week.md>) | speculative | 1 / 0 | Fewer hours in a normal week. |
-| [Four day week](<../claims/four-day-week.md>) | speculative | 1 / 0 | The best-known way to do it. |
-| [Work shared by law](<../claims/work-shared-by-law.md>) | early signs | 2 / 0 | Fewer hours each, so that more people keep a job. |
+| [Shorter week](<../predictions/shorter-week.md>) | speculative | 1 / 0 | Fewer hours in a normal week. |
+| [Four day week](<../predictions/four-day-week.md>) | speculative | 1 / 0 | The best-known way to do it. |
+| [Work shared by law](<../predictions/work-shared-by-law.md>) | early signs | 2 / 0 | Fewer hours each, so that more people keep a job. |
 
 ---
 
-A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-30. Last looked at on 2026-12-29.
+A trend sums up what its predictions have in common. It isn't extra proof, and it never changes the level of a prediction. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-30. Last looked at on 2026-12-29.
 
-[All trends and claims](../README.md) · [The data behind this page](../../trends/shorter-hours-become-rules.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../trends/shorter-hours-become-rules.json)

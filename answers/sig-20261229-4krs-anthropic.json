@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "6301d15b1c24",
   "shows": "Mustafa Suleyman expects AI to design medicines faster than labs can test them in 2027. Testing becomes the slow part, and studies with patients still take years.",
-  "claims": [
+  "predictions": [
     { "id": "ai-finds-new-antibiotics", "effect": "context" },
     { "id": "medicine-made-for-one-person", "effect": "context" }
   ],

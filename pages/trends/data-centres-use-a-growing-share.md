@@ -4,7 +4,7 @@
 
 Data centres run email, video, banking and AI. Their share of the world's electricity is still small, but it is growing. AI is a main reason, although each question needs less energy than before.
 
-**Behind it:** 2 claims, with 3 independent facts for them and 0 against.
+**Behind it:** 2 predictions, with 3 independent facts for them and 0 against.
 
 **It's wrong if:** The share of the world's electricity that data centres use stops growing for several years.
 
@@ -30,15 +30,15 @@ The world figure hides the real pressure, which is local. Ireland shows how larg
 
 We found no measured figure for AI alone, only an estimate for one year. We don't know how fast the machines will improve. If companies spend less on AI, the growth could slow down.
 
-## The claims behind it
+## The predictions behind it
 
-| Claim | Level | For / against | Why it's here |
+| Prediction | Level | For / against | Why it's here |
 | --- | --- | --- | --- |
-| [Data centres double](<../claims/data-centres-double.md>) | plausible | 3 / 0 | The total for all data centres. |
-| [AI tenth of electricity](<../claims/ai-tenth-of-electricity.md>) | speculative | 0 / 0 | The part that belongs to AI, and how far it could go. |
+| [Data centres double](<../predictions/data-centres-double.md>) | plausible | 3 / 0 | The total for all data centres. |
+| [AI tenth of electricity](<../predictions/ai-tenth-of-electricity.md>) | no signals yet | 0 / 0 | The part that belongs to AI, and how far it could go. |
 
 ---
 
-A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
+A trend sums up what its predictions have in common. It isn't extra proof, and it never changes the level of a prediction. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
 
-[All trends and claims](../README.md) · [The data behind this page](../../trends/data-centres-use-a-growing-share.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../trends/data-centres-use-a-growing-share.json)

@@ -14,7 +14,7 @@
   "data_until": "2024-11-21",
   "quote": "Only 5 kiosks were installed, even though Forward had initially announced plans to deploy 3,200 CarePods per year.",
   "factors": ["ai", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "visits-without-doctor",
       "effect": "context",

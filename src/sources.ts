@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import type { Links } from "./jobs.js";
-import { load } from "./records.js";
+import { checkable, load } from "./records.js";
 import { type Found, judge, plain, report } from "./quotes.js";
 
 /**
@@ -64,7 +64,7 @@ async function open(url: string, file: string): Promise<string | null> {
 const records = load(".");
 // With ids, it only looks at those, and writes nothing.
 const only = process.argv.slice(2);
-const items = records.signals.filter(
+const items = checkable(records).filter(
   (s) => s.status !== "withdrawn" && (only.length === 0 || only.includes(s.id)),
 );
 if (only.length > items.length) throw new Error("Unknown signal");

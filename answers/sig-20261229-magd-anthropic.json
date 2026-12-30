@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "bf5c01021632",
   "shows": "Mustafa Suleyman expects open AI models to fall behind in 2027, because top labs will stop others from copying their models. He still wants safe open models.",
-  "claims": [{ "id": "governments-run-own-ai", "effect": "context" }],
+  "predictions": [{ "id": "governments-run-own-ai", "effect": "context" }],
   "agrees": true,
   "why": "I read the full text of the post, which the human editor copied from X. The old quote didn't contain the prediction itself. The new one starts one sentence earlier."
 }

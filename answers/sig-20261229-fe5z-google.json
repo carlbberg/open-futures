@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "d5c7fbe60841",
   "shows": "Mustafa Suleyman predicts cyber incidents will explode in 2027 as attack costs fall and know-how spreads, with a bigger and wider attack hitting critical national infrastructure.",
-  "claims": [
+  "predictions": [
     { "id": "ai-fault-or-attack-stops-services", "effect": "expects" }
   ],
   "agrees": true,

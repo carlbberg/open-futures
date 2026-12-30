@@ -1,0 +1,26 @@
+{
+  "id": "sig-20260718-nqk8",
+  "status": "proposed",
+  "title": "A basic income or some form of socialism can't be avoided, says an economist",
+  "url": "https://fortune.com/2026/07/18/nouriel-roubini-universal-basic-income-socialism-ai-revolution-work-agi-government-stakes/",
+  "source": "fortune",
+  "published": "2026-07-18",
+  "opened_on": "2026-12-30",
+  "places": ["US"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "roubini-basic-income-2026",
+  "by": null,
+  "quote": "Roubini believes universal basic income or socialism is inevitable, saying “We’re going already in that direction, effectively.",
+  "predictions": [
+    {
+      "id": "basic-income",
+      "effect": "expects",
+      "why": "He speaks of the United States, and says it could be something else."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

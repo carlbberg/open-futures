@@ -1,0 +1,26 @@
+{
+  "id": "sig-20250912-zkr9",
+  "status": "proposed",
+  "title": "People who look for work will need contacts and work samples",
+  "url": "https://www.city-journal.org/article/ai-employment-llms-chatgpt",
+  "source": "city-journal",
+  "published": "2025-09-12",
+  "opened_on": "2026-12-30",
+  "places": ["US"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "rinehart-ai-hiring-2025",
+  "by": null,
+  "quote": "job seekers will have to use harder-to-game differentiators, such as portfolio projects, networking connections, or referrals",
+  "predictions": [
+    {
+      "id": "jobs-go-to-people-they-know",
+      "effect": "expects",
+      "why": "Same change, but work samples matter more too."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

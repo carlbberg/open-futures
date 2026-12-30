@@ -1,0 +1,39 @@
+{
+  "id": "small-hospitals-close",
+  "status": "draft",
+  "area": "health",
+  "factors": ["economy", "demography"],
+  "statement": {
+    "en": "Many small hospitals close in Europe.",
+    "pt-BR": "Muitos hospitais pequenos fecham na Europa."
+  },
+  "test": {
+    "en": "By 2040, at least five European countries have half as many small hospitals as in 2025.",
+    "pt-BR": "Até 2040, pelo menos cinco países da Europa têm metade dos hospitais pequenos que tinham em 2025."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than five European countries have lost half of their small hospitals since 2025.",
+  "relations": [],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Eurostat figures and web search",
+      "found": "Beds per person fell by 13% since 2009. We found no figure for small hospitals in all of Europe."
+    }
+  ],
+  "not_found": ["We found no figure for small hospitals in all of Europe."],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

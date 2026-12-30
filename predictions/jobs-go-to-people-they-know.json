@@ -1,0 +1,40 @@
+{
+  "id": "jobs-go-to-people-they-know",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["ai", "economy", "politics-trust"],
+  "statement": {
+    "en": "Getting a job depends more on who you know.",
+    "pt-BR": "Conseguir um emprego depende mais de quem você conhece."
+  },
+  "test": {
+    "en": "By 2035, large companies hire a bigger share of their new workers through people they know than in 2025.",
+    "pt-BR": "Até 2035, as grandes empresas contratam por indicação uma parcela maior dos novos funcionários do que em 2025."
+  },
+  "by": 2035,
+  "wrong_if": "Surveys of large companies show the same share as in 2025, or a smaller one.",
+  "relations": [],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search",
+      "found": "Search results say that about a third of new workers in the United States come through someone they know. The page wasn't open to us."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "In one set of US data for 2016, workers' tips led to more than 30% of new hires.",
+      "publisher": "SHRM",
+      "url": "https://www.shrm.org/topics-tools/news/talent-acquisition/employee-referrals-remain-top-source-hires",
+      "opened": true,
+      "on": "2026-12-28"
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

@@ -16,7 +16,7 @@
   "data_until": "2025-12-31",
   "quote": null,
   "factors": ["economy", "politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "nine-in-ten-online",
       "effect": "supports",

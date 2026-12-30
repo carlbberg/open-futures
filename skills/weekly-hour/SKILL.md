@@ -36,8 +36,8 @@ Aim for 20 minutes, and stop after an hour. What has no answer is `later`, and c
 
 ## After
 
-1. For a card about a claim that could be likely, a yes means
-   `npm run -s work -- approve <claim> --by "Carlos Rosemberg"`.
+1. For a card about a prediction that could be likely, a yes means
+   `npm run -s work -- approve <prediction> --by "Carlos Rosemberg"`.
 2. `npm run build`, then `npm run check`. Commit, then `npm run -s work -- finish`. It leaves you on `draft`.
 3. **Ask for one yes for everything.** Read back the yes answers and what was ready but waited. Say that it all goes
    into the public version too. After a yes, for each branch, and last for `week-<date>`: `npm run -s work -- merge <job> --approved --by "Carlos Rosemberg"`.
@@ -46,5 +46,5 @@ Aim for 20 minutes, and stop after an hour. What has no answer is `later`, and c
 4. **For each no, and each change to undo,** take the job `fix-<name of the branch>`. Undo what Carlos refused, and keep the search log.
    If a finding doesn't count, move it to `not_counted`. For
    a changed skill, bring back the old text, and set `status` to `refused` in `improvements/`. Then build, check, commit and `finish`. When the
-   change was already in, use a new name, such as `fix-<claim>`.
+   change was already in, use a new name, such as `fix-<prediction>`.
 5. Say what went in, what didn't and why.

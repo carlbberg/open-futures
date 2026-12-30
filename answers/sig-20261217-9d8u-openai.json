@@ -6,7 +6,7 @@
   "on": "2026-12-29",
   "of": "2505bd6fd744",
   "shows": "The chart forecasts pressure on hiring for entry-level office jobs in 2027.",
-  "claims": [{ "id": "fewer-first-jobs", "effect": "expects" }],
+  "predictions": [{ "id": "fewer-first-jobs", "effect": "expects" }],
   "agrees": true,
   "why": "I verified the wording and date in the supplied image of the published chart. The live page did not open."
 }

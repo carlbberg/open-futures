@@ -1,0 +1,26 @@
+{
+  "id": "sig-20260102-wfsg",
+  "status": "proposed",
+  "title": "The next generation will probably work three and a half days a week, says the head of a bank",
+  "url": "https://fortune.com/2026/01/02/four-day-workweek-possible-2026-business-leaders-jensen-huang-elon-musk-bill-gates-jamie-dimon/",
+  "source": "fortune",
+  "published": "2026-01-02",
+  "opened_on": "2026-12-30",
+  "places": ["US"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "dimon-short-week-2026",
+  "by": null,
+  "quote": "literally they’ll probably be working three and a half days a week",
+  "predictions": [
+    {
+      "id": "shorter-week",
+      "effect": "expects",
+      "why": "Same change, counted in days. He says nothing about pay."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,26 @@
+{
+  "id": "sig-20260724-m4u5",
+  "status": "proposed",
+  "title": "A crash could halve share prices, says an economist",
+  "url": "https://www.taxresearch.org.uk/Blog/2026/07/24/could-a-crash-halve-share-prices/",
+  "source": "funding-the-future",
+  "published": "2026-07-24",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "murphy-crash-2026",
+  "by": null,
+  "quote": "the fall in valuations could be as big as it was on those occasions, which means that share prices might halve",
+  "predictions": [
+    {
+      "id": "ai-investment-crash",
+      "effect": "expects",
+      "why": "He speaks of all share prices, with AI as a main cause."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

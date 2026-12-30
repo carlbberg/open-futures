@@ -14,7 +14,7 @@
   "data_until": "2026-12-09",
   "quote": "Schools will implement the ban on smart glasses from Term 1, 2027",
   "factors": ["politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "school-bans-on-ai-devices",
       "effect": "supports",

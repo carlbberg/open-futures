@@ -7,7 +7,7 @@
     "pt-BR": "Jornadas mais curtas estão passando dos testes para acordos e leis."
   },
   "wrong_if": "In 2035, full-time workers in most rich countries work as many hours a week as in 2025.",
-  "claims": [
+  "predictions": [
     {
       "id": "shorter-week",
       "why": "Fewer hours in a normal week."

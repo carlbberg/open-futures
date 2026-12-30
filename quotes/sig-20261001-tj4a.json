@@ -1,0 +1,26 @@
+{
+  "id": "sig-20261001-tj4a",
+  "status": "proposed",
+  "title": "In ten years or more, there will be too few senior technology experts",
+  "url": "https://www.cio.com/article/4229016/ai-and-the-impending-third-technology-talent-drought.html",
+  "source": "cio",
+  "published": "2026-10-01",
+  "opened_on": "2026-12-30",
+  "places": ["US"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "caruso-talent-drought-2026",
+  "by": null,
+  "quote": "Their consequences will surface a decade or more from now, when today's would-be entry-level personnel should have become tomorrow's architects, technical experts and leaders.",
+  "predictions": [
+    {
+      "id": "experts-run-short",
+      "effect": "expects",
+      "why": "Same cause and result, but only for technology jobs."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

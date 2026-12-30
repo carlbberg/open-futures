@@ -4,6 +4,8 @@ What has to happen, in order, before the first public release. The reasons are i
 [open-data.md](open-data.md). Names such as P15 or K1, where they appear, belong to a separate project that
 will use this data. Nothing here waits for it.
 
+Until 2026-12-30, predictions were called claims. Older notes still use that word.
+
 | Mark        | Meaning                                                                                                                                                                              |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Carlos**  | Only Carlos can do it, or an assistant he asks to                                                                                                                                    |
@@ -40,12 +42,12 @@ will use this data. Nothing here waits for it.
   - Needs: S3
   - Done when: `docs/licences.md` has the exact wording, version, credit line, link and
     date for each, and marks it store, cite or link.
-- [ ] **D2. Three records by hand.** Check. One source, one signal, one claim.
+- [ ] **D2. Three records by hand.** Check. One source, one signal, one prediction with its quote.
   - Note: written on 2026-12-26, with more than three. Nobody has read them yet.
   - Needs: S3
   - Done when: someone who has not read `open-data.md` can explain all three.
   - For assistants: fields are in `open-data.md`. Paths are `sources/<id>.json`,
-    `signals/2026/<id>.json`, `claims/<id>.json`.
+    `signals/2026/<id>.json`, `quotes/<id>.json`, `predictions/<id>.json`.
 - [x] **D3. Record format and checks.**
   - Note: the separate job that warns about dead links is still missing.
   - Needs: S4, D2
@@ -81,7 +83,7 @@ will use this data. Nothing here waits for it.
   - Needs: D3
   - Done when: the sample passes its own check, and the rule for breaking changes is
     written down.
-- [ ] **D9. Contribution guide and forms.** Signal, challenge, propose a claim,
+- [ ] **D9. Contribution guide and forms.** Signal, challenge, propose a prediction,
       suggest a source, correction.
   - Needs: D3
   - Done when: someone new fills in the signal form in under two minutes.
@@ -112,9 +114,9 @@ will use this data. Nothing here waits for it.
   - [ ] D13d Epoch AI
   - [ ] D13e US Bureau of Labor Statistics (not needed for `v0.1`)
   - [ ] D13f IBGE (not needed for `v0.1`)
-- [ ] **D14. Collect the evidence.** Check. Network. For and against each claim.
+- [ ] **D14. Collect the evidence.** Check. Network. For and against each prediction.
   - Needs: D1, D3
-  - Done when: each claim has a search log, and for each signal the pull request shows
+  - Done when: each prediction has a search log, and for each signal the pull request shows
     the link, the date opened and the exact passage. A second assistant opened
     each link too. `checked_by` stays empty until a person has done it.
   - [ ] D14a AI
@@ -132,7 +134,7 @@ will use this data. Nothing here waits for it.
     CSV cells that start with `=`, `+`, `-` or `@`, except numbers.
   - Note: until D19 this is a draft release, marked "not yet checked by a person". The
     playable version uses it.
-- [ ] **D16b. Claims about the future.** Carlos. Read the first 47 and say which to keep,
+- [ ] **D16b. Predictions about the future.** Carlos. Read the first 47 and say which to keep,
       change or drop.
   - Note: Carlos read all 47 on 2026-12-26. He kept 32, changed 10, dropped 5 and added 1.
     One change became two claims, so there are 44. Eleven had a search for evidence against
@@ -142,13 +144,13 @@ will use this data. Nothing here waits for it.
   - Note: written on 2026-12-26 with 35 views from sources. Only seven had a search for evidence
     against them. Carlos asked for the four levels and for the links between claims.
   - Needs: D3
-  - Done when: each claim that stays has been read by a person, and has a logged search
+  - Done when: each prediction that stays has been read by a person, and has a logged search
     for and against it.
-- [ ] **D17. Four-futures lens.** Check. One sentence per claim for each of the four.
+- [ ] **D17. Four-futures lens.** Check. One sentence per prediction for each of the four.
   - Needs: D14
-  - Done when: no claim is tied to a single future, and a second person has challenged
+  - Done when: no prediction is tied to a single future, and a second person has challenged
     each one.
-- [ ] **D18. Simple website** to browse claims and signals.
+- [ ] **D18. Simple website** to browse predictions and signals.
   - Needs: D7, D16
   - Done when: any number leads to its original in two clicks, on a phone too.
 - [ ] **D19. Release `v0.1`, not announced.** **Gate.**
@@ -158,7 +160,7 @@ will use this data. Nothing here waits for it.
     open every original.
   - Note: the release file says `draft` until a person has checked every signal. Decide what it
     should say now.
-  - If not: release with fewer claims. Never lower the rule for the levels.
+  - If not: release with fewer predictions. Never lower the rule for the levels.
 - [ ] **D20. Weekly release that runs alone.** No AI.
   - Needs: D19
   - Done when: two releases go out with nobody touching them, a broken source leaves
@@ -176,13 +178,13 @@ will use this data. Nothing here waits for it.
   - Done when: they come from at least three countries, and the time to review each
     signal is written down.
   - If not: if a review takes over three minutes, change the form before growing.
-- [ ] **D23. Trends made of claims.** Carlos chooses them. Each one joins several claims that
+- [ ] **D23. Trends made of predictions.** Carlos chooses them. Each one joins several predictions that
       point the same way.
   - Note: eight are written, on 2026-12-29. Carlos approved the texts the same day. Several of
     their claims need a search for evidence against them.
   - Needs: D16b
   - Done when: each fact behind a trend counts once, what goes against it is shown, and a
-    test proves that a trend never raises the level of a claim.
+    test proves that a trend never raises the level of a prediction.
 - [ ] **D24. Release `v0.2` with trends.** Check.
   - Needs: D20, D23
   - Done when: it is out and the game's sample check still passes.
@@ -212,7 +214,7 @@ How it works, who does what and when: [weekly-loop.md](weekly-loop.md).
 - [ ] **W7. Try the first improvement.** At the end of January 2027.
   - Needs: W6, and at least three cases with the same cause.
 
-- [x] **W8. Look after claims and trends.** New claims, what happened, one better claim and one better trend a month.
+- [x] **W8. Look after predictions and trends.** New predictions, what happened, one better prediction and one better trend a month.
   - Needs: W3
 
 ### AI suggestions
@@ -229,7 +231,7 @@ Optional. Nothing else waits for this part.
     second person labelled 30 of the same.
 - [ ] **D27. Weekly suggestions.**
   - Needs: D25, D26
-  - Done when: hidden orders in an article, an unknown claim and an altered quote are
+  - Done when: hidden orders in an article, an unknown prediction and an altered quote are
     all rejected.
   - For assistants: three separate jobs. Fetch has no secrets. Suggest has the model key
     and nothing else. Propose has write access, no model key, and checks everything
@@ -245,9 +247,9 @@ Optional. Nothing else waits for this part.
 
 ### Open to the world
 
-- [ ] **D29. First quarterly scan** of signals that fit no claim. Check.
+- [ ] **D29. First quarterly scan** of signals and quotes that fit nowhere. Check.
   - Needs: D22
-  - Done when: a public note lists new patterns and possible claims.
+  - Done when: a public note lists new patterns and possible predictions, each with a source.
 - [ ] **D30. Forecast log.** Check. Network. Ten published forecasts due by 2030, five
       older ones already due.
   - Needs: D19

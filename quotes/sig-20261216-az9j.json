@@ -1,0 +1,26 @@
+{
+  "id": "sig-20261216-az9j",
+  "status": "proposed",
+  "title": "People will use new apps made for a few close friends",
+  "url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+  "source": "a16z",
+  "published": "2026-12-16",
+  "opened_on": "2026-12-26",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "a16z-predictions-2027",
+  "by": 2027,
+  "quote": "a new wave of social products built around the handful of people who matter most to you",
+  "predictions": [
+    {
+      "id": "small-social-networks",
+      "effect": "expects",
+      "why": "The source also expects the largest networks to stay, for entertainment. The claim compares the time spent on each."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

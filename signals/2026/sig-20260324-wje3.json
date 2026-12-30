@@ -14,7 +14,7 @@
   "data_until": "2024-12-31",
   "quote": "Epic Systems provides the electronic health record for 42.3% of acute care hospitals and controls over half (54.9%) of all acute care hospital beds",
   "factors": ["ai", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "three-companies-health-records",
       "effect": "supports",

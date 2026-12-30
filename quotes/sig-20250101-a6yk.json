@@ -1,0 +1,27 @@
+{
+  "id": "sig-20250101-a6yk",
+  "status": "proposed",
+  "title": "In 2026, 58% of the world's workers will still have informal jobs",
+  "url": "https://unstats.un.org/sdgs/report/2025/goal-08/",
+  "source": "united-nations",
+  "published": "2025-01-01",
+  "date_note": "The page gives only the year.",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "ilo-informality-2025",
+  "by": 2026,
+  "quote": "Although the rate is projected to dip slightly to 57.7 per cent by 2026, another 38 million are expected to enter informal employment",
+  "predictions": [
+    {
+      "id": "most-workers-without-contract",
+      "effect": "expects",
+      "why": "Same thing, but it looks only as far as 2026."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

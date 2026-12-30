@@ -14,7 +14,7 @@
   "data_until": "2023-12-31",
   "quote": "15 programs from various healthcare organizations in the United States and Canada",
   "factors": ["demography", "ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "companion-robots",
       "effect": "supports",

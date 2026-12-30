@@ -1,0 +1,26 @@
+{
+  "id": "sig-20261216-az5e",
+  "status": "proposed",
+  "title": "Devices will start purchases before a person asks for anything",
+  "url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+  "source": "a16z",
+  "published": "2026-12-16",
+  "opened_on": "2026-12-26",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "a16z-predictions-2027",
+  "by": 2027,
+  "quote": "A fridge reorders groceries as they run out.",
+  "predictions": [
+    {
+      "id": "ai-buys-for-you",
+      "effect": "expects",
+      "why": "Same change. The claim adds a number of countries and a date."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

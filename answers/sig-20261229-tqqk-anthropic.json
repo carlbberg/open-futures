@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "b08b491eafd5",
   "shows": "Mustafa Suleyman says that AI will do most tasks of people who work at a computer by August 2027. He says that tasks are not jobs, and expects job losses over five years or more.",
-  "claims": [
+  "predictions": [
     { "id": "fewer-jobs-overall", "effect": "context" },
     { "id": "jobs-change-not-vanish", "effect": "context" }
   ],

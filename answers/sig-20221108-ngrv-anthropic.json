@@ -6,7 +6,9 @@
   "on": "2026-12-30",
   "of": "2b99e293bc68",
   "shows": "Two companies went from 38% to 72% of US hospital beds between 2012 and 2021.",
-  "claims": [{ "id": "three-companies-health-records", "effect": "context" }],
+  "predictions": [
+    { "id": "three-companies-health-records", "effect": "context" }
+  ],
   "agrees": true,
   "why": "The facts match the page. We disagreed on whether they count, so the link is context now."
 }

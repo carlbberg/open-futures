@@ -1,0 +1,26 @@
+{
+  "id": "sig-20260324-pdtk",
+  "status": "proposed",
+  "title": "Companies with no workers will come, says a professor",
+  "url": "https://www.imd.org/ibyimd/artificial-intelligence/beware-of-the-billion-dollar-business-with-zero-employees/",
+  "source": "imd",
+  "published": "2026-03-24",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "davis-zero-employees-2026",
+  "by": null,
+  "quote": "the question seems to be not whether, but when we will see employee-free enterprises",
+  "predictions": [
+    {
+      "id": "company-without-people",
+      "effect": "expects",
+      "why": "Same change, but he doesn't say that they will be common."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -15,7 +15,7 @@
   "data_until": "2026-03-31",
   "quote": "32% had used AI chatbots for physical or mental health information or advice in the previous year",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "visits-without-doctor",
       "effect": "supports",

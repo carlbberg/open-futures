@@ -14,7 +14,7 @@
   "data_until": "2022-12-31",
   "quote": "Of the 4,688 LTC providers, 1,250 (26.7%) adopted care robots.",
   "factors": ["ai", "demography"],
-  "claims": [
+  "predictions": [
     {
       "id": "people-still-do-the-caring",
       "effect": "context",

@@ -29,7 +29,14 @@ const PASS = 0.9;
 const ENOUGH = 10;
 
 const meaning = (s: Signal): string =>
-  JSON.stringify([s.summary, s.quote, s.type, s.published, s.places, s.claims]);
+  JSON.stringify([
+    s.summary,
+    s.quote,
+    s.type,
+    s.published,
+    s.places,
+    s.predictions,
+  ]);
 
 /**
  * Compares the changed signals of an exam with the real ones, and with what the AI did.

@@ -15,7 +15,7 @@
   "data_until": "2026-02-28",
   "quote": "the relative decline of the most exposed quintile is estimated as an imprecise zero",
   "factors": ["ai", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "fewer-first-jobs",
       "effect": "weakens",

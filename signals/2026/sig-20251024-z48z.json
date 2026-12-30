@@ -15,7 +15,7 @@
   "data_until": "2024-12-31",
   "quote": "U.S. data centers consumed 183 terawatt-hours (TWh) of electricity in 2024, according to IEA estimates",
   "factors": ["ai", "energy-climate"],
-  "claims": [
+  "predictions": [
     {
       "id": "data-centre-limits",
       "effect": "context",

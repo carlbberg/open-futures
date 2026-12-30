@@ -1,0 +1,26 @@
+{
+  "id": "sig-20250418-gudh",
+  "status": "proposed",
+  "title": "Bill Gates says AI will end the shortage of doctors",
+  "url": "https://www.techspot.com/news/107603-bill-gates-ai-end-doctor-teacher-shortages-transform.html",
+  "source": "techspot",
+  "published": "2025-04-18",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "gates-people-by-wtf-2025",
+  "by": null,
+  "quote": "AI will come in and provide medical IQ, and there won't be a shortage",
+  "predictions": [
+    {
+      "id": "ai-ends-health-worker-shortage",
+      "effect": "expects",
+      "why": "He speaks only of doctors. We read his words in an article about the podcast."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

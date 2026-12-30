@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "74651e47192c",
   "shows": "In Sweden, employment in more AI-exposed occupations was down 5.5% relatively for ages 22–25 by early 2025 while workers over 50 gained 1.3%. The authors link the overall decline in vacancies to monetary tightening.",
-  "claims": [{ "id": "fewer-first-jobs", "effect": "supports" }],
+  "predictions": [{ "id": "fewer-first-jobs", "effect": "supports" }],
   "agrees": true,
   "why": "The March working paper confirms the within-employer comparison for ages 22–25, the 5.5% relative decline and the 1.3% rise for older workers. The summary separates overall monetary tightening from the age shift. The omitted ad count changes nothing material."
 }

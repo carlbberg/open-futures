@@ -1,0 +1,26 @@
+{
+  "id": "sig-20260814-fxq8",
+  "status": "proposed",
+  "title": "Hobbies and fan groups will tell people who they are, more than work does",
+  "url": "https://every.to/thesis-statements/simone-stolzoff",
+  "source": "every",
+  "published": "2026-08-14",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "stolzoff-job-title-2026",
+  "by": null,
+  "quote": "hobbies, and fandom—the things we do because we want to, not because we're paid to—will become the new anchors of identity",
+  "predictions": [
+    {
+      "id": "group-matters-more-than-job",
+      "effect": "expects",
+      "why": "Same change. It is one writer's opinion."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,26 @@
+{
+  "id": "sig-20250403-6wma",
+  "status": "proposed",
+  "title": "Less than half of US adults, and a third of AI experts, expect AI to leave fewer jobs for teachers",
+  "url": "https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/",
+  "source": "pew-research-center",
+  "published": "2025-04-03",
+  "opened_on": "2026-12-26",
+  "places": ["US"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "pew-ai-experts-2024",
+  "by": 2044,
+  "quote": "43% of adults overall say AI will lead to fewer teacher jobs in the next 20 years, compared with 31% of experts",
+  "predictions": [
+    {
+      "id": "fewer-teachers-because-of-ai",
+      "effect": "expects",
+      "why": "Same change. Most people asked did not expect it."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

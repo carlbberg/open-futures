@@ -15,7 +15,7 @@
   "data_until": "2026-03-19",
   "quote": "114 education systems now have a national ban on mobile phones in schools, representing 58% of countries worldwide",
   "factors": ["politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "school-bans-on-ai-devices",
       "effect": "context",

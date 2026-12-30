@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "quotes",
+  "description": "What somebody said about the future, in their own words. It never counts as evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "status",
+    "title",
+    "url",
+    "source",
+    "published",
+    "opened_on",
+    "places",
+    "language",
+    "type",
+    "origin_id",
+    "quote",
+    "predictions",
+    "added_by",
+    "used_ai",
+    "checked_by",
+    "checked_on",
+    "by"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^sig-[0-9]{8}-[a-hjkmnp-z2-9]{4}$"
+    },
+    "status": {
+      "enum": ["proposed", "accepted", "corrected", "withdrawn"]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "published": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "opened_on": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "quote": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The exact words, at most 25."
+    },
+    "factors": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "ai",
+          "economy",
+          "energy-climate",
+          "demography",
+          "politics-trust",
+          "geopolitics"
+        ]
+      }
+    },
+    "predictions": {
+      "type": "array",
+      "description": "The predictions it speaks about.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "effect", "why"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "effect": {
+            "enum": ["expects", "context"],
+            "description": "expects: it says the same as our sentence, or nearly. context: it is about the same subject. Neither changes a level."
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Why it fits, and what is different from our sentence."
+          }
+        }
+      }
+    },
+    "added_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "used_ai": {
+      "type": "boolean"
+    },
+    "checked_by": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "A person, never an assistant."
+    },
+    "checked_on": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "date_note": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Only when the publication date is unclear or means something else."
+    },
+    "places": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^([A-Z]{2}|EU|WORLD)$"
+      }
+    },
+    "type": {
+      "enum": ["forecast", "plan", "opinion", "proposal", "scenario"],
+      "description": "Only a forecast or an opinion can predict. forecast: worked out with a stated method or by a panel. plan: a law or official schedule. scenario: imagined on purpose, not predicted."
+    },
+    "by": {
+      "type": ["integer", "null"],
+      "description": "The year this source gives for the change. For a range of years, the last one. null when it gives none. Never guess."
+    }
+  }
+}

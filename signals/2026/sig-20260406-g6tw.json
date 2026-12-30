@@ -14,7 +14,7 @@
   "data_until": "2026-04-06",
   "quote": "although AI assistance improves performance in the short-term, people perform significantly worse without AI and are more likely to give up",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "skills-lost-to-ai",
       "effect": "supports",

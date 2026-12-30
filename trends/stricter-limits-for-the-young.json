@@ -7,7 +7,7 @@
     "pt-BR": "Escolas e governos põem limites mais rígidos à tecnologia para os jovens."
   },
   "wrong_if": "Fewer countries have such limits in 2035 than in 2026, or most of them take their bans back.",
-  "claims": [
+  "predictions": [
     {
       "id": "no-social-media-under-15",
       "why": "The limit that reaches furthest outside school."

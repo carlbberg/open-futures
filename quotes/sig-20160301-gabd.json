@@ -1,0 +1,27 @@
+{
+  "id": "sig-20160301-gabd",
+  "status": "proposed",
+  "title": "By 2040, richer countries have a basic income, says one expert in a study",
+  "url": "https://www.bertelsmann-stiftung.de/fileadmin/files/BSt/Publikationen/GrauePublikationen/BST_Delphi_E_03lay.pdf",
+  "source": "bertelsmann-stiftung",
+  "published": "2016-03-01",
+  "date_note": "The page gives only the month.",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "millennium-project-work-2050",
+  "by": 2040,
+  "quote": "2040: the richer countries have introduced the basic income and people are no longer dependent on gainful employment",
+  "predictions": [
+    {
+      "id": "basic-income",
+      "effect": "expects",
+      "why": "It is one unnamed expert's answer, and not the result of the study."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

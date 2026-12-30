@@ -15,7 +15,7 @@
   "date_note": "This is the date of the paper. The studies of lottery winners in it are older.",
   "quote": "the vast majority of people choose to continue working after their windfall (consistently 85%–89% across studies)",
   "factors": ["economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "work-without-needing-money",
       "effect": "supports",

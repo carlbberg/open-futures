@@ -4,7 +4,7 @@
 
 Many hospitals, banks and websites rely on the same few suppliers. That works well on most days. When one supplier fails, many places stop together.
 
-**Behind it:** 3 claims, with 5 independent facts for them and 1 against.
+**Behind it:** 3 predictions, with 5 independent facts for them and 1 against.
 
 **It's wrong if:** The largest suppliers lose share for several years, or services keep running when one of them fails.
 
@@ -32,16 +32,16 @@ A backup has to come from somewhere else, or it fails too. Paper forms, a second
 
 We found no study that counts such failures over many years. So we can't say that they happen more often. The figures for health records are only from the United States.
 
-## The claims behind it
+## The predictions behind it
 
-| Claim | Level | For / against | Why it's here |
+| Prediction | Level | For / against | Why it's here |
 | --- | --- | --- | --- |
-| [One fault many hospitals](<../claims/one-fault-many-hospitals.md>) | early signs | 2 / 0 | The clearest case, because hospitals can't wait. |
-| [AI fault or attack stops services](<../claims/ai-fault-or-attack-stops-services.md>) | early signs | 2 / 0 | AI adds a new way to cause such a failure. |
-| [Three companies health records](<../claims/three-companies-health-records.md>) | speculative, contested | 1 / 1 | Fewer suppliers mean that each failure reaches more people. |
+| [One fault many hospitals](<../predictions/one-fault-many-hospitals.md>) | early signs | 2 / 0 | The clearest case, because hospitals can't wait. |
+| [AI fault or attack stops services](<../predictions/ai-fault-or-attack-stops-services.md>) | early signs | 2 / 0 | AI adds a new way to cause such a failure. |
+| [Three companies health records](<../predictions/three-companies-health-records.md>) | speculative, contested | 1 / 1 | Fewer suppliers mean that each failure reaches more people. |
 
 ---
 
-A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
+A trend sums up what its predictions have in common. It isn't extra proof, and it never changes the level of a prediction. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
 
-[All trends and claims](../README.md) · [The data behind this page](../../trends/one-failure-many-places.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../trends/one-failure-many-places.json)

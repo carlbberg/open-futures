@@ -9,8 +9,8 @@ signals about how life and work could change. Nothing to do with trading."
 
 ## What it is
 
-A public, open source collection of **signals of change** and **the claims they
-support or weaken**, linked to each other like a map of ideas, about how work and daily life could change by 2040. Anyone
+A public, open source collection of **what others predict** and **the facts that
+support or weaken it**, linked to each other like a map, about how work and daily life could change by 2040. Anyone
 can read it, reuse it, add to it or argue with it. Every number leads back to
 where it came from.
 
@@ -21,7 +21,7 @@ It is useful on its own. The futures game is its first user, not its owner.
 built for its own staff. The
 [AI Incident Database](https://incidentdatabase.ai/apps/submit/) takes public
 submissions reviewed by editors, but only for AI harms. A quick search found no
-open signals collection that also says which claim each signal supports and what
+open signals collection that also says which prediction each signal supports and what
 would prove it wrong. That is worth a proper check before launch.
 
 **What it is not:** a news feed, a prediction market, a score for the future, or a
@@ -29,12 +29,12 @@ place for opinions without a source.
 
 ## Principles
 
-1. **Signals are cheap, claims are expensive.** Adding a signal takes two minutes.
-   Changing a claim takes evidence and a review.
+1. **Signals are cheap, predictions are expensive.** Adding a signal takes two minutes.
+   Changing a prediction takes evidence and a review.
 2. **No votes and no popularity.** Ten articles about one study count once.
-3. **Disagreement is content.** A claim shows its best counter-evidence.
-4. **Facts and interpretation live apart.** Every signal is marked as a fact or a view,
-   and only facts count.
+3. **Disagreement is content.** A prediction shows its best counter-evidence.
+4. **Facts and interpretation live apart.** A signal is a fact, and a quote is what somebody
+   expects. Only facts count.
 5. **Boring technology.** Text files, history and static pages. No server or
    database to look after.
 6. **It survives neglect.** If nobody reviews for a month, official figures keep
@@ -42,26 +42,31 @@ place for opinions without a source.
 
 ## What a record looks like
 
-Four kinds, one small file each, so two people rarely edit the same file.
+Five kinds, one small file each, so two people rarely edit the same file.
 
-| Record     | Plain meaning                                  | Main fields                                                                                                                   |
-| ---------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| **Source** | Who says it                                    | Publisher, publisher country, licence and credit line, how we may use it, what they gain                                      |
-| **Signal** | One dated thing that happened or that was said | Type (a fact or a view), title, exact words, link, date, places, the study it rests on, who added it, who opened the original |
-| **Claim**  | One thing that could happen by 2040            | The claim itself, year, what would make it wrong, level, links to other claims, search log, a person's approval               |
-| **Trend**  | A direction that several claims point to       | Statement, its claims and why each is there, a short text with sources, what would make it wrong                              |
+| Record         | Plain meaning                                                                      | Main fields                                                                                                                                                                          |
+| -------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Source**     | Who says it                                                                        | Publisher, publisher country, licence and credit line, how we may use it, what they gain                                                                                             |
+| **Signal**     | One dated fact that happened or was measured                                       | Type, title, exact words, link, date, places, the study it rests on, who added it, who opened the original                                                                           |
+| **Quote**      | What someone says about the future                                                 | The same as a signal, and the year it gives for the change, if any                                                                                                                   |
+| **Prediction** | Something that could happen, in most cases by 2040. A source predicts it, or we do | A title without numbers, our own reason if we predict it, how we would check it, what would make it wrong, links to others, search log, a person's approval. The level is worked out |
+| **Trend**      | A direction that several predictions point to                                      | Statement, its predictions, why each is there, a short text with sources, what would make it wrong                                                                                   |
 
-- **`type` says if a signal is a fact or a view.** Facts are official figures, studies, surveys
-  and events. Views are forecasts, plans, opinions, proposals and scenarios. A view never
+- **`type` says what kind of fact or quote it is.** Facts are official figures, studies, surveys
+  and events. Quotes are forecasts, plans, opinions, proposals and scenarios. A quote never
   changes a level.
+- **Somebody has to predict it.** That is a forecast or an opinion that says the same as our title. Or we predict it
+  ourselves, with a reason and at least one fact. The checks refuse a prediction without either.
+- **The title has no number and no year.** Our `test` has them, and the page says that they are ours. `common_by` in the
+  release gives the years of the sources, and nothing else.
 - **One field for exact words, `quote`.** A fact may go without one only when the link opens a
   table of figures.
-- **The signal holds the link to a claim:** a fact supports, weakens or adds context, and a view
-  expects. One sentence says why. The claim's own list is generated, so the two can never
+- **The signal or quote holds the link,** in `predictions`: a fact supports, weakens or adds context, and a quote
+  expects or adds context. One sentence says why. The prediction's own list is generated, so the two can never
   disagree.
 - **`origin_id`** names the study or dataset an item rests on. Ten articles about
   one study share one origin.
-- **A signal that fits no claim is kept** and published as "unlinked". Those are
+- **A signal or quote that fits nothing is kept** and published as "unlinked". Those are
   often the most interesting. The share of unlinked signals appears in every
   release: near zero would mean we only confirm what we already think.
 - **Factors:** AI, economy and debt, energy and climate, demography, politics and
@@ -69,7 +74,7 @@ Four kinds, one small file each, so two people rarely edit the same file.
 - **Identifiers** use the date and a short random ending. They never change and are
   never reused.
 - **Languages:** a signal keeps its original language, plus an English summary.
-  Claims exist in English and Brazilian Portuguese.
+  Predictions exist in English and Brazilian Portuguese.
 
 Example, invented to show the shape:
 
@@ -87,7 +92,7 @@ Example, invented to show the shape:
   "data_until": "2026-11-02",
   "quote": "Os prontuários ficaram fora do ar por dois dias",
   "factors": ["ai", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "one-fault-many-hospitals",
       "effect": "supports",
@@ -103,25 +108,25 @@ Example, invented to show the shape:
 
 ### What does the evidence say?
 
-A script applies the rule in [levels.md](levels.md), so nobody can argue a claim upwards. A
-change to the rule is announced and applied to every claim at once.
+A script applies the rule in [levels.md](levels.md), so nobody can argue a prediction upwards. A
+change to the rule is announced and applied to every prediction at once.
 
-A **trend** is a direction that several claims point to. It counts each fact behind them once,
-shows what goes against it, and never changes the level of a claim. Its text has fewer than
+A **trend** is a direction that several predictions point to. It counts each fact behind them once,
+shows what goes against it, and never changes the level of a prediction. Its text has fewer than
 500 words, links every fact to its source, and marks what is only our reading. It has no score.
 
-Each claim also has a **search log:** where we looked, what for and against, and
-what was left out. Finding nothing against a claim is a valid result, and is
-stated. The log stays in the JSON. The page of a claim shows only what we didn't find, what we
+Each prediction also has a **search log:** where we looked, what for and against, and
+what was left out. Finding nothing against a prediction is a valid result, and is
+stated. The log stays in the JSON. The page shows only what we didn't find, what we
 saw but didn't count, and the day of the last search.
 
 ### Interpretation: lenses
 
-A **lens** is a separate, clearly labelled layer about what a claim might mean. The
-first uses Dator's four futures. Every claim gets one sentence for **each** of the
+A **lens** is a separate, clearly labelled layer about what a prediction might mean. The
+first uses Dator's four futures. Every prediction gets one sentence for **each** of the
 four: "If this continues and people respond by ..., it could look like ...".
 
-No claim belongs to one future, and nothing adds up to a score per future. The same
+No prediction belongs to one future, and nothing adds up to a score per future. The same
 fact can lead to different places, depending on how people respond. Others can add
 their own lens without touching the evidence.
 
@@ -129,8 +134,9 @@ their own lens without touching the evidence.
 
 ```
 sources/        one file per source
-signals/2026/   one file per signal, by the year it was added
-claims/         one file per claim about the future, with text per language
+signals/2026/   one file per fact, by the year it was added
+quotes/         one file per quote about the future
+predictions/    one file per prediction, with text per language
 lenses/         interpretations, starting with four-futures
 trends/         one file per trend
 schema/         the rules every record must meet
@@ -151,18 +157,18 @@ docs/           how to contribute, how we judge evidence, decisions log
 
 ### Five ways in
 
-| You want to                           | How                                                                   | Time       | Review  |
-| ------------------------------------- | --------------------------------------------------------------------- | ---------- | ------- |
-| **Add a signal**                      | A short web form on GitHub                                            | 2 minutes  | Light   |
-| **Challenge a claim**                 | A form: which claim, what is wrong, your source                       | 5 minutes  | Careful |
-| **Propose a claim**                   | A form: what is measured, for whom, by when, what would make it wrong | 10 minutes | Careful |
-| **Suggest a source**                  | A form: who they are, licence, what they gain                         | 5 minutes  | Careful |
-| **Improve code, translation or docs** | A pull request                                                        | Varies     | Normal  |
+| You want to                           | How                                                                                    | Time       | Review  |
+| ------------------------------------- | -------------------------------------------------------------------------------------- | ---------- | ------- |
+| **Add a signal**                      | A short web form on GitHub                                                             | 2 minutes  | Light   |
+| **Challenge a prediction**            | A form: which prediction, what is wrong, your source                                   | 5 minutes  | Careful |
+| **Propose a prediction**              | A form: who predicts it, what is measured, for whom, by when, what would make it wrong | 10 minutes | Careful |
+| **Suggest a source**                  | A form: who they are, licence, what they gain                                          | 5 minutes  | Careful |
+| **Improve code, translation or docs** | A pull request                                                                         | Varies     | Normal  |
 
 The signal form asks for the link, what happened in one or two sentences, when and
 where, and why it caught your eye. Then four quick ticks: I opened the source, AI
 helped me write this, I have an interest in it, and I agree to the licence.
-Linking it to a claim is optional.
+Linking it to a prediction is optional.
 
 **A script turns the form into a record.** Nobody retypes anything. It uses no AI
 and treats the text as untrusted. People need a GitHub account at first, which
@@ -187,14 +193,14 @@ and other people's copies may keep it. The form says so before you send.
 - Your own words. Copy at most one short quote.
 - Local and small is welcome. A town rule in Ceará may matter more than another
   report on the same chatbot.
-- Signals that go against a claim are especially welcome.
+- Signals that go against a prediction are especially welcome.
 
 ### What we decline
 
 - No source, or a source nobody else can open.
 - Promotion. If it is your company, product or paper, say so. It can still be
   accepted.
-- Private people, or claims about anyone's character. Public figures appear only
+- Private people, or statements about anyone's character. Public figures appear only
   for what they said or did in public on the topic.
 - Rumours, party campaigning, or text copied from articles.
 
@@ -212,7 +218,7 @@ waiting, the form closes itself and says we are catching up.
   GitHub account has no read-only reviewer role, so they get no write access.
 - When a second person needs to merge, decide whether to move to an organisation.
 - If Carlos is silent for six months, the README says the project is paused.
-- A change to a claim's meaning, or to the levels needs a public
+- A change to a prediction's meaning, or to the levels needs a public
   discussion open for at least seven days. Carlos chose the four levels on 2026-12-26,
   before there was anyone else to ask.
 - Decisions and reasons go in a public log.
@@ -265,13 +271,13 @@ If the licence is unclear, the source starts as **cite**.
 The weekly job in plain steps:
 
 1. Code fetches official figures and a fixed list of feeds. Duplicates are removed.
-2. A small model suggests which claim an item relates to. It has no tools and can
+2. A small model suggests which prediction an item relates to. It has no tools and can
    only fill in a form. Quotes must match the source word for word.
 3. Code works out the levels again.
 4. Everything becomes a proposal. Two AIs check each signal, and the effect of the change decides
-   whether a person must see it: [weekly-loop.md](weekly-loop.md). Items that fit no claim are kept
+   whether a person must see it: [weekly-loop.md](weekly-loop.md). Items that fit no prediction are kept
    as unlinked.
-5. A release is made, with a short note citing claim ids.
+5. A release is made, with a short note citing prediction ids.
 
 **Public repositories with AI in their automation are being attacked.** In 2026
 Microsoft described
@@ -291,10 +297,9 @@ So from day one:
 
 **Every three months,** a person looks through the unlinked signals for new patterns.
 At least a third of that time goes outside the fixed feeds: local press, patents,
-court rulings, job adverts, sources not in English. Three signals with different
-origins, from at least two places or fields, can become a new claim. Between those
-times, AIs propose new claims from the same signals. See
-[weekly-loop.md](weekly-loop.md#claims-and-trends).
+court rulings, job adverts, sources not in English. One quote that predicts something can become a new
+prediction, with a person's yes. Between those times, AIs propose new predictions from the same quotes. See
+[weekly-loop.md](weekly-loop.md#predictions-and-trends).
 
 **If it breaks,** the last good release stays up with its date shown. A fixed set of
 pre-labelled items runs weekly, and AI suggestions pause if accuracy drops.
@@ -304,7 +309,7 @@ confirms that releases still come out.
 
 ## The first data ingestion
 
-**Goal:** prove the whole path on a small set, by hand where needed: the first claims, with
+**Goal:** prove the whole path on a small set, by hand where needed: the first predictions, with
 signals for and against them.
 
 ### Sources, with what we know about licences
@@ -335,7 +340,7 @@ The tasks, in order and with checks, are in [roadmap.md](roadmap.md). In short:
 
 1. Record every licence.
 2. Build the format, the checks and the rule for the levels.
-3. Collect evidence for and against each claim, with a search log.
+3. Collect evidence for and against each prediction, with a search log.
 4. Connect automatic sources, World Bank first. BLS and IBGE wait for a clear
    licence and hold nothing up.
 5. First release, `v0.1`, not announced.
@@ -344,8 +349,8 @@ The tasks, in order and with checks, are in [roadmap.md](roadmap.md). In short:
 
 - Every number leads to its original in two clicks.
 - Two builds from the same files are identical.
-- Every claim has a logged search for evidence against it.
-- At least four claims have direct country-level evidence from outside the US, three
+- Every prediction has a logged search for evidence against it.
+- At least four predictions have direct country-level evidence from outside the US, three
   of them from low or middle income countries and two from Brazil. World totals do
   not count.
 - Every source has a recorded permission.
@@ -361,7 +366,7 @@ The tasks, in order and with checks, are in [roadmap.md](roadmap.md). In short:
 | Step                    | Result                                                                  | Question it answers                              |
 | ----------------------- | ----------------------------------------------------------------------- | ------------------------------------------------ |
 | A. Skeleton             | Repository, record format, checks, three records                        | Is the format simple enough?                     |
-| B. First ingestion      | `v0.1` with the first claims                                            | Can we trace and defend every claim?             |
+| B. First ingestion      | `v0.1` with the first predictions                                       | Can we trace and defend every prediction?        |
 | C. Invited contributors | A stranger adds a signal in under five minutes, then five people add 15 | Will people add good signals?                    |
 | D. Shadow run           | AI suggestions for four weeks, not published                            | Are its suggestions good enough to help?         |
 | E. Open                 | Announcement, weekly releases, game connected                           | Does it grow without wearing out its maintainer? |
@@ -379,7 +384,7 @@ step E. Step D is optional, and nothing waits for it.
    weekly limit and the weekly batch.
 3. **Capture.** A group or company pushes its view. Hence independent originals,
    declared interests and no votes.
-4. **A false claim carries Carlos's name.** Hence dates, counter-evidence, a public
+4. **A false statement carries Carlos's name.** Hence dates, counter-evidence, a public
    correction log and easy rollback.
 5. **A narrow view of the world.** English and US sources dominate. Track the share
    per region in every release and say it openly.

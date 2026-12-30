@@ -7,7 +7,7 @@
     "pt-BR": "Os serviços dependem das mesmas poucas empresas, então uma falha chega a mais lugares."
   },
   "wrong_if": "The largest suppliers lose share for several years, or services keep running when one of them fails.",
-  "claims": [
+  "predictions": [
     {
       "id": "one-fault-many-hospitals",
       "why": "The clearest case, because hospitals can't wait."

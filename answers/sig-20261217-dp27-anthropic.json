@@ -6,7 +6,7 @@
   "on": "2026-12-29",
   "of": "7fbe3c16978c",
   "shows": "Visual Capitalist sorted over 8,000 expert predictions for 2027 into 25 themes. One theme is that AI agents get verified identities, human owners, explicit permissions and formal audits, because they can spend money and make decisions. It is a forecast and doesn't mention laws or countries that require it.",
-  "claims": [{ "id": "ai-programs-carry-id", "effect": "context" }],
+  "predictions": [{ "id": "ai-programs-carry-id", "effect": "context" }],
   "agrees": true,
   "why": "I opened the live page and its bingo card image, where the quote stands. IDs, human owners, audits and the year match, and context is right because no law or country is named. We say one forecast, but it is a theme drawn from several predictions, which is a small detail."
 }

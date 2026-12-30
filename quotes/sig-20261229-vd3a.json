@@ -1,0 +1,22 @@
+{
+  "id": "sig-20261229-vd3a",
+  "status": "proposed",
+  "title": "Over 100,000 humanoid robots will ship in 2027, mostly made in China",
+  "summary": "Microsoft AI chief Mustafa Suleyman expects over 100,000 humanoid robots to ship in 2027, mostly from China. He says they will work in factories and warehouses and displace more workers than people expect. He notes that developing-world workers are often left out of talks about automation.",
+  "url": "https://x.com/mustafasuleyman/status/2137942334503370810",
+  "source": "mustafa-suleyman",
+  "published": "2026-12-29",
+  "opened_on": "2026-12-29",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "suleyman-ai-predictions-2027",
+  "by": 2027,
+  "quote": "100,000+ humanoid robots will ship. The majority of them will be made in China, and used in factories and warehouses.",
+  "factors": ["ai", "economy"],
+  "predictions": [],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

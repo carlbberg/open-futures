@@ -1,0 +1,27 @@
+{
+  "id": "sig-20260301-y5rs",
+  "status": "proposed",
+  "title": "Economists expect workers to get a smaller part of the US economy",
+  "url": "https://www.chicagofed.org/-/media/publications/working-papers/2026/wp2026-07.pdf?sc_lang=en",
+  "source": "chicago-fed",
+  "published": "2026-03-01",
+  "date_note": "The page gives only the month.",
+  "opened_on": "2026-12-30",
+  "places": ["US"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "chicago-fed-ai-forecasts-2026",
+  "by": 2050,
+  "quote": "Economists project a slight downward trend in the share of economic output going to workers, particularly if AI advances quickly.",
+  "predictions": [
+    {
+      "id": "wages-smaller-share",
+      "effect": "expects",
+      "why": "Same change, but only in the United States: from 55.5% in 2025 to 50% in 2050."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

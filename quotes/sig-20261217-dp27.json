@@ -1,0 +1,29 @@
+{
+  "id": "sig-20261217-dp27",
+  "status": "proposed",
+  "title": "AI agents may get IDs and human owners in 2027",
+  "summary": "One forecast for 2027 says AI agents will have IDs and human owners and face audits.",
+  "url": "https://www.visualcapitalist.com/prediction-consensus-what-experts-think-will-happen-in-2027/",
+  "source": "visual-capitalist",
+  "published": "2026-12-17",
+  "opened_on": "2026-12-29",
+  "date_note": "Read the supplied image of the original chart dated December 15, 2026. The article appeared on December 17. The live page did not open.",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "vciu-predictions-database-2027",
+  "by": 2027,
+  "quote": "AI agents get IDs, human owners, and audits",
+  "factors": ["ai", "politics-trust"],
+  "predictions": [
+    {
+      "id": "ai-programs-carry-id",
+      "effect": "context",
+      "why": "An ID and a named owner could show who is responsible. The chart predicts no specific law."
+    }
+  ],
+  "added_by": "Codex, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

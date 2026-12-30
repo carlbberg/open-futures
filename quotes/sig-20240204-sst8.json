@@ -1,0 +1,26 @@
+{
+  "id": "sig-20240204-sst8",
+  "status": "proposed",
+  "title": "A company with one worker will be worth a billion dollars, says the head of OpenAI",
+  "url": "https://fortune.com/2024/02/04/sam-altman-one-person-unicorn-silicon-valley-founder-myth/",
+  "source": "fortune",
+  "published": "2024-02-04",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "altman-one-person-2024",
+  "by": null,
+  "quote": "Which would have been unimaginable without AI and now will happen.",
+  "predictions": [
+    {
+      "id": "one-person-billion",
+      "effect": "expects",
+      "why": "Same change. He sells AI, so he gains if people believe it."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,38 @@
+{
+  "id": "most-workers-without-contract",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["economy", "demography"],
+  "statement": {
+    "en": "Most of the world's workers still have no contract or protection.",
+    "pt-BR": "A maioria dos trabalhadores do mundo continua sem contrato nem proteção."
+  },
+  "test": {
+    "en": "In 2040, more than half of the world's workers still have no contract or protection.",
+    "pt-BR": "Em 2040, mais da metade dos trabalhadores do mundo continua sem contrato nem proteção."
+  },
+  "by": 2040,
+  "wrong_if": "Figures from the International Labour Organization show half or less in informal jobs.",
+  "relations": [],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "The page of the United Nations about work in 2026",
+      "found": "57.9% of the world's workers had informal jobs in 2025."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "The same page",
+      "found": "The share has barely changed since 2015, so it isn't heading below half."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

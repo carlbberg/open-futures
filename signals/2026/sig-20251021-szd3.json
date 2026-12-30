@@ -14,7 +14,7 @@
   "data_until": "2025-06-30",
   "quote": "Survey results indicate that 24% of EU workers have their working time allocated automatically.",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "daily-orders-from-ai",
       "effect": "supports",

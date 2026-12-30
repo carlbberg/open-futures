@@ -1,0 +1,26 @@
+{
+  "id": "sig-20190718-wa9y",
+  "status": "proposed",
+  "title": "By 2030, 90% of people aged six or over will be online",
+  "url": "https://cybersecurityventures.com/how-many-internet-users-will-the-world-have-in-2022-and-in-2030/",
+  "source": "cybersecurity-ventures",
+  "published": "2019-07-18",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "cybersecurity-ventures-internet-2019",
+  "by": 2030,
+  "quote": "90 percent of the human population, aged 6 years and older, will be online by 2030",
+  "predictions": [
+    {
+      "id": "nine-in-ten-online",
+      "effect": "expects",
+      "why": "It leaves out small children. The forecast is from 2019 and looks too fast."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,38 @@
+{
+  "id": "street-sellers-use-ai",
+  "status": "withdrawn",
+  "area": "work-and-money",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "Street sellers use AI to buy stock and set prices.",
+    "pt-BR": "Vendedores de rua usam IA para comprar mercadoria e definir preços."
+  },
+  "test": {
+    "en": "By 2035, most street sellers in at least five countries use AI to buy stock or set prices.",
+    "pt-BR": "Até 2035, a maioria dos vendedores de rua em pelo menos cinco países usa IA para comprar mercadoria ou definir preços."
+  },
+  "by": 2035,
+  "wrong_if": "Surveys show that fewer than half do in all but four countries.",
+  "relations": [
+    {
+      "type": "related",
+      "prediction": "most-workers-without-contract",
+      "why": "Most street sellers work without a contract."
+    }
+  ],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "Many small businesses in poorer countries say that they use AI. We found nothing about street sellers."
+    }
+  ],
+  "not_found": ["We found no study about street sellers and AI."],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

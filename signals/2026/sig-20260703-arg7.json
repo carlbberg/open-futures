@@ -14,7 +14,7 @@
   "data_until": "2026-07-03",
   "quote": "let a company trade with no person in charge of it, and it has sent Congress a bill to make that legal",
   "factors": ["ai", "economy", "politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "company-without-people",
       "effect": "supports",

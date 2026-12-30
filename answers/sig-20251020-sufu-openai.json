@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "b10701ad13e2",
   "shows": "AWS traces its October 19–20, 2025 Northern Virginia disruption to a defect in automated DynamoDB DNS management, with downstream failures including EC2. It does not attribute the defect to AI.",
-  "claims": [],
+  "predictions": [],
   "agrees": false,
   "why": "AWS confirms the October 19–20 Northern Virginia DNS defect and cascading failures. It does not identify hospital outages or any hospitals affected, so this is context for the hospital count."
 }

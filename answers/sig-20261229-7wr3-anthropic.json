@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "54bf76296fd8",
   "shows": "Mustafa Suleyman says that people who own capital will keep getting most of the gains from AI. He wants a tax on AI, and expects it to be more settled by 2028.",
-  "claims": [
+  "predictions": [
     { "id": "tax-on-ai-work", "effect": "expects" },
     { "id": "wages-smaller-share", "effect": "context" },
     { "id": "basic-income", "effect": "context" }

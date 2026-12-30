@@ -6,7 +6,7 @@
   "on": "2026-12-30",
   "of": "b08b491eafd5",
   "shows": "Mustafa Suleyman predicts AI is on track to automate most tasks of computer-based knowledge workers (like lawyers, accountants and project managers) by August 2027, while distinguishing tasks from jobs and expecting job losses over 5 or more years.",
-  "claims": [
+  "predictions": [
     { "id": "fewer-jobs-overall", "effect": "expects" },
     { "id": "jobs-change-not-vanish", "effect": "context" }
   ],

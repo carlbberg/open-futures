@@ -14,7 +14,7 @@
   "data_until": "2026-01-07",
   "quote": "Upon completion, the model will be transferred to the state",
   "factors": ["ai", "geopolitics"],
-  "claims": [
+  "predictions": [
     {
       "id": "governments-run-own-ai",
       "effect": "supports",

@@ -15,7 +15,7 @@
   "data_until": "2025-12-31",
   "quote": "This represents 5.0 percent of the Netherlands’ total electricity consumption, an increase from 4.6 percent in 2024",
   "factors": ["ai", "energy-climate"],
-  "claims": [
+  "predictions": [
     {
       "id": "data-centres-double",
       "effect": "supports",

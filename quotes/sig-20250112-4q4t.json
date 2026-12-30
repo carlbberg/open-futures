@@ -1,0 +1,26 @@
+{
+  "id": "sig-20250112-4q4t",
+  "status": "proposed",
+  "title": "More doctors will ask patients to pay in advance",
+  "url": "https://kevinmd.com/2025/01/health-care-predictions-2025-whats-next-for-ai-access-and-home-care.html",
+  "source": "kevinmd",
+  "published": "2025-01-12",
+  "opened_on": "2026-12-30",
+  "places": ["US"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "kevinmd-predictions-2025",
+  "by": null,
+  "quote": "More doctors will opt for concierge (prepaid) models, creating further access problems for patients who can't afford more expensive care.",
+  "predictions": [
+    {
+      "id": "same-doctor-costs-extra",
+      "effect": "expects",
+      "why": "Same change, seen from the doctors' side, and only in the United States."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

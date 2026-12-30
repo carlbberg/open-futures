@@ -4,7 +4,7 @@
 
 People often learn a job by doing its simple tasks first. AI is now good at many of those tasks. Some companies hire fewer beginners, and some studies find weaker skills when AI is taken away.
 
-**Behind it:** 3 claims, with 5 independent facts for them and 2 against.
+**Behind it:** 3 predictions, with 5 independent facts for them and 2 against.
 
 **It's wrong if:** In rich countries, companies hire as many beginners in 2035 as in 2022, and long studies find no lost skills.
 
@@ -36,16 +36,16 @@ We found no study that follows workers for several years. We can't say how much 
 
 We don't know why close neighbours like Sweden and Norway show different results.
 
-## The claims behind it
+## The predictions behind it
 
-| Claim | Level | For / against | Why it's here |
+| Prediction | Level | For / against | Why it's here |
 | --- | --- | --- | --- |
-| [Fewer first jobs](<../claims/fewer-first-jobs.md>) | early signs, contested | 3 / 1 | Beginners get fewer places to learn. |
-| [Skills lost to AI](<../claims/skills-lost-to-ai.md>) | speculative, contested | 2 / 1 | Experts may lose what they already know. |
-| [Experts run short](<../claims/experts-run-short.md>) | speculative | 1 / 0 | What could follow, if both go on for years. |
+| [Fewer first jobs](<../predictions/fewer-first-jobs.md>) | early signs, contested | 3 / 1 | Beginners get fewer places to learn. |
+| [Skills lost to AI](<../predictions/skills-lost-to-ai.md>) | speculative, contested | 2 / 1 | Experts may lose what they already know. |
+| [Experts run short](<../predictions/experts-run-short.md>) | speculative | 1 / 0 | What could follow, if both go on for years. |
 
 ---
 
-A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
+A trend sums up what its predictions have in common. It isn't extra proof, and it never changes the level of a prediction. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
 
-[All trends and claims](../README.md) · [The data behind this page](../../trends/less-practice-at-skilled-work.json)
+[All trends and predictions](../README.md) · [The data behind this page](../../trends/less-practice-at-skilled-work.json)
