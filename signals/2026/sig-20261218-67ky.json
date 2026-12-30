@@ -1,0 +1,23 @@
+{
+  "id": "sig-20261218-67ky",
+  "status": "proposed",
+  "title": "A Texas bill says AI can't marry, own property or run a company",
+  "summary": "A bill in Texas says AI is not a person. AI could not marry, own property or lead a company, but it could help people lead one. It is only a bill, not a law.",
+  "url": "https://capitol.texas.gov/tlodocs/90R/billtext/html/SB00594I.htm",
+  "source": "state-of-texas",
+  "published": "2026-12-18",
+  "date_note": "The bill's page gives no date. The history of the bill on the same site says that it was filed on 18 December 2026.",
+  "opened_on": "2026-12-29",
+  "places": ["US"],
+  "language": "en",
+  "type": "proposal",
+  "origin_id": "texas-sb594-2026",
+  "by": null,
+  "quote": "An artificial intelligence system is not an individual, a legal entity, or a person for any purpose under the law of this state.",
+  "factors": ["ai", "politics-trust"],
+  "claims": [],
+  "added_by": "Claude, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

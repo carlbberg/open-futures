@@ -17,8 +17,8 @@
   "claims": [
     {
       "id": "three-companies-health-records",
-      "effect": "supports",
-      "why": "Health records moved quickly to very few companies in one large country."
+      "effect": "context",
+      "why": "It counts hospital beds in one country, and not the people whose records are stored."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

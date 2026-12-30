@@ -13,6 +13,13 @@
   _In the source:_ "The US government has ordered Anthropic to bar foreign nationals from its two most capable AI models"\
   _Why it's here:_ One government has done this, for a few weeks. The claim needs 50 with a rule in force.
 
+## What others say about the future
+
+- **[Frontier AI APIs will require risk-based identity checks in 2027](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
+  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman expects frontier AI APIs to require risk-based identity checks in 2027. He says access limits are spreading from cyber models to biology and large general models. He argues that technical regulators and outside auditors will be needed to keep labs honest.\
+  _In the source:_ "Those limits are spreading to the most powerful biology models and even large general purpose models for AI training."\
+  _Checked by:_ two AIs
+
 ## Connected claims
 
 - **Leads to:** [Governments run own AI](<governments-run-own-ai.md>). A country that can't get the strongest AI has a reason to run its own.
@@ -25,6 +32,6 @@
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 2 source records. Last looked at on 2026-12-27.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/strongest-ai-kept-back.json)

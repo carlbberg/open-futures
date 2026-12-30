@@ -1,0 +1,15 @@
+{
+  "id": "sig-20250129-z99z-anthropic",
+  "signal": "sig-20250129-z99z",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "1afff8cb0e13",
+  "shows": "Internet traffic grew more than ten times from 2010 to 2020, and data centres used only 6% more electricity.",
+  "claims": [
+    { "id": "data-centres-double", "effect": "context" },
+    { "id": "ai-tenth-of-electricity", "effect": "context" }
+  ],
+  "agrees": true,
+  "why": "The facts match the page. We disagreed on whether they count, so the link is context now."
+}

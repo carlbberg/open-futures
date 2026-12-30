@@ -33,6 +33,10 @@
 - **[A fault in code made by AI will cause a failure in several industries around the world in 2027](<https://www.forrester.com/press-newsroom/forresters-2027-technology-and-security-predictions-ai-will-account-for-20-of-all-business-technology-spend/>)**\
   Forrester (sells research and advice about technology to companies), 2026-10-21, forecast.\
   _In the source:_ "An AI-generated bug or regression will cause a global outage across multiple industries."
+- **[Cyber attacks on critical infrastructure will get bigger in 2027](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
+  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman expects cyber incidents to surge in 2027 as attack costs fall and know-how spreads. He warns that critical national infrastructure cannot keep pace. He expects the next major attack to be bigger and reach wider.\
+  _In the source:_ "Cyber incidents will explode as the cost of attacks plummet, the know-how proliferates, and critical national infrastructure just can’t keep pace."\
+  _Checked by:_ two AIs
 
 ## Part of a trend
 
@@ -50,6 +54,6 @@
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 6 source records. Last looked at on 2026-12-27.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/ai-fault-or-attack-stops-services.json)

@@ -1,0 +1,12 @@
+{
+  "id": "sig-20191202-c4ns-anthropic",
+  "signal": "sig-20191202-c4ns",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "e30ee8f4a2c4",
+  "shows": "A review of earlier studies finds that shorter hours did not lead to more jobs.",
+  "claims": [{ "id": "work-shared-by-law", "effect": "context" }],
+  "agrees": true,
+  "why": "The facts match the page. We disagreed on whether they count, so the link is context now."
+}

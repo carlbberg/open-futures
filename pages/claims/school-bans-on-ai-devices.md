@@ -26,6 +26,7 @@
 - **[Forty percent of education systems ban phones at school](<https://world-education-blog.org/2025/01/23/to-ban-or-not-to-ban-monitoring-countries-regulations-on-smartphone-use-in-school/>)**\
   UNESCO, Global Education Monitoring Report (United Nations report that argued for limits on phones in class), 2025-01-23. UNESCO counted 79 education systems with a ban on smartphones at school in their laws or policies at the end of 2024, up from 60 a year before.\
   _In the source:_ "bringing the total to 79 (or 40%)"\
+  _Checked by:_ two AIs\
   _Why it's here:_ It is about phones. It shows how fast such rules can spread.
 
 ## Part of a trend
@@ -46,6 +47,6 @@
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 4 source records. Last looked at on 2026-12-26.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/school-bans-on-ai-devices.json)

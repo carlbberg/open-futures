@@ -4,7 +4,7 @@
 
 People often learn a job by doing its simple tasks first. AI is now good at many of those tasks. Some companies hire fewer beginners, and some studies find weaker skills when AI is taken away.
 
-**Behind it:** 3 claims, with 5 independent facts for them and 3 against.
+**Behind it:** 3 claims, with 5 independent facts for them and 2 against.
 
 **It's wrong if:** In rich countries, companies hire as many beginners in 2035 as in 2022, and long studies find no lost skills.
 
@@ -40,7 +40,7 @@ We don't know why close neighbours like Sweden and Norway show different results
 
 | Claim | Level | For / against | Why it's here |
 | --- | --- | --- | --- |
-| [Fewer first jobs](<../claims/fewer-first-jobs.md>) | speculative, contested | 3 / 2 | Beginners get fewer places to learn. |
+| [Fewer first jobs](<../claims/fewer-first-jobs.md>) | early signs, contested | 3 / 1 | Beginners get fewer places to learn. |
 | [Skills lost to AI](<../claims/skills-lost-to-ai.md>) | speculative, contested | 2 / 1 | Experts may lose what they already know. |
 | [Experts run short](<../claims/experts-run-short.md>) | speculative | 1 / 0 | What could follow, if both go on for years. |
 

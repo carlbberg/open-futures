@@ -1,0 +1,12 @@
+{
+  "id": "sig-20250205-n3nr-anthropic",
+  "signal": "sig-20250205-n3nr",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-29",
+  "of": "c2046f85567c",
+  "shows": "In experiments, people who practised writing with an AI tool made less effort but then wrote better cover letters without AI than those who practised alone. It is about learners on a short writing task, not experienced workers who use AI for a long time.",
+  "claims": [{ "id": "skills-lost-to-ai", "effect": "context" }],
+  "agrees": true,
+  "why": "I read the abstract. Less effort while practising with AI and better cover letters in the test without AI match, and the comparison with people who practised alone is right. We leave out the two later experiments, which point the same way. Context is right, because these were learners on a small task."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261229-y6r7-anthropic",
+  "signal": "sig-20261229-y6r7",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "ae93c0e8d779",
+  "shows": "Mustafa Suleyman expects some people to campaign for the rights of AI in 2027. Money earned by AI agents could help pay for it. He thinks this is wrong and dangerous.",
+  "claims": [],
+  "agrees": true,
+  "why": "I read the full text of the post, which the human editor copied from X. Our summary didn't say that he is against it, and a reader could think the opposite."
+}

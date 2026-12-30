@@ -1,0 +1,15 @@
+{
+  "id": "sig-20210601-z74d-anthropic",
+  "signal": "sig-20210601-z74d",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-29",
+  "of": "3be2d32fefd6",
+  "shows": "After trials of a 35 or 36 hour week in Iceland, union contracts signed from 2019 to 2021 mean that about 86% of the working population have moved to shorter hours or gained the right to negotiate them. It doesn't say how many really work less, and the cuts are not mainly a four-day week.",
+  "claims": [
+    { "id": "shorter-week", "effect": "supports" },
+    { "id": "four-day-week", "effect": "context" }
+  ],
+  "agrees": true,
+  "why": "I read the key findings, the timeline and the chapter on the contracts. The two trials, more than 2,500 workers, the move from 40 to 35 or 36 hours and the 86% in the quote match, and the title says that some only won the right. We leave out that some private sector contracts cut only 35 minutes a week, although the report also gives 35 or 36 hours as the result there."
+}

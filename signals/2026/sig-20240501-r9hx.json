@@ -1,0 +1,22 @@
+{
+  "id": "sig-20240501-r9hx",
+  "status": "proposed",
+  "title": "Utah has a law that says AI can't be a person",
+  "summary": "Since 1 May 2024, no public office in Utah may treat AI as a legal person. The same law covers animals, plants, land and water.",
+  "url": "https://le.utah.gov/xcode/Title63G/Chapter32/C63G-32-S102_2024050120240501.html",
+  "source": "state-of-utah",
+  "published": "2024-05-01",
+  "opened_on": "2026-12-29",
+  "places": ["US"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "utah-hb249-2024",
+  "data_until": "2024-05-01",
+  "quote": "a governmental entity may not grant legal personhood to, nor recognize legal personhood in: (1) artificial intelligence",
+  "factors": ["ai", "politics-trust"],
+  "claims": [],
+  "added_by": "Claude, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

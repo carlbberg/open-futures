@@ -2,7 +2,7 @@
 
 > By 2030, the world's data centres use twice as much electricity as in 2024.
 
-**Level:** [early signs, contested](../../docs/levels.md). 3 independent signals for it, 1 against it. To go up a level it needs 1 more independent signal.
+**Level:** [plausible](../../docs/levels.md). 3 independent signals for it, 0 against it.
 
 **It's wrong if:** The world's data centres use less than 830 terawatt-hours in 2030.
 
@@ -21,25 +21,26 @@
   _No quote:_ the link opens a table of figures.\
   _Why it's here:_ Since 2020, their use has grown faster than the rest of the world's use of electricity.
 
-## Points against it
-
-- **[Data centres did far more work in the 2010s with almost the same electricity](<https://arxiv.org/pdf/2501.17805>)**\
-  arXiv (a free archive of papers that other researchers haven't always checked), 2025-01-29. From 2010 to 2020, internet traffic grew more than ten times. Data centres used only 6% more electricity, because machines and buildings got better.\
-  _In the source:_ "data centre electricity use only increased by 6% over the same period due to improvements in hardware and data centre efficiency"\
-  _Why it's here:_ It shows that better machines can cancel out ten years of growth.
-
 ## Adds context, but doesn't count
 
 - **[Data centres used more than 4% of US electricity in 2024](<https://www.pewresearch.org/short-reads/2025/10/24/what-we-know-about-energy-use-at-us-data-centers-amid-the-ai-boom/>)**\
   Pew Research Center (non-profit polling organisation that takes no policy positions), 2025-10-24. The International Energy Agency puts it at 183 terawatt-hours, about as much as Pakistan uses in a year.\
   _In the source:_ "U.S. data centers consumed 183 terawatt-hours (TWh) of electricity in 2024, according to IEA estimates"\
   _Why it's here:_ It gives the use of one country for one year.
+- **[Data centres did far more work in the 2010s with almost the same electricity](<https://arxiv.org/pdf/2501.17805>)**\
+  arXiv (a free archive of papers that other researchers haven't always checked), 2025-01-29. From 2010 to 2020, internet traffic grew more than ten times. Data centres used only 6% more electricity, because machines and buildings got better.\
+  _In the source:_ "data centre electricity use only increased by 6% over the same period due to improvements in hardware and data centre efficiency"\
+  _Why it's here:_ It is about the years before AI grew. Electricity use still rose a little.
 
 ## What others say about the future
 
 - **[By 2030, the world's data centres will use more than twice as much electricity as today](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13503725/>)**\
   Springer Nature (commercial publisher of journals), 2026-08-24, forecast.\
   _In the source:_ "By 2030, DC electricity use is projected to more than double, reaching approximately 945 TWh"
+- **[Top AI labs will use at least 3 to 4 gigawatts for training in 2027](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
+  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman expects the top three labs to use at least 3 to 4 gigawatts for training. He says that costs about 30 to 40 billion dollars a year to run. He expects models at the end of 2027 to use far more computing.\
+  _In the source:_ "The top 3 labs will spend at least 3-4 GW on training (that’s roughly \$30-40B on annual running costs alone)."\
+  _Checked by:_ two AIs
 
 ## Part of a trend
 
@@ -66,6 +67,6 @@
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-28.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 7 source records. Last looked at on 2026-12-28.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/data-centres-double.json)
