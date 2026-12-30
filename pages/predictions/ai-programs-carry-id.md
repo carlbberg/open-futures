@@ -23,6 +23,11 @@ They don't predict it. They ask for it, plan it, imagine it, or speak about some
   Stanford Institute for Human-Centered AI (university institute that studies AI and speaks up for more oversight of it), 2026-12-18, opinion.\
   _In the source:_ "We need to know who is behind the agent"\
   _Compared with our sentence:_ The source says that it's needed. The prediction says that countries will require it.
+- **[AI agents may get IDs and human owners in 2027](<https://www.visualcapitalist.com/prediction-consensus-what-experts-think-will-happen-in-2027/>)**\
+  Visual Capitalist (its charts attract readers and sponsors. Inigo sponsors this one), 2026-12-17, forecast. One forecast for 2027 says AI agents will have IDs and human owners and face audits.\
+  _In the source:_ "AI agents get IDs, human owners, and audits"\
+  _Checked by:_ two AIs\
+  _Compared with our sentence:_ An ID and a named owner could show who is responsible. The chart predicts no specific law.
 
 ## How we would check this
 
@@ -50,6 +55,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 3 source records. Last looked at on 2026-12-27.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/ai-programs-carry-id.json)

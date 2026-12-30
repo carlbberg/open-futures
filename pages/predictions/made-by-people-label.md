@@ -12,6 +12,16 @@
 
 We haven't found anyone else who predicts it.
 
+## Others who talk about it
+
+They don't predict it. They ask for it, plan it, imagine it, or speak about something close.
+
+- **[Sellers may promote goods as made by people in 2027](<https://www.visualcapitalist.com/prediction-consensus-what-experts-think-will-happen-in-2027/>)**\
+  Visual Capitalist (its charts attract readers and sponsors. Inigo sponsors this one), 2026-12-17, forecast. Visual Capitalist lists human work as a reason shoppers may choose a product in 2027.\
+  _In the source:_ "Made-by-humans becomes a selling point"\
+  _Checked by:_ two AIs\
+  _Compared with our sentence:_ Sellers could promote human work without any country legally protecting a label.
+
 ## Points towards it
 
 - **[At least eight groups are making a label for things made by people](<https://www.aol.com/news/race-establish-globally-recognised-ai-003256290.html>)**\
@@ -40,6 +50,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 2 source records. Last looked at on 2026-12-27.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/made-by-people-label.json)

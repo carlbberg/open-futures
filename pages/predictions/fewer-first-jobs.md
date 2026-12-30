@@ -14,6 +14,11 @@ The sentence at the top is our wording. These sources say it in their own words.
   Stanford Institute for Human-Centered AI (university institute that studies AI and speaks up for more oversight of it), 2026-12-18, forecast.\
   _In the source:_ "general acceptance that AI has impacts on early-career jobs"\
   _Compared with our sentence:_ The source is about what people accept. The prediction is about the number of jobs.
+- **[Beginners may find it harder to get office jobs in 2027](<https://www.visualcapitalist.com/prediction-consensus-what-experts-think-will-happen-in-2027/>)**\
+  Visual Capitalist (its charts attract readers and sponsors. Inigo sponsors this one), 2026-12-17, forecast. Visual Capitalist lists a forecast that employers may slow hiring for first office jobs in 2027.\
+  _In the source:_ "Entry-level white-collar hiring comes under pressure"\
+  _Checked by:_ two AIs\
+  _Compared with our sentence:_ The forecast points to weaker hiring but gives no countries or size of the drop.
 - **[AI will leave less work for beginners](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13491148/>)**\
   Wiley (commercial publisher of journals), 2026-08-20, opinion.\
   _In the source:_ "automation will reduce the need for medical physics trainees and entry‐level workforce"\
@@ -74,6 +79,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-29.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 8 source records. Last looked at on 2026-12-29.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/fewer-first-jobs.json)

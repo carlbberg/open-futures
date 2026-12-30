@@ -1,0 +1,29 @@
+{
+  "id": "sig-20261217-fvwh",
+  "status": "proposed",
+  "title": "Sellers may promote goods as made by people in 2027",
+  "summary": "Visual Capitalist lists human work as a reason shoppers may choose a product in 2027.",
+  "url": "https://www.visualcapitalist.com/prediction-consensus-what-experts-think-will-happen-in-2027/",
+  "source": "visual-capitalist",
+  "published": "2026-12-17",
+  "opened_on": "2026-12-29",
+  "date_note": "Read the supplied image of the original chart dated December 15, 2026. The article appeared on December 17. The live page did not open.",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "vciu-predictions-database-2027",
+  "by": 2027,
+  "quote": "Made-by-humans becomes a selling point",
+  "factors": ["economy"],
+  "predictions": [
+    {
+      "id": "made-by-people-label",
+      "effect": "context",
+      "why": "Sellers could promote human work without any country legally protecting a label."
+    }
+  ],
+  "added_by": "Codex, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

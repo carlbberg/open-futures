@@ -25,6 +25,11 @@ We haven't found anyone else who predicts it.
 
 ## Adds context, but doesn't count
 
+- **[Washington State pays for an AI robot in the homes of people who need care](<https://dshs.wa.gov/media/15241/download?inline=>)**\
+  State of Washington (government office that describes its own programmes), 2026-11-01. The US state pays 99 dollars a month for ElliQ through Medicaid, its public health programme. Adults who get care at home can have one. The state's manual lists reminders for daily tasks, and doesn't mention loneliness.\
+  _In the source:_ "A Smart Care Device is an artificial-intelligence (AI) device that interacts and engages with a client"\
+  _Checked by:_ two AIs\
+  _Why it's here:_ A public health programme pays for a robot at home. But it pays for reminders, for adults of any age, and not for company.
 - **[Talking robots and chatbots ease low mood in older people, with no clear effect on loneliness](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13321516/>)**\
   Springer Nature (commercial publisher of journals), 2026-05-07. A review of eight trials with 611 older people found fewer signs of depression among those who used an AI companion. It found no clear effect on loneliness.\
   _In the source:_ "no significant effect was observed for loneliness, and substantial heterogeneity was detected across studies"\
@@ -57,6 +62,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 5 source records. Last looked at on 2026-12-26.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/companion-robots.json)
