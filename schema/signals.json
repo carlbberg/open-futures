@@ -90,7 +90,7 @@
     },
     "predictions": {
       "type": "array",
-      "description": "The predictions and ideas it speaks about. Read by src/level.ts.",
+      "description": "The predictions it speaks about. Read by src/level.ts.",
       "items": {
         "type": "object",
         "additionalProperties": false,

@@ -2,7 +2,7 @@ import { standing } from "./checks.js";
 import { rate } from "./level.js";
 import {
   checkable,
-  futures,
+  predicting,
   type Prediction,
   type Records,
   type Relation,
@@ -16,7 +16,7 @@ export const FORMAT = 4;
 export const asOf = (r: Records): string =>
   [
     ...checkable(r).map((s) => s.opened_on),
-    ...futures(r).map((c) => c.last_checked),
+    ...r.predictions.map((c) => c.last_checked),
     ...r.trends.map((t) => t.last_checked),
   ]
     .sort()
@@ -37,7 +37,7 @@ export interface Link {
   why: string;
 }
 
-/** Every relation of one prediction or idea, whichever file it was written in. */
+/** Every relation of one prediction, whichever file it was written in. */
 export const linksOf = (id: string, predictions: Prediction[]): Link[] => [
   ...predictions.flatMap((c) => (c.id === id ? c.relations : [])),
   ...predictions.flatMap((c) =>
@@ -54,6 +54,14 @@ const yearsOf = (s: Signal): number =>
 
 const live = (items: Signal[]): Signal[] =>
   items.filter((s) => s.status !== "withdrawn");
+
+/** The first and the last year that the sources give for the change, or null when none gives one. */
+function commonBy(quotes: Signal[]): { from: number; to: number } | null {
+  const years = quotes.flatMap((q) => q.by ?? []);
+  return years.length === 0
+    ? null
+    : { from: Math.min(...years), to: Math.max(...years) };
+}
 
 /** What the facts say about one of them. A quote never counts for a level. */
 function judged(c: Prediction, r: Records) {
@@ -84,18 +92,14 @@ function judged(c: Prediction, r: Records) {
     }),
     signals: signals.map((s) => s.id),
     quotes: quotes.map((s) => s.id),
-    relations: linksOf(c.id, futures(r)),
+    /** When it could be common, as the sources that predict it say. */
+    common_by: commonBy(predicting(r, c.id)),
+    relations: linksOf(c.id, r.predictions),
   };
 }
-/** Nobody predicts an idea, so it has no level. Its facts still show. */
-const ideaOf = (c: Prediction, r: Records) => ({
-  ...judged(c, r),
-  level: null,
-  missing: ["a source that predicts it"],
-});
 
 /**
- * Adds up the facts behind the predictions and ideas of each trend. Every study or event counts
+ * Adds up the facts behind the predictions of each trend. Every study or event counts
  * once, also when several of them use it. Nothing here goes back into a prediction.
  */
 function trendsOf(r: Records) {
@@ -160,7 +164,6 @@ export function release(r: Records, today = asOf(r)) {
     credit: "Open Futures, https://github.com/carlbberg/open-futures",
     counts: {
       predictions: predictions.length,
-      ideas: r.ideas.length,
       trends: r.trends.length,
       signals: signals.length,
       quotes: quotes.length,
@@ -171,13 +174,8 @@ export function release(r: Records, today = asOf(r)) {
     },
     trends: trendsOf(r),
     predictions,
-    ideas: r.ideas.map((c) => ideaOf(c, r)),
     signals,
     quotes,
     sources: r.sources,
   };
 }
-
-type Release = ReturnType<typeof release>;
-export type Released =
-  Release["predictions"][number] | Release["ideas"][number];

@@ -84,7 +84,7 @@
     },
     "predictions": {
       "type": "array",
-      "description": "The predictions and ideas it speaks about.",
+      "description": "The predictions it speaks about.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -141,7 +141,7 @@
     },
     "by": {
       "type": ["integer", "null"],
-      "description": "The year it gives, if any."
+      "description": "The year this source gives for the change. For a range of years, the last one. null when it gives none. Never guess."
     }
   }
 }

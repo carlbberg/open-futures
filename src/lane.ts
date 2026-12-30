@@ -1,6 +1,6 @@
 import { sound, status } from "./checks.js";
-import { isFact } from "./level.js";
-import type { Released, release } from "./release.js";
+import { isFact, LEVELS } from "./level.js";
+import type { release } from "./release.js";
 
 type Release = ReturnType<typeof release>;
 
@@ -26,7 +26,6 @@ export interface Verdict {
 }
 
 const [ALONE, ASK, READ] = LANES;
-const ORDER = ["speculative", "early signs", "plausible", "likely"];
 const same = (a: unknown, b: unknown): boolean =>
   JSON.stringify(a) === JSON.stringify(b);
 const byId = <T extends { id: string }>(items: T[]): Map<string, T> =>
@@ -34,15 +33,11 @@ const byId = <T extends { id: string }>(items: T[]): Map<string, T> =>
 
 /** Records and what the build writes from them. Any other file is a rule, a tool or a text. */
 const RECORDS =
-  /^(answers|ideas|predictions|quotes|signals|sources|trends)\/.+\.json$|^pages\/.+\.md$|^checks\/links\.json$|^docs\/source-check\.md$|^scans\/.+\.md$|^(notes|improvements)\/.+\.json$/;
+  /^(answers|predictions|quotes|signals|sources|trends)\/.+\.json$|^pages\/.+\.md$|^checks\/links\.json$|^docs\/source-check\.md$|^scans\/.+\.md$|^(notes|improvements)\/.+\.json$/;
 
-/** The predictions and the ideas, by their ids. */
-const futuresOf = (r: Release): Map<string, Released> =>
-  byId<Released>([...r.predictions, ...r.ideas]);
-
-function futureChanges(before: Release, after: Release): Change[] {
-  const old = futuresOf(before);
-  const now = futuresOf(after);
+function predictionChanges(before: Release, after: Release): Change[] {
+  const old = byId(before.predictions);
+  const now = byId(after.predictions);
   const out: Change[] = [];
   for (const id of old.keys())
     if (!now.has(id)) out.push({ what: `${id}: removed`, lane: ASK });
@@ -50,30 +45,18 @@ function futureChanges(before: Release, after: Release): Change[] {
     const was = old.get(id);
     if (!was) {
       out.push({
-        what: `${id}: new ${c.level === null ? "idea" : "prediction"}`,
+        what: `${id}: new prediction`,
         lane: ASK,
       });
       if (c.level === "likely" || c.approved_by !== null)
         out.push({ what: `${id}: likely, or approved`, lane: READ });
       continue;
     }
-    if ((c.level === null) !== (was.level === null))
-      out.push({
-        what:
-          c.level === null
-            ? `${id}: now only an idea, because no quote predicts it`
-            : `${id}: now a prediction, because a quote predicts it. Its level is ${c.level}`,
-        lane: c.level === "likely" ? READ : ASK,
-      });
-    // An idea has no level that could move.
-    const step =
-      c.level === null || was.level === null
-        ? 0
-        : ORDER.indexOf(c.level) - ORDER.indexOf(was.level);
+    const step = LEVELS.indexOf(c.level) - LEVELS.indexOf(was.level);
     if (step !== 0) {
       const what = `${id}: from ${was.level} to ${c.level}`;
-      // Early signs says little yet, and two AIs checked each fact behind it.
-      if (step < 0 || c.level === "early signs")
+      // The first steps say little yet, and two AIs checked each fact behind them.
+      if (step < 0 || c.level === "speculative" || c.level === "early signs")
         out.push({ what, lane: ALONE, tell: true });
       else out.push({ what, lane: c.level === "likely" ? READ : ASK });
     }
@@ -83,11 +66,13 @@ function futureChanges(before: Release, after: Release): Change[] {
       out.push({ what: `${id}: no longer contested`, lane: ASK });
     if (
       !same(
-        [c.statement, c.wrong_if, c.by, c.area, c.status],
-        [was.statement, was.wrong_if, was.by, was.area, was.status],
+        [c.statement, c.test, c.wrong_if, c.by, c.area, c.status],
+        [was.statement, was.test, was.wrong_if, was.by, was.area, was.status],
       )
     )
       out.push({ what: `${id}: what it says changed`, lane: ASK });
+    if (!same(c.ours, was.ours))
+      out.push({ what: `${id}: what we predict ourselves changed`, lane: ASK });
     if (!same(c.outcome, was.outcome))
       out.push({ what: `${id}: what happened`, lane: ASK });
     if (!same(c.relations, was.relations))
@@ -132,7 +117,7 @@ export function judge(
   const items = [...after.signals, ...after.quotes];
   const blocked: Verdict["blocked"] = [];
   const changes = [
-    ...futureChanges(before, after),
+    ...predictionChanges(before, after),
     ...trendChanges(before, after),
   ];
   const kind = (s: (typeof items)[number]): string =>

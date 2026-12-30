@@ -43,13 +43,7 @@ import {
   recordsAt,
   stale,
 } from "./open.js";
-import {
-  checkable,
-  futures,
-  load,
-  type Records,
-  type Signal,
-} from "./records.js";
+import { checkable, load, type Records, type Signal } from "./records.js";
 import { release } from "./release.js";
 import { hints } from "./review.js";
 import { finish, free, take } from "./take.js";
@@ -72,7 +66,7 @@ const HELP = `npm run -s work -- <command>
   ready   [--argued]                        says what the page still lacks
   note    --skill check-signals --kind page|rule|script --what "..." --ai Codex --company openai
   lessons [<improvement>]                   what went wrong, or the days before and after a change
-  hints                                     predictions, ideas and signals that don't fit well yet
+  hints                                     predictions and signals that don't fit well yet
   score   <2027-01>                         counts what an exam caught
 
 Only when Carlos says so, in this conversation:
@@ -282,19 +276,19 @@ const commands: Record<string, () => void> = {
         `Link: ${s.url}`,
         `Quote: ${s.quote ?? "none, because the link opens a table of figures"}`,
         "",
-        "Open the page. Say what it shows, and choose the predictions and ideas it speaks about, or none:",
-        ...futures(load(".")).map((c) => `- ${c.id}: ${c.statement.en}`),
+        "Open the page. Say what it shows, and choose the predictions it speaks about, or none:",
+        ...load(".").predictions.map((c) => `- ${c.id}: ${c.statement.en}`),
       ].join("\n"),
     );
   },
   answer() {
-    const known = new Set(futures(load(".")).map((c) => c.id));
+    const known = new Set(load(".").predictions.map((c) => c.id));
     const predictions =
       need("predictions") === "none" ? [] : need("predictions").split(",");
     const chosen = predictions.map((c) => {
       const [prediction = "", effect = ""] = c.trim().split(":");
       if (!known.has(prediction))
-        throw new Error(`There is no prediction or idea ${prediction}`);
+        throw new Error(`There is no prediction ${prediction}`);
       if (!["supports", "weakens", "context", "expects"].includes(effect))
         throw new Error(
           `${prediction}: say supports, weakens, context or expects after a colon`,

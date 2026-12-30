@@ -43,11 +43,11 @@ export interface Signal {
   data_from?: string;
   /** Facts only. */
   data_until?: string;
-  /** Quotes only: the year it gives. */
+  /** Quotes only: the year it gives for the change. For a range of years, the last one. */
   by?: number | null;
   quote: string | null;
   factors?: string[];
-  /** What it says about a prediction or an idea. A quote only expects it. */
+  /** What it says about a prediction. A quote only expects it. */
   predictions: { id: string; effect: Effect; why: string }[];
   added_by: string;
   used_ai: boolean;
@@ -59,21 +59,29 @@ export interface Signal {
 }
 export interface Relation {
   type: "part_of" | "leads_to" | "works_against" | "contradicts" | "related";
-  /** The other prediction or idea. */
+  /** The other prediction. */
   prediction: string;
   why: string;
 }
-/**
- * Something that could happen. The same shape is used for a prediction, which somebody made, and
- * for an idea, which nobody predicts as far as we know. The folder says which one it is.
- */
+/** Something that could happen. At least one source predicts it, or we do, or both. */
 export interface Prediction {
   id: string;
   status: "draft" | "frozen" | "withdrawn";
   area:
     "health" | "technology" | "education" | "everyday-life" | "work-and-money";
   factors: string[];
+  /** The title: what could happen, without a number or a year. */
   statement: { en: string; "pt-BR": string };
+  /** How we would check it. The numbers and the year in it are ours, not the sources'. */
+  test: { en: string; "pt-BR": string };
+  /** We predict it too, and say why. It is never a quote, a fact or a forecast that agrees. */
+  ours?: {
+    why: string;
+    since: string;
+    /** Only for records from before the rule that ours need a fact. */
+    before_rule?: true;
+  };
+  /** The year in our test. */
   by: number;
   wrong_if: string;
   relations: Relation[];
@@ -116,7 +124,7 @@ export const PARTS = [
   "meaning",
   "unknown",
 ] as const;
-/** A direction that several predictions and ideas point to. It is a summary, and never evidence. */
+/** A direction that several predictions point to. It is a summary, and never evidence. */
 export interface Trend {
   id: string;
   status: "draft" | "frozen" | "withdrawn";
@@ -139,7 +147,6 @@ export interface Records {
   /** What others say about the future. */
   quotes: Signal[];
   predictions: Prediction[];
-  ideas: Prediction[];
   trends: Trend[];
   /** The pages of the weekly hour. They aren't part of the release. */
   weeks: Week[];
@@ -153,17 +160,19 @@ const byId = (a: { id: string }, b: { id: string }): number =>
 /** Everything with a link that somebody has to check: the facts and the quotes. */
 export const checkable = (r: Pick<Records, "signals" | "quotes">): Signal[] =>
   [...r.signals, ...r.quotes].sort(byId);
-/** Everything that could happen: the predictions and the ideas. */
-export const futures = (
-  r: Pick<Records, "predictions" | "ideas">,
-): Prediction[] => [...r.predictions, ...r.ideas].sort(byId);
+/** The quotes that really predict something: a forecast or an opinion that expects it. */
+export const predicting = (r: Pick<Records, "quotes">, id: string): Signal[] =>
+  r.quotes.filter(
+    (q) =>
+      q.status !== "withdrawn" &&
+      q.predictions.some((l) => l.id === id && predicts(q.type, l.effect)),
+  );
 
 const KINDS = [
   "sources",
   "signals",
   "quotes",
   "predictions",
-  "ideas",
   "trends",
 ] as const;
 /** Read with the records, but never released. */
@@ -182,10 +191,9 @@ function folder(root: string, kind: string): { file: string; data: unknown }[] {
 function schemas(root: string): Record<string, ValidateFunction> {
   return Object.fromEntries(
     [...KINDS, ...INSIDE]
-      .map((k) => [k, k === "ideas" ? "predictions" : k] as const)
-      .filter(([, name]) => existsSync(join(root, "schema", `${name}.json`)))
-      .map(([k, name]) => {
-        const path = join(root, "schema", `${name}.json`);
+      .filter((k) => existsSync(join(root, "schema", `${k}.json`)))
+      .map((k) => {
+        const path = join(root, "schema", `${k}.json`);
         return [
           k,
           new Ajv2020({ allErrors: true }).compile(read(path) as object),
@@ -232,25 +240,36 @@ function loops(
   return false;
 }
 
-/** The rules for predictions and ideas, and for the links between them. */
-function predictionProblems(r: Records): string[] {
+/** Somebody has to stand behind each prediction: a source, or we, with a fact. */
+function backingProblems(r: Records): string[] {
   const bad: string[] = [];
-  const all = futures(r);
-  const known = new Set(all.map((c) => c.id));
-  const said = new Set(
-    r.quotes
-      .filter((q) => q.status !== "withdrawn")
-      .flatMap((q) => q.predictions.filter((l) => predicts(q.type, l.effect)))
+  const backed = new Set(
+    r.signals
+      .filter((s) => s.status !== "withdrawn" && isFact(s.type))
+      .flatMap((s) => s.predictions.filter((l) => l.effect === "supports"))
       .map((l) => l.id),
   );
-  // No source, no prediction.
-  for (const c of r.predictions)
-    if (!said.has(c.id))
-      bad.push(`${c.id}: nobody predicts this, so it belongs in ideas/`);
-  for (const c of r.ideas)
-    if (said.has(c.id))
-      bad.push(`${c.id}: a quote predicts this, so it belongs in predictions/`);
+  for (const c of r.predictions.filter((x) => x.status !== "withdrawn")) {
+    if (!c.ours && predicting(r, c.id).length === 0)
+      bad.push(
+        `${c.id}: nobody predicts this. It needs a quote that does, or our own reason in "ours"`,
+      );
+    if (c.ours && !c.ours.before_rule && !backed.has(c.id))
+      bad.push(`${c.id}: we predict this without a fact that supports it`);
+  }
+  return bad;
+}
+
+/** The rules for predictions, and for the links between them. */
+function predictionProblems(r: Records): string[] {
+  const bad: string[] = [];
+  const all = r.predictions;
+  const known = new Set(all.map((c) => c.id));
   for (const c of all) {
+    if (/\p{Nd}/u.test(c.statement.en + c.statement["pt-BR"]))
+      bad.push(
+        `${c.id}: the title has a number or a year in it. Those go in "test"`,
+      );
     if ((c.approved_by === null) !== (c.approved_on === null))
       bad.push(`${c.id}: an approval needs both a person and a date`);
     for (const l of c.relations) {
@@ -278,7 +297,7 @@ const LONGEST = 500;
 /** The rules for trends. */
 function trendProblems(r: Records): string[] {
   const bad: string[] = [];
-  const predictions = new Map(futures(r).map((c) => [c.id, c]));
+  const predictions = new Map(r.predictions.map((c) => [c.id, c]));
   const signals = new Map(checkable(r).map((s) => [s.id, s]));
   for (const t of r.trends) {
     if ((t.approved_by === null) !== (t.approved_on === null))
@@ -309,11 +328,14 @@ function trendProblems(r: Records): string[] {
   return bad;
 }
 
-/** The rules that a format cannot express. Returns one line per problem. */
-export function problems(r: Records): string[] {
+/**
+ * The rules that a format cannot express. Returns one line per problem. Records of the past may
+ * come from before the rule that somebody has to stand behind each prediction.
+ */
+export function problems(r: Records, past = false): string[] {
   const bad: string[] = [];
   const sources = new Map(r.sources.map((s) => [s.id, s]));
-  const predictions = new Set(futures(r).map((c) => c.id));
+  const predictions = new Set(r.predictions.map((c) => c.id));
   const all = checkable(r);
   for (const id of repeated(KINDS.flatMap((k) => r[k].map((x) => x.id))))
     bad.push(`${id}: this id is used twice`);
@@ -347,6 +369,7 @@ export function problems(r: Records): string[] {
   }
   bad.push(
     ...predictionProblems(r),
+    ...(past ? [] : backingProblems(r)),
     ...trendProblems(r),
     ...reviewProblems(r),
     ...improvementProblems(r.notes, r.improvements),
@@ -368,12 +391,13 @@ function attach(r: Records, answers: AiCheck[]): string[] {
 }
 
 /** Reads everything and stops with a list of problems if a single record is wrong. */
-export function load(root: string): Records {
+export function load(root: string, past = false): Records {
   // Records in the old layout would be left out without a word.
-  if (folder(root, "claims").length > 0)
-    throw new Error(
-      "claims/ is the old layout: use scripts/to-predictions.mjs",
-    );
+  for (const old of ["claims", "ideas"])
+    if (folder(root, old).length > 0)
+      throw new Error(
+        `${old}/ is the old layout: use scripts/to-predictions.mjs`,
+      );
   const check = schemas(root);
   const bad: string[] = [];
   const out: Record<string, unknown[]> = {};
@@ -391,7 +415,7 @@ export function load(root: string): Records {
   if (bad.length === 0) {
     bad.push(...attach(out as unknown as Records, out.answers as AiCheck[]));
     delete out.answers;
-    bad.push(...problems(out as unknown as Records));
+    bad.push(...problems(out as unknown as Records, past));
   }
   if (bad.length > 0) throw new Error(bad.join("\n"));
   return out as unknown as Records;

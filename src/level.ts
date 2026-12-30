@@ -12,7 +12,15 @@ export const isFact = (t: SignalType): t is Fact =>
 export const predicts = (t: SignalType, effect: Effect): boolean =>
   effect === "expects" && (t === "forecast" || t === "opinion");
 
-export type Level = "speculative" | "early signs" | "plausible" | "likely";
+/** From the lowest to the highest. */
+export const LEVELS = [
+  "no signals yet",
+  "speculative",
+  "early signs",
+  "plausible",
+  "likely",
+] as const;
+export type Level = (typeof LEVELS)[number];
 
 export interface Sign {
   type: SignalType;
@@ -27,7 +35,7 @@ export interface Sign {
 export interface Evidence {
   signals: Sign[];
   lookedAgainst: boolean;
-  /** The origins of the forecasts that say the same. Opinions and scenarios are left out. */
+  /** The origins of the forecasts that say the same. Opinions, scenarios and what we predict ourselves are left out. */
   forecasts: string[];
   approved: boolean;
 }
@@ -64,6 +72,7 @@ export function rate(e: Evidence): Rating {
     `${String(n - net)} more independent signal${n - net === 1 ? "" : "s"}`,
   ];
   const steps: [Level, [boolean, string][]][] = [
+    ["speculative", [[signals_for > 0, "a first signal for it"]]],
     ["early signs", [enough(2)]],
     [
       "plausible",
@@ -95,7 +104,7 @@ export function rate(e: Evidence): Rating {
     ],
   ];
 
-  let level: Level = "speculative";
+  let level: Level = "no signals yet";
   let missing: string[] = [];
   for (const [next, needs] of steps) {
     missing = needs.filter(([ok]) => !ok).map(([, what]) => what);

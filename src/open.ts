@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { OpenWork } from "./jobs.js";
 import { judge, LANES } from "./lane.js";
-import { checkable, futures, load, type Records } from "./records.js";
+import { checkable, load, type Records } from "./records.js";
 import { guard } from "./improve.js";
 import { release } from "./release.js";
 import { unfit } from "./review.js";
@@ -32,11 +32,12 @@ export function recordsAt(commit: string): Records {
     const tar = join(dir, "all.tar");
     git("archive", "-o", tar, commit);
     execFileSync("tar", ["-xf", tar, "-C", dir]);
-    if (existsSync(join(dir, "claims"))) {
+    const old = ["claims", "ideas"].some((f) => existsSync(join(dir, f)));
+    if (old) {
       modern(dir);
       cpSync("schema", join(dir, "schema"), { recursive: true });
     }
-    return load(dir);
+    return load(dir, old);
   } finally {
     rmSync(dir, { recursive: true });
   }
@@ -55,7 +56,7 @@ export const inDraft = <T>(path: string, otherwise: T): T =>
 export const filesSince = (from: string, ...to: string[]): string[] =>
   lines(git("diff", "--name-only", "--no-renames", from, ...to))
     // The old layout. What its records say is compared after `modern`.
-    .filter((f) => !f.startsWith("claims/"));
+    .filter((f) => !/^(claims|ideas)\//.test(f));
 export const newFiles = (): string[] =>
   lines(git("ls-files", "--others", "--exclude-standard"));
 
@@ -102,7 +103,7 @@ export function openWork(): OpenWork[] {
           alone: v.blocked.length === 0 && v.lane === LANES[0],
           changes: v.changes,
           passages: [
-            ...predictionPassages(futures(was), futures(now)),
+            ...predictionPassages(was.predictions, now.predictions),
             ...passages(was.trends, now.trends),
             ...skills.flatMap((f) =>
               skillPassages(f, textAt(base, f), textAt(commit, f)),
@@ -128,13 +129,11 @@ export function openWork(): OpenWork[] {
  */
 export function stale(now: Records): string[] {
   const predictionsAt = new Map<string, Map<string, string>>();
-  // An idea has no level, so the number of facts for it says how it stands.
   const stand = (r: Records): Map<string, string> => {
-    const { predictions, ideas } = release(r);
     return new Map(
-      [...predictions, ...ideas].map((c) => [
+      release(r).predictions.map((c) => [
         c.id,
-        `${c.level ?? String(c.signals_for)} ${String(c.contested)} ${c.status} ${c.outcome?.answer ?? ""}`,
+        `${c.level} ${String(c.contested)} ${c.status} ${c.outcome?.answer ?? ""}`,
       ]),
     );
   };

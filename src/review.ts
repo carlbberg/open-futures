@@ -2,16 +2,17 @@ import { sound } from "./checks.js";
 import { isFact, predicts } from "./level.js";
 import {
   checkable,
-  futures,
   type Prediction,
   type Records,
   type Signal,
 } from "./records.js";
 
-/** A pattern needs this many records with different origins, or a trend this many predictions. */
+/** A trend needs this many predictions. */
 const ENOUGH = 3;
 /** Cards about predictions and trends that may wait for a person at the same time. */
 const ROOM = 3;
+/** Quotes that one job names. The command hints shows all of them. */
+const SHOWN = 10;
 const KIND = /^(due|new-prediction|tidy|trends)-/;
 
 /** The year of a prediction is over, and nobody wrote down what happened. */
@@ -23,11 +24,14 @@ export const due = (
 
 const live = (r: Records): Signal[] =>
   checkable(r).filter((s) => s.status !== "withdrawn");
-/** Checked signals and quotes that fit no prediction or idea yet. */
+/** Checked signals and quotes that fit no prediction yet. */
 const loose = (r: Records): Signal[] =>
   live(r).filter((s) => s.predictions.length === 0 && sound(s));
-const origins = (items: Signal[]): number =>
-  new Set(items.map((s) => s.origin_id)).size;
+/** Those that predict something. A price on a market is only ever context. */
+const unplaced = (r: Records): Signal[] =>
+  loose(r).filter(
+    (s) => predicts(s.type, "expects") && !s.origin_id.startsWith("market-"),
+  );
 
 /** What the skill review-predictions has to do. A file in scans/ with the name of the job says it's done. */
 export function reviews(
@@ -35,29 +39,27 @@ export function reviews(
   at: { today: string; week: string; scans: string[]; open: string[] },
 ): { id: string; what: string }[] {
   const month = at.today.slice(0, 7);
-  const found = loose(r);
-  const last = at.scans
-    .filter((s) => s.startsWith("new-prediction-"))
-    .map((s) => s.replace("new-prediction-", ""))
-    .sort()
-    .at(-1);
+  const found = unplaced(r);
   // Predictions and trends wait until most of what they rest on has been checked.
   const settled = live(r).filter(sound).length * 2 >= live(r).length;
   const all = [
-    ...futures(r)
+    ...r.predictions
       .filter((c) => due(c, at.today))
       .map((c) => ({
         id: `due-${c.id}`,
-        what: `Its time is over. Find out if it happened: "${c.statement.en}"`,
+        what: `Its time is over. Find out if it happened: "${c.test.en}"`,
       })),
-    // It starts from what somebody said: no source, no prediction.
-    ...(found.some((s) => predicts(s.type, "expects")) &&
-    origins(found) >= ENOUGH &&
-    (!last || found.some((s) => s.opened_on >= last))
+    // One source is enough, and a person decides.
+    ...(found.length > 0
       ? [
           {
             id: `new-prediction-${at.week}`,
-            what: `See if some of the ${String(found.length)} signals and quotes that fit nowhere make a new prediction`,
+            what: `Make a new prediction from one of these quotes, which fit nowhere: ${found
+              .slice(0, SHOWN)
+              .map((s) => s.id)
+              .join(
+                ", ",
+              )}${found.length > SHOWN ? `, and ${String(found.length - SHOWN)} more` : ""}`,
           },
         ]
       : []),
@@ -65,7 +67,7 @@ export function reviews(
       ? [
           {
             id: `tidy-${month}`,
-            what: "Merge, link, reword or withdraw predictions or ideas, one change",
+            what: "Merge, link, reword or withdraw predictions, one change",
           },
           {
             id: `trends-${month}`,
@@ -85,34 +87,30 @@ export function unfit(
   after: Records,
 ): { id: string; status: string }[] {
   const out: { id: string; status: string }[] = [];
-  const old = new Set([...futures(before), ...before.trends].map((x) => x.id));
-  const now = new Set([...futures(after), ...after.trends].map((x) => x.id));
+  const old = new Set(
+    [...before.predictions, ...before.trends].map((x) => x.id),
+  );
+  const now = new Set([...after.predictions, ...after.trends].map((x) => x.id));
   for (const id of old)
     if (!now.has(id))
       out.push({ id, status: "deleted. Set its status to withdrawn instead" });
-  for (const c of after.ideas)
-    if (!old.has(c.id))
-      out.push({
-        id: c.id,
-        status: "a new one starts from a quote. No source, no prediction",
-      });
   const predictions = after.predictions.filter((c) => !old.has(c.id));
-  for (const c of predictions) {
-    const mine = live(after).filter((s) =>
-      s.predictions.some((l) => l.id === c.id),
-    );
-    if (origins(mine) < ENOUGH || !mine.some((s) => isFact(s.type)))
+  // Everything else that a prediction needs is checked in src/records.ts.
+  const early = new Set(
+    before.predictions.filter((c) => c.ours?.before_rule).map((c) => c.id),
+  );
+  for (const c of after.predictions)
+    if (c.ours?.before_rule && !early.has(c.id))
       out.push({
         id: c.id,
-        status: `a new prediction needs ${String(ENOUGH)} signals or quotes with different origins, and one of them a fact`,
+        status: "only old records may use before_rule. It needs a fact",
       });
-  }
   const trends = after.trends.filter((t) => !old.has(t.id));
   for (const t of trends)
     if (t.predictions.length < ENOUGH)
       out.push({
         id: t.id,
-        status: `a new trend needs ${String(ENOUGH)} predictions or ideas`,
+        status: `a new trend needs ${String(ENOUGH)} predictions`,
       });
   if (KIND.test(job) && predictions.length + trends.length > 1)
     out.push({ id: job, status: "one new prediction or trend at a time" });
@@ -123,7 +121,7 @@ export function unfit(
 export function reviewProblems(r: Records): string[] {
   const bad: string[] = [];
   const signals = new Map(live(r).map((s) => [s.id, s]));
-  for (const { id, by, outcome } of futures(r)) {
+  for (const { id, by, outcome } of r.predictions) {
     if (!outcome) continue;
     if (outcome.on <= `${String(by)}-12-31`)
       bad.push(`${id}: its time isn't over yet`);
@@ -156,15 +154,14 @@ const COMMON = new Set(
 );
 const wordsOf = (c: Prediction): Set<string> =>
   new Set(
-    (c.statement.en.toLowerCase().match(/[a-z]{4,}/g) ?? []).filter(
+    (c.test.en.toLowerCase().match(/[a-z]{4,}/g) ?? []).filter(
       (w) => !COMMON.has(w),
     ),
   );
 
 /** Lists that help to see what doesn't fit, so nobody has to read them all. */
 export function hints(r: Records): [string, string[]][] {
-  const ideas = new Set(r.ideas.map((c) => c.id));
-  const predictions = futures(r).filter(
+  const predictions = r.predictions.filter(
     (c) => c.status !== "withdrawn" && !c.outcome,
   );
   const linked = new Set(
@@ -213,16 +210,19 @@ export function hints(r: Records): [string, string[]][] {
       .filter((t) => t.status !== "withdrawn")
       .flatMap((t) => t.predictions.map((c) => c.id)),
   );
-  const line = (c: Prediction): string =>
-    `${c.id}${ideas.has(c.id) ? " (idea)" : ""}: ${c.statement.en}`;
+  const line = (c: Prediction): string => `${c.id}: ${c.statement.en}`;
   return [
     [
-      "Checked signals and quotes that fit no prediction or idea",
+      "Checked quotes that predict something we don't have",
+      unplaced(r).map((s) => `${s.id}, ${s.type}: ${s.title}`),
+    ],
+    [
+      "Checked signals and quotes that fit no prediction",
       loose(r).map((s) => `${s.id}, ${s.type}: ${s.title}`),
     ],
-    ["Predictions and ideas with similar words and no link", alike],
+    ["Predictions with similar words and no link", alike],
     [
-      "Predictions and ideas with no link at all",
+      "Predictions with no link at all",
       predictions
         .filter((c) => ![...linked].some((l) => l.startsWith(`${c.id} `)))
         .map(line),

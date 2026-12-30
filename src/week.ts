@@ -3,7 +3,6 @@ import { standing } from "./checks.js";
 import { type Change, judge, LANES } from "./lane.js";
 import {
   checkable,
-  futures,
   PARTS,
   type Prediction,
   type Records,
@@ -82,7 +81,7 @@ function differ(name: string, old: string[], now: string[]): Passage[] {
     after: come[i] ?? "",
   }));
 }
-/** What a person needs to read before saying yes to a prediction or an idea. */
+/** What a person needs to read before saying yes to a prediction. */
 export function predictionPassages(
   before: Prediction[],
   after: Prediction[],
@@ -91,6 +90,8 @@ export function predictionPassages(
     c
       ? [
           c.statement.en,
+          ...(c.ours ? [`Predicted by Open Futures: ${c.ours.why}`] : []),
+          `It came true if: ${c.test.en}`,
           `It's wrong if: ${c.wrong_if}`,
           ...(c.status === "withdrawn" ? ["This one is withdrawn."] : []),
           ...(c.outcome
@@ -184,9 +185,7 @@ export function prepare(at: {
   const told = judge(release(at.before), now, [])
     .changes.filter((c) => c.tell)
     .map((c) => {
-      const prediction = [...now.predictions, ...now.ideas].find(
-        (x) => x.id === about(c.what),
-      );
+      const prediction = now.predictions.find((x) => x.id === about(c.what));
       return `${c.what}. "${prediction?.statement.en ?? ""}"`;
     });
   const answered = new Set(
@@ -225,8 +224,9 @@ export function prepare(at: {
 
   const old = new Set(checkable(at.before).map((s) => s.id));
   const searches = (r: Records): number =>
-    futures(r).flatMap((c) => c.search_log.filter((l) => l.searched !== false))
-      .length;
+    r.predictions.flatMap((c) =>
+      c.search_log.filter((l) => l.searched !== false),
+    ).length;
   const looks = (r: Records): number =>
     checkable(r).flatMap((s) => s.ai_checks ?? []).length;
   return {

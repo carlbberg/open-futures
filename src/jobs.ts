@@ -5,8 +5,8 @@ import type { Result } from "./quotes.js";
 import {
   checkable,
   cited,
-  futures,
   PARTS,
+  predicting,
   type Records,
   type Signal,
 } from "./records.js";
@@ -214,15 +214,16 @@ export function jobs(
     }));
 
   const recent = (id: string, side: "for" | "against"): boolean =>
-    (futures(r).find((c) => c.id === id)?.search_log ?? []).some(
+    (r.predictions.find((c) => c.id === id)?.search_log ?? []).some(
       (l) =>
         l.looked_for === side &&
         l.searched !== false &&
         Date.parse(at.today) - Date.parse(l.on) < REST * DAY,
     );
-  const { predictions, ideas } = release(r);
-  const wanted = [...predictions, ...ideas]
-    .filter((c) => c.status !== "withdrawn" && !c.outcome && !due(c, at.today))
+  const wanted = release(r)
+    .predictions.filter(
+      (c) => c.status !== "withdrawn" && !c.outcome && !due(c, at.today),
+    )
     .sort(
       (a, b) =>
         Number(trendPredictions.has(b.id)) -
@@ -243,9 +244,10 @@ export function jobs(
       id: `gap-${c.id}`,
       kind: "search",
       what:
-        c.level === null
-          ? `Look for a source that predicts "${c.statement.en}" Look for facts about it too`
-          : `Look for facts about "${c.statement.en}" It needs ${c.missing.join(", ")}`,
+        `Look for facts about "${c.statement.en}" It needs ${c.missing.join(", ")}` +
+        (predicting(r, c.id).length === 0
+          ? ". Look for a source that predicts it too"
+          : ""),
     }));
   const week = monday(at.today);
   const open: Job[] = at.scans.includes(week)
@@ -254,7 +256,7 @@ export function jobs(
         {
           id: `open-${week}`,
           kind: "search",
-          what: `Look for news that fits no prediction or idea, and write scans/${week}.md`,
+          what: `Look for news that fits no prediction, and write scans/${week}.md`,
         },
       ];
   if (!at.scans.includes(`views-${week}`))

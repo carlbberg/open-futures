@@ -120,7 +120,7 @@ export function merge(
   } catch (e) {
     const said = e as { stdout?: Buffer | string; message?: string };
     git("reset", "-q", "--hard", "origin/draft");
-    git("clean", "-q", "-fd", "pages", "quotes", "predictions", "ideas");
+    git("clean", "-q", "-fd", "pages", "quotes", "predictions");
     throw new Error(
       `job/${job} stays out. ${said.message ?? ""}\n${String(said.stdout ?? "").slice(-1500)}`.trim(),
       { cause: e },

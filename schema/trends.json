@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "trends",
-  "description": "A direction that several predictions and ideas point to. A summary of them, and never evidence.",
+  "description": "A direction that several predictions point to. A summary of them, and never evidence.",
   "type": "object",
   "additionalProperties": false,
   "required": [

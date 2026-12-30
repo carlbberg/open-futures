@@ -4,30 +4,37 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { predicts } from "./level.js";
 import { outdated, pages, titleOf, writePages } from "./pages.js";
-import { checkable, cited, futures, load } from "./records.js";
+import { checkable, cited, load, predicting, type Records } from "./records.js";
+import { ready } from "./ready.js";
 import { release } from "./release.js";
 import { weekPages } from "./week.js";
 
-const records = load(".");
-const made = new Map([...pages(release(records)), ...weekPages(records)]);
+const all = (from: string): [Records, Map<string, string>] => {
+  const r = load(from);
+  return [r, new Map([...pages(release(r)), ...weekPages(r)])];
+};
+const [records, made] = all(ready());
 const titleText = (s: string): string => `**[${s}]`;
-const ideas = new Set(records.ideas.map((c) => c.id));
-const home = (id: string): string => (ideas.has(id) ? "ideas" : "predictions");
 const page = (id: string): string =>
-  made.get(`pages/${home(id)}/${id}.md`) ?? "";
+  made.get(`pages/predictions/${id}.md`) ?? "";
 const part = (body: string, title: string): string =>
   body.split(`## ${title}\n`)[1]?.split("\n## ")[0] ?? "";
 
 describe("the pages", () => {
   it("match the records (if not, run npm run build and commit pages/)", () => {
-    expect(outdated(".", made)).toEqual([]);
+    expect(outdated(".", all(".")[1])).toEqual([]);
   });
 
-  it("show every prediction and idea, its test and every signal and quote about it", () => {
+  it("show every prediction, its test and every signal and quote about it", () => {
     const index = made.get("pages/README.md") ?? "";
-    for (const c of futures(records)) {
-      expect(index).toContain(`(<${home(c.id)}/${c.id}.md>)`);
-      expect(page(c.id)).toContain("**It's wrong if:**");
+    for (const c of records.predictions) {
+      expect(index).toContain(`(<predictions/${c.id}.md>)`);
+      const how = part(page(c.id), "How we would check this");
+      expect(how).toContain("These numbers are ours, not the sources'.");
+      expect(how).toContain("**It came true if:**");
+      expect(how).toContain("**It's wrong if:**");
+      expect(page(c.id)).toContain("**Level:**");
+      expect(page(c.id)).toContain("**When could this be common?**");
     }
     for (const s of checkable(records).filter((x) => x.status !== "withdrawn"))
       for (const l of s.predictions)
@@ -35,7 +42,7 @@ describe("the pages", () => {
   });
 
   it("give a link for every finding that isn't a signal, and say if it wasn't opened", () => {
-    for (const c of futures(records)) {
+    for (const c of records.predictions) {
       const lines = page(c.id).split("\n");
       for (const n of c.not_counted) {
         const line = lines.find((l) => l.includes(`(<${n.url}>)`)) ?? "";
@@ -57,7 +64,7 @@ describe("the pages", () => {
       expect(made.get("pages/README.md")).toContain(`(<trends/${t.id}.md>)`);
       expect(body).not.toMatch(/[{}]/);
       for (const { id } of t.predictions) {
-        expect(body).toContain(`(<../${home(id)}/${id}.md>)`);
+        expect(body).toContain(`(<../predictions/${id}.md>)`);
         expect(page(id)).toContain(`(<../trends/${t.id}.md>)`);
       }
       for (const id of cited(Object.values(t.text).flat().join(" "))) {
@@ -89,18 +96,31 @@ describe("the pages", () => {
       }
   });
 
-  it("say who predicts it, that the sentence is ours, and that an idea has nobody", () => {
+  it("say who predicts it, and that the sentence is ours", () => {
     for (const c of records.predictions) {
       const who = part(page(c.id), "Who predicts it");
-      expect(who).toContain("is our wording");
-      expect(who).toContain("_Compared with our sentence:_");
-      expect(page(c.id)).toContain("**Level:**");
+      const quoted = predicting(records, c.id).length > 0;
+      expect(who.includes("is our wording")).toBe(quoted);
+      expect(who.includes("_Compared with our sentence:_")).toBe(quoted);
+      expect(who.includes("**Predicted by Open Futures,**")).toBe(!!c.ours);
     }
-    for (const c of records.ideas) {
-      expect(page(c.id)).toContain("We haven't found anyone who predicts this");
-      expect(page(c.id)).not.toContain("**Level:**");
-      expect(page(c.id)).not.toContain("## Who predicts it");
-    }
+    expect(records.predictions.some((c) => c.ours)).toBe(true);
+  });
+
+  it("say when it could be common only when a source gives a year", () => {
+    const r = structuredClone(records);
+    const [c] = r.predictions.filter((x) => predicting(r, x.id).length > 1);
+    if (!c) throw new Error("no prediction to test with");
+    const mine = predicting(r, c.id);
+    const body = (...years: (number | null)[]): string => {
+      mine.forEach((q, i) => {
+        q.by = years[i] ?? null;
+      });
+      return pages(release(r)).get(`pages/predictions/${c.id}.md`) ?? "";
+    };
+    expect(body()).toContain("No source gives a date.");
+    expect(body(2035)).toContain("By 2035, say the sources");
+    expect(body(2035, 2030)).toContain("Between 2030 and 2035.");
   });
 
   it("say when two quotes have the same origin", () => {
@@ -123,9 +143,9 @@ describe("the pages", () => {
   });
 
   it("keep the old address of every page, with a link to the new one", () => {
-    for (const c of futures(records))
+    for (const c of records.predictions)
       expect(made.get(`pages/claims/${c.id}.md`)).toContain(
-        `(<../${home(c.id)}/${c.id}.md>)`,
+        `(<../predictions/${c.id}.md>)`,
       );
   });
 

@@ -3,19 +3,20 @@ import { mark } from "./checks.js";
 import { judge } from "./lane.js";
 import {
   checkable,
-  futures,
   load,
+  problems,
   type Prediction,
   type Records,
   type Signal,
 } from "./records.js";
+import { ready } from "./ready.js";
 import { release } from "./release.js";
 import { due, hints, reviewProblems, reviews, unfit } from "./review.js";
 import { predictionPassages } from "./week.js";
 
 let real: Records;
 beforeAll(() => {
-  real = load(".");
+  real = load(ready());
   // The tests must not depend on what the loop did since they were written.
   for (const s of checkable(real)) {
     delete s.ai_checks;
@@ -23,7 +24,7 @@ beforeAll(() => {
   }
   for (const kind of ["signals", "quotes"] as const)
     real[kind] = real[kind].filter((s) => s.predictions.length > 0);
-  for (const c of futures(real)) delete c.outcome;
+  for (const c of real.predictions) delete c.outcome;
 });
 const copy = (): Records => structuredClone(real);
 const must = <T>(x: T | undefined): T => {
@@ -45,6 +46,7 @@ function loose(r: Records, n: number): Signal[] {
     ...{ id: `sig-20270101-aaa${"bcdefg".charAt(i)}`, predictions: [] },
     ...{ origin_id: `new-${String(i)}`, opened_on: "2027-01-05" },
     status: "proposed" as const,
+    ...{ url: `https://example.org/${String(i)}`, quote: `Words ${String(i)}` },
   }));
   for (const s of added) check(s);
   r.signals.push(...added);
@@ -57,7 +59,9 @@ function looseQuote(
 ): Signal {
   const [q] = loose(r, 1);
   r.signals.pop();
-  Object.assign(must(q), { id: "sig-20270101-qqqq", type, origin_id: "said" });
+  Object.assign(must(q), {
+    ...{ id: "sig-20270101-qqqq", type, origin_id: "said", quote: "It will" },
+  });
   check(must(q));
   r.quotes.push(must(q));
   return must(q);
@@ -78,28 +82,28 @@ const newPrediction = (r: Records): Prediction => {
 };
 
 describe("what predictions and trends need", () => {
-  it("asks for a new prediction only when three checked signals fit nowhere", () => {
-    const few = copy();
-    loose(few, 1);
-    looseQuote(few);
-    expect(ids(few)).toEqual([]);
-    const enough = copy();
-    const added = loose(enough, 3);
-    // Three facts say what happens now. Somebody has to predict something too.
-    expect(ids(enough)).toEqual([]);
-    const plan = looseQuote(enough, "plan");
-    expect(ids(enough)).toEqual([]);
-    plan.type = "forecast";
-    check(plan);
-    expect(ids(enough)).toEqual(["new-prediction-2027-01-04"]);
-    // The same signals aren't read again every week.
+  it("asks for a new prediction as soon as one checked quote predicts something else", () => {
+    const r = copy();
+    // Facts say what happens now. Somebody has to predict something too.
+    loose(r, 3);
+    expect(ids(r)).toEqual([]);
+    const q = looseQuote(r, "plan");
+    expect(ids(r)).toEqual([]);
+    q.type = "forecast";
+    expect(ids(r)).toEqual([]);
+    check(q);
+    expect(ids(r)).toEqual(["new-prediction-2027-01-04"]);
+    expect(reviews(r, at)[0]?.what).toContain(q.id);
+    expect(hints(r)[0]?.[1].join()).toContain(q.id);
+    // Once a week, until no quote is left.
+    const scans = ["new-prediction-2027-01-04"];
+    expect(ids(r, { scans })).toEqual([]);
     const later = { today: "2027-01-13", week: "2027-01-11" };
-    const scans = ["new-prediction-2027-01-11"];
-    expect(ids(enough, { ...later, scans })).toEqual([]);
-    must(added[0]).origin_id = must(added[1]).origin_id;
-    must(added[2]).origin_id = must(added[1]).origin_id;
-    for (const s of added) check(s);
-    expect(ids(enough)).toEqual([]);
+    expect(ids(r, { ...later, scans })).toEqual(["new-prediction-2027-01-11"]);
+    // A price on a market can't predict anything here.
+    q.origin_id = "market-x";
+    check(q);
+    expect(ids(r)).toEqual([]);
   });
 
   it("waits with the monthly jobs until half of the signals are checked", () => {
@@ -112,7 +116,7 @@ describe("what predictions and trends need", () => {
 
   it("asks what happened when the year is over, with room for three cards", () => {
     const r = copy();
-    for (const c of futures(r)) c.by = 2030;
+    for (const c of r.predictions) c.by = 2030;
     expect(due(must(r.predictions[0]), "2030-12-31")).toBe(false);
     expect(due(must(r.predictions[0]), "2031-01-01")).toBe(true);
     const today = "2031-01-01";
@@ -127,27 +131,46 @@ describe("what predictions and trends need", () => {
     const c = newPrediction(r);
     const lists = new Map(hints(r));
     expect(
-      lists.get("Predictions and ideas with similar words and no link")?.[0],
+      lists.get("Predictions with similar words and no link")?.[0],
     ).toContain(c.id);
-    expect(
-      lists.get("Predictions and ideas with no link at all")?.join(),
-    ).toContain(c.id);
+    expect(lists.get("Predictions with no link at all")?.join()).toContain(
+      c.id,
+    );
   });
 });
 
 describe("what never goes in", () => {
-  it("is a new prediction without three origins and a fact", () => {
+  it("isn't a new prediction with one source, which waits for a person's yes", () => {
     const r = copy();
-    const added = loose(r, 3);
     const c = newPrediction(r);
-    const link = { id: c.id, effect: "supports" as const, why: "x" };
-    must(added[0]).predictions = [link];
-    must(added[1]).predictions = [link];
-    expect(unfit("new-prediction-x", real, r)).toHaveLength(1);
-    must(added[2]).predictions = [link];
+    delete c.ours;
+    const q = looseQuote(r);
+    q.predictions = [{ id: c.id, effect: "expects", why: "x" }];
+    check(q);
+    expect(problems(r)).toEqual([]);
     expect(unfit("new-prediction-x", real, r)).toEqual([]);
-    for (const s of added) s.type = "opinion";
-    expect(unfit("new-prediction-x", real, r)).toHaveLength(1);
+    const v = judge(release(real), release(r), []);
+    expect([v.lane, v.blocked]).toEqual(["waits for a yes or no", []]);
+    const made = release(r).predictions.find((x) => x.id === c.id);
+    expect(made?.level).toBe("no signals yet");
+  });
+
+  it("isn't a new prediction of ours with one fact, but it is one that uses before_rule", () => {
+    const r = copy();
+    const c = newPrediction(r);
+    c.ours = { why: "x", since: "2027-01-05" };
+    const [fact] = loose(r, 1);
+    must(fact).predictions = [{ id: c.id, effect: "supports", why: "x" }];
+    check(must(fact));
+    expect(problems(r)).toEqual([]);
+    expect(unfit("new-prediction-x", real, r)).toEqual([]);
+    expect(judge(release(real), release(r), []).lane).toBe(
+      "waits for a yes or no",
+    );
+    c.ours.before_rule = true;
+    expect(unfit("new-prediction-x", real, r)[0]?.status).toContain(
+      "needs a fact",
+    );
   });
 
   it("is a deleted prediction, a small trend, or two at once", () => {
@@ -162,16 +185,6 @@ describe("what never goes in", () => {
     expect(unfit("trends-x", real, r)[0]?.status).toContain("one new");
     t.predictions = t.predictions.slice(0, 2);
     expect(unfit("trends-x", real, r)[0]?.status).toContain("3 predictions");
-  });
-
-  it("is a new idea, because we don't predict anything ourselves", () => {
-    const r = copy();
-    r.ideas.push({ ...must(r.ideas[0]), id: "brand-new" });
-    expect(unfit("tidy-x", real, r)[0]?.status).toContain("No source");
-    // An idea that finds a source is not a new one.
-    const moved = copy();
-    moved.predictions.push(must(moved.ideas.shift()));
-    expect(unfit("gap-x", real, moved)).toEqual([]);
   });
 
   it("is an outcome too early, or without a fact", () => {
@@ -208,7 +221,12 @@ it("shows a person the words of a new prediction, and waits for a yes", () => {
   const c = newPrediction(r);
   expect(
     predictionPassages(real.predictions, r.predictions).map((p) => p.after),
-  ).toEqual([c.statement.en, `It's wrong if: ${c.wrong_if}`]);
+  ).toEqual([
+    c.statement.en,
+    ...(c.ours ? [`Predicted by Open Futures: ${c.ours.why}`] : []),
+    `It came true if: ${c.test.en}`,
+    `It's wrong if: ${c.wrong_if}`,
+  ]);
   const now = copy();
   must(now.predictions[0]).outcome = {
     ...{ answer: "it happened", on: "2041-01-02", why: "x", signals: [] },

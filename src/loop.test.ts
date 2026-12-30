@@ -9,12 +9,14 @@ import { explain, judge, type Verdict } from "./lane.js";
 import {
   checkable,
   cited,
-  futures,
   load,
   PARTS,
+  type Prediction,
+  predicting,
   type Records,
   type Signal,
 } from "./records.js";
+import { ready } from "./ready.js";
 import { release } from "./release.js";
 import { closed, type Exam, mark as markExam } from "./exam.js";
 import { finish, free, take } from "./take.js";
@@ -28,13 +30,15 @@ import {
 } from "./week.js";
 
 let real: Records;
+let root = "";
 beforeAll(() => {
-  real = load(".");
+  root = ready();
+  real = load(root);
   // The tests must not depend on what the loop did since they were written.
   real.weeks = [];
   real.notes = [];
   real.improvements = [];
-  for (const c of futures(real))
+  for (const c of real.predictions)
     c.search_log = c.search_log.filter((l) => l.on < "2026-12-29");
   for (const s of checkable(real)) {
     delete s.ai_checks;
@@ -204,7 +208,7 @@ describe("the lane of a change", () => {
           c.level === level &&
           c.contested === contested &&
           c.missing.length === 1 &&
-          c.missing[0]?.startsWith("1 more"),
+          /^(1 more|a first)/.test(c.missing[0] ?? ""),
       ),
     ).id;
 
@@ -218,7 +222,7 @@ describe("the lane of a change", () => {
 
   it("stops a new signal until two AIs from different companies agree", () => {
     const quiet = must(
-      release(real).predictions.find((c) => c.missing[0]?.startsWith("3 more")),
+      release(real).predictions.find((c) => c.level === "plausible"),
     ).id;
     expect(after((r) => add(r, quiet, "supports")).blocked).toHaveLength(1);
     const v = after((r) => {
@@ -300,40 +304,34 @@ describe("the lane of a change", () => {
     expect(explain(v)).toContain("### A person reads");
   });
 
-  it("asks when an idea finds somebody who predicts it, or a prediction loses its last quote", () => {
-    const lost = after((r) => {
-      const c = must(r.predictions.pop());
-      r.ideas.push(c);
-      r.quotes = r.quotes.filter(
-        (q) => !q.predictions.some((l) => l.id === c.id),
+  it("asks about a new title, a new test and a reason of ours", () => {
+    const changes: ((c: Prediction) => void)[] = [
+      (c) => (c.statement.en = "Something else."),
+      (c) => (c.test.en = "Something else."),
+      (c) => (c.ours = { why: "Another reason.", since: "2026-12-31" }),
+    ];
+    for (const change of changes)
+      expect(after((r) => change(must(r.predictions[0]))).lane).toBe(
+        "waits for a yes or no",
       );
+  });
+
+  it("only tells when the first fact arrives", () => {
+    const v = after((r) => {
+      const s = add(r, predictionAt("no signals yet"), "supports");
+      say(s, "a", true);
+      say(s, "b", true);
     });
-    expect(lost.lane).toBe("waits for a yes or no");
-    expect(lost.changes.map((c) => c.what).join()).toContain(
-      "now only an idea",
-    );
-    const found = after((r) => {
-      const c = must(r.ideas.shift());
-      r.predictions.push(c);
-      const q = structuredClone(must(r.quotes[0]));
-      Object.assign(q, {
-        ...{ id: "sig-new", type: "forecast" },
-        predictions: [{ id: c.id, effect: "expects", why: "x" }],
-      });
-      say(q, "a", true);
-      say(q, "b", true);
-      r.quotes.push(q);
-    });
-    expect([found.lane, found.blocked]).toEqual(["waits for a yes or no", []]);
-    expect(found.changes.map((c) => c.what).join()).toContain(
-      "now a prediction",
-    );
+    expect([v.lane, v.blocked]).toEqual(["goes in by itself", []]);
+    expect(v.changes.filter((c) => c.tell).map((c) => c.what)).toEqual([
+      expect.stringContaining("from no signals yet to speculative"),
+    ]);
   });
 
   it("ignores records and written pages as files, because their effect counts", () => {
     const files = [
       "quotes/a.json",
-      "ideas/a.json",
+      "predictions/a.json",
       "signals/2026/a.json",
       "pages/predictions/a.md",
       "scans/a.md",
@@ -450,11 +448,13 @@ describe("the queue", () => {
     ]);
   });
 
-  it("looks for a source of an idea, because it has no level to raise", () => {
-    const ideas = new Set(real.ideas.map((c) => `gap-${c.id}`));
-    const gaps = jobs(real, at).filter((j) => ideas.has(j.id));
+  it("looks for a source too when only we predict it", () => {
+    const gaps = jobs(real, at).filter((j) => j.id.startsWith("gap-"));
     expect(gaps.length).toBeGreaterThan(0);
-    for (const j of gaps) expect(j.what).toContain("a source that predicts");
+    for (const j of gaps)
+      expect(j.what.includes("Look for a source that predicts it too")).toBe(
+        predicting(real, j.id.replace("gap-", "")).length === 0,
+      );
   });
 
   it("asks for a repair when a page breaks, first when nobody ever opened it", () => {
@@ -539,17 +539,16 @@ describe("taking a job", () => {
 
 describe("the answers of AIs", () => {
   const withAnswer = (change: object): Records => {
-    const root = mkdtempSync(join(tmpdir(), "answers-"));
+    const dir = mkdtempSync(join(tmpdir(), "answers-"));
     for (const d of [
       "schema",
       "sources",
       "signals",
       "quotes",
       "predictions",
-      "ideas",
       "trends",
     ])
-      cpSync(d, join(root, d), { recursive: true });
+      cpSync(join(root, d), join(dir, d), { recursive: true });
     const s = must(real.signals[0]);
     const answer = {
       id: `${s.id}-openai`,
@@ -557,12 +556,12 @@ describe("the answers of AIs", () => {
       ...{ ai: "x", company: "openai", on: "2026-12-29", of: mark(s) },
       ...{ shows: "x", predictions: [], agrees: true, why: "x", ...change },
     };
-    mkdirSync(join(root, "answers"));
+    mkdirSync(join(dir, "answers"));
     writeFileSync(
-      join(root, "answers", `${answer.id}.json`),
+      join(dir, "answers", `${answer.id}.json`),
       JSON.stringify(answer),
     );
-    return load(root);
+    return load(dir);
   };
 
   it("are read from their own files", () => {

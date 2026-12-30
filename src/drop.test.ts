@@ -1,8 +1,9 @@
 import { expect, it } from "vitest";
 import { dropJob, known, plain } from "./drop.js";
 import { load } from "./records.js";
+import { ready } from "./ready.js";
 
-const real = load(".");
+const real = load(ready());
 
 it("gives one name to the same page", () => {
   const link = "https://www.example.org/a/?utm_source=x&id=2#part";

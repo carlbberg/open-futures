@@ -32,7 +32,7 @@ const likely = prediction({
 
 describe("how far a prediction has moved from speculation", () => {
   it.each<[string, Evidence, string]>([
-    ["nothing", prediction(), "speculative"],
+    ["nothing", prediction(), "no signals yet"],
     ["one signal", prediction({ signals: [sign(1)] }), "speculative"],
     [
       "ten articles about one study",
@@ -42,7 +42,7 @@ describe("how far a prediction has moved from speculation", () => {
     [
       "many forecasts and no signal",
       prediction({ forecasts: ["a", "b", "c", "d"], approved: true }),
-      "speculative",
+      "no signals yet",
     ],
     [
       "views, whatever they say about the prediction",
@@ -53,6 +53,16 @@ describe("how far a prediction has moved from speculation", () => {
         lookedAgainst: true,
         approved: true,
       }),
+      "no signals yet",
+    ],
+    [
+      "only signals against it",
+      prediction({ signals: [sign(1, { effect: "weakens" })] }),
+      "no signals yet",
+    ],
+    [
+      "one signal for it and one against",
+      prediction({ signals: [sign(1), sign(2, { effect: "weakens" })] }),
       "speculative",
     ],
     ["two signals", prediction({ signals: [sign(1), sign(2)] }), "early signs"],
