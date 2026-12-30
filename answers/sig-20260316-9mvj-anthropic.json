@@ -1,0 +1,15 @@
+{
+  "id": "sig-20260316-9mvj-anthropic",
+  "signal": "sig-20260316-9mvj",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "74651e47192c",
+  "shows": "In Sweden, employment of people aged 22 to 25 in jobs highly exposed to AI fell 5.5% by early 2025 relative to less exposed jobs at the same employers, while it rose 1.3% for people over 50. The fall in job adverts follows interest rates, not AI, total employment stayed broadly stable, and the authors warn that the groups already moved differently before ChatGPT.",
+  "predictions": [
+    { "id": "fewer-first-jobs", "effect": "supports" },
+    { "id": "fewer-jobs-overall", "effect": "weakens" }
+  ],
+  "agrees": true,
+  "why": "Compared 5.5%, 1.3%, ages 22 to 25, same employers and the interest rates: all match. We leave out that groups already moved differently before ChatGPT, that total employment stayed broadly stable and that AI use was not observed. The authors say the earlier movement went the other way for the young, so the story stands. It could also count for fewer-jobs-overall."
+}

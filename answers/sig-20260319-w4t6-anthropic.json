@@ -1,0 +1,15 @@
+{
+  "id": "sig-20260319-w4t6-anthropic",
+  "signal": "sig-20260319-w4t6",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "92874ab22206",
+  "shows": "The team of the UNESCO education report counts 114 education systems with a national ban on phones in schools, 58% of countries, up from 24% in June 2023. It is about phones, not AI devices, and some countries only ask schools to write their own rules.",
+  "predictions": [
+    { "id": "school-bans-on-ai-devices", "effect": "context" },
+    { "id": "no-social-media-under-15", "effect": "context" }
+  ],
+  "agrees": true,
+  "why": "Compared 114 systems, 58% and under one in four in June 2023: all match. We leave out that some bans cover only class time or allow phones for some pupils, and that the report team is editorially independent from UNESCO. Nothing important. Phones are not AI devices, so context is right."
+}

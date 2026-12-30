@@ -1,0 +1,15 @@
+{
+  "id": "sig-20250821-qffx-anthropic",
+  "signal": "sig-20250821-qffx",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "b96bdbe3462a",
+  "shows": "Google measured its own systems and says a median Gemini text prompt used 33 times less energy in May 2025 than a year before, 0.24 Wh. It covers one prompt, not the total electricity, and leaves out training, networks and users' devices.",
+  "predictions": [
+    { "id": "ai-tenth-of-electricity", "effect": "context" },
+    { "id": "data-centres-double", "effect": "context" }
+  ],
+  "agrees": true,
+  "why": "Compared 33 times, one year to May 2025, text prompts and Google measuring itself: all match. We leave out the 0.24 Wh and that training, networks and users' devices are not counted. The summary already says the total is unknown, so nothing changes the story."
+}

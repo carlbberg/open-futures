@@ -40,6 +40,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[Google says a typical question to its AI uses 33 times less energy than a year before](<https://arxiv.org/abs/2508.15734>)**\
   arXiv (a free archive of papers that other researchers haven't always checked), 2025-08-21. Google measured its own service from May 2024 to May 2025. The figure is for text questions. It doesn't say if the total went up or down.\
   _In the source:_ "a 33x reduction in energy consumption and a 44x reduction in carbon footprint for the median Gemini Apps text prompt over one year"\
+  _Checked by:_ two AIs\
   _Why it's here:_ Each question needs less, but people may ask many more. Google sells this AI and measured it itself.
 - **[Data centres did far more work in the 2010s with almost the same electricity](<https://arxiv.org/pdf/2501.17805>)**\
   arXiv (a free archive of papers that other researchers haven't always checked), 2025-01-29. From 2010 to 2020, internet traffic grew more than ten times. Data centres used only 6% more electricity, because machines and buildings got better.\
@@ -76,6 +77,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-28.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 8 source records. Last looked at on 2026-12-28.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/ai-tenth-of-electricity.json)

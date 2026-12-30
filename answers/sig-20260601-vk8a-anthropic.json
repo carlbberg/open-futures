@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260601-vk8a-anthropic",
+  "signal": "sig-20260601-vk8a",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "66492804d87e",
+  "shows": "In Norway, private employment in the jobs most exposed to AI grew 0.1% from October 2022 to February 2026, against 0.3% in the least exposed. For young workers the relative fall in the most exposed jobs is an imprecise zero.",
+  "predictions": [{ "id": "fewer-first-jobs", "effect": "weakens" }],
+  "agrees": false,
+  "why": "The abstract on the IZA page supports private jobs until February 2026, the similar growth and the imprecise result for young workers. But the linked PDF refused me with error 403, and the last sentence, about ages 22 to 25 and a late gap, is not in the abstract. I could not check it."
+}

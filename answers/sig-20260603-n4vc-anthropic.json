@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260603-n4vc-anthropic",
+  "signal": "sig-20260603-n4vc",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "836a93874d28",
+  "shows": "In a Norwegian trial, 13 doctors did 5,013 colonoscopies before, during and after using AI detection. Beginners found more polyps with AI, and neither beginners nor experienced doctors did significantly worse or better after it was removed.",
+  "predictions": [{ "id": "skills-lost-to-ai", "effect": "weakens" }],
+  "agrees": true,
+  "why": "Read the PubMed record: 13 doctors, 5,013 exams, three phases and no significant change after AI was removed all match. We leave out that beginners found more with AI while they had it, and that only six doctors were experienced. We already say that it is small, so the story stands."
+}
