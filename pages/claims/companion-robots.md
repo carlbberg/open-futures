@@ -28,6 +28,11 @@
   Springer Nature (commercial publisher of journals), 2026-05-07. A review of eight trials with 611 older people found fewer signs of depression among those who used an AI companion. It found no clear effect on loneliness.\
   _In the source:_ "no significant effect was observed for loneliness, and substantial heterogeneity was detected across studies"\
   _Why it's here:_ It cuts both ways: better mood, but no clear effect on loneliness.
+- **[Shanghai adds a companion robot to its subsidised rental list for older residents](<https://english.shanghai.gov.cn/en-Public-Scitechcenter/20251203/862832b6dbd64530933663c380c4fa7f.html>)**\
+  Shanghai Municipal People's Government (promotes city policies and public services), 2025-12-03. Shanghai added a companion robot to its list of devices that older people can rent. People aged 60 and above can get a subsidy of up to 70% on rentals. The page doesn't say how much the robot gets, or which public body pays.\
+  _In the source:_ "The latest edition of Shanghai's rehabilitation assistive devices catalogue came into effect on Dec 1, encompassing smart devices such as a companion robot"\
+  _Checked by:_ two AIs\
+  _Why it's here:_ A city helps older people rent such a robot. The page doesn't show that a public health service pays.
 - **[One in six people feels lonely, says the WHO](<https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death>)**\
   World Health Organization (United Nations agency for health), 2025-06-30. A WHO commission estimates that loneliness affects one in six people in the world and is linked to about 871,000 deaths a year. The link does not show that loneliness is the cause.\
   _In the source:_ "1 in 6 people worldwide is affected by loneliness"\
@@ -44,10 +49,20 @@
 - **Related:** [People still do the caring](<people-still-do-the-caring.md>). Both can be true: a robot for company and a person for care.
 - **Related:** [Doctors prescribe company](<doctors-prescribe-company.md>). Two different answers to the same loneliness.
 
-**Last search for evidence:** for it, not yet; against it, 2026-12-26.
+## What we didn't find
+
+- We found no public health service that formally refused or cancelled reimbursement for home companion robots.
+
+## Seen, but not counted
+
+- Washington State DSHS fully funds the ElliQ companion robot on a lease basis for eligible Medicaid recipients at home. Not counted as a signal because the source pages did not open in automated verification. [Intuition Robotics](<https://elliq.com/pages/the-partners-program-dshs>)
+- A systematic review of nine studies on care robots for frail older adults found no statistically significant effect on depression or social frailty and generally low usability, but most included studies tested physical assistive robots rather than home companions. [Digital Health (PMC)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12374120/>)
+- Shanghai's rules say that the city's disability fund pays the rental subsidies, through the budget of its civil affairs bureau. That isn't a public health service. People on low incomes get 70%. Others get 50%, if they are 75 or older, or are 60 to 74 and need care. [Shanghai Civil Affairs Bureau and Finance Bureau](<https://mzj.sh.gov.cn/cmsres/fb/fbd6509fe11d4904809dd8814ac18784/92a2beeb65141967ae0ca2680a65021b.pdf>)
+
+**Last search for evidence:** for it, 2026-12-29; against it, 2026-12-29.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 5 source records. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 2 of 6 source records. Last looked at on 2026-12-29.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/companion-robots.json)
