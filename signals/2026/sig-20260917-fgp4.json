@@ -14,7 +14,7 @@
   "data_until": "2026-09-17",
   "quote": "Less than a quarter of all shoppers (22%) trust AI agents to do the shopping for them",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-buys-for-you",
       "effect": "weakens",

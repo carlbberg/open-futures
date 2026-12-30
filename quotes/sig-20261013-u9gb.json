@@ -1,0 +1,26 @@
+{
+  "id": "sig-20261013-u9gb",
+  "status": "proposed",
+  "title": "By 2030, software will make most routine decisions of a boss",
+  "url": "https://www.peoplehum.com/blog/ai-powered-management-will-overtake-traditional-bosses-by-twenty-thirty",
+  "source": "peoplehum",
+  "published": "2026-10-13",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "peoplehum-ai-management-2026",
+  "by": 2030,
+  "quote": "By 2030, the routine majority of those decisions will be made by systems applying rules the company has written.",
+  "predictions": [
+    {
+      "id": "daily-orders-from-ai",
+      "effect": "expects",
+      "why": "It counts decisions, and says that people keep the hard ones. The company sells this software."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

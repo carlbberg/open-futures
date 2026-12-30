@@ -1,0 +1,12 @@
+{
+  "id": "sig-20250821-qffx-openai",
+  "signal": "sig-20250821-qffx",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "b96bdbe3462a",
+  "shows": "Google estimates 0.24 Wh for the median Gemini Apps text prompt and reports 33-fold lower energy and 44-fold lower carbon per median prompt over a year. These figures do not measure aggregate electricity demand.",
+  "predictions": [],
+  "agrees": true,
+  "why": "The linked paper confirms May 2024 to May 2025 and a 33-fold drop for the median Gemini Apps text prompt. The separate 44-fold carbon reduction does not change the energy comparison. The summary correctly leaves total demand open."
+}

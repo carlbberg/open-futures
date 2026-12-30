@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261229-hu72-anthropic",
+  "signal": "sig-20261229-hu72",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "1afe68f4cb0d",
+  "shows": "He expects huge pressure on labs to take human researchers out of AI research. He finds this dangerous and wants rules and a slowdown.",
+  "predictions": [{ "id": "ai-does-ai-research", "effect": "expects" }],
+  "agrees": true,
+  "why": "I read the full text of the post, which the human editor copied from X. The quote is in it, word for word. He predicts the pressure, and our summary says so. Nothing important is left out. I had seen our record before I wrote my answer."
+}

@@ -15,16 +15,16 @@
   "data_until": "2020-12-31",
   "quote": "data centre electricity use only increased by 6% over the same period due to improvements in hardware and data centre efficiency",
   "factors": ["ai", "energy-climate"],
-  "claims": [
+  "predictions": [
     {
       "id": "data-centres-double",
-      "effect": "weakens",
-      "why": "It shows that better machines can cancel out ten years of growth."
+      "effect": "context",
+      "why": "It is about the years before AI grew. Electricity use still rose a little."
     },
     {
       "id": "ai-tenth-of-electricity",
-      "effect": "weakens",
-      "why": "The same could happen with AI, and then its share would stay small."
+      "effect": "context",
+      "why": "It is about the years before AI grew. It says nothing about the share of AI."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

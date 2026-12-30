@@ -14,7 +14,7 @@
   "data_until": "2026-11-20",
   "quote": "These programs allow employers to reduce employees’ hours instead of laying them off",
   "factors": ["ai", "economy", "politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "work-shared-by-law",
       "effect": "supports",

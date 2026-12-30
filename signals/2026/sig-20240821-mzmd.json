@@ -14,7 +14,7 @@
   "data_until": "2024-06-30",
   "quote": "That decline represents an overall loss of about 100 Title IV institutions",
   "factors": ["economy", "demography"],
-  "claims": [
+  "predictions": [
     {
       "id": "half-us-colleges-close",
       "effect": "context",

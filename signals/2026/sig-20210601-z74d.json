@@ -15,7 +15,7 @@
   "data_until": "2021-06-01",
   "quote": "roughly 86% of Iceland’s entire working population has now either moved to working shorter hours or have gained the right",
   "factors": ["economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "shorter-week",
       "effect": "supports",

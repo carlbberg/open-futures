@@ -1,0 +1,26 @@
+{
+  "id": "sig-20261108-2xjm",
+  "status": "proposed",
+  "title": "By the end of 2027, a large regulator will say how AI programs must identify themselves",
+  "url": "https://guptadeepak.com/identity-ai-security-predictions-2027/",
+  "source": "deepak-gupta",
+  "published": "2026-11-08",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "gupta-identity-2027",
+  "by": 2027,
+  "quote": "one major regulator publishes guidance or rules that explicitly address how AI agents must be identified and authorized when they act for a person",
+  "predictions": [
+    {
+      "id": "ai-programs-carry-id",
+      "effect": "expects",
+      "why": "It predicts one regulator, and guidance would be enough. It is one person's blog."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

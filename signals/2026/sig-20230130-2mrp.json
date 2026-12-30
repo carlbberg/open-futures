@@ -15,7 +15,7 @@
   "data_until": "2021-12-31",
   "quote": "displays 599 such initiatives, 19 of which have been initiated in France and 64 in Germany",
   "factors": ["politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "lasting-citizens-assemblies",
       "effect": "context",

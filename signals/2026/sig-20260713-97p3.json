@@ -16,7 +16,7 @@
   "data_until": "2025-12-31",
   "quote": "the country’s data centers consumed 7,663 GWh last year",
   "factors": ["ai", "energy-climate"],
-  "claims": [
+  "predictions": [
     {
       "id": "data-centre-limits",
       "effect": "supports",

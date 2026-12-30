@@ -14,7 +14,7 @@
   "data_until": "2026-03-31",
   "quote": "Power prices in the nation’s largest grid market jumped almost 76 percent in the first quarter year-over-year",
   "factors": ["energy-climate", "ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "data-centres-raise-bills",
       "effect": "supports",

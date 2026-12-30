@@ -15,7 +15,7 @@
   "data_until": "2024-12-31",
   "quote": "observed decline (1.6 percentage points between 2004 and 2024)",
   "factors": ["economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "wages-smaller-share",
       "effect": "supports",

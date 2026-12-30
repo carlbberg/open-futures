@@ -1,0 +1,58 @@
+{
+  "id": "data-centre-limits",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai", "energy-climate", "politics-trust"],
+  "statement": {
+    "en": "Governments limit how much electricity data centres can take.",
+    "pt-BR": "Governos limitam a eletricidade que os data centers podem usar."
+  },
+  "test": {
+    "en": "By 2040, at least ten countries limit how much electricity data centres can take, so that homes and hospitals come first.",
+    "pt-BR": "Até 2040, pelo menos dez países limitam a eletricidade dos data centers, para que casas e hospitais venham primeiro."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than ten countries have such a limit in 2040.",
+  "relations": [
+    {
+      "type": "works_against",
+      "prediction": "ai-tenth-of-electricity",
+      "why": "Limits in enough countries would keep AI below that share."
+    },
+    {
+      "type": "works_against",
+      "prediction": "home-electricity-limits",
+      "why": "One puts homes first. The other asks homes to use less."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-26",
+      "looked_for": "against",
+      "where": "Web search limited to TechRadar and Pew",
+      "found": "The UK does the opposite, and it is counted against. Many US states offer money to attract data centres."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "Several US states gave tax breaks to new data centres. In 2026, some of them stopped.",
+      "publisher": "TechRadar",
+      "url": "https://www.techradar.com/nz/pro/torrent-of-states-repeal-data-center-tax-exemptions-but-it-could-increase-costs-by-upwards-of-7-percent",
+      "opened": true,
+      "on": "2026-12-28"
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

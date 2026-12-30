@@ -1,0 +1,11 @@
+{
+  "id": "note-20261229-g9sn",
+  "on": "2026-12-29",
+  "skill": "check-signals",
+  "kind": "script",
+  "about": "sig-20241121-3kfs",
+  "what": "The terminal removed a dollar amount from an answer, and nobody noticed.",
+  "ai": "Claude",
+  "company": "anthropic",
+  "solved": "#35"
+}

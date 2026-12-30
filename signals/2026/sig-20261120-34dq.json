@@ -14,11 +14,11 @@
   "data_until": "2026-11-20",
   "quote": "time horizons are doubling roughly every 3.6 months",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-writes-all-code",
-      "effect": "supports",
-      "why": "Harder tests show the same growth. It comes from the same study, so it counts once."
+      "effect": "context",
+      "why": "It measures how long a task AI can finish, and not how much code AI writes in companies."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

@@ -14,7 +14,7 @@
   "data_until": "2026-12-14",
   "quote": "one agent session in five runs with permission prompts switched off",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-acts-without-asking",
       "effect": "supports",

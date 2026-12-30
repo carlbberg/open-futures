@@ -1,10 +1,17 @@
 import { createHash } from "node:crypto";
 import { standing } from "./checks.js";
 import { type Change, judge, LANES } from "./lane.js";
-import { PARTS, type Records, type Trend } from "./records.js";
+import {
+  checkable,
+  PARTS,
+  type Prediction,
+  type Records,
+  type Trend,
+} from "./records.js";
 import { release } from "./release.js";
 
 export interface Passage {
+  /** The trend, the prediction or the skill. */
   trend: string;
   before: string;
   after: string;
@@ -14,7 +21,7 @@ export interface Card {
   id: number;
   /** The branch that waits for the answer. Null when the change is already in draft. */
   job: string | null;
-  kind: "decide" | "read" | "told";
+  kind: "decide" | "read";
   changes: string[];
   passages: Passage[];
   /** Why it changed, in plain words. Written by one AI. */
@@ -34,14 +41,16 @@ export interface Week {
   summary: string;
   numbers: Record<string, number>;
   cards: Card[];
-  /** Changes that didn't fit in the hour. */
+  /** What went in by itself and moved a prediction. A person can undo it. */
+  told: string[];
+  /** Changes that didn't fit on the page. */
   also: string[];
   sample: { signal: string; answer: "right" | "wrong" | null; note: string }[];
   odd: string[];
 }
 
-/** An hour has room for this many. */
-const MOST = 10;
+/** The page stays short, so it gets read. The rest waits for the next week. */
+const MOST = 5;
 const SAMPLE = 3;
 
 /** The paragraphs of the trends that differ, old and new. */
@@ -55,20 +64,65 @@ export function passages(before: Trend[], after: Trend[]): Passage[] {
           ...PARTS.flatMap((p) => t.text[p]),
         ]
       : [];
-  return [...new Set([...before, ...after].map((t) => t.id))].flatMap((id) => {
-    const old = lines(before.find((t) => t.id === id));
-    const now = lines(after.find((t) => t.id === id));
-    const gone = old.filter((p) => !now.includes(p));
-    const come = now.filter((p) => !old.includes(p));
-    return Array.from(
-      { length: Math.max(gone.length, come.length) },
-      (_, i) => ({
-        trend: id,
-        before: gone[i] ?? "",
-        after: come[i] ?? "",
-      }),
-    );
-  });
+  return [...new Set([...before, ...after].map((t) => t.id))].flatMap((id) =>
+    differ(
+      id,
+      lines(before.find((t) => t.id === id)),
+      lines(after.find((t) => t.id === id)),
+    ),
+  );
+}
+function differ(name: string, old: string[], now: string[]): Passage[] {
+  const gone = old.filter((p) => !now.includes(p));
+  const come = now.filter((p) => !old.includes(p));
+  return Array.from({ length: Math.max(gone.length, come.length) }, (_, i) => ({
+    trend: name,
+    before: gone[i] ?? "",
+    after: come[i] ?? "",
+  }));
+}
+/** What a person needs to read before saying yes to a prediction. */
+export function predictionPassages(
+  before: Prediction[],
+  after: Prediction[],
+): Passage[] {
+  const lines = (c: Prediction | undefined): string[] =>
+    c
+      ? [
+          c.statement.en,
+          ...(c.ours ? [`Predicted by Open Futures: ${c.ours.why}`] : []),
+          `It came true if: ${c.test.en}`,
+          `It's wrong if: ${c.wrong_if}`,
+          ...(c.status === "withdrawn" ? ["This one is withdrawn."] : []),
+          ...(c.outcome
+            ? [`What happened: ${c.outcome.answer}. ${c.outcome.why}`]
+            : []),
+          ...c.relations.map(
+            (l) =>
+              `Link to ${l.prediction} (${l.type.replace("_", " ")}): ${l.why}`,
+          ),
+        ]
+      : [];
+  return [...new Set([...before, ...after].map((c) => c.id))].flatMap((id) =>
+    differ(
+      id,
+      lines(before.find((c) => c.id === id)),
+      lines(after.find((c) => c.id === id)),
+    ),
+  );
+}
+/** The points of a skill that differ, so a person sees the rule and not only the name of a file. */
+export function skillPassages(
+  name: string,
+  before: string,
+  after: string,
+): Passage[] {
+  const points = (text: string): string[] =>
+    text
+      .split(/\n\s*\n|\n(?=\s*(?:-|\d+\.) )/)
+      .map((p) => p.replace(/\s+/g, " ").trim())
+      .filter(Boolean);
+  return differ(name, points(before), points(after));
 }
 
 export interface Waiting {
@@ -96,12 +150,13 @@ export function prepare(at: {
 }): Week {
   const [, , READ] = LANES;
   const now = release(at.now);
-  // A change counts more when more claims and trends rest on it.
+  // A change counts more when more predictions and trends rest on it.
   const weight = (changes: string[]): number => {
     const ids = new Set(changes.map(about));
     return (
       ids.size +
-      at.now.trends.filter((t) => t.claims.some((c) => ids.has(c.id))).length
+      at.now.trends.filter((t) => t.predictions.some((c) => ids.has(c.id)))
+        .length
     );
   };
   const card = (
@@ -127,16 +182,18 @@ export function prepare(at: {
         passages: o.passages,
       }),
     );
-  const told = new Map<string, string[]>();
-  for (const c of judge(release(at.before), now, []).changes)
-    if (c.tell)
-      told.set(about(c.what), [...(told.get(about(c.what)) ?? []), c.what]);
+  const told = judge(release(at.before), now, [])
+    .changes.filter((c) => c.tell)
+    .map((c) => {
+      const prediction = now.predictions.find((x) => x.id === about(c.what));
+      return `${c.what}. "${prediction?.statement.en ?? ""}"`;
+    });
   const answered = new Set(
     at.weeks.flatMap((w) =>
       w.cards.filter((c) => c.answer === "no").flatMap((c) => c.changes),
     ),
   );
-  const nearly = now.claims
+  const nearly = now.predictions
     .filter(
       (c) => c.missing.length === 1 && c.missing[0] === "a person's approval",
     )
@@ -147,21 +204,14 @@ export function prepare(at: {
     ...nearly.map((what) =>
       card({ job: null, kind: "decide", changes: [what] }),
     ),
-    ...[...told.values()].map((changes) =>
-      card({ job: null, kind: "told", changes }),
-    ),
-  ].sort(
-    (a, b) =>
-      Number(a.kind === "told") - Number(b.kind === "told") ||
-      weight(b.changes) - weight(a.changes),
-  );
+  ].sort((a, b) => weight(b.changes) - weight(a.changes));
 
   const seen = new Set(at.weeks.flatMap((w) => w.sample.map((s) => s.signal)));
   const order = (id: string): string =>
     createHash("sha256")
       .update(at.id + id)
       .digest("hex");
-  const sample = at.now.signals
+  const sample = checkable(at.now)
     .filter(
       (s) =>
         s.status !== "withdrawn" &&
@@ -172,12 +222,13 @@ export function prepare(at: {
     .slice(0, SAMPLE)
     .map((s) => ({ signal: s.id, answer: null, note: "" }));
 
-  const old = new Set(at.before.signals.map((s) => s.id));
+  const old = new Set(checkable(at.before).map((s) => s.id));
   const searches = (r: Records): number =>
-    r.claims.flatMap((c) => c.search_log.filter((l) => l.searched !== false))
-      .length;
+    r.predictions.flatMap((c) =>
+      c.search_log.filter((l) => l.searched !== false),
+    ).length;
   const looks = (r: Records): number =>
-    r.signals.flatMap((s) => s.ai_checks ?? []).length;
+    checkable(r).flatMap((s) => s.ai_checks ?? []).length;
   return {
     id: at.id,
     since: at.since,
@@ -186,12 +237,14 @@ export function prepare(at: {
     argued_by: null,
     summary: "",
     numbers: {
-      "new signals": at.now.signals.filter((s) => !old.has(s.id)).length,
+      "new signals and quotes": checkable(at.now).filter((s) => !old.has(s.id))
+        .length,
       searches: searches(at.now) - searches(at.before),
       "answers from AIs": looks(at.now) - looks(at.before),
       "branches waiting": at.open.length,
     },
     cards: all.slice(0, MOST).map((c, i) => ({ ...c, id: i + 1 })),
+    told,
     also: all.slice(MOST).flatMap((c) => c.changes),
     sample,
     odd: [],
@@ -211,13 +264,12 @@ export const unargued = (w: Week): string[] =>
 const KIND = {
   decide: "Yes, no or later",
   read: "Read it, then yes, no or later",
-  told: "Already in. Say no to undo it",
 } as const;
 
 /** The page that a person reads in the weekly hour. */
 export function weekPage(w: Week, r: Records): string {
   const quote = (text: string): string => `> ${text || "(nothing)"}`;
-  const signals = new Map(r.signals.map((s) => [s.id, s]));
+  const signals = new Map(checkable(r).map((s) => [s.id, s]));
   const part = (title: string, items: string[]): string[] =>
     items.length === 0 ? [] : [`## ${title}`, ...items];
   const bullets = (items: string[]): string[] =>
@@ -247,6 +299,7 @@ export function weekPage(w: Week, r: Records): string {
           : []),
       ]),
     ),
+    ...part("Already in. Say which one to undo", bullets(w.told)),
     ...part(
       "Is this fair to the page?",
       w.sample.flatMap((x) => {

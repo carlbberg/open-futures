@@ -15,7 +15,7 @@
   "data_until": "2024-12-31",
   "quote": "bringing the total to 79 (or 40%)",
   "factors": ["politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "school-bans-on-ai-devices",
       "effect": "context",

@@ -1,0 +1,12 @@
+{
+  "id": "sig-20250123-t945-openai",
+  "signal": "sig-20250123-t945",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "9a493b2c2bbc",
+  "shows": "The GEM Report counted 79 education systems with school smartphone bans by the end of 2024, up from 60 in 2023. Some rules allow exceptions, and these counts concern phones.",
+  "predictions": [],
+  "agrees": true,
+  "why": "The January update counts 60 systems in 2023 and 79 or 40% in 2024 under laws or policies. Exceptions for health and accessibility do not change the count. Smartphone restrictions are only context for AI wearables."
+}

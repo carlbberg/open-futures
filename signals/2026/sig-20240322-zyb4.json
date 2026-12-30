@@ -14,7 +14,7 @@
   "data_until": "2024-03-22",
   "quote": "some 96 percent of commercial programs include some code created, tinkered with, or distributed for free",
   "factors": ["economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "governments-run-own-ai",
       "effect": "context",

@@ -1,0 +1,26 @@
+{
+  "id": "sig-20261024-kyr2",
+  "status": "proposed",
+  "title": "Every child will have an AI tutor, and only some will have a human teacher",
+  "url": "https://fortune.com/2026/10/24/every-child-will-get-ai-not-every-child-will-get-a-teacher/",
+  "source": "fortune",
+  "published": "2026-10-24",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "korchevskyi-ai-tutors-2026",
+  "by": null,
+  "quote": "every child will have an AI tutor, while only those whose parents can afford it will have a human teacher",
+  "predictions": [
+    {
+      "id": "ai-teaches-people-cost-extra",
+      "effect": "expects",
+      "why": "Same split. He founded a group of schools, and gives no year."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

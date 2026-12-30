@@ -14,7 +14,7 @@
   "data_until": "2026-06-15",
   "quote": "The US government has ordered Anthropic to bar foreign nationals from its two most capable AI models",
   "factors": ["ai", "geopolitics"],
-  "claims": [
+  "predictions": [
     {
       "id": "strongest-ai-kept-back",
       "effect": "supports",

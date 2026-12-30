@@ -1,0 +1,45 @@
+{
+  "id": "doctors-stay-with-ai",
+  "status": "draft",
+  "area": "health",
+  "factors": ["ai"],
+  "statement": {
+    "en": "AI helps doctors but doesn't replace them.",
+    "pt-BR": "A IA ajuda os médicos, mas não os substitui."
+  },
+  "test": {
+    "en": "In 2040, every OECD country has at least as many doctors per person as in 2025, although AI helps in most visits.",
+    "pt-BR": "Em 2040, todos os países da OCDE têm pelo menos tantos médicos por habitante quanto em 2025, embora a IA ajude na maioria das consultas."
+  },
+  "by": 2040,
+  "wrong_if": "Any OECD country has fewer doctors per person in 2040 than in 2025.",
+  "relations": [],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "World Bank figures for 38 rich countries",
+      "found": "Doctors per person rose in 36 of them since 2010."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "The same figures",
+      "found": "France and Ireland had slightly fewer doctors per person at the end. One country is enough to prove the claim wrong."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

@@ -15,7 +15,7 @@
   "data_until": "2024-12-31",
   "quote": "the global share of labour income has declined from 53 per cent in 2014 to 52.4 per cent in 2024",
   "factors": ["economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "wages-smaller-share",
       "effect": "supports",

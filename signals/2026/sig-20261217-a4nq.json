@@ -14,7 +14,7 @@
   "data_until": "2026-12-17",
   "quote": "95% used hybrid pricing, typically combining subscription and usage charges, while only 3.8% used outcome-based pricing",
   "factors": ["ai", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-sold-by-intelligence",
       "effect": "weakens",

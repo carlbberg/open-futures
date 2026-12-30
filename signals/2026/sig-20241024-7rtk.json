@@ -14,7 +14,7 @@
   "data_until": "2024-10-24",
   "quote": "69% claim to have used synthetic responses in their research in the last year",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "surveys-ask-ai-people",
       "effect": "supports",

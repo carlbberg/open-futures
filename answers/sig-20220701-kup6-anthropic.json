@@ -1,0 +1,12 @@
+{
+  "id": "sig-20220701-kup6-anthropic",
+  "signal": "sig-20220701-kup6",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-29",
+  "of": "a0e0ea195c4f",
+  "shows": "Section 5-346 of the Idaho code says that artificial intelligence, animals, nature and objects shall not be granted personhood. It was added in 2022 and leaves the status of existing companies alone.",
+  "predictions": [],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}

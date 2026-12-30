@@ -15,7 +15,7 @@
   "data_until": "2025-12-31",
   "quote": "35 different vendors in 33 countries and territories were selected",
   "factors": ["geopolitics"],
-  "claims": [
+  "predictions": [
     {
       "id": "three-companies-health-records",
       "effect": "weakens",

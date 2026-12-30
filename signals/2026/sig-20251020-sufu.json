@@ -15,11 +15,11 @@
   "data_until": "2025-10-20",
   "quote": "The incident was triggered by a latent defect within the service’s automated DNS management system",
   "factors": ["geopolitics"],
-  "claims": [
+  "predictions": [
     {
       "id": "one-fault-many-hospitals",
-      "effect": "supports",
-      "why": "One fault at one company stopped services in many places."
+      "effect": "context",
+      "why": "One fault stopped many services. The page doesn't say if any hospital was hit."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

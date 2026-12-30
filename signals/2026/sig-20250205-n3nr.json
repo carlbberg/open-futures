@@ -15,7 +15,7 @@
   "data_until": "2026-02-18",
   "quote": "yet wrote better cover letters in no-AI writing tests",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "experts-run-short",
       "effect": "context",

@@ -14,7 +14,7 @@
   "data_until": "2025-06-30",
   "quote": "1 in 6 people worldwide is affected by loneliness",
   "factors": ["demography"],
-  "claims": [
+  "predictions": [
     {
       "id": "companion-robots",
       "effect": "context",

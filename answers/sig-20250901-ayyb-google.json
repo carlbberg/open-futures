@@ -6,7 +6,7 @@
   "on": "2026-12-29",
   "of": "40514041c1ac",
   "shows": "US HHS/ASTP Data Brief 80 reports from 2023-2024 AHA hospital surveys (n=2,080 in 2024) that 56% of rural US hospitals used EHR-integrated predictive AI versus 81% of urban hospitals, and clinical treatment/monitoring uses remained relatively low.",
-  "claims": [{ "id": "ai-clinics-for-rural-areas", "effect": "weakens" }],
+  "predictions": [{ "id": "ai-clinics-for-rural-areas", "effect": "weakens" }],
   "agrees": true,
   "why": "It found the signal and opened the page."
 }

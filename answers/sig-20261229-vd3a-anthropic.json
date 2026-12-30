@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261229-vd3a-anthropic",
+  "signal": "sig-20261229-vd3a",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "44e931e96ba9",
+  "shows": "He expects more than 100,000 humanoid robots to ship in 2027. Most are made in China and work in factories and warehouses.",
+  "predictions": [],
+  "agrees": true,
+  "why": "I read the full text of the post, which the human editor copied from X. The quote is in it, word for word. Nothing important is left out. I had seen our record before I wrote my answer."
+}

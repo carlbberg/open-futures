@@ -1,0 +1,90 @@
+{
+  "id": "data-centres-double",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai", "energy-climate"],
+  "statement": {
+    "en": "Data centres use much more electricity than today.",
+    "pt-BR": "Os data centers usam muito mais eletricidade do que hoje."
+  },
+  "test": {
+    "en": "By 2030, the world's data centres use twice as much electricity as in 2024.",
+    "pt-BR": "Até 2030, os data centers do mundo usam o dobro da eletricidade que usavam em 2024."
+  },
+  "by": 2030,
+  "wrong_if": "The world's data centres use less than 830 terawatt-hours in 2030.",
+  "relations": [
+    {
+      "type": "leads_to",
+      "prediction": "data-centres-raise-bills",
+      "why": "New power stations and lines cost money, and customers pay part of it."
+    },
+    {
+      "type": "leads_to",
+      "prediction": "data-centre-limits",
+      "why": "When the grid is full, governments start to choose who gets connected."
+    },
+    {
+      "type": "leads_to",
+      "prediction": "ai-tenth-of-electricity",
+      "why": "AI is a main reason for new data centres."
+    }
+  ],
+  "last_checked": "2026-12-28",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Web search, then the pages themselves",
+      "found": "A forecast by the International Energy Agency, read in a journal article."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search",
+      "found": "Several papers quote growth of 17% in 2025, from the International Energy Agency. Its own page didn't open, so we didn't record it."
+    },
+    {
+      "on": "2026-12-28",
+      "looked_for": "for",
+      "where": "Web search, then the pages themselves",
+      "found": "Official figures from Ireland and the Netherlands, and yearly estimates for the world."
+    },
+    {
+      "on": "2026-12-28",
+      "looked_for": "against",
+      "where": "Web search, then the pages themselves",
+      "found": "A study of the 2010s, when use stayed almost flat. No figures that show it falling now."
+    }
+  ],
+  "not_found": [
+    "We found no country where data centres used less electricity in 2025 than in 2024."
+  ],
+  "not_counted": [
+    {
+      "says": "The world's data centres used 17% more electricity in 2025 than in 2024.",
+      "publisher": "International Energy Agency",
+      "url": "https://www.iea.org/reports/global-energy-review-2026/electricity-demand",
+      "opened": false,
+      "on": "2026-12-28"
+    },
+    {
+      "says": "The largest US grid now expects slightly less growth in demand than it did a year before. It still expects strong growth.",
+      "publisher": "E&E News",
+      "url": "https://www.eenews.net/articles/pjm-trims-projections-of-ai-driven-electricity-demand/",
+      "opened": true,
+      "on": "2026-12-28"
+    },
+    {
+      "says": "Data centres used about 4.4% of US electricity in 2023.",
+      "publisher": "Lawrence Berkeley National Laboratory",
+      "url": "https://newscenter.lbl.gov/2025/01/15/berkeley-lab-report-evaluates-increase-in-electricity-demand-from-data-centers/",
+      "opened": false,
+      "on": "2026-12-28"
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

@@ -1,0 +1,27 @@
+{
+  "id": "sig-20261001-9fcq",
+  "status": "proposed",
+  "title": "By 2038, public and private payers cover medicines made for one person for some groups",
+  "url": "https://www.meticulousresearch.com/meticulous-next/individualized-therapy-economics-outlook-2026-2038",
+  "source": "meticulous-research",
+  "published": "2026-10-01",
+  "date_note": "The page gives only the month.",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "meticulous-n-of-1-2026",
+  "by": 2038,
+  "quote": "Individualized therapy is a standard option for defined groups; public and private payers use pooled models.",
+  "predictions": [
+    {
+      "id": "medicine-made-for-one-person",
+      "effect": "expects",
+      "why": "Same change for some patients. A company that sells market reports wrote it."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

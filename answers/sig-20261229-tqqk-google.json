@@ -1,0 +1,15 @@
+{
+  "id": "sig-20261229-tqqk-google",
+  "signal": "sig-20261229-tqqk",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2026-12-30",
+  "of": "b08b491eafd5",
+  "shows": "Mustafa Suleyman predicts AI is on track to automate most tasks of computer-based knowledge workers (like lawyers, accountants and project managers) by August 2027, while distinguishing tasks from jobs and expecting job losses over 5 or more years.",
+  "predictions": [
+    { "id": "fewer-jobs-overall", "effect": "expects" },
+    { "id": "jobs-change-not-vanish", "effect": "context" }
+  ],
+  "agrees": true,
+  "why": "Checked item 14 of the 29 December 2026 X post: matches August 2027, computer-based tasks (lawyers, accountants, project managers), the tasks-versus-jobs distinction, and job losses over 5 or more years; keeping fewer-jobs-overall as context is fair because he does not predict overall adult employment share in 2040."
+}

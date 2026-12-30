@@ -1,0 +1,12 @@
+{
+  "id": "sig-20240508-dqrf-google",
+  "signal": "sig-20240508-dqrf",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2026-12-30",
+  "of": "52169e864ecd",
+  "shows": "Zhang et al. 2024 tested halicin in rodents and bacteria, finding poor absorption and quick elimination in rats, lower male rat body weight and slight kidney inflammation at 201.8 mg/kg for 90 days, and resistance growth in S. aureus, while reporting low acute toxicity, safety below 50.5 mg/kg, and feasibility for oral intestinal infections.",
+  "predictions": [{ "id": "ai-finds-new-antibiotics", "effect": "context" }],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}

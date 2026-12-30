@@ -14,7 +14,7 @@
   "data_until": "2026-11-30",
   "quote": "the share of AI R&D work at AL4 had risen to about half, up from under 1% in February and 26% in August",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-does-ai-research",
       "effect": "supports",

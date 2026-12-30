@@ -14,7 +14,7 @@
   "data_until": "2025-12-31",
   "quote": "This can be analysed as $80.7tn (78% of the total) excluding the top 10 stocks and $22.9tn (22%) for the top 10 stocks.",
   "factors": ["economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "largest-companies-get-larger",
       "effect": "context",

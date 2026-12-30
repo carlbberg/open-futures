@@ -14,7 +14,7 @@
   "data_until": "2025-08-14",
   "quote": "was able to clear a methicillin-resistant S. aureus (MRSA) skin infection in a mouse model",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-finds-new-antibiotics",
       "effect": "supports",

@@ -14,7 +14,7 @@
   "data_until": "2025-11-10",
   "quote": "every three hours of continued use",
   "factors": ["ai", "politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-time-limits",
       "effect": "context",

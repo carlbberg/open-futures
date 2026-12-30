@@ -1,6 +1,6 @@
 ---
 name: write-week
-description: Read trends again when their claims moved, and write the page for the weekly hour, with one card for each decision. Use it for a scheduled run on Thursdays.
+description: Read trends again when their predictions moved, and write the page for the weekly hour, with one card for each decision. Use it for a scheduled run on Thursdays.
 ---
 
 # Write the week
@@ -16,7 +16,7 @@ You prepare one hour of a person's time. They should only see what needs them. W
 
 ## A job that starts with `trend-`
 
-1. Read the trend, its claims and their newest signals.
+1. Read the trend, its predictions and their newest signals.
 2. **If the text is still true,** change only `last_checked`.
 3. **If a sentence is no longer true,** change that sentence and as little else as you can. Put the id of a
    signal in curly brackets after each fact. Keep the text under 500 words. Say what speaks against the

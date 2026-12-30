@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261217-9d8u-anthropic",
+  "signal": "sig-20261217-9d8u",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-29",
+  "of": "2505bd6fd744",
+  "shows": "Visual Capitalist sorted over 8,000 expert predictions for 2027 into 25 themes on a bingo card. One theme is that entry-level white-collar hiring comes under pressure, and the text says these workers face fewer openings as software takes over starter tasks. It is a forecast, with no figures on hiring.",
+  "predictions": [{ "id": "fewer-first-jobs", "effect": "supports" }],
+  "agrees": true,
+  "why": "I opened the live page and its bingo card image, where the quote stands. Year, forecast type and the pressure on entry-level office hiring match. By supports I meant what our records call expects for a forecast. We leave out that the article names software taking over starter tasks as the reason, and that this is a theme drawn from many predictions."
+}

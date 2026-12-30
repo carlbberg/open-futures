@@ -1,0 +1,51 @@
+{
+  "id": "ai-finds-new-antibiotics",
+  "status": "draft",
+  "area": "health",
+  "factors": ["ai"],
+  "statement": {
+    "en": "Doctors prescribe new antibiotics that AI helped to find.",
+    "pt-BR": "Médicos receitam antibióticos novos que a IA ajudou a descobrir."
+  },
+  "test": {
+    "en": "By 2040, doctors prescribe at least three new antibiotics that AI helped to find.",
+    "pt-BR": "Até 2040, médicos receitam pelo menos três antibióticos novos que a IA ajudou a descobrir."
+  },
+  "ours": {
+    "why": "Antibiotics designed with AI have already worked in animals. Tests in people are the next step.",
+    "since": "2026-12-30"
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than three approved antibiotics were found or designed with AI.",
+  "relations": [
+    {
+      "type": "related",
+      "prediction": "medicine-made-for-one-person",
+      "why": "In both, computers do part of the work of designing a medicine."
+    }
+  ],
+  "last_checked": "2026-12-30",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Web search, then the pages themselves",
+      "found": "Antibiotics designed with AI that worked in mice. We found none tested in people."
+    },
+    {
+      "on": "2026-12-30",
+      "looked_for": "against",
+      "where": "Web search, then WHO, Frontiers in Pharmacology, Access to Medicine Foundation, and PubMed",
+      "found": "Added two context signals: Zhang et al. 2024 on halicin's poor absorption, fast clearance, and high-dose kidney inflammation in rats, and WHO 2025 showing clinical antibacterials fell from 97 to 90. Also opened Access to Medicine Foundation 2026 (large-pharma pipelines fell 35% since 2021) and Jayatunga et al. 2024 (AI-discovered drugs overall had roughly 40% Phase II success, similar to industry norms). Found no failed human trial of an AI-discovered antibiotic because none appear to have entered human trials."
+    }
+  ],
+  "not_found": [
+    "We found no antibiotic designed with AI that was tested in people.",
+    "We found no tracker counting how many AI-discovered antibiotic candidates stalled or failed before human trials."
+  ],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

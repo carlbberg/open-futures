@@ -14,7 +14,7 @@
   "data_until": "2026-06-16",
   "quote": "spring 2027 (so March, April, or May) is when the restrictions will actually come into place",
   "factors": ["politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "no-social-media-under-15",
       "effect": "supports",

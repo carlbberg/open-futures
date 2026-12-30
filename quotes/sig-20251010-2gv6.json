@@ -1,0 +1,26 @@
+{
+  "id": "sig-20251010-2gv6",
+  "status": "proposed",
+  "title": "Two in three top managers expect AI to act on its own in their company by 2027",
+  "url": "https://www.ibm.com/thought-leadership/institute-business-value/en-us/report/agentic-ai-operating-model",
+  "source": "ibm",
+  "published": "2025-10-10",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "ibm-agentic-operating-model-2025",
+  "by": 2027,
+  "quote": "Today, 24% of executives say that AI agents take independent action in their organization. By 2027, 67% expect that to be the case.",
+  "predictions": [
+    {
+      "id": "ai-acts-without-asking",
+      "effect": "expects",
+      "why": "Same change, from a survey of 800 top managers. IBM sells this kind of AI."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

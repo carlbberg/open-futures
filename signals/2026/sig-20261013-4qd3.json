@@ -14,7 +14,7 @@
   "data_until": "2026-09-30",
   "quote": "Of the businesses that use AI, 67% have built at least one AI solution that is now in regular use.",
   "factors": ["ai", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "apps-made-for-one-person",
       "effect": "context",

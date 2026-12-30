@@ -7,25 +7,27 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
+import { predicts } from "./level.js";
 import { cited } from "./records.js";
 import type { release } from "./release.js";
 
 type Release = ReturnType<typeof release>;
-type Claim = Release["claims"][number];
+type Prediction = Release["predictions"][number];
+/** A signal or a quote. */
 type Signal = Release["signals"][number];
 type Trend = Release["trends"][number];
 
 /** Where the pages live. Nothing in here is written by hand. */
 export const FOLDER = "pages";
 
-const AREAS: [Claim["area"], string][] = [
+const AREAS: [Prediction["area"], string][] = [
   ["work-and-money", "Work and money"],
   ["technology", "Technology"],
   ["health", "Health"],
   ["education", "Education"],
   ["everyday-life", "Everyday life"],
 ];
-const RELATIONS: [Claim["relations"][number]["type"], string][] = [
+const RELATIONS: [Prediction["relations"][number]["type"], string][] = [
   ["part_of", "Part of"],
   ["includes", "Includes"],
   ["leads_to", "Leads to"],
@@ -35,7 +37,7 @@ const RELATIONS: [Claim["relations"][number]["type"], string][] = [
   ["contradicts", "Contradicts"],
   ["related", "Related"],
 ];
-const SIDES: [Signal["claims"][number]["effect"], string][] = [
+const SIDES: [Signal["predictions"][number]["effect"], string][] = [
   ["supports", "Points towards it"],
   ["weakens", "Points against it"],
   ["context", "Adds context, but doesn't count"],
@@ -66,7 +68,7 @@ const text = (s: string): string =>
 const link = (label: string, to: string): string =>
   `[${text(label)}](<${to.replace(/[<>\s]/g, encodeURIComponent)}>)`;
 
-/** A claim has no title of its own, so its id is written as words. */
+/** A page has a short name too, so its id is written as words. */
 export function titleOf(id: string): string {
   const words = id
     .split("-")
@@ -79,8 +81,22 @@ const section = (title: string, lines: string[]): string[] =>
   lines.length === 0 ? [] : [`## ${title}`, lines.join("\n")];
 const plural = (n: number, one: string): string =>
   `${String(n)} ${one}${n === 1 ? "" : "s"}`;
-const levelOf = (c: Claim): string =>
-  `${c.level}${c.contested ? ", contested" : ""}`;
+const levelOf = (c: Prediction): string =>
+  c.outcome?.answer ?? `${c.level}${c.contested ? ", contested" : ""}`;
+/** When it could be common, in the words of the page. The years come from the sources only. */
+function commonOf(c: Prediction): string {
+  if (c.common_by === null) return "No source gives a date.";
+  const { from, to } = c.common_by;
+  return from === to
+    ? `By ${String(from)}, say the sources that predict it.`
+    : `Between ${String(from)} and ${String(to)}. The sources that predict it give different years.`;
+}
+/**
+ * Many records were written when a prediction was still called a claim. Their words stay, because
+ * a new word would end the checks of a signal. So only the page says it in the new way.
+ */
+const renamed = (why: string): string =>
+  why.replace(/\b(the (?:wider )?)claim\b/gi, "$1prediction");
 
 /** The interest as part of a sentence. */
 const gain = (interest: string): string =>
@@ -101,69 +117,140 @@ function publisherOf(id: string, r: Release): string {
 }
 
 /** The last day somebody searched for evidence on one side. */
-const lastSearch = (c: Claim, side: "for" | "against"): string =>
+const lastSearch = (c: Prediction, side: "for" | "against"): string =>
   c.search_log
     .filter((l) => l.looked_for === side && l.searched !== false)
     .map((l) => l.on)
     .sort()
     .at(-1) ?? "not yet";
 
-function signalsOf(c: Claim, r: Release): string[] {
-  const mine = r.signals
+const newest = (a: { s: Signal }, b: { s: Signal }): number =>
+  b.s.published.localeCompare(a.s.published);
+/** The signals or quotes about one of them, each with its reason. */
+const linkedTo = (c: Prediction, items: Signal[]) =>
+  items
     .flatMap((s) =>
-      s.claims.filter((l) => l.id === c.id).map((l) => ({ s, ...l })),
+      s.predictions.filter((l) => l.id === c.id).map((l) => ({ s, ...l })),
     )
-    .sort((a, b) => b.s.published.localeCompare(a.s.published));
-  return SIDES.flatMap(([effect, title]) =>
+    .sort(newest);
+
+const signalsOf = (c: Prediction, r: Release): string[] =>
+  SIDES.flatMap(([effect, title]) =>
     section(
       title,
-      mine
+      linkedTo(c, r.signals)
         .filter((m) => m.effect === effect)
         .map(
           ({ s, why }) =>
-            `- **${link(s.title, s.url)}**\\\n  ${publisherOf(s.source, r)}, ${s.published}. ${text(s.summary ?? "")}\\\n  ${s.quote === null ? "_No quote:_ the link opens a table of figures." : `_In the source:_ "${text(s.quote)}"`}${checkedBy(s)}\\\n  _Why it's here:_ ${text(why)}`,
+            `- **${link(s.title, s.url)}**\\\n  ${publisherOf(s.source, r)}, ${s.published}. ${text(s.summary ?? "")}\\\n  ${s.quote === null ? "_No quote:_ the link opens a table of figures." : `_In the source:_ "${text(s.quote)}"`}${checkedBy(s)}\\\n  _Why it's here:_ ${text(renamed(why))}`,
         ),
     ),
   );
+
+/** Several quotes can repeat one study. Then it is one prediction, told more than once. */
+function sameOrigin(quotes: Signal[], r: Release): string[] {
+  const origins = [...new Set(quotes.map((s) => s.origin_id))];
+  return origins
+    .map((o) => quotes.filter((s) => s.origin_id === o))
+    .filter((g) => g.length > 1)
+    .map((g) => {
+      const names = g.map(
+        (s) => r.sources.find((x) => x.id === s.source)?.publisher ?? s.source,
+      );
+      return `**Same origin:** the quotes from ${text(names.slice(0, -1).join(", "))} and ${text(names.at(-1) ?? "")} rest on the same figures or study. This is one prediction, told ${g.length === 2 ? "twice" : `${String(g.length)} times`}.`;
+    });
 }
 
-function claimPage(c: Claim, r: Release): string {
-  const signals = r.signals.filter((s) => s.claims.some((l) => l.id === c.id));
-  const views = signals.filter((s) => c.views.includes(s.id));
+function quotesOf(c: Prediction, r: Release): string[] {
+  const all = linkedTo(c, r.quotes);
+  const show = (items: typeof all): string =>
+    items
+      .map(
+        ({ s, why }) =>
+          `- **${link(s.title, s.url)}**\\\n  ${publisherOf(s.source, r)}, ${s.published}, ${s.type}.${s.summary ? ` ${text(s.summary)}` : ""}\\\n  _In the source:_ "${text(s.quote ?? "")}"${checkedBy(s)}\\\n  _Compared with our sentence:_ ${text(renamed(why))}`,
+      )
+      .join("\n");
+  const [who, others] = [true, false].map((yes) =>
+    all.filter((m) => predicts(m.s.type, m.effect) === yes),
+  ) as [typeof all, typeof all];
+  const ours = c.ours
+    ? [
+        `**Predicted by Open Futures,** since ${c.ours.since}. ${text(c.ours.why)}`,
+        ...(who.length === 0
+          ? ["We haven't found anyone else who predicts it."]
+          : []),
+      ]
+    : [];
+  return [
+    ...(who.length === 0 && ours.length === 0 ? [] : ["## Who predicts it"]),
+    ...ours,
+    ...(who.length === 0
+      ? []
+      : [
+          "The sentence at the top is our wording. These sources say it in their own words.",
+          show(who),
+          ...sameOrigin(
+            who.map((m) => m.s),
+            r,
+          ),
+        ]),
+    ...(others.length === 0
+      ? []
+      : [
+          "## Others who talk about it",
+          "They don't predict it. They ask for it, plan it, imagine it, or speak about something close.",
+          show(others),
+        ]),
+  ];
+}
+
+/** A prediction that we dropped keeps a short page, because others may link to it. */
+const droppedPage = (c: Prediction): string =>
+  [
+    `# ${titleOf(c.id)}`,
+    `> ${text(c.statement.en)}`,
+    "**This prediction was withdrawn.** We found nobody who predicts it, or no fact that supports it. It isn't in the list or the counts.",
+    `[All trends and predictions](../README.md) · [The data behind this page](../../predictions/${c.id}.json)`,
+  ].join("\n\n");
+
+function predictionPage(c: Prediction, r: Release): string {
+  if (c.status === "withdrawn") return droppedPage(c);
+  const signals = linkedTo(c, [...r.signals, ...r.quotes]).map((m) => m.s);
   const checked = signals.filter((s) => s.checked_by !== null);
   const byAis = signals.filter((s) => s.checked === "two AIs").length;
   const next =
-    c.level === "speculative" || c.level === "early signs"
+    c.level !== "plausible" && c.level !== "likely"
       ? ` To go up a level it needs ${c.missing.map(text).join(", and ")}.`
       : "";
+  const facts = `${plural(c.signals_for, "independent signal")} for it, ${String(c.signals_against)} against it.`;
   return [
     `# ${titleOf(c.id)}`,
     `> ${text(c.statement.en)}`,
-    `**Level:** [${levelOf(c)}](../../docs/levels.md). ${plural(c.signals_for, "independent signal")} for it, ${String(c.signals_against)} against it.${next}`,
-    `**It's wrong if:** ${text(c.wrong_if)}`,
-    ...(c.status === "withdrawn" ? ["**This claim was withdrawn.**"] : []),
+    `**Level:** [${levelOf(c)}](../../docs/levels.md). ${facts}${next}`,
+    `**When could this be common?** ${commonOf(c)}`,
+    ...(c.outcome
+      ? [`**What happened:** ${c.outcome.answer}. ${text(c.outcome.why)}`]
+      : []),
+    ...quotesOf(c, r),
     ...signalsOf(c, r),
-    ...section(
-      "What others say about the future",
-      views.map(
-        (s) =>
-          `- **${link(s.title, s.url)}**\\\n  ${publisherOf(s.source, r)}, ${s.published}, ${s.type}.${s.summary ? ` ${text(s.summary)}` : ""}\\\n  _In the source:_ "${text(s.quote ?? "")}"${checkedBy(s)}`,
-      ),
-    ),
+    "## How we would check this",
+    "These numbers are ours, not the sources'.",
+    `**It came true if:** ${text(c.test.en)}`,
+    `**It's wrong if:** ${text(c.wrong_if)}`,
     ...section(
       "Part of a trend",
       r.trends
-        .filter((t) => t.claims.some((l) => l.id === c.id))
+        .filter((t) => t.predictions.some((l) => l.id === c.id))
         .map((t) => `- ${link(t.title, `../trends/${t.id}.md`)}`),
     ),
     ...section(
-      "Connected claims",
+      "Connected predictions",
       RELATIONS.flatMap(([type, label]) =>
         c.relations
           .filter((l) => l.type === type)
           .map(
             (l) =>
-              `- **${label}:** ${link(titleOf(l.claim), `${l.claim}.md`)}. ${text(l.why)}`,
+              `- **${label}:** ${link(titleOf(l.prediction), `${l.prediction}.md`)}. ${text(renamed(l.why))}`,
           ),
       ),
     ),
@@ -181,9 +268,17 @@ function claimPage(c: Claim, r: Release): string {
     `**Last search for evidence:** for it, ${lastSearch(c, "for")}; against it, ${lastSearch(c, "against")}.`,
     "---",
     `${checked.length === 0 ? "An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one." : `A person has checked ${String(checked.length)} of ${plural(signals.length, "source record")}.`}${byAis === 0 ? "" : ` Two AIs from different companies have checked ${String(byAis)} of ${plural(signals.length, "source record")}.`} Last looked at on ${c.last_checked}.`,
-    `[All trends and claims](../README.md) · [The data behind this page](../../claims/${c.id}.json)`,
+    `[All trends and predictions](../README.md) · [The data behind this page](../../predictions/${c.id}.json)`,
   ].join("\n\n");
 }
+
+/** Other websites link to the old address, so it leads to the new page. */
+const movedPage = (c: Prediction): string =>
+  [
+    `# ${titleOf(c.id)}`,
+    `> ${text(c.statement.en)}`,
+    `This page has moved. What we used to call a claim is now a prediction. **[Read the new page](<../predictions/${c.id}.md>)**.`,
+  ].join("\n\n");
 
 /** A paragraph, with each signal id turned into a link that names the publisher. */
 function sourced(paragraph: string, r: Release): string {
@@ -202,8 +297,8 @@ function sourced(paragraph: string, r: Release): string {
 }
 
 function trendPage(t: Trend, r: Release): string {
-  const claims = t.claims.flatMap((l) => {
-    const c = r.claims.find((x) => x.id === l.id);
+  const behind = t.predictions.flatMap((l) => {
+    const c = r.predictions.find((x) => x.id === l.id);
     return c ? [{ c, why: l.why }] : [];
   });
   const paragraphs = (p: string[]): string =>
@@ -212,55 +307,66 @@ function trendPage(t: Trend, r: Release): string {
     `# ${text(t.title)}`,
     `> ${text(t.statement.en)}`,
     paragraphs(t.text.summary),
-    `**Behind it:** ${plural(claims.length, "claim")}, with ${plural(t.facts_for, "independent fact")} for them and ${String(t.facts_against)} against.`,
+    `**Behind it:** ${plural(behind.length, "prediction")}, with ${plural(t.facts_for, "independent fact")} for them and ${String(t.facts_against)} against.`,
     `**It's wrong if:** ${text(t.wrong_if)}`,
     ...(t.status === "withdrawn" ? ["**This trend was withdrawn.**"] : []),
     ...PART_TITLES.flatMap(([part, title]) => [
       `## ${title}`,
       paragraphs(t.text[part]),
     ]),
-    "## The claims behind it",
+    "## The predictions behind it",
     [
-      "| Claim | Level | For / against | Why it's here |",
+      "| Prediction | Level | For / against | Why it's here |",
       "| --- | --- | --- | --- |",
-      ...claims.map(
+      ...behind.map(
         ({ c, why }) =>
-          `| ${link(titleOf(c.id), `../claims/${c.id}.md`)} | ${levelOf(c)} | ${String(c.signals_for)} / ${String(c.signals_against)} | ${text(why)} |`,
+          `| ${link(titleOf(c.id), `../predictions/${c.id}.md`)} | ${levelOf(c)} | ${String(c.signals_for)} / ${String(c.signals_against)} | ${text(renamed(why))} |`,
       ),
     ].join("\n"),
     "---",
-    `A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. ${t.used_ai ? "An AI assistant wrote this text. " : ""}${t.approved_by === null ? "No person has approved the text yet." : `${text(t.approved_by)} approved the text on ${t.approved_on ?? ""}.`} Last looked at on ${t.last_checked}.`,
-    `[All trends and claims](../README.md) · [The data behind this page](../../trends/${t.id}.json)`,
+    `A trend sums up what its predictions have in common. It isn't extra proof, and it never changes the level of a prediction. ${t.used_ai ? "An AI assistant wrote this text. " : ""}${t.approved_by === null ? "No person has approved the text yet." : `${text(t.approved_by)} approved the text on ${t.approved_on ?? ""}.`} Last looked at on ${t.last_checked}.`,
+    `[All trends and predictions](../README.md) · [The data behind this page](../../trends/${t.id}.json)`,
   ].join("\n\n");
 }
 
 function indexPage(r: Release): string {
-  const row = (c: Claim): string =>
-    `| ${link(titleOf(c.id), `claims/${c.id}.md`)} | ${text(c.statement.en)} | ${levelOf(c)} | ${String(c.signals_for)} / ${String(c.signals_against)} |`;
+  const byTitle = (a: Prediction, b: Prediction): number =>
+    titleOf(a.id).localeCompare(titleOf(b.id), "en");
+  const start = (c: Prediction): string =>
+    `| ${link(titleOf(c.id), `predictions/${c.id}.md`)} | ${text(c.statement.en)} |`;
+  const count = (c: Prediction): string =>
+    `${String(c.signals_for)} / ${String(c.signals_against)} |`;
   return [
-    "# Trends and claims",
-    `Each claim is one thing that could happen by 2040, and could turn out wrong. There are ${plural(r.claims.length, "claim")} here.`,
+    "# Trends and predictions",
+    `A prediction is something that could happen, in most cases by 2040. At least one source predicts it, or we do. There are ${plural(r.counts.predictions, "prediction")} here.`,
     `> ${text(r.notice)}`,
-    "**Level** goes from speculative to early signs, plausible and likely. **Contested** means that at least one signal points the other way. **For / against** counts independent signals. [How levels work](../docs/levels.md).",
+    "**Level** goes from no signals yet to speculative, early signs, plausible and likely. **Contested** means that at least one signal points the other way. **For / against** counts independent signals. [How levels work](../docs/levels.md).",
     "## Trends",
-    "A trend is a direction that several claims point to. Each fact behind it counts once.",
+    "A trend is a direction that several predictions point to. Each fact behind it counts once.",
     [
-      "| Trend | What it says | Claims | Facts for / against |",
+      "| Trend | What it says | Predictions | Facts for / against |",
       "| --- | --- | --- | --- |",
       ...r.trends.map(
         (t) =>
-          `| ${link(t.title, `trends/${t.id}.md`)} | ${text(t.statement.en)} | ${String(t.claims.length)} | ${String(t.facts_for)} / ${String(t.facts_against)} |`,
+          `| ${link(t.title, `trends/${t.id}.md`)} | ${text(t.statement.en)} | ${String(t.predictions.length)} | ${String(t.facts_for)} / ${String(t.facts_against)} |`,
       ),
     ].join("\n"),
+    "## Predictions",
+    "The sentences are ours. Each page shows who predicts it, when it could be common, and how we would check it.",
     ...AREAS.flatMap(([area, title]) => {
-      const claims = r.claims
-        .filter((c) => c.area === area)
-        .sort((a, b) => titleOf(a.id).localeCompare(titleOf(b.id), "en"));
-      return section(title, [
-        "| Claim | What it says | Level | For / against |",
-        "| --- | --- | --- | --- |",
-        ...claims.map(row),
-      ]);
+      const mine = r.predictions
+        .filter((c) => c.area === area && c.status !== "withdrawn")
+        .sort(byTitle);
+      return mine.length === 0
+        ? []
+        : [
+            `### ${title}`,
+            [
+              "| Prediction | What it says | Level | For / against |",
+              "| --- | --- | --- | --- |",
+              ...mine.map((c) => `${start(c)} ${levelOf(c)} | ${count(c)}`),
+            ].join("\n"),
+          ];
     }),
     "---",
     "These pages are written by `npm run build` from the records. Change the records, not the pages.",
@@ -275,9 +381,9 @@ export const pages = (r: Release): Map<string, string> =>
       `${FOLDER}/trends/${t.id}.md`,
       `${trendPage(t, r)}\n`,
     ]),
-    ...r.claims.map((c): [string, string] => [
-      `${FOLDER}/claims/${c.id}.md`,
-      `${claimPage(c, r)}\n`,
+    ...r.predictions.flatMap((c): [string, string][] => [
+      [`${FOLDER}/predictions/${c.id}.md`, `${predictionPage(c, r)}\n`],
+      [`${FOLDER}/claims/${c.id}.md`, `${movedPage(c)}\n`],
     ]),
   ]);
 

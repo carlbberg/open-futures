@@ -13,6 +13,7 @@
     "summary",
     "numbers",
     "cards",
+    "told",
     "also",
     "sample",
     "odd"
@@ -72,7 +73,7 @@
             "description": "The branch that waits. Null when the change is already in draft."
           },
           "kind": {
-            "enum": ["decide", "read", "told"]
+            "enum": ["decide", "read"]
           },
           "changes": {
             "type": "array",
@@ -113,7 +114,14 @@
           }
         }
       },
-      "maxItems": 10
+      "maxItems": 5
+    },
+    "told": {
+      "type": "array",
+      "description": "What went in by itself and moved a prediction.",
+      "items": {
+        "type": "string"
+      }
     },
     "also": {
       "type": "array",

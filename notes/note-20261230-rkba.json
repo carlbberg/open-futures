@@ -1,0 +1,11 @@
+{
+  "id": "note-20261230-rkba",
+  "on": "2026-12-30",
+  "skill": "add-link",
+  "kind": "script",
+  "about": "drop-101f9b51",
+  "what": "npm run sources reports quote not found on x.com articles because x.com returns HTTP 200 with a JavaScript-required shell instead of failing to open.",
+  "ai": "Gemini",
+  "company": "google",
+  "solved": null
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261229-ehew-anthropic",
+  "signal": "sig-20261229-ehew",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "56ae057f07a4",
+  "shows": "Mustafa Suleyman expects the top three AI labs to use at least 3 to 4 gigawatts for training in 2027. That costs roughly 30 to 40 billion dollars a year.",
+  "predictions": [{ "id": "data-centres-double", "effect": "context" }],
+  "agrees": true,
+  "why": "I read the full text of the post, which the human editor copied from X. He says at least 3 to 4 gigawatts. Our title and summary left out at least."
+}

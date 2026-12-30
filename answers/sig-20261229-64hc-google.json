@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261229-64hc-google",
+  "signal": "sig-20261229-64hc",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2026-12-30",
+  "of": "b13fac6a1076",
+  "shows": "In a 29 December 2026 post on X, Mustafa Suleyman predicts frontier AI APIs will be gated by risk-based identity checks in 2027, spreading from cyber to biology and large general models.",
+  "predictions": [{ "id": "strongest-ai-kept-back", "effect": "context" }],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}

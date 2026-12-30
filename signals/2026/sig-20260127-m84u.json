@@ -2,7 +2,7 @@
   "id": "sig-20260127-m84u",
   "status": "proposed",
   "title": "In Finland, a study found no clear harm from AI to young workers",
-  "summary": "Researchers repeated a US study with data on almost all workers in Finland. Jobs for people who are starting out fell a little, but not because of AI. The authors think that the country's rules may explain the difference with the US.",
+  "summary": "Researchers repeated a US study with data on almost all workers in Finland. Jobs for people who are starting out fell a little. The authors say this comes from changes in the age of workers, not from AI.",
   "url": "https://www.etla.fi/wp-content/uploads/ETLA-Working-Papers-135.pdf",
   "source": "etla",
   "published": "2026-01-27",
@@ -14,11 +14,11 @@
   "data_until": "2025-09-30",
   "quote": "we find no systematic displacement effects linked to AI exposure among youth in Finland",
   "factors": ["ai", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "fewer-first-jobs",
-      "effect": "weakens",
-      "why": "Young workers in Finland don't lose more ground in jobs exposed to AI."
+      "effect": "context",
+      "why": "Jobs for young people still fell a little. The study says that AI wasn't the cause."
     },
     {
       "id": "experts-run-short",

@@ -14,7 +14,7 @@
   "data_until": "2026-06-30",
   "quote": null,
   "factors": ["ai", "politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "visits-without-doctor",
       "effect": "context",

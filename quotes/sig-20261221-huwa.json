@@ -1,0 +1,26 @@
+{
+  "id": "sig-20261221-huwa",
+  "status": "proposed",
+  "title": "Limits on the strongest AI models will probably become law",
+  "url": "https://colinkahl.substack.com/p/the-gated-ai-frontier-has-arrived",
+  "source": "colin-kahl",
+  "published": "2026-12-21",
+  "opened_on": "2026-12-30",
+  "places": ["US", "CN"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "kahl-gated-frontier-2026",
+  "by": null,
+  "quote": "likely to become de jure, whether through a major AI incident or through political fights over who gets access, with Washington and Beijing intervening",
+  "predictions": [
+    {
+      "id": "strongest-ai-kept-back",
+      "effect": "expects",
+      "why": "It names only the United States and China. It is one person's blog."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

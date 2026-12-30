@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "notes",
+  "description": "Something that went wrong in one run. One file each. Written by npm run work.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "on",
+    "skill",
+    "kind",
+    "about",
+    "what",
+    "ai",
+    "company",
+    "solved"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^note-[0-9]{8}-[a-hjkmnp-z2-9]{4}$"
+    },
+    "on": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "skill": {
+      "enum": [
+        "add-link",
+        "search-signals",
+        "check-signals",
+        "check-links",
+        "repair-signals",
+        "write-week",
+        "argue-against"
+      ]
+    },
+    "kind": {
+      "enum": ["page", "rule", "script", "disagreement"]
+    },
+    "about": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The signal or the job."
+    },
+    "what": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ai": {
+      "type": "string",
+      "minLength": 1
+    },
+    "company": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+$"
+    },
+    "solved": {
+      "type": ["string", "null"],
+      "description": "What fixed it. Null while it can still teach us something."
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "sig-20261218-ha2b",
+  "status": "proposed",
+  "title": "People need to know who is responsible for an AI program that acts for someone",
+  "url": "https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts",
+  "source": "stanford-hai",
+  "published": "2026-12-18",
+  "opened_on": "2026-12-26",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "stanford-hai-predictions-2027",
+  "by": 2027,
+  "quote": "We need to know who is behind the agent",
+  "predictions": [
+    {
+      "id": "ai-programs-carry-id",
+      "effect": "context",
+      "why": "The source says that it's needed. The claim says that countries will require it."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

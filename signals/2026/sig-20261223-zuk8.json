@@ -14,7 +14,7 @@
   "data_until": "2026-10-31",
   "quote": "at least 486 colleges and universities offering an associate degree or higher closed between 2008 and October 2026",
   "factors": ["economy", "demography"],
-  "claims": [
+  "predictions": [
     {
       "id": "half-us-colleges-close",
       "effect": "weakens",

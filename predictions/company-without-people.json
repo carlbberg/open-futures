@@ -1,0 +1,53 @@
+{
+  "id": "company-without-people",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["ai", "economy", "politics-trust"],
+  "statement": {
+    "en": "AI runs whole companies, with no workers.",
+    "pt-BR": "A IA toca empresas inteiras, sem funcionários."
+  },
+  "test": {
+    "en": "By 2040, companies run by AI, with no workers, are legal and common in at least ten countries.",
+    "pt-BR": "Até 2040, empresas tocadas por IA, sem funcionários, são legais e comuns em pelo menos dez países."
+  },
+  "by": 2040,
+  "wrong_if": "In fewer than ten countries, the law allows them and at least one in 100 new companies is of this kind.",
+  "relations": [
+    {
+      "type": "related",
+      "prediction": "ai-programs-carry-id",
+      "why": "When AI runs a company, others need to know who is responsible for it."
+    }
+  ],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Nowhere yet",
+      "found": "Nobody has looked for signals yet.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The Next Web and Postdigitalist",
+      "found": "A bill in Argentina would allow such companies, with a person who represents each one. On 29 October 2026 it was still waiting in the Senate, and hadn't been voted on. Delaware, in the United States, is working on a draft of a similar law."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "Delaware, in the United States, has a draft of a law for companies run by AI.",
+      "publisher": "Columbia Law School",
+      "url": "https://clsbluesky.law.columbia.edu/2026/12/16/delaware-needs-to-make-a-better-case-for-ai-managed-companies/",
+      "opened": false,
+      "on": "2026-12-28"
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

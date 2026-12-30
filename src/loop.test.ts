@@ -6,7 +6,16 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { hard, lost, mark, standing } from "./checks.js";
 import { jobs, monday, type OpenWork } from "./jobs.js";
 import { explain, judge, type Verdict } from "./lane.js";
-import { cited, load, PARTS, type Records, type Signal } from "./records.js";
+import {
+  checkable,
+  cited,
+  load,
+  PARTS,
+  type Prediction,
+  predicting,
+  type Records,
+  type Signal,
+} from "./records.js";
 import { release } from "./release.js";
 import { closed, type Exam, mark as markExam } from "./exam.js";
 import { finish, free, take } from "./take.js";
@@ -20,13 +29,17 @@ import {
 } from "./week.js";
 
 let real: Records;
+let root = "";
 beforeAll(() => {
-  real = load(".");
+  root = ".";
+  real = load(root);
   // The tests must not depend on what the loop did since they were written.
   real.weeks = [];
-  for (const c of real.claims)
+  real.notes = [];
+  real.improvements = [];
+  for (const c of real.predictions)
     c.search_log = c.search_log.filter((l) => l.on < "2026-12-29");
-  for (const s of real.signals) {
+  for (const s of checkable(real)) {
     delete s.ai_checks;
     s.checked_by = s.checked_on = null;
   }
@@ -47,7 +60,7 @@ function say(s: Signal, company: string, agrees: boolean): void {
   };
   s.ai_checks = [
     ...(s.ai_checks ?? []),
-    { ...check, shows: "x", claims: [], agrees, why: "x" },
+    { ...check, shows: "x", predictions: [], agrees, why: "x" },
   ];
 }
 
@@ -148,7 +161,7 @@ describe("who stands behind a signal", () => {
     const open = (company: string): string[] =>
       jobs(branch, {
         ...{ today: "2026-12-29", company, links: {}, scans: [], open: [] },
-        ...{ stale: [], exams: ["2026-12"] },
+        ...{ stale: [], exams: ["2026-12"], lessons: [] },
       }).flatMap((j) => j.signals ?? []);
     expect(open("openai")).not.toContain(s.id);
     say(s, "anthropic", true);
@@ -175,25 +188,26 @@ describe("the lane of a change", () => {
   };
   const add = (
     r: Records,
-    claim: string,
+    prediction: string,
     effect: "supports" | "weakens",
   ): Signal => {
     const s = structuredClone(must(r.signals.find((x) => x.type === "study")));
     Object.assign(s, {
       id: "sig-new",
       origin_id: "new",
-      claims: [{ id: claim, effect, why: "x" }],
+      predictions: [{ id: prediction, effect, why: "x" }],
     });
     r.signals.push(s);
     return s;
   };
-  const claimAt = (level: string, contested = false): string =>
+  const predictionAt = (level: string, contested = false): string =>
     must(
-      release(real).claims.find(
+      release(real).predictions.find(
         (c) =>
           c.level === level &&
           c.contested === contested &&
-          c.missing.length === 1,
+          c.missing.length === 1 &&
+          /^(1 more|a first)/.test(c.missing[0] ?? ""),
       ),
     ).id;
 
@@ -207,7 +221,7 @@ describe("the lane of a change", () => {
 
   it("stops a new signal until two AIs from different companies agree", () => {
     const quiet = must(
-      release(real).claims.find((c) => c.missing[0]?.startsWith("3 more")),
+      release(real).predictions.find((c) => c.level === "plausible"),
     ).id;
     expect(after((r) => add(r, quiet, "supports")).blocked).toHaveLength(1);
     const v = after((r) => {
@@ -218,10 +232,25 @@ describe("the lane of a change", () => {
     expect([v.lane, v.blocked]).toEqual(["goes in by itself", []]);
   });
 
-  it("asks when a claim goes up, and only tells when it goes down", () => {
-    const up = after((r) => add(r, claimAt("speculative"), "supports"));
+  it("asks from plausible on, and only tells below that or when it goes down", () => {
+    const early = after((r) => add(r, predictionAt("speculative"), "supports"));
+    expect(early.lane).toBe("goes in by itself");
+    expect(early.changes.filter((c) => c.tell).map((c) => c.what)).toEqual([
+      expect.stringContaining("to early signs"),
+    ]);
+    const up = after((r) => {
+      const id = predictionAt("early signs");
+      must(r.predictions.find((c) => c.id === id)).search_log.push({
+        ...{ on: "2026-12-29", looked_for: "against", where: "x", found: "x" },
+      });
+      for (const place of ["AA", "BB"])
+        Object.assign(add(r, id, "supports"), {
+          ...{ id: place, origin_id: place, places: [place] },
+        });
+    });
+    expect(up.changes.map((c) => c.what).join()).toContain("to plausible");
     expect(up.lane).toBe("waits for a yes or no");
-    const down = after((r) => add(r, claimAt("early signs"), "weakens"));
+    const down = after((r) => add(r, predictionAt("early signs"), "weakens"));
     expect(down.lane).toBe("goes in by itself");
     expect(down.changes.filter((c) => c.tell).map((c) => c.what)).toEqual([
       expect.stringContaining("from early signs to speculative"),
@@ -229,10 +258,10 @@ describe("the lane of a change", () => {
     ]);
   });
 
-  it("asks when evidence against a claim disappears", () => {
+  it("asks when evidence against a prediction disappears", () => {
     const v = after((r) => {
       for (const s of r.signals)
-        s.claims = s.claims.filter((c) => c.effect !== "weakens");
+        s.predictions = s.predictions.filter((c) => c.effect !== "weakens");
     });
     expect(v.lane).toBe("waits for a yes or no");
   });
@@ -258,7 +287,7 @@ describe("the lane of a change", () => {
     [
       "an approval",
       (r) => {
-        Object.assign(must(r.claims[0]), {
+        Object.assign(must(r.predictions[0]), {
           approved_by: "x",
           approved_on: "2026-12-29",
         });
@@ -274,8 +303,38 @@ describe("the lane of a change", () => {
     expect(explain(v)).toContain("### A person reads");
   });
 
+  it("asks about a new title, a new test and a reason of ours", () => {
+    const changes: ((c: Prediction) => void)[] = [
+      (c) => (c.statement.en = "Something else."),
+      (c) => (c.test.en = "Something else."),
+      (c) => (c.ours = { why: "Another reason.", since: "2026-12-31" }),
+    ];
+    for (const change of changes)
+      expect(after((r) => change(must(r.predictions[0]))).lane).toBe(
+        "waits for a yes or no",
+      );
+  });
+
+  it("only tells when the first fact arrives", () => {
+    const v = after((r) => {
+      const s = add(r, predictionAt("no signals yet"), "supports");
+      say(s, "a", true);
+      say(s, "b", true);
+    });
+    expect([v.lane, v.blocked]).toEqual(["goes in by itself", []]);
+    expect(v.changes.filter((c) => c.tell).map((c) => c.what)).toEqual([
+      expect.stringContaining("from no signals yet to speculative"),
+    ]);
+  });
+
   it("ignores records and written pages as files, because their effect counts", () => {
-    const files = ["signals/2026/a.json", "pages/claims/a.md", "scans/a.md"];
+    const files = [
+      "quotes/a.json",
+      "predictions/a.json",
+      "signals/2026/a.json",
+      "pages/predictions/a.md",
+      "scans/a.md",
+    ];
     expect(after(() => undefined, files).lane).toBe("goes in by itself");
   });
 });
@@ -289,6 +348,7 @@ describe("the queue", () => {
     open: [],
     stale: [],
     exams: ["2026-12"],
+    lessons: [],
   };
 
   const search = (r: Records, more: Partial<OpenWork> = {}): OpenWork => ({
@@ -301,6 +361,7 @@ describe("the queue", () => {
     changes: [],
     passages: [],
     week: null,
+    improvement: null,
     ...more,
   });
 
@@ -349,23 +410,50 @@ describe("the queue", () => {
     expect(first("anthropic")).toBeUndefined();
   });
 
-  it("stops searching when too much waits for a person", () => {
-    const some = (n: number): string[] =>
-      jobs(real, {
-        ...at,
-        open: Array(n).fill(search(copy(), { signals: [], waits: true })),
-      }).map((j) => j.kind);
-    expect(some(20)).toContain("search");
-    expect(some(21)).not.toContain("search");
+  it("puts new signals before another company's round of old ones", () => {
+    const open = ["check-2026-12-29-anthropic", "drop-aaaaaaaa"].map((job) => {
+      const branch = copy();
+      const s = { ...must(branch.signals[0]), id: "sig-20261201-aaaa" };
+      branch.signals = [s];
+      return search(branch, { job, unchecked: [s.id] });
+    });
+    expect(
+      jobs(real, { ...at, open })
+        .slice(0, 2)
+        .map((j) => j.onto),
+    ).toEqual(["drop-aaaaaaaa", "check-2026-12-29-anthropic"]);
   });
+
+  it.each([{ waits: true }, { alone: true }])(
+    "stops searching when too much waits to go in: %o",
+    (ready) => {
+      const some = (n: number): string[] =>
+        jobs(real, {
+          ...at,
+          open: Array(n).fill(search(copy(), { signals: [], ...ready })),
+        }).map((j) => j.kind);
+      expect(some(20)).toContain("search");
+      expect(some(21)).not.toContain("search");
+    },
+  );
 
   it("looks for evidence against as often as for", () => {
     const search = jobs(real, at).filter((j) => j.kind === "search");
-    expect(search.slice(0, 3).map((j) => j.id.split("-")[0])).toEqual([
+    expect(search.slice(0, 4).map((j) => j.id.split("-")[0])).toEqual([
       "open",
+      "views",
       "against",
       "gap",
     ]);
+  });
+
+  it("looks for a source too when only we predict it", () => {
+    const gaps = jobs(real, at).filter((j) => j.id.startsWith("gap-"));
+    expect(gaps.length).toBeGreaterThan(0);
+    for (const j of gaps)
+      expect(j.what.includes("Look for a source that predicts it too")).toBe(
+        predicting(real, j.id.replace("gap-", "")).length === 0,
+      );
   });
 
   it("asks for a repair when a page breaks, first when nobody ever opened it", () => {
@@ -450,22 +538,29 @@ describe("taking a job", () => {
 
 describe("the answers of AIs", () => {
   const withAnswer = (change: object): Records => {
-    const root = mkdtempSync(join(tmpdir(), "answers-"));
-    for (const d of ["schema", "sources", "signals", "claims", "trends"])
-      cpSync(d, join(root, d), { recursive: true });
+    const dir = mkdtempSync(join(tmpdir(), "answers-"));
+    for (const d of [
+      "schema",
+      "sources",
+      "signals",
+      "quotes",
+      "predictions",
+      "trends",
+    ])
+      cpSync(join(root, d), join(dir, d), { recursive: true });
     const s = must(real.signals[0]);
     const answer = {
       id: `${s.id}-openai`,
       signal: s.id,
       ...{ ai: "x", company: "openai", on: "2026-12-29", of: mark(s) },
-      ...{ shows: "x", claims: [], agrees: true, why: "x", ...change },
+      ...{ shows: "x", predictions: [], agrees: true, why: "x", ...change },
     };
-    mkdirSync(join(root, "answers"));
+    mkdirSync(join(dir, "answers"));
     writeFileSync(
-      join(root, "answers", `${answer.id}.json`),
+      join(dir, "answers", `${answer.id}.json`),
       JSON.stringify(answer),
     );
-    return load(root);
+    return load(dir);
   };
 
   it("are read from their own files", () => {
@@ -515,6 +610,7 @@ describe("the monthly exam", () => {
       "2027-01-05",
       real.signals,
       signals,
+      signals,
       "anthropic",
     );
     expect(result).toMatchObject({
@@ -524,10 +620,28 @@ describe("the monthly exam", () => {
     expect(result.missed.map((m) => m.signal)).toEqual([must(b).id]);
   });
 
+  it("counts a correction or a deleted signal as caught", () => {
+    const planted = copy().signals.slice(0, 4);
+    const [a, b, c] = planted;
+    must(a).summary = "Wrong.";
+    must(b).summary = "Wrong too.";
+    must(c).summary = "Wrong as well.";
+    const after = structuredClone(planted).slice(1);
+    must(after[0]).summary = "Right again.";
+    for (const s of after) say(s, "openai", true);
+    const result = markExam(
+      ...(["2027-01", "2027-01-05", real.signals] as const),
+      ...([planted, after, "anthropic"] as const),
+    );
+    expect(result).toMatchObject({ planted: 3, caught: 2, company: "openai" });
+    expect(result.missed.map((m) => m.signal)).toEqual([must(c).id]);
+  });
+
   it("is never answered by the company that wrote it, or by two companies", () => {
     const branch = copy();
     const s = must(branch.signals[0]);
     s.summary = "Wrong.";
+    const unchecked = [s.id];
     const first = (company: string): string | undefined =>
       jobs(real, {
         ...{
@@ -537,6 +651,7 @@ describe("the monthly exam", () => {
           scans: [],
           stale: [],
           exams: [],
+          lessons: [],
         },
         open: [
           {
@@ -545,8 +660,8 @@ describe("the monthly exam", () => {
               by: "anthropic",
               signals: branch.signals,
             },
-            ...{ unchecked: [s.id], waits: false, alone: false },
-            ...{ changes: [], passages: [], week: null },
+            ...{ unchecked, waits: false, alone: false },
+            ...{ changes: [], passages: [], improvement: null, week: null },
           },
         ],
       }).find((j) => j.id.includes("2027-01") && !j.id.includes("-04"))?.id;
@@ -554,6 +669,12 @@ describe("the monthly exam", () => {
     expect(first("openai")).toBe("check-update-2027-01-openai");
     say(s, "openai", false);
     expect(first("google")).toBe("score-2027-01");
+    // When it is half done, only the company that began may go on.
+    const other = must(branch.signals[1]);
+    other.summary = "Wrong too.";
+    unchecked.push(other.id);
+    expect(first("google")).toBeUndefined();
+    expect(first("openai")).toBe("check-update-2027-01-openai");
   });
 });
 
@@ -568,12 +689,12 @@ describe("the weekly hour", () => {
       ...{ writtenBy: "anthropic", before: real, now, open, weeks },
     });
 
-  it("puts what waits first, then what went in by itself", () => {
+  it("has cards for what waits, and only a list of what went in by itself", () => {
     const now = copy();
-    const s = must(
-      now.signals.find((x) => x.claims.some((c) => c.effect === "supports")),
+    const early = must(
+      release(real).predictions.find((c) => c.level === "early signs"),
     );
-    now.signals = now.signals.filter((x) => x.id !== s.id);
+    now.signals = now.signals.filter((s) => !early.signals.includes(s.id));
     const w = week(now, [
       {
         ...{ job: "gap-x", waits: true, passages: [] },
@@ -588,12 +709,15 @@ describe("the weekly hour", () => {
     ]);
     expect(w.cards[0]).toMatchObject({ id: 1, job: "gap-x", kind: "decide" });
     expect(w.cards.some((c) => c.job === "gap-y")).toBe(false);
+    expect(w.told.join()).toContain(`${early.id}: from early signs`);
+    expect(w.told.join()).toContain(early.statement.en);
+    expect(weekPage(w, now)).toContain("Already in");
     expect(unwritten(w)).toContain("the summary");
     expect(unargued(w)).toContain("card 1");
     expect(weekPage(w, now)).toContain("x: from speculative to early signs");
   });
 
-  it("has at most ten cards and three signals, and never the same signal twice", () => {
+  it("has at most five cards and three signals, and never the same signal twice", () => {
     const now = copy();
     for (const s of now.signals) {
       say(s, "a", true);
@@ -603,14 +727,14 @@ describe("the weekly hour", () => {
       ...{ job: `gap-${String(i)}`, waits: true, passages: [] },
       changes: [
         {
-          what: `c${String(i)}: new claim`,
+          what: `c${String(i)}: new prediction`,
           lane: "waits for a yes or no" as const,
         },
       ],
     }));
     const first = week(now, open);
-    expect(first.cards).toHaveLength(10);
-    expect(first.also).toHaveLength(2);
+    expect(first.cards).toHaveLength(5);
+    expect(first.also).toHaveLength(7);
     expect(first.sample).toHaveLength(3);
     const seen = first.sample.map((s) => s.signal);
     expect(
@@ -632,7 +756,7 @@ describe("the weekly hour", () => {
     const page = { ...week(copy()), written_by: "anthropic" };
     page.cards = [
       {
-        ...{ id: 1, job: null, kind: "told", changes: ["x"], passages: [] },
+        ...{ id: 1, job: null, kind: "decide", changes: ["x"], passages: [] },
         ...{ reason: "x", against: "", answer: null, note: "" },
       },
     ];
@@ -649,6 +773,7 @@ describe("the weekly hour", () => {
           scans: [],
           stale: [],
           exams: ["2026-12"],
+          lessons: [],
         },
         open: w
           ? [
@@ -665,6 +790,7 @@ describe("the weekly hour", () => {
                   changes: [],
                   passages: [],
                   week: w,
+                  improvement: null,
                 },
               },
             ]

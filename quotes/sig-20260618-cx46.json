@@ -1,0 +1,26 @@
+{
+  "id": "sig-20260618-cx46",
+  "status": "proposed",
+  "title": "A US senator wants a public fund with half of the shares of the largest AI companies",
+  "url": "https://www.sanders.senate.gov/press-releases/news-sanders-introduces-legislation-to-create-7-trillion-ai-sovereign-wealth-fund/",
+  "source": "us-senate-sanders",
+  "published": "2026-06-18",
+  "opened_on": "2026-12-28",
+  "places": ["US"],
+  "language": "en",
+  "type": "proposal",
+  "origin_id": "sanders-ai-fund-act",
+  "by": null,
+  "quote": "give the public a 50% ownership in the largest artificial intelligence (AI) companies in our country",
+  "predictions": [
+    {
+      "id": "every-adult-owns-a-share",
+      "effect": "context",
+      "why": "It is the same idea in one country. It is a bill, and not a law."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

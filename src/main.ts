@@ -20,7 +20,7 @@ try {
   console.log(`pages/: ${String(changed.length)} updated`);
   for (const [name, n] of Object.entries(out.counts))
     console.log(`  ${name.replaceAll("_", " ")}: ${String(n)}`);
-  for (const c of out.claims)
+  for (const c of out.predictions)
     console.log(
       `  ${c.id}: ${c.level}${c.contested ? ", contested" : ""}${c.missing.length > 0 ? ` (needs ${c.missing.join(", ")})` : ""}`,
     );

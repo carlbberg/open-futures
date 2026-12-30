@@ -1,0 +1,26 @@
+{
+  "id": "sig-20261021-fr7a",
+  "status": "proposed",
+  "title": "A fault in code made by AI will cause a failure in several industries around the world in 2027",
+  "url": "https://www.forrester.com/press-newsroom/forresters-2027-technology-and-security-predictions-ai-will-account-for-20-of-all-business-technology-spend/",
+  "source": "forrester",
+  "published": "2026-10-21",
+  "opened_on": "2026-12-26",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "forrester-predictions-2027",
+  "by": 2027,
+  "quote": "An AI-generated bug or regression will cause a global outage across multiple industries.",
+  "predictions": [
+    {
+      "id": "ai-fault-or-attack-stops-services",
+      "effect": "expects",
+      "why": "Same event, but only for faulty code. The claim also covers attacks, adds a number of countries, and gives it until 2030."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ai-fault-or-attack-stops-services",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai"],
+  "statement": {
+    "en": "A mistake in AI-written code, or an attack run by AI, stops services in many countries at once.",
+    "pt-BR": "Um erro em código escrito por IA, ou um ataque feito por IA, para serviços em muitos países ao mesmo tempo."
+  },
+  "test": {
+    "en": "By 2030, a mistake in AI-written code, or an attack run by AI, stops services in ten countries on one day.",
+    "pt-BR": "Até 2030, um erro em código escrito por IA, ou um ataque feito por IA, para serviços em dez países no mesmo dia."
+  },
+  "by": 2030,
+  "wrong_if": "No official report by the end of 2030 names either one as the cause of such a failure.",
+  "relations": [
+    {
+      "type": "leads_to",
+      "prediction": "one-fault-many-hospitals",
+      "why": "Hospitals depend on the same programs as everyone else."
+    }
+  ],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The list of predictions, and the pages opened from it",
+      "found": "What sources predict, but no signals yet.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "In late 2026, attacks with AI tools stopped services at one software company and at banks in one country."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "Web search, then the originals that opened",
+      "found": "Switzerland saw attacks by AI but no large failure. Amazon says that AI wasn't the cause of its own failure."
+    }
+  ],
+  "not_found": ["We found no day when this stopped services in ten countries."],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

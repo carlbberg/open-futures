@@ -1,0 +1,43 @@
+{
+  "id": "wages-smaller-share",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "Wages become a smaller part of what the economy earns.",
+    "pt-BR": "Os salários viram uma parte menor do que a economia ganha."
+  },
+  "test": {
+    "en": "By 2040, wages are a clearly smaller part of what the world earns than in 2025.",
+    "pt-BR": "Até 2040, os salários pesam bem menos na renda do mundo do que em 2025."
+  },
+  "by": 2040,
+  "wrong_if": "The share that goes to workers, as counted by the International Labour Organization, falls by less than three percentage points.",
+  "relations": [
+    {
+      "type": "leads_to",
+      "prediction": "tax-on-ai-work",
+      "why": "Countries that collect tax from salaries need another source."
+    },
+    {
+      "type": "leads_to",
+      "prediction": "every-adult-owns-a-share",
+      "why": "If salaries bring less, countries look for another way to share the money."
+    }
+  ],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Reports of the International Labour Organization that we already had",
+      "found": "The part of world income that goes to workers fell by 1.6 points in twenty years."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

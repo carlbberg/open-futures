@@ -1,0 +1,14 @@
+{
+  "id": "sig-20261229-fe5z-google",
+  "signal": "sig-20261229-fe5z",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2026-12-30",
+  "of": "d5c7fbe60841",
+  "shows": "Mustafa Suleyman predicts cyber incidents will explode in 2027 as attack costs fall and know-how spreads, with a bigger and wider attack hitting critical national infrastructure.",
+  "predictions": [
+    { "id": "ai-fault-or-attack-stops-services", "effect": "expects" }
+  ],
+  "agrees": true,
+  "why": "Checked item 8 of the 29 December 2026 X post: matches the 2027 timeframe, surging cyber incidents, lower costs, spreading know-how, and bigger attack on critical national infrastructure; keeping ai-fault-or-attack-stops-services as context is fair because the item does not specify AI-run attacks or ten countries on one day."
+}

@@ -1,0 +1,45 @@
+{
+  "id": "jobs-change-not-vanish",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "Most people still have a job, but the tasks are different.",
+    "pt-BR": "A maioria das pessoas ainda tem emprego, mas as tarefas são outras."
+  },
+  "test": {
+    "en": "In 2040, the share of adults with a job is as high as in 2025 in most rich countries, but the tasks are different.",
+    "pt-BR": "Em 2040, na maioria dos países ricos, a parcela de adultos com emprego é tão alta quanto em 2025, mas as tarefas são outras."
+  },
+  "by": 2040,
+  "wrong_if": "In most rich countries, the share of adults with a job in 2040 is lower than in 2025.",
+  "relations": [],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Eurostat job figures",
+      "found": "The share of adults with a job in the European Union was at its highest in 2025."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "Web search",
+      "found": "We found forecasts of lost jobs, but no fall in the total so far."
+    }
+  ],
+  "not_found": ["We found no fall so far in the share of adults with a job."],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

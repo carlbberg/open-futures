@@ -1,8 +1,17 @@
 import { about, answers, mark, sound, standing } from "./checks.js";
+import { type Improvement, type Lesson, ripe } from "./improve.js";
 import { isFact } from "./level.js";
 import type { Result } from "./quotes.js";
-import { cited, PARTS, type Records, type Signal } from "./records.js";
+import {
+  checkable,
+  cited,
+  PARTS,
+  predicting,
+  type Records,
+  type Signal,
+} from "./records.js";
 import { release } from "./release.js";
+import { due, reviews } from "./review.js";
 import type { Waiting, Week } from "./week.js";
 
 export const KINDS = [
@@ -12,6 +21,8 @@ export const KINDS = [
   "argue",
   "hour",
   "test",
+  "improve",
+  "review",
   "search",
 ] as const;
 export interface Job {
@@ -27,12 +38,14 @@ export interface Job {
 export interface OpenWork extends Waiting {
   /** The company that took the job. */
   by: string;
+  /** Its signals and its quotes. */
   signals: Signal[];
-  /** The new or changed signals that still need checks. */
+  /** The new or changed ones that still need checks. */
   unchecked: string[];
   /** It is ready, and nobody has to see it. */
   alone: boolean;
   week: Week | null;
+  improvement: Improvement | null;
 }
 /** What the last visit to a page gave, and the last day that it was fine. */
 export type Links = Record<
@@ -44,7 +57,7 @@ export type Links = Record<
 const REST = 90;
 /** Signals in one round of checks. */
 const ROUND = 10;
-/** With more than this many decisions waiting for a person, nobody searches for more. */
+/** With more than this many finished changes waiting to go in, nobody searches for more. */
 const FULL = 20;
 const DAY = 86_400_000;
 
@@ -64,7 +77,7 @@ export const friday = (today: string): string =>
 
 /** Adds the answers that wait on other branches, so nobody repeats them. */
 function pool(r: Records, open: OpenWork[]): Signal[] {
-  return r.signals
+  return checkable(r)
     .filter((s) => s.status !== "withdrawn")
     .map((s) => {
       const said = open.flatMap((o) =>
@@ -80,6 +93,9 @@ function pool(r: Records, open: OpenWork[]): Signal[] {
 
 /** The name says nothing, so the AI that takes the exam doesn't know that it is one. */
 const isExam = (job: string): boolean => job.startsWith("update-");
+
+/** A round of checks on signals that are already in draft. */
+const isRound = (job: string): boolean => job.startsWith("check-");
 
 /** Signals that still need this company's answer. */
 const wants = (s: Signal, company: string): boolean =>
@@ -99,25 +115,39 @@ export function jobs(
     links: Links;
     scans: string[];
     open: OpenWork[];
-    /** Trends whose claims moved since the text was last looked at. */
+    /** Trends whose predictions moved since the text was last looked at. */
     stale: string[];
     /** The months that had an exam. */
     exams: string[];
+    /** What went wrong and isn't solved. */
+    lessons: Lesson[];
   },
 ): Job[] {
   const live = pool(r, at.open);
   const inTrends = new Set(
     r.trends.flatMap((t) => cited(PARTS.flatMap((p) => t.text[p]).join(" "))),
   );
-  const trendClaims = new Set(
-    r.trends.flatMap((t) => t.claims.map((c) => c.id)),
+  const trendPredictions = new Set(
+    r.trends.flatMap((t) => t.predictions.map((c) => c.id)),
   );
 
-  // New signals first: other work waits for them.
-  const fresh = at.open.flatMap((o): Job[] => {
+  // New signals first: other work waits for them. A branch with only answers about old signals
+  // comes after them, or each day's round would push the new ones back.
+  const queue = [...at.open].sort(
+    (a, b) => Number(isRound(a.job)) - Number(isRound(b.job)),
+  );
+  const fresh = queue.flatMap((o): Job[] => {
+    // In an exam, one company answers it all, or the result says nothing about either.
+    const began = isExam(o.job)
+      ? o.signals.find(
+          (s) => o.unchecked.includes(s.id) && standing(s) !== "nobody",
+        )
+      : undefined;
+    if (began && !answers(began).some((a) => a.company === at.company))
+      return [];
     const signals = o.signals
       .filter((s) => o.unchecked.includes(s.id) && wants(s, at.company))
-      // In an exam, one company answers, and never the one that wrote it.
+      // And never the one that wrote it.
       .filter(
         (s) =>
           !isExam(o.job) || (o.by !== at.company && standing(s) === "nobody"),
@@ -184,33 +214,40 @@ export function jobs(
     }));
 
   const recent = (id: string, side: "for" | "against"): boolean =>
-    (r.claims.find((c) => c.id === id)?.search_log ?? []).some(
+    (r.predictions.find((c) => c.id === id)?.search_log ?? []).some(
       (l) =>
         l.looked_for === side &&
         l.searched !== false &&
         Date.parse(at.today) - Date.parse(l.on) < REST * DAY,
     );
-  const claims = release(r)
-    .claims.filter((c) => c.status !== "withdrawn")
+  const wanted = release(r)
+    .predictions.filter(
+      (c) => c.status !== "withdrawn" && !c.outcome && !due(c, at.today),
+    )
     .sort(
       (a, b) =>
-        Number(trendClaims.has(b.id)) - Number(trendClaims.has(a.id)) ||
+        Number(trendPredictions.has(b.id)) -
+          Number(trendPredictions.has(a.id)) ||
         a.missing.length - b.missing.length ||
         a.id.localeCompare(b.id),
     );
-  const against = claims
+  const against = wanted
     .filter((c) => !recent(c.id, "against"))
     .map((c): Job => ({
       id: `against-${c.id}`,
       kind: "search",
       what: `Look for facts against "${c.statement.en}"`,
     }));
-  const gaps = claims
+  const gaps = wanted
     .filter((c) => c.level !== "likely" && !recent(c.id, "for"))
     .map((c): Job => ({
       id: `gap-${c.id}`,
       kind: "search",
-      what: `Look for facts about "${c.statement.en}" It needs ${c.missing.join(", ")}`,
+      what:
+        `Look for facts about "${c.statement.en}" It needs ${c.missing.join(", ")}` +
+        (predicting(r, c.id).length === 0
+          ? ". Look for a source that predicts it too"
+          : ""),
     }));
   const week = monday(at.today);
   const open: Job[] = at.scans.includes(week)
@@ -219,9 +256,19 @@ export function jobs(
         {
           id: `open-${week}`,
           kind: "search",
-          what: `Look for news that fits no claim, and write scans/${week}.md`,
+          what: `Look for news that fits no prediction, and write scans/${week}.md`,
         },
       ];
+  if (!at.scans.includes(`views-${week}`))
+    open.push({
+      id: `views-${week}`,
+      kind: "search",
+      what: `Look for what others predict, also on prediction markets, add it as quotes, and write scans/views-${week}.md`,
+    });
+  const review = reviews(r, {
+    ...{ today: at.today, week, scans: at.scans },
+    open: at.open.map((o) => o.job),
+  }).map((j): Job => ({ ...j, kind: "review" }));
   // One of each in turn, so evidence against gets as many searches as evidence for.
   const pairs = Array.from(
     { length: Math.max(against.length, gaps.length) },
@@ -230,7 +277,7 @@ export function jobs(
   const write = at.stale.map((id): Job => ({
     id: `trend-${id}`,
     kind: "write",
-    what: `Read the text of the trend ${id} again, because its claims moved`,
+    what: `Read the text of the trend ${id} again, because its predictions moved`,
   }));
   const hour = friday(at.today);
   const page = at.open.find((o) => o.week?.id === hour)?.week;
@@ -288,9 +335,38 @@ export function jobs(
             what: "Hide known mistakes among real signals, for another AI",
           },
         ];
-  const full = at.open.filter((o) => o.waits).length > FULL;
+  // Another company tries a change on old cases before a person sees it.
+  const waiting = at.open.filter((o) => o.job.startsWith("improve-"));
+  const better: Job[] = waiting
+    .filter((o) => o.improvement?.status === "active" && !o.improvement.trial)
+    .filter((o) => o.by !== at.company)
+    .map((o) => ({
+      id: o.job.replace("improve-", "try-"),
+      kind: "improve",
+      what: `Try the new rule of job/${o.job} on old cases`,
+      onto: o.job,
+    }));
+  for (const i of r.improvements)
+    if (i.status === "active" && !i.result && i.look_back_on <= at.today)
+      better.push({
+        id: `review-${i.id}`,
+        kind: "improve",
+        what: `See if the change of ${i.id} to ${i.skill} helped`,
+      });
+  const skills = [...ripe(at.lessons, r.improvements).keys()];
+  if (
+    skills.length > 0 &&
+    waiting.length === 0 &&
+    !r.improvements.some((i) => i.id === hour)
+  )
+    better.push({
+      id: `improve-${hour}`,
+      kind: "improve",
+      what: `Find one pattern in what went wrong with ${skills.join(" or ")}`,
+    });
+  const full = at.open.filter((o) => o.waits || o.alone).length > FULL;
   return [
-    ...[...fresh, ...round, ...broken, ...write, ...talk, ...test],
-    ...(full ? [] : [...open, ...pairs]),
+    ...[...fresh, ...round, ...broken, ...write, ...talk, ...test, ...better],
+    ...(full ? [] : [...review, ...open, ...pairs]),
   ];
 }

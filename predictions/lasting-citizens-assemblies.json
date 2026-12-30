@@ -1,0 +1,51 @@
+{
+  "id": "lasting-citizens-assemblies",
+  "status": "draft",
+  "area": "everyday-life",
+  "factors": ["politics-trust"],
+  "statement": {
+    "en": "Permanent citizens' assemblies, chosen by lottery, help decide on public money.",
+    "pt-BR": "Assembleias permanentes de cidadãos, escolhidos por sorteio, ajudam a decidir sobre o dinheiro público."
+  },
+  "test": {
+    "en": "By 2040, at least ten countries have a permanent citizens' assembly, chosen by lottery, that helps decide on public money.",
+    "pt-BR": "Até 2040, pelo menos dez países têm uma assembleia permanente de cidadãos, escolhidos por sorteio, que ajuda a decidir sobre o dinheiro público."
+  },
+  "ours": {
+    "why": "Permanent assemblies already exist in several countries. Few of them have a say on public money so far.",
+    "since": "2026-12-30"
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than ten countries have a permanent assembly with a say on public money.",
+  "relations": [],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "Permanent assemblies exist in several countries, mostly in cities. One in South Korea is national. We found one with a say on part of a city budget."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "Paris has had a permanent assembly, chosen by lottery, since 2021.",
+      "publisher": "Mehr Demokratie",
+      "url": "https://www.mehr-demokratie.de/en/mehr-wissen/citizens-assemblies/news/details-view/paris-how-an-experiment-became-a-permanent-citizens-assembly",
+      "opened": true,
+      "on": "2026-12-28"
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

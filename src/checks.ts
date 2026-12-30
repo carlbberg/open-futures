@@ -13,8 +13,8 @@ export interface AiCheck {
   /** What was checked. When the signal changes, this no longer matches and the check ends. */
   of: string;
   shows: string;
-  /** The claims it chose by itself, from the whole list. */
-  claims: { id: string; effect: Effect }[];
+  /** The predictions it chose by itself, from the whole list. */
+  predictions: { id: string; effect: Effect }[];
   agrees: boolean;
   why: string;
 }
@@ -26,7 +26,7 @@ export const mark = (s: Signal): string =>
       JSON.stringify([
         ...[s.title, s.summary, s.url, s.quote, s.type, s.source],
         ...[s.published, s.data_from, s.data_until, s.by, s.places],
-        ...[s.origin_id, s.claims.map((c) => [c.id, c.effect, c.why])],
+        ...[s.origin_id, s.predictions.map((c) => [c.id, c.effect, c.why])],
       ]),
     )
     .digest("hex")

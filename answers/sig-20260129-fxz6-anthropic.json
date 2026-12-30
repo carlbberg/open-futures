@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260129-fxz6-anthropic",
+  "signal": "sig-20260129-fxz6",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "e5f451af1d7d",
+  "shows": "The length of software tasks that AI finishes half the time grows fast. The length is the time a human expert needs.",
+  "predictions": [{ "id": "ai-writes-all-code", "effect": "context" }],
+  "agrees": true,
+  "why": "The facts match the page. We disagreed on whether they count, so the link is context now."
+}

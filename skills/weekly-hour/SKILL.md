@@ -24,25 +24,27 @@ Carlos asks, and never answer for Carlos.
 
 1. **The cards.** Show the change, the reason and the argument against it together. For a trend, show the old
    and the new passage. Then `npm run -s work -- decide <card> --answer yes --why "..."`, or `no`, or `later`.
-2. **Three random signals.** Show the link, our quote and our summary. Is it fair to the page? Then
+2. **What already went in.** Read the list on the page in one go. Ask if any of it should be undone.
+3. **Three random signals.** Show the link, our quote and our summary. Is it fair to the page? Then
    `npm run -s work -- sample <signal> --answer right`, or `wrong --why "..."`. One wrong answer closes
    merging by itself until the next exam.
-3. **Odd news.** Ask what it could mean. Ten minutes, with no decision needed.
+4. **Odd news.** Ask what it could mean. No decision is needed.
+5. **What is ready but still waits.** `npm run -s work -- merge` lists it as "Would go in", when the exam or a
+   wrong signal closed the automatic merge. Say in one line what each one adds.
 
-4. **What is ready but waits, because nothing goes in by itself yet.** `npm run -s work -- merge` lists it as
-   "Would go in". Say in one line what each one adds. Ask once if all of them may go in, or which ones not.
-
-Stop after an hour. What has no answer is `later`, and comes back next week.
+Aim for 20 minutes, and stop after an hour. What has no answer is `later`, and comes back next week.
 
 ## After
 
-1. For a card about a claim that could be likely, a yes means
-   `npm run -s work -- approve <claim> --by "Carlos Rosemberg"`.
+1. For a card about a prediction that could be likely, a yes means
+   `npm run -s work -- approve <prediction> --by "Carlos Rosemberg"`.
 2. `npm run build`, then `npm run check`. Commit, then `npm run -s work -- finish`. It leaves you on `draft`.
-3. Read the list of yes answers back, and ask if you may bring them in now. After a yes, for each branch, and
-   last for `week-<date>`: `npm run -s work -- merge <job> --approved --by "Carlos Rosemberg"`.
-   This also approves the trend texts on that branch.
-4. **For each no,** take the job `fix-<name of the branch>`. Undo what Carlos refused, and keep the search log.
-   If a finding doesn't count, move it to `not_counted`. Then build, check, commit and `finish`. When the
-   change was already in, use a new name, such as `fix-<claim>`.
-5. Say what went in, what didn't and why. The release from `draft` into `main` is for Carlos, on GitHub.
+3. **Ask for one yes for everything.** Read back the yes answers and what was ready but waited. Say that it all goes
+   into the public version too. After a yes, for each branch, and last for `week-<date>`: `npm run -s work -- merge <job> --approved --by "Carlos Rosemberg"`.
+   This also approves the trend texts on that branch. When all are in, run
+   `npm run -s work -- publish --approved --by "Carlos Rosemberg"`.
+4. **For each no, and each change to undo,** take the job `fix-<name of the branch>`. Undo what Carlos refused, and keep the search log.
+   If a finding doesn't count, move it to `not_counted`. For
+   a changed skill, bring back the old text, and set `status` to `refused` in `improvements/`. Then build, check, commit and `finish`. When the
+   change was already in, use a new name, such as `fix-<prediction>`.
+5. Say what went in, what didn't and why.

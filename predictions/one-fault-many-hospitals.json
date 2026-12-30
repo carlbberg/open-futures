@@ -1,0 +1,43 @@
+{
+  "id": "one-fault-many-hospitals",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai", "geopolitics"],
+  "statement": {
+    "en": "One fault at one technology company stops services in many hospitals on the same day.",
+    "pt-BR": "Uma falha em uma empresa de tecnologia para serviços de muitos hospitais no mesmo dia."
+  },
+  "test": {
+    "en": "By 2040, one fault at one technology company stops services in more than 1,000 hospitals on the same day.",
+    "pt-BR": "Até 2040, uma falha em uma empresa de tecnologia para serviços de mais de mil hospitais no mesmo dia."
+  },
+  "ours": {
+    "why": "One faulty update already hit hundreds of hospitals on the same day. More hospitals now rely on the same few companies.",
+    "since": "2026-12-30"
+  },
+  "by": 2040,
+  "wrong_if": "No single fault stops services in more than 1,000 hospitals on one day before the end of 2040.",
+  "relations": [],
+  "last_checked": "2026-12-26",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-26",
+      "looked_for": "against",
+      "where": "Web search limited to health journals on PMC and to TechRadar",
+      "found": "One hospital group was back to normal on the same day because it had planned for it. No study said that such faults are becoming rarer."
+    }
+  ],
+  "not_found": ["We found no study that says such faults are becoming rarer."],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

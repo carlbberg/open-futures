@@ -1,0 +1,53 @@
+{
+  "id": "people-still-do-the-caring",
+  "status": "draft",
+  "area": "health",
+  "factors": ["ai", "demography"],
+  "statement": {
+    "en": "People, not robots, still give most of the care that older people get.",
+    "pt-BR": "Pessoas, e não robôs, ainda fazem a maior parte dos cuidados com idosos."
+  },
+  "test": {
+    "en": "In 2040, people still give most of the hands-on care that older people get, in every OECD country.",
+    "pt-BR": "Em 2040, em todos os países da OCDE, ainda são pessoas que fazem a maior parte dos cuidados físicos com idosos."
+  },
+  "by": 2040,
+  "wrong_if": "In at least one OECD country, machines give more hours of hands-on care to older people than people do.",
+  "relations": [
+    {
+      "type": "works_against",
+      "prediction": "ai-ends-health-worker-shortage",
+      "why": "If people still do most of the care, AI saves less work."
+    }
+  ],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "In Japan, 26.7% of care providers had any robot, in surveys that are some years old."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "Web search, then the originals that opened",
+      "found": "We found no country where machines do most of the hands-on care."
+    }
+  ],
+  "not_found": [
+    "We found no country where machines do most of the hands-on care."
+  ],
+  "not_counted": [],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

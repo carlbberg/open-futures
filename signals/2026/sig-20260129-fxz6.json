@@ -15,11 +15,11 @@
   "data_until": "2026-04-07",
   "quote": "Measurements above 16 hrs are unreliable with our current task suite",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-writes-all-code",
-      "effect": "supports",
-      "why": "AI finishes longer pieces of software work each year."
+      "effect": "context",
+      "why": "It measures how long a task AI can finish, and not how much code AI writes in companies."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

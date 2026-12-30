@@ -14,7 +14,7 @@
   "data_until": "2024-05-24",
   "quote": "with approval from parliament, statutory retirement age is set to rise in steps to age 70 in 2040",
   "factors": ["demography", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "pension-age-70",
       "effect": "supports",

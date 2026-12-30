@@ -14,7 +14,7 @@
   "data_until": "2026-06-03",
   "quote": "In non-CADe-assisted colonoscopy, no upskilling or deskilling was observed following a period of CADe exposure.",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "skills-lost-to-ai",
       "effect": "weakens",

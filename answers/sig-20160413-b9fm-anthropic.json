@@ -1,0 +1,12 @@
+{
+  "id": "sig-20160413-b9fm-anthropic",
+  "signal": "sig-20160413-b9fm",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-29",
+  "of": "15e596c68ff9",
+  "shows": "In a test of 126 airline pilots flying a manual approach, long-haul pilots, who fly by hand less often, did worse than short-haul pilots. Recent practice predicted skill better than total experience. It is about flight automation, not AI, and compares groups of pilots, not the same pilots before and after.",
+  "predictions": [{ "id": "skills-lost-to-ai", "effect": "context" }],
+  "agrees": true,
+  "why": "PubMed showed only a browser check, so I read the same record and full abstract through the official PubMed data service. The 126 pilots, the weaker result of long-haul pilots and recent practice as the stronger predictor match. Context is right, because it is about flight automation and not AI."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "sig-20260731-mnw4",
+  "status": "proposed",
+  "title": "By the late 2060s, five European countries will have a pension age of 70 or 71",
+  "url": "https://www.euronews.com/business/2026/07/31/retirement-ages-today-vs-the-future-how-long-will-europeans-work",
+  "source": "euronews",
+  "published": "2026-07-31",
+  "opened_on": "2026-12-30",
+  "places": ["EU"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "oecd-pensions-2025",
+  "by": 2069,
+  "quote": "By the late 2060s, it will reach 71 in Estonia and 70 in Italy, the Netherlands, Sweden and Cyprus.",
+  "predictions": [
+    {
+      "id": "pension-age-70",
+      "effect": "expects",
+      "why": "Same change, in five countries. We read the OECD's figures in a news article."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

@@ -1,0 +1,27 @@
+{
+  "id": "sig-20240901-hmas",
+  "status": "proposed",
+  "title": "New AI could push down the part of income that goes to wages, says the ILO",
+  "url": "https://news.un.org/en/story/2024/09/1153906",
+  "source": "un-news",
+  "published": "2024-09-01",
+  "date_note": "The page gives only the month.",
+  "opened_on": "2026-12-30",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "ilo-social-outlook-2024",
+  "by": null,
+  "quote": "without policy intervention by governments, breakthroughs in generative AI “could exert further downward pressure” on pay packets",
+  "predictions": [
+    {
+      "id": "wages-smaller-share",
+      "effect": "expects",
+      "why": "Same change for the world, but only if governments do nothing."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

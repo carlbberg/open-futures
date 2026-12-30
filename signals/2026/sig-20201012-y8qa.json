@@ -14,7 +14,7 @@
   "data_until": "2020-05-31",
   "quote": "JR schemes supported about 50 million jobs across the OECD, about ten times as many as during the global financial crisis",
   "factors": ["economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "work-shared-by-law",
       "effect": "supports",

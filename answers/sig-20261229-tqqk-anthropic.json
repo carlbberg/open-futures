@@ -1,0 +1,15 @@
+{
+  "id": "sig-20261229-tqqk-anthropic",
+  "signal": "sig-20261229-tqqk",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "b08b491eafd5",
+  "shows": "Mustafa Suleyman says that AI will do most tasks of people who work at a computer by August 2027. He says that tasks are not jobs, and expects job losses over five years or more.",
+  "predictions": [
+    { "id": "fewer-jobs-overall", "effect": "context" },
+    { "id": "jobs-change-not-vanish", "effect": "context" }
+  ],
+  "agrees": true,
+  "why": "I read the full text of the post, which the human editor copied. The quote and the year are about tasks. The claim is about jobs, so the link is context now."
+}

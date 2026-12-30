@@ -1,0 +1,26 @@
+{
+  "id": "sig-20250519-u5zh",
+  "status": "proposed",
+  "title": "Half of technology leaders who use AI agents expect most of them to work alone within two years",
+  "url": "https://www.computerworld.com/article/3986929/half-of-tech-execs-ready-to-let-ai-take-the-wheel.html",
+  "source": "computerworld",
+  "published": "2025-05-19",
+  "opened_on": "2026-12-30",
+  "places": ["US"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "ey-technology-pulse-2025",
+  "by": 2027,
+  "quote": "half of those leaders say that more than 50% of AI deployments will be autonomous in their company in the next 24 months",
+  "predictions": [
+    {
+      "id": "ai-acts-without-asking",
+      "effect": "expects",
+      "why": "Same change, but it counts AI projects and not companies."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}
