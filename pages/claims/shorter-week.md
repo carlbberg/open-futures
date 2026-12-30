@@ -15,6 +15,7 @@
 - **[Most workers in Iceland won shorter hours or the right to them](<https://autonomy.work/wp-content/uploads/2021/06/ICELAND_4DW.pdf>)**\
   Autonomy Institute (think tank that supports a shorter working week), 2021-06-01. After two trials with more than 2,500 people, unions agreed on shorter hours. Many went from 40 hours a week to 35 or 36. The authors support a shorter week.\
   _In the source:_ "roughly 86% of Iceland’s entire working population has now either moved to working shorter hours or have gained the right"\
+  _Checked by:_ two AIs\
   _Why it's here:_ Many workers moved close to 35 hours. The authors campaign for a shorter week.
 
 ## Adds context, but doesn't count
@@ -43,6 +44,6 @@
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 4 source records. Last looked at on 2026-12-26.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/shorter-week.json)

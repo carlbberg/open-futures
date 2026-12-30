@@ -1,0 +1,12 @@
+{
+  "id": "sig-20250812-k7pd-openai",
+  "signal": "sig-20250812-k7pd",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "6151b57b4df7",
+  "shows": "In a retrospective study at four Polish centres, adenoma detection in 1,443 unassisted colonoscopies fell from 28.4% to 22.4% after AI introduction. The association does not prove causation.",
+  "claims": [{ "id": "skills-lost-to-ai", "effect": "supports" }],
+  "agrees": true,
+  "why": "Four Polish centres reported 28.4% versus 22.4% adenoma detection without AI in the three months before and after implementation. The retrospective caveat preserves the key uncertainty. Adjustment and the 1,443 patient count do not reverse the association."
+}
