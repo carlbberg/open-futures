@@ -51,6 +51,7 @@ They don't predict it. They ask for it, plan it, imagine it, or speak about some
 - **[AI-discovered antibiotic halicin treats gut infection in mice but is poorly absorbed](<https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1389293/full>)**\
   Frontiers (commercial publisher. Authors pay to publish), 2024-05-09. In rats, little halicin reached the blood, which rules out infections of the whole body, the authors say. All mice with a gut infection survived on the higher dose, while 66% of untreated mice died. Very high doses caused slight kidney inflammation in rats, and tests in people are still needed.\
   _In the source:_ "Furthermore, drug metabolism experiments showed that halicin was poorly absorbed and quickly eliminated in vivo."\
+  _Checked by:_ two AIs\
   _Why it's here:_ It tests the first AI-discovered antibiotic in animals and finds poor absorption, fast clearance, and high-dose kidney limits, while it protected mice from a gut infection.
 
 ## How we would check this
@@ -74,6 +75,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 2 of 7 source records. Last looked at on 2026-12-30.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 3 of 7 source records. Last looked at on 2026-12-30.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/ai-finds-new-antibiotics.json)
