@@ -1,0 +1,73 @@
+{
+  "id": "human-shaped-robots-at-work",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "Many robots with a human shape work in factories and warehouses.",
+    "pt-BR": "Muitos robôs com forma humana trabalham em fábricas e depósitos."
+  },
+  "test": {
+    "en": "By 2035, at least one million robots with a human shape work in factories and warehouses around the world.",
+    "pt-BR": "Até 2035, pelo menos um milhão de robôs com forma humana trabalham em fábricas e depósitos no mundo."
+  },
+  "by": 2035,
+  "wrong_if": "Counts by the robot industry or by governments show fewer than one million of these robots in use in factories and warehouses.",
+  "relations": [
+    {
+      "type": "leads_to",
+      "prediction": "fewer-jobs-overall",
+      "why": "If robots do more of the lifting and packing, companies may need fewer people for it."
+    },
+    {
+      "type": "related",
+      "prediction": "tax-on-ai-work",
+      "why": "More robots at work could make a tax on their work more tempting."
+    }
+  ],
+  "last_checked": "2026-12-30",
+  "search_log": [
+    {
+      "on": "2026-12-30",
+      "looked_for": "for",
+      "where": "The checked quotes that fit no prediction",
+      "found": "One quote predicts it (sig-20261229-vd3a). No fact that we already have is about these robots at work.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-30",
+      "looked_for": "for",
+      "where": "One web search, then the summary of World Robotics 2026",
+      "found": "Almost 6,900 of these robots were sold in 2025, mostly for tests, research and pilot projects."
+    },
+    {
+      "on": "2026-12-30",
+      "looked_for": "against",
+      "where": "One web search for slow robots and stopped trials",
+      "found": "Search results say that a Chinese maker's robots do at most half the work of a person. We didn't open those pages."
+    }
+  ],
+  "not_found": [
+    "We found no count of how many of these robots work in factories and warehouses."
+  ],
+  "not_counted": [
+    {
+      "says": "Almost 6,900 robots with a human shape were sold in 2025, most of them by companies from Asia. Many companies offer them mainly for tests, research and pilot projects.",
+      "publisher": "International Federation of Robotics",
+      "url": "https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Service_Robots.pdf",
+      "opened": true,
+      "on": "2026-12-30"
+    },
+    {
+      "says": "The Chinese maker UBTech says that its robots are at most half as productive as people.",
+      "publisher": "The Irish Times",
+      "url": "https://www.irishtimes.com/technology/2026/01/29/robots-only-half-as-efficient-as-humans-says-leading-chinese-producer",
+      "opened": false,
+      "on": "2026-12-30"
+    }
+  ],
+  "added_by": "Claude, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

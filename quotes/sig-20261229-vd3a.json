@@ -14,7 +14,13 @@
   "by": 2027,
   "quote": "100,000+ humanoid robots will ship. The majority of them will be made in China, and used in factories and warehouses.",
   "factors": ["ai", "economy"],
-  "predictions": [],
+  "predictions": [
+    {
+      "id": "human-shaped-robots-at-work",
+      "effect": "expects",
+      "why": "He speaks of robots shipped in one year, 2027. Our test counts the robots at work, and gives them until 2035."
+    }
+  ],
   "added_by": "Gemini, for Carlos Rosemberg",
   "used_ai": true,
   "checked_by": null,
