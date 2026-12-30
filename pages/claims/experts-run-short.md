@@ -24,7 +24,7 @@
   _In the source:_ "There is a 4.15 point difference between the means of the treatment and control groups"\
   _Why it's here:_ Beginners who learn less may not become experts. The claim is about companies that stop hiring them.
 - **[In Finland, a study found no clear harm from AI to young workers](<https://www.etla.fi/wp-content/uploads/ETLA-Working-Papers-135.pdf>)**\
-  ETLA Economic Research (a Finnish research institute. This work was supported by Business Finland, a government agency), 2026-01-27. Researchers repeated a US study with data on almost all workers in Finland. Jobs for people who are starting out fell a little, but not because of AI. The authors think that the country's rules may explain the difference with the US.\
+  ETLA Economic Research (a Finnish research institute. This work was supported by Business Finland, a government agency), 2026-01-27. Researchers repeated a US study with data on almost all workers in Finland. Jobs for people who are starting out fell a little. The authors say this comes from changes in the age of workers, not from AI.\
   _In the source:_ "we find no systematic displacement effects linked to AI exposure among youth in Finland"\
   _Why it's here:_ If beginners still find work, fewer experts will be missing later.
 - **[People who practised writing with AI wrote better without it](<https://arxiv.org/abs/2502.02880>)**\

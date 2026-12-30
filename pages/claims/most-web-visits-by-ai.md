@@ -12,8 +12,8 @@
   MIT Technology Review (earns money from subscriptions, adverts and events), 2026-12-16. Cloudflare, which carries about 20% of web traffic, says so in its review of 2026. Many are search engines, and not AI. Programs that collect data to train AI have almost caught up with them.\
   _In the source:_ "Search crawlers have almost been overtaken by bots trawling the web for data to train AI models."\
   _Why it's here:_ Programs already make most requests, and the AI part is growing. It isn't most of them yet.
-- **[One AI visit for every 31 by people on publishers' websites](<https://www.theregister.com/2026/02/04/ai_bot_traffic_web_browsers/>)**\
-  The Register (technology news site paid for by advertising), 2026-02-04. TollBit measures visits to the sites of its customers. Early in 2025 it counted one AI visit for every 200 by people. By the end of the year, it was one for every 31.\
+- **[One AI visit to websites for every 31 by people](<https://www.theregister.com/2026/02/04/ai_bot_traffic_web_browsers/>)**\
+  The Register (technology news site paid for by advertising), 2026-02-04. Early in 2025, TollBit counted one visit by AI for every 200 by people. By the end of the year, it was one for every 31. The real number may be higher.\
   _In the source:_ "there was roughly one AI bot visit for every 31 human visits to a site"\
   _Why it's here:_ Visits by AI grew about six times in one year. People still make far more.
 

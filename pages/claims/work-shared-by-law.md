@@ -2,7 +2,7 @@
 
 > By 2040, at least three countries have a permanent law that cuts everyone's working hours so that more people can have a job.
 
-**Level:** [speculative, contested](../../docs/levels.md). 2 independent signals for it, 1 against it. To go up a level it needs 1 more independent signal.
+**Level:** [early signs](../../docs/levels.md). 2 independent signals for it, 0 against it. To go up a level it needs 1 more independent signal.
 
 **It's wrong if:** Fewer than three countries have such a law, or their official texts give another main reason, such as health or rest.
 
@@ -17,19 +17,16 @@
   _In the source:_ "JR schemes supported about 50 million jobs across the OECD, about ten times as many as during the global financial crisis"\
   _Why it's here:_ Governments already pay to share fewer hours among more people. So far it is for a short time, in a crisis.
 
-## Points against it
-
-- **[A review found that shorter hours didn't create jobs](<https://arxiv.org/abs/1912.01605>)**\
-  arXiv (a free archive of papers that other researchers haven't always checked), 2019-12-02. The author compared earlier studies of countries that cut working hours. They don't show that more people got a job.\
-  _In the source:_ "the reduction of working time does not lead to increased employment"\
-  _Why it's here:_ If sharing the hours doesn't give more people a job, governments have less reason to do it.
-
 ## Adds context, but doesn't count
 
 - **[Brazil's Senate voted for a 40-hour week](<https://www12.senado.leg.br/noticias/materias/2026/10/14/senado-aprova-fim-da-6x1-em-primeiro-turno>)**\
   Senado Federal (Brazil) (reports on its own votes), 2026-10-14. The change to the constitution cuts the longest week from 44 to 40 hours, with two days off and the same pay. It passed by 75 votes to 1. The Senate said that it would now become part of the constitution.\
   _In the source:_ "o texto reduz a jornada máxima de trabalho semanal de 44 para 40 horas"\
   _Why it's here:_ The hours fall by law. The reason that the senators gave was rest, and not sharing jobs.
+- **[A review found that shorter hours didn't create jobs](<https://arxiv.org/abs/1912.01605>)**\
+  arXiv (a free archive of papers that other researchers haven't always checked), 2019-12-02. The author compared earlier studies of countries that cut working hours. They don't show that more people got a job.\
+  _In the source:_ "the reduction of working time does not lead to increased employment"\
+  _Why it's here:_ It shows what shorter hours do for jobs. It doesn't show what governments decide.
 - **[Work sharing saved jobs in the crisis, but not for long](<https://www.oecd.org/content/dam/oecd/en/publications/reports/2012/12/the-role-of-short-time-working-schemes-during-the-global-financial-crisis-and-early-recovery_g17a2210/5k8x7gvx7247-en.pdf>)**\
   OECD (paid for by its member governments, and gives them advice), 2012-12-12. The OECD studied 23 countries from 2004 to 2010. Paying companies to cut hours saved many jobs during the crisis. By the end of 2010, the total effect was close to zero.\
   _In the source:_ "By the end of 2010, the net effect of STW on employment was negligible or may even have become negative."\

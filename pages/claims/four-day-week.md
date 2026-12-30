@@ -9,9 +9,9 @@
 ## Points towards it
 
 - **[Most companies kept the four-day week a year after the trial](<https://autonomy.work/portfolio/making-it-stick/>)**\
-  Autonomy Institute (think tank that supports a shorter working week), 2024-02-21. Of 61 organisations in the UK trial of 2022, at least 54 still had the policy a year later, and at least 31 had made it permanent. The organisations had volunteered, so they are not typical.\
+  Autonomy Institute (think tank that supports a shorter working week), 2024-02-21. In the UK trial of 2022, 61 organisations tried a four-day week. A year later, at least 54 still had it, and at least 31 had made it permanent. Only 28 joined the longer study.\
   _In the source:_ "at least 54 have confirmed that they are still operating the policy one year later (89%)"\
-  _Why it's here:_ The companies are British. They volunteered, so they are not typical.
+  _Why it's here:_ Most of the British organisations that tried it kept it. The trial covers one country.
 
 ## Adds context, but doesn't count
 

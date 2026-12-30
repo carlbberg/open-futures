@@ -3,13 +3,13 @@
   "signal": "sig-20250129-z99z",
   "ai": "Claude",
   "company": "anthropic",
-  "on": "2026-12-29",
-  "of": "baf9e029409e",
-  "shows": "The International AI Safety Report says internet traffic grew more than ten times from 2010 to 2020 while data centre electricity use rose only 6%, thanks to better hardware and efficiency. It uses this to say that forecasts are uncertain, and it also cites an estimate that use will double from 2022 to 2026.",
+  "on": "2026-12-30",
+  "of": "1afff8cb0e13",
+  "shows": "Internet traffic grew more than ten times from 2010 to 2020, and data centres used only 6% more electricity.",
   "claims": [
     { "id": "data-centres-double", "effect": "context" },
     { "id": "ai-tenth-of-electricity", "effect": "context" }
   ],
-  "agrees": false,
-  "why": "The figures match the report: traffic grew more than ten times and electricity use 6% from 2010 to 2020. The two links are the problem. The report uses this old decade to show that forecasts are uncertain, and just before it cites an estimate that use will double from 2022 to 2026. That the same could happen with AI is a possibility, not a sign that growth has slowed. Both links should be context."
+  "agrees": true,
+  "why": "The facts match the page. We disagreed on whether they count, so the link is context now."
 }

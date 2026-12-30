@@ -2,7 +2,7 @@
 
 > By 2040, three companies store the health records of more than half the people in rich countries.
 
-**Level:** [speculative, contested](../../docs/levels.md). 2 independent signals for it, 1 against it. To go up a level it needs 1 more independent signal.
+**Level:** [speculative, contested](../../docs/levels.md). 1 independent signal for it, 1 against it. To go up a level it needs 2 more independent signals.
 
 **It's wrong if:** The three largest companies store records for half of these people or fewer.
 
@@ -12,10 +12,6 @@
   PLOS (non-profit publisher. Authors pay to publish), 2026-03-24. Epic keeps the health records of 42.3% of US hospitals, with 54.9% of the beds. It won nearly 70% of new hospital contracts in 2024.\
   _In the source:_ "Epic Systems provides the electronic health record for 42.3% of acute care hospitals and controls over half (54.9%) of all acute care hospital beds"\
   _Why it's here:_ In one large country, one company already passes half of hospital beds. The claim is about people in all rich countries.
-- **[Two companies went from 38% to 72% of US hospital beds in nine years](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10212829/>)**\
-  Springer Nature (commercial publisher of journals), 2022-11-08. The study counts whose software keeps the health records, from 2012 to 2021. Epic grew from 20.6% to 46.5% of beds, and Cerner from 17.7% to 25.3%.\
-  _In the source:_ "these two vendors now covering 71.7% of hospital beds"\
-  _Why it's here:_ Health records moved quickly to very few companies in one large country.
 
 ## Points against it
 
@@ -30,6 +26,10 @@
   Synergy Research Group, part of TechInsights (sells market data. We have not seen its full method), 2026-10-29. Synergy puts Amazon at 26%, Microsoft at 19% and Google at 16% of what companies spent on cloud infrastructure in the third quarter of 2026. Smaller firms that rent out AI computers are growing fast.\
   _In the source:_ "Q3’s worldwide market share for these companies was 26%, 19%, and 16%, respectively."\
   _Why it's here:_ It's about cloud computing in general. It says nothing about health records.
+- **[Two companies went from 38% to 72% of US hospital beds in nine years](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10212829/>)**\
+  Springer Nature (commercial publisher of journals), 2022-11-08. The study counts whose software keeps the health records, from 2012 to 2021. Epic grew from 20.6% to 46.5% of beds, and Cerner from 17.7% to 25.3%.\
+  _In the source:_ "these two vendors now covering 71.7% of hospital beds"\
+  _Why it's here:_ It counts hospital beds in one country, and not the people whose records are stored.
 
 ## Part of a trend
 

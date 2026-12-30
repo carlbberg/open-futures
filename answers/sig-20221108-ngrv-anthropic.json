@@ -3,10 +3,10 @@
   "signal": "sig-20221108-ngrv",
   "ai": "Claude",
   "company": "anthropic",
-  "on": "2026-12-29",
-  "of": "bd2f6e9b935f",
-  "shows": "In a survey of United States hospitals, two record system vendors, Epic and Cerner, covered 71.7% of hospital beds in 2021, up from about 38% in 2012, and the market became highly concentrated. It is one country, and hospital beds rather than people.",
-  "claims": [{ "id": "three-companies-health-records", "effect": "supports" }],
+  "on": "2026-12-30",
+  "of": "2b99e293bc68",
+  "shows": "Two companies went from 38% to 72% of US hospital beds between 2012 and 2021.",
+  "claims": [{ "id": "three-companies-health-records", "effect": "context" }],
   "agrees": true,
-  "why": "I read the whole letter. Epic from 20.6% to 46.5%, Cerner from 17.7% to 25.3%, 71.7% together and the years 2012 to 2021 match, and 38% is the sum of the two shares in 2012. We leave out that it rests on a survey of hospitals with weights for missing answers, which changes nothing."
+  "why": "The facts match the page. We disagreed on whether they count, so the link is context now."
 }

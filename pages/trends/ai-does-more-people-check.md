@@ -4,7 +4,7 @@
 
 AI now finishes longer pieces of work than it could a year ago. In some jobs, people have stopped doing the task and started checking it. The change is clearest in programming.
 
-**Behind it:** 5 claims, with 7 independent facts for them and 2 against.
+**Behind it:** 5 claims, with 6 independent facts for them and 2 against.
 
 **It's wrong if:** AI's part of new code and of web visits stops growing for several years, or people go back to doing most of the work themselves.
 
@@ -14,7 +14,7 @@ Google says that AI writes 75% of its new code, up from 25% in October 2024. Its
 
 The tasks are getting longer too. One test looks at the longest software task that AI finishes half the time. At the end of 2023, that was four minutes. Two years later, it was almost six hours ([METR](<https://metr.org/time-horizons/>)).
 
-It is spreading beyond code. One company counts visits to the websites of its customers. Early in 2025, there was one AI visit for every 200 by people. By the end of the year, it was one for every 31 ([The Register](<https://www.theregister.com/2026/02/04/ai_bot_traffic_web_browsers/>)). At work, one in five AI sessions ran without asking a person, says a security company ([The Next Web](<https://thenextweb.com/news/bloom-atlas-report-ai-agents-enterprise-endpoints>)).
+It is spreading beyond code. One company counts visits by AI to websites. Early in 2025, there was one AI visit for every 200 by people. By the end of the year, it was one for every 31 ([The Register](<https://www.theregister.com/2026/02/04/ai_bot_traffic_web_browsers/>)). At work, one in five AI sessions ran without asking a person, says a security company ([The Next Web](<https://thenextweb.com/news/bloom-atlas-report-ai-agents-enterprise-endpoints>)).
 
 ## Why it may be happening (our reading)
 
@@ -36,7 +36,7 @@ We don't know how often people really check, and how often they just click yes. 
 
 | Claim | Level | For / against | Why it's here |
 | --- | --- | --- | --- |
-| [AI writes all code](<../claims/ai-writes-all-code.md>) | plausible | 3 / 0 | Programming is where the change is easiest to measure. |
+| [AI writes all code](<../claims/ai-writes-all-code.md>) | early signs | 2 / 0 | Programming is where the change is easiest to measure. |
 | [AI acts without asking](<../claims/ai-acts-without-asking.md>) | speculative | 1 / 0 | The next step, when AI stops asking before it acts. |
 | [AI does AI research](<../claims/ai-does-ai-research.md>) | speculative, contested | 1 / 1 | The same change in research. |
 | [Most web visits by AI](<../claims/most-web-visits-by-ai.md>) | early signs | 2 / 0 | AI reads and searches in place of people. |
@@ -44,6 +44,6 @@ We don't know how often people really check, and how often they just click yes. 
 
 ---
 
-A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
+A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. No person has approved the text yet. Last looked at on 2026-12-29.
 
 [All trends and claims](../README.md) · [The data behind this page](../../trends/ai-does-more-people-check.json)

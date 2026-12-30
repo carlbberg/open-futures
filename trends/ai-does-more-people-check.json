@@ -36,7 +36,7 @@
     "now": [
       "Google says that AI writes 75% of its new code, up from 25% in October 2024. Its engineers still review it {sig-20260423-ggq8}. In a survey of more than 400 companies, programmers said AI wrote about half of their code {sig-20260630-dxq2}.",
       "The tasks are getting longer too. One test looks at the longest software task that AI finishes half the time. At the end of 2023, that was four minutes. Two years later, it was almost six hours {sig-20260129-fxz6}.",
-      "It is spreading beyond code. One company counts visits to the websites of its customers. Early in 2025, there was one AI visit for every 200 by people. By the end of the year, it was one for every 31 {sig-20260204-dhem}. At work, one in five AI sessions ran without asking a person, says a security company {sig-20261214-a2ay}."
+      "It is spreading beyond code. One company counts visits by AI to websites. Early in 2025, there was one AI visit for every 200 by people. By the end of the year, it was one for every 31 {sig-20260204-dhem}. At work, one in five AI sessions ran without asking a person, says a security company {sig-20261214-a2ay}."
     ],
     "why": [
       "Each step is small and saves time. Once AI is usually right, asking for approval feels slow. Companies also compete, so one that waits may fall behind."
@@ -54,6 +54,6 @@
   "last_checked": "2026-12-29",
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
-  "approved_by": "Carlos Rosemberg",
-  "approved_on": "2026-12-29"
+  "approved_by": null,
+  "approved_on": null
 }

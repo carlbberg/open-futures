@@ -2,16 +2,16 @@
 
 > In 2040, people still give most of the hands-on care that older people get, in every OECD country.
 
-**Level:** [speculative](../../docs/levels.md). 1 independent signal for it, 0 against it. To go up a level it needs 1 more independent signal.
+**Level:** [speculative](../../docs/levels.md). 0 independent signals for it, 0 against it. To go up a level it needs 2 more independent signals.
 
 **It's wrong if:** In at least one OECD country, machines give more hours of hands-on care to older people than people do.
 
-## Points towards it
+## Adds context, but doesn't count
 
 - **[About one in four care providers in Japan had any care robot](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12910932/>)**\
-  Springer Nature (commercial publisher of journals), 2026-02-18. The study used surveys of 4,688 providers of homes for older people, over three years. 26.7% had at least one robot, for lifting, washing, watching or company. The authors say that use is still limited.\
+  Springer Nature (commercial publisher of journals), 2026-02-18. The study used surveys of 4,688 providers of homes for older people, over three years. 26.7% had at least one robot for care. Only about half of the providers answered, so the figure may be off.\
   _In the source:_ "Of the 4,688 LTC providers, 1,250 (26.7%) adopted care robots."\
-  _Why it's here:_ Even in a country that promotes care robots, most providers had none.
+  _Why it's here:_ It counts providers with a robot. It doesn't count the hours of care that people give.
 
 ## What others say about the future
 
