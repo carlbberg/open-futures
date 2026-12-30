@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261217-fvwh-openai",
+  "signal": "sig-20261217-fvwh",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-29",
+  "of": "0f0b671dbef0",
+  "shows": "The chart predicts that sellers will promote goods as made by people in 2027.",
+  "claims": [{ "id": "made-by-people-label", "effect": "context" }],
+  "agrees": true,
+  "why": "I verified the wording and date in the supplied image of the published chart. The live page did not open."
+}
