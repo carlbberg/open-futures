@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260914-utg4-openai",
+  "signal": "sig-20260914-utg4",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "31c897741e91",
+  "shows": "Utah restricts smart glasses during school hours with local exceptions. Several US districts also banned them, and the College Board bars them on the SAT.",
+  "claims": [{ "id": "school-bans-on-ai-devices", "effect": "supports" }],
+  "agrees": true,
+  "why": "The September 14 article confirms the July Utah law, school hours, local medical exceptions and bans by districts in other states. The record keeps the geographic scope clear."
+}

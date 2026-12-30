@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260917-fgp4-openai",
+  "signal": "sig-20260917-fgp4",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "082fd518bc8d",
+  "shows": "Acosta found 22% of shoppers trust AI to shop for them, versus 35% of millennials. Trust and product comparisons do not measure actual autonomous purchases.",
+  "claims": [],
+  "agrees": false,
+  "why": "The 22% overall and 35% for millennials measure trust. The article gives no rate or trend for AI actually buying groceries without approval, so these figures are context."
+}

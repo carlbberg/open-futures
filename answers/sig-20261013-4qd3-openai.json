@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261013-4qd3-openai",
+  "signal": "sig-20261013-4qd3",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "803e98d72a46",
+  "shows": "Pax8 surveyed 1,150 small and midsize business leaders in four countries. Among AI users, 67% built a solution in regular use, and among builders 46% were building or testing autonomous multi-step agents.",
+  "claims": [],
+  "agrees": false,
+  "why": "Pax8 surveyed 1,150 leaders in the four named countries, but 67% applies only to firms already using AI. Both the title and the summary extend that percentage to all small firms."
+}

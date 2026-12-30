@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260812-k4tx-openai",
+  "signal": "sig-20260812-k4tx",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "ebaf5aabb4c5",
+  "shows": "In June 2026, employment of 22–25-year-olds in highly AI-exposed occupations was about 19% below a comparison trajectory, mainly through reduced hiring. Experienced workers showed no comparable gap, and causality was not established.",
+  "claims": [{ "id": "fewer-first-jobs", "effect": "supports" }],
+  "agrees": false,
+  "why": "Stanford reports a 19% relative gap for ages 22–25 and no comparable gap for experienced workers. It explicitly calls these descriptive patterns and says the data cannot establish AI causation."
+}

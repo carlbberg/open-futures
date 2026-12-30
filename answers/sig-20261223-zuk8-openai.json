@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261223-zuk8-openai",
+  "signal": "sig-20261223-zuk8",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "143d51e88679",
+  "shows": "At least 486 US institutions offering associate degrees or higher closed from 2008 through October 2026. More than 60% were for-profit and closures fell from a 2016 peak, without tracking the 2023 cohort separately here.",
+  "claims": [],
+  "agrees": false,
+  "why": "The tracker reports more than 60% of at least 486 closures were for-profit. Saying only more than 40% obscures that majority. The decline from a 2016 peak does not quantify closures among institutions open in 2023."
+}

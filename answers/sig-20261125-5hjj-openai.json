@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261125-5hjj-openai",
+  "signal": "sig-20261125-5hjj",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "d17c29ece073",
+  "shows": "Sydney says students in online courses must attend supervised secure assessments in person from 2027 in response to generative AI. It still permits other forms of assessment.",
+  "claims": [{ "id": "tests-in-person-for-diplomas", "effect": "supports" }],
+  "agrees": false,
+  "why": "Sydney continued supervised online exams in 2026. Its in-person requirement for online courses starts in 2027 and applies to secure assessments. The title and summary present it as universal and already underway."
+}

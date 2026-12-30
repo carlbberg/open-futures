@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261124-4p5g-openai",
+  "signal": "sig-20261124-4p5g",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "0a64f1dc3d04",
+  "shows": "In the Utah pilot each renewal still needed practitioner authorization. The next phase allowing direct submission to pharmacists had not started by June 20, 2026, and the pilot concerns renewals rather than first visits.",
+  "claims": [],
+  "agrees": false,
+  "why": "The paper says phase 2 had not started as of June 20, 2026. Each renewal still required practitioner authorization. Repeat prescriptions do not demonstrate first visits without a doctor."
+}

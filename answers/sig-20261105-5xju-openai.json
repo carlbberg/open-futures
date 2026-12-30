@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261105-5xju-openai",
+  "signal": "sig-20261105-5xju",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "6b0c4f360e92",
+  "shows": "After the July 2024 CrowdStrike update, 759 of 2,232 US hospitals stopped responding to internet scans. Some network services faced patients, but the study did not measure individual medical device failures.",
+  "claims": [{ "id": "one-fault-many-hospitals", "effect": "supports" }],
+  "agrees": true,
+  "why": "The July 19 CrowdStrike update disrupted scanned services at 759 of 2,232 US hospitals. Patient monitoring services were among those affected. The wording stays at the service level without alleging individual device failures."
+}

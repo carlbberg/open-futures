@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260729-qj6p-openai",
+  "signal": "sig-20260729-qj6p",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "33b9b25fbba0",
+  "shows": "In two six-day tests, agents completed engineering independently but made little research progress. Both sets of original authors rejected the resulting papers.",
+  "claims": [{ "id": "ai-does-ai-research", "effect": "weakens" }],
+  "agrees": false,
+  "why": "The agents did the engineering in six days but made little progress on either research question. Both papers were rejected. Omitting both outcomes reverses the evidence on autonomous research."
+}

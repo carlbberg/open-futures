@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261110-k5su-openai",
+  "signal": "sig-20261110-k5su",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "73251c087f28",
+  "shows": "Norway paused new data centre grid connections, sparing approved and existing connections. Statnett expected restrictions through at least August 2027, with proposed licensing favouring critical services including health.",
+  "claims": [{ "id": "data-centre-limits", "effect": "supports" }],
+  "agrees": false,
+  "why": "Statnett expected the grid pause to last until at least August 2027. The article mentions late 2027 and gives no 2029 date. Already approved connections were exempt, and priority licensing was proposed."
+}
