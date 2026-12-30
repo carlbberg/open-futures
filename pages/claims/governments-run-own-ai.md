@@ -32,7 +32,8 @@
 
 - **[Open-weight AI models will fall behind closed frontier models in 2027](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
   Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman expects open AI models to fall behind, as top labs stop others from copying theirs. He says recent open models relied a lot on such copying. He also says we need safe open models, so that a few companies don't control AI.\
-  _In the source:_ "Open weight models fall behind. The top labs are pulling up the ladder and will crack down on distillation."
+  _In the source:_ "Open weight models fall behind. The top labs are pulling up the ladder and will crack down on distillation."\
+  _Checked by:_ two AIs
 
 ## Connected claims
 
@@ -47,6 +48,6 @@
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 5 source records. Last looked at on 2026-12-26.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/governments-run-own-ai.json)

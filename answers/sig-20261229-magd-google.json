@@ -4,9 +4,9 @@
   "ai": "Gemini",
   "company": "google",
   "on": "2026-12-30",
-  "of": "f733a466250b",
-  "shows": "In a 29 December 2026 post on X, Mustafa Suleyman predicts open-weight AI models will fall behind in 2027 as top labs crack down on distillation from closed frontier models.",
+  "of": "bf5c01021632",
+  "shows": "Mustafa Suleyman predicts open-weight models will fall behind in 2027 as top labs crack down on distillation, noting that recent open-weight progress relied heavily on copying closed models even though countries and startups want alternatives.",
   "claims": [{ "id": "governments-run-own-ai", "effect": "context" }],
   "agrees": true,
-  "why": "It found the signal and opened the page."
+  "why": "Checked item 3 of the 29 December 2026 X post: matches the 2027 timeframe, top labs curbing distillation, reliance on copying closed models, and Suleyman's view that safe open models are needed against centralized control; omitting the Kimi K3.1 benchmark example does not change the point, and keeping claims as context is fair."
 }

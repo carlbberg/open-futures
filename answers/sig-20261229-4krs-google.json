@@ -4,12 +4,12 @@
   "ai": "Gemini",
   "company": "google",
   "on": "2026-12-30",
-  "of": "6a930b7bd114",
-  "shows": "In a 29 December 2026 post on X, Mustafa Suleyman predicts AI will design proteins, antibodies and gene therapies faster than labs can test them in 2027, though animal and patient trials still take years.",
+  "of": "6301d15b1c24",
+  "shows": "Mustafa Suleyman predicts AI will design proteins, antibodies and gene therapies faster than labs can test them in 2027, creating monthly breakthroughs on paper while animal and patient trials still take years.",
   "claims": [
     { "id": "ai-finds-new-antibiotics", "effect": "context" },
     { "id": "medicine-made-for-one-person", "effect": "context" }
   ],
   "agrees": true,
-  "why": "It found the signal and opened the page."
+  "why": "Checked the 29 December 2026 X post item 5: matches the 2027 timeframe, monthly paper breakthroughs, proteins/antibodies/gene therapies, and the caveat that testing and animal/patient studies still take years; leaving claims as context is fair."
 }

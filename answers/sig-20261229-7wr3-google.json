@@ -4,13 +4,13 @@
   "ai": "Gemini",
   "company": "google",
   "on": "2026-12-30",
-  "of": "d03798ffa9b1",
-  "shows": "In a 29 December 2026 post on X, Mustafa Suleyman predicts a contentious debate over taxing AI tokens in 2027, settling by 2028, to invert labor and software taxes as a first step toward basic income.",
+  "of": "54bf76296fd8",
+  "shows": "Mustafa Suleyman argues that most monetary gains will keep going to capital owners and that the United States must invert its taxes on labor (about 25 percent) and software (about 5 percent) via a token tax, expecting it to be contentious in 2027 and more settled by 2028.",
   "claims": [
     { "id": "tax-on-ai-work", "effect": "expects" },
     { "id": "wages-smaller-share", "effect": "expects" },
     { "id": "basic-income", "effect": "context" }
   ],
   "agrees": true,
-  "why": "It found the signal and opened the page."
+  "why": "Checked item 15 of the 29 December 2026 X post: matches the 2027-2028 timeline, US focus, capital-owner gains, and inverting labor vs software taxes via tokens; omitting the 25 percent and 5 percent figures from the summary is fine since they are in the quote, and linking tax-on-ai-work as expects while keeping wages-smaller-share and basic-income as context is fair."
 }

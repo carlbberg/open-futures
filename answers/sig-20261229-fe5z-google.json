@@ -4,11 +4,11 @@
   "ai": "Gemini",
   "company": "google",
   "on": "2026-12-30",
-  "of": "95176eb21185",
-  "shows": "In a 29 December 2026 post on X, Mustafa Suleyman predicts cyber incidents will surge in 2027 and hit critical national infrastructure with bigger, wider impact.",
+  "of": "d5c7fbe60841",
+  "shows": "Mustafa Suleyman predicts cyber incidents will explode in 2027 as attack costs fall and know-how spreads, with a bigger and wider attack hitting critical national infrastructure.",
   "claims": [
     { "id": "ai-fault-or-attack-stops-services", "effect": "expects" }
   ],
   "agrees": true,
-  "why": "It found the signal and opened the page."
+  "why": "Checked item 8 of the 29 December 2026 X post: matches the 2027 timeframe, surging cyber incidents, lower costs, spreading know-how, and bigger attack on critical national infrastructure; keeping ai-fault-or-attack-stops-services as context is fair because the item does not specify AI-run attacks or ten countries on one day."
 }

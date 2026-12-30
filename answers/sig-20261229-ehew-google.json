@@ -4,9 +4,9 @@
   "ai": "Gemini",
   "company": "google",
   "on": "2026-12-30",
-  "of": "2121e938674a",
-  "shows": "In a 29 December 2026 post on X, Mustafa Suleyman predicts the top three AI labs will spend 3 to 4 gigawatts on training in 2027, costing roughly 30 to 40 billion dollars a year.",
+  "of": "56ae057f07a4",
+  "shows": "Mustafa Suleyman predicts the top three AI labs will spend at least 3 to 4 gigawatts on training in 2027 (roughly 30 to 40 billion dollars in annual running costs alone) and exit 2027 with 100x more compute across training and agent swarms.",
   "claims": [{ "id": "data-centres-double", "effect": "context" }],
   "agrees": true,
-  "why": "It found the signal and opened the page."
+  "why": "Checked item 1 of the 29 December 2026 X post: matches the top three labs, at least 3 to 4 gigawatts, roughly 30 to 40 billion dollars annual running costs, and end-of-2027 timeframe; omitting the 10x training and 10x agent breakdown does not change the point, and keeping data-centres-double as context is fair."
 }

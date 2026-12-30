@@ -42,7 +42,8 @@
   _In the source:_ "By 2030, DC electricity use is projected to more than double, reaching approximately 945 TWh"
 - **[Top AI labs will use at least 3 to 4 gigawatts for training in 2027](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
   Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman expects the top three labs to use at least 3 to 4 gigawatts for training. He says that costs about 30 to 40 billion dollars a year to run. He expects models at the end of 2027 to use far more computing.\
-  _In the source:_ "The top 3 labs will spend at least 3-4 GW on training (that’s roughly \$30-40B on annual running costs alone)."
+  _In the source:_ "The top 3 labs will spend at least 3-4 GW on training (that’s roughly \$30-40B on annual running costs alone)."\
+  _Checked by:_ two AIs
 
 ## Part of a trend
 
@@ -69,6 +70,6 @@
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-28.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 7 source records. Last looked at on 2026-12-28.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/data-centres-double.json)
