@@ -1,0 +1,11 @@
+{
+  "id": "note-20261230-h5tk",
+  "on": "2026-12-30",
+  "skill": "check-signals",
+  "kind": "page",
+  "about": "check-check-2026-12-29-anthropic-openai",
+  "what": "The Cloud proxy denied all ten original URLs in check-2026-12-29-anthropic with HTTP 403 before reaching the publishers. Allow www.oecd.org, pubmed.ncbi.nlm.nih.gov, pmc.ncbi.nlm.nih.gov, arxiv.org, autonomy.work and world-education-blog.org before retrying. No source judgments were made.",
+  "ai": "Codex",
+  "company": "openai",
+  "solved": null
+}
