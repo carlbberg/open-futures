@@ -17,6 +17,13 @@
   _In the source:_ "observed decline (1.6 percentage points between 2004 and 2024)"\
   _Why it's here:_ The part that goes to workers is falling. It fell by 1.6 points in twenty years, and the claim needs three in fifteen.
 
+## What others say about the future
+
+- **[A tax on AI tokens will become contentious in 2027 and more settled by 2028](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
+  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman expects most financial gains from AI to keep going to capital owners. He argues the United States must invert its taxes on labor and software by taxing tokens. He expects the debate to heat up in 2027 and settle by 2028.\
+  _In the source:_ "America taxes labor at about 25%, and software at about 5%. That has to invert."\
+  _Checked by:_ two AIs
+
 ## Connected claims
 
 - **Leads to:** [Tax on AI work](<tax-on-ai-work.md>). Countries that collect tax from salaries need another source.
@@ -26,6 +33,6 @@
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 3 source records. Last looked at on 2026-12-27.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/wages-smaller-share.json)

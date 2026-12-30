@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261229-wp46-google",
+  "signal": "sig-20261229-wp46",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2026-12-30",
+  "of": "539194d94aa1",
+  "shows": "In a 29 December 2026 post on X, Mustafa Suleyman predicts self-sustaining AI agents capable of running whole companies and paying for their own compute will arrive in 2027.",
+  "claims": [{ "id": "company-without-people", "effect": "expects" }],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sig-20261229-7wr3-anthropic",
+  "signal": "sig-20261229-7wr3",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "54bf76296fd8",
+  "shows": "Mustafa Suleyman says that people who own capital will keep getting most of the gains from AI. He wants a tax on AI, and expects it to be more settled by 2028.",
+  "claims": [
+    { "id": "tax-on-ai-work", "effect": "expects" },
+    { "id": "wages-smaller-share", "effect": "context" },
+    { "id": "basic-income", "effect": "context" }
+  ],
+  "agrees": true,
+  "why": "I read the full text of the post, which the human editor copied. He doesn't speak of the share of wages, so that link is context now. The link to the tax stays."
+}

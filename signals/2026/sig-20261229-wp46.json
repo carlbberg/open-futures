@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261229-wp46",
+  "status": "proposed",
+  "title": "Self-sustaining AI agents that run whole companies will arrive in 2027",
+  "summary": "Mustafa Suleyman expects self-sustaining AI agents that can run whole companies to arrive in 2027. He says they will earn money and buy their own compute, making them hard to shut off. He argues that agents earning and spending their own income should be banned.",
+  "url": "https://x.com/mustafasuleyman/status/2137942334503370810",
+  "source": "mustafa-suleyman",
+  "published": "2026-12-29",
+  "opened_on": "2026-12-29",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "suleyman-ai-predictions-2027",
+  "by": 2027,
+  "quote": "Self-sustaining agents (SSAs) that can run whole companies will autonomously earn money and spend it on the compute they need",
+  "factors": ["ai", "economy"],
+  "claims": [
+    {
+      "id": "company-without-people",
+      "effect": "expects",
+      "why": "He expects autonomous AI agents capable of running whole companies to arrive in 2027, though he wants them banned."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

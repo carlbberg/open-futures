@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261229-rh98-google",
+  "signal": "sig-20261229-rh98",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2026-12-30",
+  "of": "b6668f82f9dc",
+  "shows": "In a 29 December 2026 post on X, Mustafa Suleyman predicts AI medical diagnosis will beat top doctors via APIs worldwide in 2027, long before most health systems adopt it.",
+  "claims": [{ "id": "visits-without-doctor", "effect": "context" }],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}
