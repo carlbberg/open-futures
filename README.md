@@ -18,6 +18,32 @@ Open signals about how life and work could change. **Nothing to do with trading.
 | **Signal**     | A fact for or against it: something that happened or was measured, with its link and quote    |
 | **Source**     | Who published it, and what they may gain                                                      |
 
+```mermaid
+flowchart TD
+  source["<b>Source</b><br/>a report, an article<br/>or a table"]
+  quote["<b>Quote</b><br/>someone says<br/>what will happen"]
+  signal["<b>Signal</b><br/>a fact: it happened<br/>or was measured"]
+  prediction["<b>Prediction</b><br/>what could happen,<br/>in our words"]
+  trend["<b>Trend</b><br/>several predictions<br/>that point the same way"]
+
+  source --> quote
+  source --> signal
+  quote -->|"predicts it, but<br/>proves nothing"| prediction
+  signal -->|"supports or weakens it,<br/>and sets its level"| prediction
+  prediction --> trend
+
+  classDef said fill:#ede9fe,stroke:#7c3aed,color:#111827
+  classDef fact fill:#dcfce7,stroke:#15803d,color:#111827
+  classDef ours fill:#ffffff,stroke:#374151,color:#111827
+  classDef place fill:#e5e7eb,stroke:#6b7280,color:#111827
+  class quote said
+  class signal fact
+  class prediction,trend ours
+  class source place
+```
+
+Purple is what people say, and green is what happened. The words in white are ours.
+
 We collect the predictions that others make, and compare them with facts. Some are our own, and their pages say so. The title
 is our wording, without numbers. Each page shows what the sources really said, when it could be common, and how we would
 check it.
@@ -43,7 +69,7 @@ AIs from different companies search and check on a schedule. A human editor deci
 
 ```mermaid
 flowchart TD
-  search["<b>1. Search</b><br/>AI 1 looks for facts<br/>and predictions"]
+  search["<b>1. Search</b><br/>AI 1 looks for quotes<br/>and signals"]
   check["<b>2. Check</b><br/>AI 2 opens the page<br/>and compares"]
   change{"<b>3. What would<br/>it change?</b>"}
   page["<b>4. Prepare</b><br/>AI 1 explains it,<br/>AI 2 argues against it"]
@@ -73,7 +99,7 @@ flowchart TD
 
 Blue is an AI, and yellow is a person. AI 1 and AI 2 are roles, not products, and can change from step to step.
 Ideally they are different models from different companies, so they are less likely to share a mistake. The
-scripts insist on it when a signal is checked. AIs also propose new predictions, and a person decides. When the year of a prediction is over, they say what happened. Small changes go into `draft` by themselves, but only after an AI has passed an exam.
+scripts insist on it when a signal or a quote is checked. AIs also propose new predictions, and a person decides. When the year of a prediction is over, they say what happened. Small changes go into `draft` by themselves, as long as an AI has passed the last exam.
 A person can also send an AI a link, and it goes through the same checks.
 [How the weekly loop works](docs/weekly-loop.md) explains each step.
 
