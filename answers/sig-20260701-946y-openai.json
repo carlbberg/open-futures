@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260701-946y-openai",
+  "signal": "sig-20260701-946y",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "987b74cd5f75",
+  "shows": "The UN estimates informal work made up 57.9% of global employment in 2025, little changed since 2015. It describes work lacking contracts, protection or reliable income.",
+  "claims": [{ "id": "most-workers-without-contract", "effect": "supports" }],
+  "agrees": true,
+  "why": "The UN reports 57.9% worldwide in 2025 and nearly nine in ten in least developed countries and sub-Saharan Africa. Little change since 2015 supports persistence above half."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260712-3qfe-openai",
+  "signal": "sig-20260712-3qfe",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "277d4bdfb479",
+  "shows": "In a June survey of 1,690 US adults, 69% supported requiring AI companies to transfer half their shares to a public sovereign wealth fund. The poll does not establish individual ownership rights.",
+  "claims": [],
+  "agrees": false,
+  "why": "The June poll confirms 69% of 1,690 adults supported transferring half the stock to a public fund. The article describes a proposed bill but does not say every adult would own a share of that fund. Public ownership alone is context for individual ownership."
+}

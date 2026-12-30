@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260707-7y2t-openai",
+  "signal": "sig-20260707-7y2t",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "573aefdb63ae",
+  "shows": "KLAS validated 189 purchasing decisions affecting 447 hospitals in 2025, with 35 vendors selected across 33 countries and territories. These figures do not measure shares of stored patient records.",
+  "claims": [],
+  "agrees": false,
+  "why": "The 189 purchasing decisions in 2025 involved 35 vendors across 33 countries and territories. Those counts establish neither the share of records held by the top three nor a rise in concentration. This is context."
+}

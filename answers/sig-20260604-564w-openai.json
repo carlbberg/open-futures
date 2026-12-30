@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260604-564w-openai",
+  "signal": "sig-20260604-564w",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "fb1229439f4b",
+  "shows": "A survey of 415 chief executives found 43% of companies cutting junior roles, up from 17% in 2025. Some employers including IBM plan to expand entry-level hiring.",
+  "claims": [{ "id": "fewer-first-jobs", "effect": "supports" }],
+  "agrees": true,
+  "why": "The survey of 415 CEOs gives 43% versus 17% in 2025. Fewer junior roles affect hiring directly, and the article explicitly warns that fewer early hires can dry up internal talent pipelines. It does not report an existing shortage."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260720-f6kj-openai",
+  "signal": "sig-20260720-f6kj",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "0ee042163f97",
+  "shows": "Using IEA figures, the author estimates AI used 0.5% of global electricity in 2025 and all data centres used 1.5%, excluding crypto mining. An uncertain base case projects the latter share rising to 3% in 2030.",
+  "claims": [{ "id": "data-centres-double", "effect": "supports" }],
+  "agrees": true,
+  "why": "The author estimates 155 TWh for AI out of 485 TWh for data centres in 2025, about one third and 0.5% of global electricity. That baseline alone is context. The separate 2030 projection is outside the summary."
+}

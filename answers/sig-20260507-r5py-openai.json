@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260507-r5py-openai",
+  "signal": "sig-20260507-r5py",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "afa8791528ec",
+  "shows": "Eight randomized trials with 611 participants found a small reduction in depressive symptoms among older adults and no significant pooled effect on loneliness. The quoted positive loneliness finding describes an earlier study.",
+  "claims": [],
+  "agrees": false,
+  "why": "The quoted sentence concerns an earlier pandemic study. The pooled results of eight trials with 611 people show a small reduction in depression symptoms but no statistically significant effect on loneliness."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260423-ggq8-openai",
+  "signal": "sig-20260423-ggq8",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "e77eff00d1b3",
+  "shows": "Google says AI generates 75% of new code before human review, up from 25% in October 2024 and 50% in autumn 2025.",
+  "claims": [{ "id": "ai-writes-all-code", "effect": "supports" }],
+  "agrees": true,
+  "why": "The April report attributes 75% to Google, retains human review and gives 25% in October 2024 and 50% in autumn 2025. The rising share of new code directly bears on AI authorship."
+}
