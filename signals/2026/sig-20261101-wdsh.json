@@ -17,8 +17,8 @@
   "claims": [
     {
       "id": "companion-robots",
-      "effect": "supports",
-      "why": "A public health programme pays for such a robot at home. It is for all adults in care, and the manual speaks of reminders, not company."
+      "effect": "context",
+      "why": "A public health programme pays for a robot at home. But it pays for reminders, for adults of any age, and not for company."
     }
   ],
   "added_by": "Claude, for Carlos Rosemberg",

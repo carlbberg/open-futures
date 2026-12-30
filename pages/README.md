@@ -16,7 +16,7 @@ A trend is a direction that several claims point to. Each fact behind it counts 
 | [Data centres use a growing share of electricity](<trends/data-centres-use-a-growing-share.md>) | Data centres use a growing share of the world's electricity, even as each AI task needs less. | 2 | 3 / 1 |
 | [Jobs hold up so far](<trends/jobs-hold-up-so-far.md>) | The numbers of jobs, doctors and teachers hold up while AI spreads. | 3 | 3 / 0 |
 | [Less practice at skilled work](<trends/less-practice-at-skilled-work.md>) | As AI does more of the work, beginners and experts get less practice. | 3 | 5 / 3 |
-| [More older people, fewer relatives to care](<trends/more-older-people-fewer-carers.md>) | There are more older people, and fewer relatives of the right age to care for each of them. | 4 | 6 / 0 |
+| [More older people, fewer relatives to care](<trends/more-older-people-fewer-carers.md>) | There are more older people, and fewer relatives of the right age to care for each of them. | 4 | 5 / 0 |
 | [One failure, many places](<trends/one-failure-many-places.md>) | Services depend on the same few companies, so one failure reaches more places. | 3 | 7 / 1 |
 | [Shorter hours become rules](<trends/shorter-hours-become-rules.md>) | Shorter working hours are moving from trials into agreements and laws. | 3 | 4 / 1 |
 | [Stricter limits for the young](<trends/stricter-limits-for-the-young.md>) | Schools and governments set stricter limits on technology for young people. | 3 | 6 / 1 |
@@ -89,7 +89,7 @@ A trend is a direction that several claims point to. Each fact behind it counts 
 | [AI finds new antibiotics](<claims/ai-finds-new-antibiotics.md>) | By 2040, doctors prescribe at least three new antibiotics that AI helped to find. | speculative | 1 / 0 |
 | [AI replaces doctors](<claims/ai-replaces-doctors.md>) | By 2040, at least one OECD country has half as many family doctors per person as in 2025, because AI does their work. | speculative | 0 / 0 |
 | [AI supervision burnout](<claims/ai-supervision-burnout.md>) | By 2035, at least five countries list exhaustion from supervising AI as a work-related health problem. | speculative | 1 / 0 |
-| [Companion robots](<claims/companion-robots.md>) | By 2040, public health services in at least ten countries pay for robots that keep older people company at home. | plausible | 3 / 0 |
+| [Companion robots](<claims/companion-robots.md>) | By 2040, public health services in at least ten countries pay for robots that keep older people company at home. | early signs | 2 / 0 |
 | [Devices without maker](<claims/devices-without-maker.md>) | By 2040, AI keeps at least 10,000 medical implants working after their makers stopped supporting them. | speculative | 1 / 0 |
 | [Doctors prescribe company](<claims/doctors-prescribe-company.md>) | By 2040, doctors in at least 20 countries can prescribe a club, a walk or a visit, and the health service pays. | speculative | 1 / 0 |
 | [Doctors stay with AI](<claims/doctors-stay-with-ai.md>) | In 2040, every OECD country has at least as many doctors per person as in 2025, although AI helps in most visits. | speculative | 1 / 0 |

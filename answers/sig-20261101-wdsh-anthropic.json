@@ -3,10 +3,10 @@
   "signal": "sig-20261101-wdsh",
   "ai": "Claude",
   "company": "anthropic",
-  "on": "2026-12-29",
-  "of": "769a9244f6c5",
-  "shows": "Washington's Medicaid home care manual pays a contracted provider 99 dollars a month for the ElliQ device, for adults in care at home who need reminders.",
-  "claims": [{ "id": "companion-robots", "effect": "supports" }],
+  "on": "2026-12-30",
+  "of": "adc3a1a227ab",
+  "shows": "Washington's Medicaid home care manual pays a contracted provider 99 dollars a month for the ElliQ device. Adults aged 18 and over can have it at home if they need a reminder for a daily or health task.",
+  "claims": [{ "id": "companion-robots", "effect": "context" }],
   "agrees": true,
-  "why": "It found the signal and opened the page."
+  "why": "Codex was right that the link was wrong, so it is now context. The claim is about robots that keep older people company, and the manual pays for reminders, for adults of any age."
 }
