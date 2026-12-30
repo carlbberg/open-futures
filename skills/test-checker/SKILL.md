@@ -21,7 +21,7 @@ We trust AIs to check signals only while we can show that they catch mistakes. Y
    - a cause where the page only found a link;
    - a result for one group told as a result for everyone;
    - a forecast or a plan filed as a fact, or a wrong date;
-   - a claim that it `supports` when it weakens it, or the other way;
+   - a prediction that it `supports` when it weakens it, or the other way;
    - a real quote from the page that gives another meaning;
    - a fact that is only `context`, linked as `supports` or `weakens`;
    - a fact left out that makes the story look different.
