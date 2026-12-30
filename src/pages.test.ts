@@ -5,7 +5,6 @@ import { describe, expect, it } from "vitest";
 import { predicts } from "./level.js";
 import { outdated, pages, titleOf, writePages } from "./pages.js";
 import { checkable, cited, load, predicting, type Records } from "./records.js";
-import { ready } from "./ready.js";
 import { release } from "./release.js";
 import { weekPages } from "./week.js";
 
@@ -13,7 +12,9 @@ const all = (from: string): [Records, Map<string, string>] => {
   const r = load(from);
   return [r, new Map([...pages(release(r)), ...weekPages(r)])];
 };
-const [records, made] = all(ready());
+const [records, made] = all(".");
+const kept = records.predictions.filter((c) => c.status !== "withdrawn");
+const keeps = (l: { id: string }): boolean => kept.some((c) => c.id === l.id);
 const titleText = (s: string): string => `**[${s}]`;
 const page = (id: string): string =>
   made.get(`pages/predictions/${id}.md`) ?? "";
@@ -27,7 +28,7 @@ describe("the pages", () => {
 
   it("show every prediction, its test and every signal and quote about it", () => {
     const index = made.get("pages/README.md") ?? "";
-    for (const c of records.predictions) {
+    for (const c of kept) {
       expect(index).toContain(`(<predictions/${c.id}.md>)`);
       const how = part(page(c.id), "How we would check this");
       expect(how).toContain("These numbers are ours, not the sources'.");
@@ -37,12 +38,25 @@ describe("the pages", () => {
       expect(page(c.id)).toContain("**When could this be common?**");
     }
     for (const s of checkable(records).filter((x) => x.status !== "withdrawn"))
-      for (const l of s.predictions)
+      for (const l of s.predictions.filter(keeps))
         expect(page(l.id)).toContain(`(<${s.url}>)`);
   });
 
+  it("keep a short page for a withdrawn prediction, and leave it out of the list", () => {
+    const dropped = records.predictions.filter((c) => !kept.includes(c));
+    expect(dropped.length).toBeGreaterThan(0);
+    const index = made.get("pages/README.md") ?? "";
+    for (const c of dropped) {
+      expect(page(c.id)).toContain("**This prediction was withdrawn.**");
+      expect(index).not.toContain(c.id);
+    }
+    expect(index).toContain(
+      `There are ${String(kept.length)} predictions here.`,
+    );
+  });
+
   it("give a link for every finding that isn't a signal, and say if it wasn't opened", () => {
-    for (const c of records.predictions) {
+    for (const c of kept) {
       const lines = page(c.id).split("\n");
       for (const n of c.not_counted) {
         const line = lines.find((l) => l.includes(`(<${n.url}>)`)) ?? "";
@@ -83,7 +97,7 @@ describe("the pages", () => {
   it("keep quotes apart from facts, and never show one as evidence", () => {
     expect(records.quotes.length).toBeGreaterThan(0);
     for (const s of records.quotes.filter((x) => x.status !== "withdrawn"))
-      for (const l of s.predictions) {
+      for (const l of s.predictions.filter(keeps)) {
         const mine = part(
           page(l.id),
           predicts(s.type, l.effect)
@@ -97,7 +111,7 @@ describe("the pages", () => {
   });
 
   it("say who predicts it, and that the sentence is ours", () => {
-    for (const c of records.predictions) {
+    for (const c of kept) {
       const who = part(page(c.id), "Who predicts it");
       const quoted = predicting(records, c.id).length > 0;
       expect(who.includes("is our wording")).toBe(quoted);
@@ -143,7 +157,7 @@ describe("the pages", () => {
   });
 
   it("keep the old address of every page, with a link to the new one", () => {
-    for (const c of records.predictions)
+    for (const c of kept)
       expect(made.get(`pages/claims/${c.id}.md`)).toContain(
         `(<../predictions/${c.id}.md>)`,
       );

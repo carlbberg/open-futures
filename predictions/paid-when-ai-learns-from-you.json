@@ -1,6 +1,6 @@
 {
   "id": "paid-when-ai-learns-from-you",
-  "status": "draft",
+  "status": "withdrawn",
   "area": "work-and-money",
   "factors": ["ai", "economy", "politics-trust"],
   "statement": {
@@ -10,11 +10,6 @@
   "test": {
     "en": "By 2035, at least five countries make companies pay workers when AI learns from their work.",
     "pt-BR": "Até 2035, pelo menos cinco países obrigam as empresas a pagar quando a IA aprende com o trabalho das pessoas."
-  },
-  "ours": {
-    "why": "Artists and writers already ask for this. We think that other workers will too.",
-    "since": "2026-12-30",
-    "before_rule": true
   },
   "by": 2035,
   "wrong_if": "Fewer than five countries have such a rule in force.",

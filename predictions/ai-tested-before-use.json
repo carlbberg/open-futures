@@ -1,6 +1,6 @@
 {
   "id": "ai-tested-before-use",
-  "status": "draft",
+  "status": "withdrawn",
   "area": "technology",
   "factors": ["ai", "politics-trust"],
   "statement": {
@@ -10,11 +10,6 @@
   "test": {
     "en": "By 2035, at least 50 countries require a safety test before AI is used in hospitals or schools.",
     "pt-BR": "Até 2035, pelo menos 50 países exigem um teste de segurança antes de usar IA em hospitais ou escolas."
-  },
-  "ours": {
-    "why": "New medicines are tested before use. We think that people will ask the same of AI.",
-    "since": "2026-12-30",
-    "before_rule": true
   },
   "by": 2035,
   "wrong_if": "Fewer than 50 countries have such a rule in force.",

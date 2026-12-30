@@ -26,13 +26,14 @@ const texts: Record<string, object> = {
   },
   "pension-age-70": {
     statement: title("pension"),
-    ours: { why: "We think so.", since: "2026-12-30", before_rule: true },
+    ours: { why: "We think so.", since: "2026-12-30" },
     relations_note: "For people.",
   },
   alone: {
     statement: title("alone"),
     test: { en: "By 2035, 5 do it.", "pt-BR": "Até 2035, 5 fazem isso." },
     wrong_if: "Fewer than 5 do it.",
+    withdrawn: true,
     quotes: { "sig-3": { effect: "context" } },
   },
 };
@@ -111,12 +112,13 @@ it("gives each one a title, and keeps the old sentence as its test", () => {
   });
   expect(read(root, "predictions/said.json")).not.toHaveProperty("ours");
   expect(read(root, "predictions/pension-age-70.json")).toMatchObject({
-    ours: { why: "We think so.", since: "2026-12-30", before_rule: true },
+    ours: { why: "We think so.", since: "2026-12-30" },
   });
   expect(read(root, "predictions/pension-age-70.json")).not.toHaveProperty(
     "relations_note",
   );
   expect(read(root, "predictions/alone.json")).toMatchObject({
+    status: "withdrawn",
     test: { en: "By 2035, 5 do it." },
     wrong_if: "Fewer than 5 do it.",
   });

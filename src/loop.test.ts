@@ -16,7 +16,6 @@ import {
   type Records,
   type Signal,
 } from "./records.js";
-import { ready } from "./ready.js";
 import { release } from "./release.js";
 import { closed, type Exam, mark as markExam } from "./exam.js";
 import { finish, free, take } from "./take.js";
@@ -32,7 +31,7 @@ import {
 let real: Records;
 let root = "";
 beforeAll(() => {
-  root = ready();
+  root = ".";
   real = load(root);
   // The tests must not depend on what the loop did since they were written.
   real.weeks = [];

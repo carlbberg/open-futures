@@ -1,6 +1,6 @@
 {
   "id": "new-rules-to-approve-universities",
-  "status": "draft",
+  "status": "withdrawn",
   "area": "education",
   "factors": ["ai", "politics-trust"],
   "statement": {
@@ -10,11 +10,6 @@
   "test": {
     "en": "By 2035, at least 20 countries have new rules for approving universities, written because of AI.",
     "pt-BR": "Até 2035, pelo menos 20 países têm novas regras para aprovar universidades, criadas por causa da IA."
-  },
-  "ours": {
-    "why": "Approval looks at teachers, tests and hours of class. AI changes all three.",
-    "since": "2026-12-30",
-    "before_rule": true
   },
   "by": 2035,
   "wrong_if": "Fewer than 20 countries have such rules.",

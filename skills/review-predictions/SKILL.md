@@ -43,7 +43,7 @@ words in a sentence. Never delete a prediction or a trend. Set its `status` to `
    `context`. Then use the command `found` for each one, because a new link needs a new check.
 
 **We may predict something ourselves,** when a fact supports it. Write `ours`, with `since` as today and `why` in one or two
-plain sentences. It is never a quote or a fact, and it never changes a level. Never use `before_rule`.
+plain sentences. It is never a quote or a fact, and it never changes a level.
 
 ## `tidy-`: one better prediction
 

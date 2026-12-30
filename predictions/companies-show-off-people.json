@@ -1,6 +1,6 @@
 {
   "id": "companies-show-off-people",
-  "status": "draft",
+  "status": "withdrawn",
   "area": "work-and-money",
   "factors": ["ai", "economy"],
   "statement": {
@@ -10,11 +10,6 @@
   "test": {
     "en": "By 2040, at least 50 of the world's 500 largest companies use their number of workers in adverts.",
     "pt-BR": "Até 2040, pelo menos 50 das 500 maiores empresas do mundo usam o número de funcionários em seus anúncios."
-  },
-  "ours": {
-    "why": "If AI does more of the work, having many people could become something to be proud of.",
-    "since": "2026-12-30",
-    "before_rule": true
   },
   "by": 2040,
   "wrong_if": "Fewer than 50 of them do.",

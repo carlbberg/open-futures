@@ -1,6 +1,6 @@
 # Trends and predictions
 
-A prediction is something that could happen by 2040. At least one source predicts it, or we do. There are 79 predictions here.
+A prediction is something that could happen by 2040. At least one source predicts it, or we do. There are 71 predictions here.
 
 > Draft. Not every record has been checked by a person.
 
@@ -31,8 +31,6 @@ The sentences are ours. Each page shows who predicts it, when it could be common
 | --- | --- | --- | --- |
 | [AI acts without asking](<predictions/ai-acts-without-asking.md>) | Companies let AI act on its own, without asking a person. | speculative | 1 / 0 |
 | [Basic income](<predictions/basic-income.md>) | Countries pay every adult a monthly income, with no conditions. | speculative | 1 / 0 |
-| [Companies must prove AI works](<predictions/companies-must-prove-ai-works.md>) | Companies must prove what they say about their AI. | no signals yet | 0 / 0 |
-| [Companies show off people](<predictions/companies-show-off-people.md>) | Big companies show off how many people work for them. | no signals yet | 0 / 0 |
 | [Company without people](<predictions/company-without-people.md>) | AI runs whole companies, with no workers. | speculative | 1 / 0 |
 | [Daily orders from AI](<predictions/daily-orders-from-ai.md>) | Many workers get their daily orders from AI, not from a person. | speculative | 1 / 0 |
 | [Every adult owns a share](<predictions/every-adult-owns-a-share.md>) | Every adult owns part of a public fund that invests in AI. | speculative | 1 / 0 |
@@ -45,15 +43,12 @@ The sentences are ours. Each page shows who predicts it, when it could be common
 | [Jobs go to people they know](<predictions/jobs-go-to-people-they-know.md>) | Getting a job depends more on who you know. | no signals yet | 0 / 0 |
 | [Largest companies get larger](<predictions/largest-companies-get-larger.md>) | The largest companies become an even bigger part of the world's stock markets. | no signals yet | 0 / 0 |
 | [Made by people label](<predictions/made-by-people-label.md>) | The law protects a "made by people" label, as it does for organic food. | speculative | 1 / 0 |
-| [Meetings for company](<predictions/meetings-for-company.md>) | People go to work meetings mainly to be with other people. | no signals yet | 0 / 0 |
 | [Most workers without contract](<predictions/most-workers-without-contract.md>) | Most of the world's workers still have no contract or protection. | speculative | 1 / 0 |
 | [One person billion](<predictions/one-person-billion.md>) | A company with only one worker is worth a billion dollars. | no signals yet | 0 / 0 |
-| [Paid when AI learns from you](<predictions/paid-when-ai-learns-from-you.md>) | Companies must pay workers when AI learns from their work. | no signals yet | 0 / 0 |
 | [Pension age 70](<predictions/pension-age-70.md>) | More countries raise the pension age to seventy or more. | speculative | 1 / 0 |
 | [Shorter week](<predictions/shorter-week.md>) | Full-time workers work fewer days or hours a week. | early signs | 2 / 0 |
 | [Skills lost to AI](<predictions/skills-lost-to-ai.md>) | Experienced workers lose skills when they lean on AI. | speculative, contested | 2 / 1 |
 | [Start own company first](<predictions/start-own-company-first.md>) | More young people start out by working for themselves. | no signals yet, contested | 0 / 1 |
-| [Street sellers use AI](<predictions/street-sellers-use-ai.md>) | Street sellers use AI to buy stock and set prices. | no signals yet | 0 / 0 |
 | [Surveys ask AI people](<predictions/surveys-ask-ai-people.md>) | Most market surveys ask AI versions of people, not real people. | speculative | 1 / 0 |
 | [Tax on AI work](<predictions/tax-on-ai-work.md>) | Governments tax the work that AI and robots do. | no signals yet | 0 / 0 |
 | [Wages smaller share](<predictions/wages-smaller-share.md>) | Wages become a smaller part of what the economy earns. | speculative | 1 / 0 |
@@ -70,8 +65,6 @@ The sentences are ours. Each page shows who predicts it, when it could be common
 | [AI programs carry id](<predictions/ai-programs-carry-id.md>) | AI programs that act for someone must show who is responsible for them. | no signals yet | 0 / 0 |
 | [AI sold by intelligence](<predictions/ai-sold-by-intelligence.md>) | People and companies buy AI by the meter, the way they buy electricity. | no signals yet, contested | 0 / 1 |
 | [AI tenth of electricity](<predictions/ai-tenth-of-electricity.md>) | AI uses a large part of the world's electricity. | no signals yet, contested | 0 / 1 |
-| [AI tested before use](<predictions/ai-tested-before-use.md>) | Countries require a safety test before hospitals and schools use AI. | no signals yet | 0 / 0 |
-| [AI time limits](<predictions/ai-time-limits.md>) | Governments ask adults to limit their daily time with AI. | no signals yet | 0 / 0 |
 | [AI writes all code](<predictions/ai-writes-all-code.md>) | AI writes the code, and people decide what it should do. | plausible | 3 / 0 |
 | [Apps made for one person](<predictions/apps-made-for-one-person.md>) | People use programs that AI made only for them. | no signals yet | 0 / 0 |
 | [Data centre limits](<predictions/data-centre-limits.md>) | Governments limit how much electricity data centres can take. | early signs | 2 / 0 |
@@ -110,7 +103,6 @@ The sentences are ours. Each page shows who predicts it, when it could be common
 | [AI teaches people cost extra](<predictions/ai-teaches-people-cost-extra.md>) | AI teaches most lessons, and families pay extra for a human teacher. | speculative, contested | 1 / 1 |
 | [Fewer teachers because of AI](<predictions/fewer-teachers-because-of-ai.md>) | There are fewer teachers, because AI does part of the teaching. | no signals yet, contested | 0 / 1 |
 | [Half US colleges close](<predictions/half-us-colleges-close.md>) | Many colleges and universities close in the United States. | no signals yet, contested | 0 / 1 |
-| [New rules to approve universities](<predictions/new-rules-to-approve-universities.md>) | Countries write new rules for approving universities because of AI. | no signals yet | 0 / 0 |
 | [Nine in ten online](<predictions/nine-in-ten-online.md>) | Nearly everyone in the world uses the internet. | speculative | 1 / 0 |
 | [No social media under 15](<predictions/no-social-media-under-15.md>) | More countries ban social media for children. | early signs | 2 / 0 |
 | [School bans on AI devices](<predictions/school-bans-on-ai-devices.md>) | More countries ban AI glasses and similar devices at school. | early signs | 2 / 0 |

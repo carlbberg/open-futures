@@ -45,7 +45,7 @@ will, may or could happen. A survey of what people expect counts too. A plan, a 
 future doesn't.
 
 **We can predict something too,** if at least one fact supports it. The page then says "Predicted by Open Futures", and why.
-A few older records have no such fact. The data marks them with `before_rule`.
+A prediction that nobody stands behind any more is withdrawn. Its page stays, but it leaves the list and the counts.
 
 **The numbers are ours.** Under "How we would check this", each page says what would have to be true, and by when. The sources
 didn't say these numbers. When it could be common is a different thing: those years come only from the sources.

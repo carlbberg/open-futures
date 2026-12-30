@@ -163,7 +163,7 @@ export function release(r: Records, today = asOf(r)) {
     licence: "CC BY 4.0 for our own text. Sources keep their own terms.",
     credit: "Open Futures, https://github.com/carlbberg/open-futures",
     counts: {
-      predictions: predictions.length,
+      predictions: predictions.filter((c) => c.status !== "withdrawn").length,
       trends: r.trends.length,
       signals: signals.length,
       quotes: quotes.length,

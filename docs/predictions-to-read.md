@@ -1,6 +1,7 @@
-# The 79 predictions, to read before the merge
+# The 71 predictions, to read before the merge
 
-A person reads this list first. The English and Portuguese sentences are new. The links open the pages.
+A person reads this list first. The English and Portuguese sentences are new. The links open the pages. Others predict
+57, and we predict 14. Eight of ours had no fact behind them, so they were withdrawn on 2026-12-30.
 
 ## Plausible (2)
 
@@ -68,7 +69,7 @@ A person reads this list first. The English and Portuguese sentences are new. Th
 | [The law cuts everyone's working hours so that more people can have a job.](../pages/predictions/work-shared-by-law.md)                | A lei reduz as horas de trabalho de todos para que mais gente tenha emprego.                            | **Open Futures**                                   | No date      |
 | [With a basic income, most people still choose to work.](../pages/predictions/work-without-needing-money.md)                           | Com uma renda básica, a maioria das pessoas ainda escolhe trabalhar.                                    | Basic Income Earth Network, Zippia                 | No date      |
 
-## No signals yet (28)
+## No signals yet (20)
 
 | Prediction                                                                                                                                  | In Portuguese                                                                                 | Who predicts it              | When         |
 | ------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------- | ------------ |
@@ -78,12 +79,8 @@ A person reads this list first. The English and Portuguese sentences are new. Th
 | [There are far fewer family doctors, because AI does their work.](../pages/predictions/ai-replaces-doctors.md)                              | Há muito menos médicos de família, porque a IA faz o trabalho deles.                          | Frontiers                    | No date      |
 | [People and companies buy AI by the meter, the way they buy electricity.](../pages/predictions/ai-sold-by-intelligence.md)                  | Pessoas e empresas compram IA pelo consumo, como compram eletricidade.                        | Tom's Guide                  | No date      |
 | [AI uses a large part of the world's electricity.](../pages/predictions/ai-tenth-of-electricity.md)                                         | A IA usa uma grande parte da eletricidade do mundo.                                           | PLOS                         | 2050         |
-| [Countries require a safety test before hospitals and schools use AI.](../pages/predictions/ai-tested-before-use.md)                        | Países exigem um teste de segurança antes que hospitais e escolas usem IA.                    | **Open Futures**             | No date      |
-| [Governments ask adults to limit their daily time with AI.](../pages/predictions/ai-time-limits.md)                                         | Governos pedem que adultos limitem o tempo diário com IA.                                     | **Open Futures**             | No date      |
 | [People use programs that AI made only for them.](../pages/predictions/apps-made-for-one-person.md)                                         | As pessoas usam programas que a IA fez só para elas.                                          | Proprioception, Deepak Gupta | 2030         |
 | [Many clothes are made only after someone orders them.](../pages/predictions/clothes-made-after-order.md)                                   | Muitas roupas só são feitas depois que alguém encomenda.                                      | Andreessen Horowitz          | 2027         |
-| [Companies must prove what they say about their AI.](../pages/predictions/companies-must-prove-ai-works.md)                                 | As empresas têm que provar o que dizem sobre a sua IA.                                        | **Open Futures**             | No date      |
-| [Big companies show off how many people work for them.](../pages/predictions/companies-show-off-people.md)                                  | Grandes empresas exibem quantas pessoas trabalham para elas.                                  | **Open Futures**             | No date      |
 | [Fewer adults have a job, and AI is a main reason.](../pages/predictions/fewer-jobs-overall.md)                                             | Menos adultos têm emprego, e a IA é um dos principais motivos.                                | Pew Research Center          | 2035 to 2044 |
 | [Fewer people work as programmers in the United States.](../pages/predictions/fewer-programmers.md)                                         | Menos pessoas trabalham como programadores nos Estados Unidos.                                | Pew Research Center          | 2044         |
 | [There are fewer teachers, because AI does part of the teaching.](../pages/predictions/fewer-teachers-because-of-ai.md)                     | Há menos professores, porque a IA dá parte das aulas.                                         | Pew Research Center          | 2044         |
@@ -91,12 +88,8 @@ A person reads this list first. The English and Portuguese sentences are new. Th
 | [Many colleges and universities close in the United States.](../pages/predictions/half-us-colleges-close.md)                                | Muitas faculdades e universidades fecham nos Estados Unidos.                                  | Pew Research Center          | 2035         |
 | [Getting a job depends more on who you know.](../pages/predictions/jobs-go-to-people-they-know.md)                                          | Conseguir um emprego depende mais de quem você conhece.                                       | City Journal                 | No date      |
 | [The largest companies become an even bigger part of the world's stock markets.](../pages/predictions/largest-companies-get-larger.md)      | As maiores empresas viram uma parte ainda maior das bolsas do mundo.                          | Zawya                        | No date      |
-| [People go to work meetings mainly to be with other people.](../pages/predictions/meetings-for-company.md)                                  | As pessoas vão a reuniões de trabalho principalmente para estar com gente.                    | **Open Futures**             | No date      |
-| [Countries write new rules for approving universities because of AI.](../pages/predictions/new-rules-to-approve-universities.md)            | Países criam novas regras para aprovar universidades por causa da IA.                         | **Open Futures**             | No date      |
 | [A company with only one worker is worth a billion dollars.](../pages/predictions/one-person-billion.md)                                    | Uma empresa com uma só pessoa vale um bilhão de dólares.                                      | Fortune                      | No date      |
-| [Companies must pay workers when AI learns from their work.](../pages/predictions/paid-when-ai-learns-from-you.md)                          | As empresas têm que pagar quando a IA aprende com o trabalho das pessoas.                     | **Open Futures**             | No date      |
 | [Many small hospitals close in Europe.](../pages/predictions/small-hospitals-close.md)                                                      | Muitos hospitais pequenos fecham na Europa.                                                   | Springer Nature              | 2042         |
 | [People spend more time in small online groups than on large social networks.](../pages/predictions/small-social-networks.md)               | As pessoas passam mais tempo em grupos pequenos na internet do que nas grandes redes sociais. | Andreessen Horowitz          | 2027         |
 | [More young people start out by working for themselves.](../pages/predictions/start-own-company-first.md)                                   | Mais jovens começam a vida profissional trabalhando por conta própria.                        | Brookings Institution        | No date      |
-| [Street sellers use AI to buy stock and set prices.](../pages/predictions/street-sellers-use-ai.md)                                         | Vendedores de rua usam IA para comprar mercadoria e definir preços.                           | **Open Futures**             | No date      |
 | [Governments tax the work that AI and robots do.](../pages/predictions/tax-on-ai-work.md)                                                   | Governos cobram imposto sobre o trabalho feito por IA e robôs.                                | CPA Practice Advisor         | No date      |

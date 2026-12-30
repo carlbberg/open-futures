@@ -2,7 +2,6 @@ import {
   cpSync,
   existsSync,
   mkdtempSync,
-  readdirSync,
   readFileSync,
   writeFileSync,
 } from "node:fs";
@@ -11,13 +10,12 @@ import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { Prediction, Records } from "./records.js";
 import { checkable, load, problems, sameLink } from "./records.js";
-import { ready } from "./ready.js";
 import { clashes, linksOf, release } from "./release.js";
 
 let real: Records;
 let root = "";
 beforeAll(() => {
-  root = ready();
+  root = ".";
   real = load(root);
 });
 const copy = (): Records => structuredClone(real);
@@ -43,28 +41,6 @@ function onlyOurs(r: Records): Prediction {
 describe("the records in this repository", () => {
   it("can be read (if not, run scripts/to-predictions.mjs)", () => {
     expect(() => load(".")).not.toThrow();
-  });
-
-  it("use before_rule only for the predictions that a person agreed to", () => {
-    const list = "scripts/predictions-text.json";
-    type Entry = { ours?: { before_rule?: boolean } };
-    const agreed = Object.entries(
-      existsSync(list)
-        ? (JSON.parse(readFileSync(list, "utf8")) as Record<string, Entry>)
-        : {},
-    )
-      .filter(([, t]) => t.ours?.before_rule)
-      .map(([id]) => id);
-    const used = readdirSync("predictions")
-      .map(
-        (f) =>
-          JSON.parse(readFileSync(join("predictions", f), "utf8")) as Entry & {
-            id: string;
-          },
-      )
-      .filter((c) => c.ours?.before_rule)
-      .map((c) => c.id);
-    expect(used.filter((id) => !agreed.includes(id))).toEqual([]);
   });
 });
 

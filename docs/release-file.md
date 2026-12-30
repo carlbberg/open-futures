@@ -18,8 +18,8 @@ level and relationships, every quote, signal and source, and the credits that mu
   `by` is the year in it.
 - `common_by` is new: `{ "from": 2030, "to": 2035 }`, the first and the last year that the sources who predict it give. It is
   `null` when none gives a year. Never show `by` as if a source said it.
-- `ours` is new, and only there when we predict it ourselves: `why`, and `since` which day. `before_rule` marks an older one
-  that may not have a fact yet.
+- `ours` is new, and only there when we predict it ourselves: `why`, and `since` which day.
+- A prediction with the `status` `withdrawn` stays in `predictions`, so that old links work. Don't show it, and don't count it.
 - `level` has a new first step, `no signals yet`. `speculative` now means that at least one fact supports it.
 - `signals` holds facts only. What used to be a view is now in `quotes`, with the same id and the same fields.
 - In a signal, a quote and a trend, `claims` is now `predictions`. In a relationship, `claim` is now `prediction`.

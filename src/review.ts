@@ -96,15 +96,6 @@ export function unfit(
       out.push({ id, status: "deleted. Set its status to withdrawn instead" });
   const predictions = after.predictions.filter((c) => !old.has(c.id));
   // Everything else that a prediction needs is checked in src/records.ts.
-  const early = new Set(
-    before.predictions.filter((c) => c.ours?.before_rule).map((c) => c.id),
-  );
-  for (const c of after.predictions)
-    if (c.ours?.before_rule && !early.has(c.id))
-      out.push({
-        id: c.id,
-        status: "only old records may use before_rule. It needs a fact",
-      });
   const trends = after.trends.filter((t) => !old.has(t.id));
   for (const t of trends)
     if (t.predictions.length < ENOUGH)

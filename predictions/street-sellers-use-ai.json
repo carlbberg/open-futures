@@ -1,6 +1,6 @@
 {
   "id": "street-sellers-use-ai",
-  "status": "draft",
+  "status": "withdrawn",
   "area": "work-and-money",
   "factors": ["ai", "economy"],
   "statement": {
@@ -10,11 +10,6 @@
   "test": {
     "en": "By 2035, most street sellers in at least five countries use AI to buy stock or set prices.",
     "pt-BR": "Até 2035, a maioria dos vendedores de rua em pelo menos cinco países usa IA para comprar mercadoria ou definir preços."
-  },
-  "ours": {
-    "why": "Many street sellers already have a phone. AI tools on phones get cheaper and work by voice.",
-    "since": "2026-12-30",
-    "before_rule": true
   },
   "by": 2035,
   "wrong_if": "Surveys show that fewer than half do in all but four countries.",

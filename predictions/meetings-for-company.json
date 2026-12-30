@@ -1,6 +1,6 @@
 {
   "id": "meetings-for-company",
-  "status": "draft",
+  "status": "withdrawn",
   "area": "work-and-money",
   "factors": ["ai", "economy"],
   "statement": {
@@ -10,11 +10,6 @@
   "test": {
     "en": "By 2040, most office workers say that they go to meetings mainly to be with people.",
     "pt-BR": "Até 2040, a maioria de quem trabalha em escritório diz que vai a reuniões principalmente para estar com gente."
-  },
-  "ours": {
-    "why": "If AI writes the notes and the plans, being with people is what is left of a meeting.",
-    "since": "2026-12-30",
-    "before_rule": true
   },
   "by": 2040,
   "wrong_if": "Surveys in 2040 find that most still go mainly to share news or decide things.",

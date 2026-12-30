@@ -1,6 +1,6 @@
 {
   "id": "companies-must-prove-ai-works",
-  "status": "draft",
+  "status": "withdrawn",
   "area": "work-and-money",
   "factors": ["ai", "politics-trust"],
   "statement": {
@@ -10,11 +10,6 @@
   "test": {
     "en": "By 2035, at least ten countries make companies prove what they say about their AI.",
     "pt-BR": "Até 2035, pelo menos dez países obrigam as empresas a provar o que dizem sobre a sua IA."
-  },
-  "ours": {
-    "why": "Companies already have to prove what they say about food and medicine. We think that AI comes next.",
-    "since": "2026-12-30",
-    "before_rule": true
   },
   "by": 2035,
   "wrong_if": "Fewer than ten countries have such a rule in force.",

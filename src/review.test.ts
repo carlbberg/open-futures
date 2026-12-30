@@ -9,14 +9,13 @@ import {
   type Records,
   type Signal,
 } from "./records.js";
-import { ready } from "./ready.js";
 import { release } from "./release.js";
 import { due, hints, reviewProblems, reviews, unfit } from "./review.js";
 import { predictionPassages } from "./week.js";
 
 let real: Records;
 beforeAll(() => {
-  real = load(ready());
+  real = load(".");
   // The tests must not depend on what the loop did since they were written.
   for (const s of checkable(real)) {
     delete s.ai_checks;
@@ -155,7 +154,7 @@ describe("what never goes in", () => {
     expect(made?.level).toBe("no signals yet");
   });
 
-  it("isn't a new prediction of ours with one fact, but it is one that uses before_rule", () => {
+  it("isn't a new prediction of ours with one fact, but it is one without", () => {
     const r = copy();
     const c = newPrediction(r);
     c.ours = { why: "x", since: "2027-01-05" };
@@ -167,10 +166,8 @@ describe("what never goes in", () => {
     expect(judge(release(real), release(r), []).lane).toBe(
       "waits for a yes or no",
     );
-    c.ours.before_rule = true;
-    expect(unfit("new-prediction-x", real, r)[0]?.status).toContain(
-      "needs a fact",
-    );
+    must(fact).predictions = [];
+    expect(problems(r).join()).toContain("without a fact");
   });
 
   it("is a deleted prediction, a small trend, or two at once", () => {

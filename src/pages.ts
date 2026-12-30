@@ -204,7 +204,17 @@ function quotesOf(c: Prediction, r: Release): string[] {
   ];
 }
 
+/** A prediction that we dropped keeps a short page, because others may link to it. */
+const droppedPage = (c: Prediction): string =>
+  [
+    `# ${titleOf(c.id)}`,
+    `> ${text(c.statement.en)}`,
+    "**This prediction was withdrawn.** We found nobody who predicts it, or no fact that supports it. It isn't in the list or the counts.",
+    `[All trends and predictions](../README.md) · [The data behind this page](../../predictions/${c.id}.json)`,
+  ].join("\n\n");
+
 function predictionPage(c: Prediction, r: Release): string {
+  if (c.status === "withdrawn") return droppedPage(c);
   const signals = linkedTo(c, [...r.signals, ...r.quotes]).map((m) => m.s);
   const checked = signals.filter((s) => s.checked_by !== null);
   const byAis = signals.filter((s) => s.checked === "two AIs").length;
@@ -221,7 +231,6 @@ function predictionPage(c: Prediction, r: Release): string {
     ...(c.outcome
       ? [`**What happened:** ${c.outcome.answer}. ${text(c.outcome.why)}`]
       : []),
-    ...(c.status === "withdrawn" ? ["**This prediction was withdrawn.**"] : []),
     ...quotesOf(c, r),
     ...signalsOf(c, r),
     "## How we would check this",
@@ -329,7 +338,7 @@ function indexPage(r: Release): string {
     `${String(c.signals_for)} / ${String(c.signals_against)} |`;
   return [
     "# Trends and predictions",
-    `A prediction is something that could happen by 2040. At least one source predicts it, or we do. There are ${plural(r.predictions.length, "prediction")} here.`,
+    `A prediction is something that could happen by 2040. At least one source predicts it, or we do. There are ${plural(r.counts.predictions, "prediction")} here.`,
     `> ${text(r.notice)}`,
     "**Level** goes from no signals yet to speculative, early signs, plausible and likely. **Contested** means that at least one signal points the other way. **For / against** counts independent signals. [How levels work](../docs/levels.md).",
     "## Trends",
@@ -345,7 +354,9 @@ function indexPage(r: Release): string {
     "## Predictions",
     "The sentences are ours. Each page shows who predicts it, when it could be common, and how we would check it.",
     ...AREAS.flatMap(([area, title]) => {
-      const mine = r.predictions.filter((c) => c.area === area).sort(byTitle);
+      const mine = r.predictions
+        .filter((c) => c.area === area && c.status !== "withdrawn")
+        .sort(byTitle);
       return mine.length === 0
         ? []
         : [

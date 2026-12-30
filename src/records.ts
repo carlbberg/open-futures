@@ -79,7 +79,6 @@ export interface Prediction {
     why: string;
     since: string;
     /** Only for records from before the rule that ours need a fact. */
-    before_rule?: true;
   };
   /** The year in our test. */
   by: number;
@@ -254,7 +253,7 @@ function backingProblems(r: Records): string[] {
       bad.push(
         `${c.id}: nobody predicts this. It needs a quote that does, or our own reason in "ours"`,
       );
-    if (c.ours && !c.ours.before_rule && !backed.has(c.id))
+    if (c.ours && !backed.has(c.id))
       bad.push(`${c.id}: we predict this without a fact that supports it`);
   }
   return bad;

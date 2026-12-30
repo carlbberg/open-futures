@@ -9,7 +9,7 @@
  * The titles come from scripts/predictions-text.json:
  *
  *   { "<id>": { "statement": {"en", "pt-BR"}, "test"?: {"en", "pt-BR"}, "wrong_if"?, "relations_note"?,
- *       "ours"?: {"why", "since", "before_rule"?}, "quotes"?: { "<quote id>": {"effect"?, "why"?, "by"?} } } }
+ *       "ours"?: {"why", "since"}, "withdrawn"?: true, "quotes"?: { "<quote id>": {"effect"?, "why"?, "by"?} } } }
  *
  * A `test` or `wrong_if` there replaces the old one. `relations_note` is only for people. Any other key is a mistake.
  * A record that has a `test` was done before, so nothing from the data file changes it, or its quotes, again.
@@ -23,7 +23,7 @@
  * If only pages/ is in conflict, take either side before the build. The command merge does all of this by itself.
  *
  * When no branch has an old layout, delete this file, its data file, src/to-predictions.test.ts and `modern` in
- * src/open.ts. First copy the ids with `before_rule` into the test in src/records.test.ts, and let src/ready.ts give ".".
+ * src/open.ts.
  */
 import {
   existsSync,
@@ -126,7 +126,7 @@ if (todo.length > 0) {
     const { id, status, area, factors, statement, ...rest } = f.data;
     const t = texts[id];
     f.data = {
-      ...{ id, status, area, factors },
+      ...{ id, status: t.withdrawn ? "withdrawn" : status, area, factors },
       statement: t.statement,
       test: t.test ?? statement,
       ...(t.ours ? { ours: t.ours } : {}),
@@ -166,7 +166,7 @@ function mistakes(id, t) {
   return [
     ...unknown(t, [
       ...["statement", "test", "wrong_if", "relations_note"],
-      ...["ours", "quotes"],
+      ...["ours", "withdrawn", "quotes"],
     ]),
     ...(both(t.statement) ? [] : [`${id}: statement needs en and pt-BR`]),
     ...(/\p{Nd}/u.test(Object.values(t.statement ?? {}).join(" "))
@@ -176,9 +176,12 @@ function mistakes(id, t) {
     ...("wrong_if" in t && !words(t.wrong_if)
       ? [`${id}: wrong_if is empty`]
       : []),
+    ...("withdrawn" in t && t.withdrawn !== true
+      ? [`${id}: withdrawn is true, or not there`]
+      : []),
     ...(ours
       ? [
-          ...unknown(ours, ["why", "since", "before_rule"]),
+          ...unknown(ours, ["why", "since"]),
           ...(words(ours.why) && /^\d{4}-\d{2}-\d{2}$/.test(ours.since)
             ? []
             : [`${id}: ours needs a why and a date in since`]),

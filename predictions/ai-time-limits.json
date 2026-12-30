@@ -1,6 +1,6 @@
 {
   "id": "ai-time-limits",
-  "status": "draft",
+  "status": "withdrawn",
   "area": "technology",
   "factors": ["ai", "politics-trust"],
   "statement": {
@@ -10,11 +10,6 @@
   "test": {
     "en": "By 2040, at least 20 countries or large cities ask adults to keep to a daily time limit for AI.",
     "pt-BR": "Até 2040, pelo menos 20 países ou cidades grandes pedem que adultos respeitem um limite diário de tempo com IA."
-  },
-  "ours": {
-    "why": "Many countries already limit screens for children. We think that some will turn to adults next.",
-    "since": "2026-12-30",
-    "before_rule": true
   },
   "by": 2040,
   "wrong_if": "Fewer than 20 countries or cities with over 500,000 people have a rule or official advice that gives adults a daily number of minutes or hours for AI.",
