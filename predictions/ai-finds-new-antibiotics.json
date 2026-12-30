@@ -24,17 +24,24 @@
       "why": "In both, computers do part of the work of designing a medicine."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-30",
   "search_log": [
     {
       "on": "2026-12-26",
       "looked_for": "for",
       "where": "Web search, then the pages themselves",
       "found": "Antibiotics designed with AI that worked in mice. We found none tested in people."
+    },
+    {
+      "on": "2026-12-30",
+      "looked_for": "against",
+      "where": "Web search, then WHO, Frontiers in Pharmacology, Access to Medicine Foundation, and PubMed",
+      "found": "Added two context signals: Zhang et al. 2024 on halicin's poor absorption, fast clearance, and high-dose kidney inflammation in rats, and WHO 2025 showing clinical antibacterials fell from 97 to 90. Also opened Access to Medicine Foundation 2026 (large-pharma pipelines fell 35% since 2021) and Jayatunga et al. 2024 (AI-discovered drugs overall had roughly 40% Phase II success, similar to industry norms). Found no failed human trial of an AI-discovered antibiotic because none appear to have entered human trials."
     }
   ],
   "not_found": [
-    "We found no antibiotic designed with AI that was tested in people."
+    "We found no antibiotic designed with AI that was tested in people.",
+    "We found no tracker counting how many AI-discovered antibiotic candidates stalled or failed before human trials."
   ],
   "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
