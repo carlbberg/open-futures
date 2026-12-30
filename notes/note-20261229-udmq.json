@@ -1,0 +1,11 @@
+{
+  "id": "note-20261229-udmq",
+  "on": "2026-12-29",
+  "skill": "check-signals",
+  "kind": "page",
+  "about": "check-2026-12-29-anthropic",
+  "what": "PubMed pages show only a browser check to scripts and to the page reader. The same abstract opens through the official data service, eutils.ncbi.nlm.nih.gov efetch with db=pubmed and the number of the page.",
+  "ai": "Claude",
+  "company": "anthropic",
+  "solved": null
+}

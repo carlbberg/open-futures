@@ -1,0 +1,12 @@
+{
+  "id": "sig-20230529-pssa-openai",
+  "signal": "sig-20230529-pssa",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "8bb9d2ecc723",
+  "shows": "The Manifold market asks whether any country legislates and implements a nationwide income covering average basic living expenses before January 1, 2040 EST. It requires a plan for at least five years and excludes regional trials and one-off payments.",
+  "claims": [],
+  "agrees": false,
+  "why": "The 56% forecast, 50 bettors and pre-2040 deadline match. The market requires national legislation covering basic costs and planned for at least five years. Omitting duration and national scope makes short or regional schemes sound eligible."
+}

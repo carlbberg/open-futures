@@ -1,0 +1,12 @@
+{
+  "id": "sig-20250129-z99z-openai",
+  "signal": "sig-20250129-z99z",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "baf9e029409e",
+  "shows": "Between 2010 and 2020 global internet traffic grew more than tenfold while data centre electricity use rose 6% as efficiency improved. The report cautions against simple extrapolation.",
+  "claims": [],
+  "agrees": false,
+  "why": "The tenfold traffic increase and 6% electricity increase match 2010–2020. Electricity use still rose. The report describes future AI efficiencies as a possibility, with no observed reversal in AI share or post-2024 demand. Both links are context."
+}

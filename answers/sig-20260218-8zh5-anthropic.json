@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260218-8zh5-anthropic",
+  "signal": "sig-20260218-8zh5",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "b89d7054cbe9",
+  "shows": "About 27% of 4,688 care providers in Japan had a care robot between 2020 and 2022. About half of the providers answered.",
+  "claims": [{ "id": "people-still-do-the-caring", "effect": "context" }],
+  "agrees": true,
+  "why": "The facts match the page. We disagreed on whether they count, so the link is context now. I also added how many answered."
+}
