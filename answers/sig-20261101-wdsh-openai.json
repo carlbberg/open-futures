@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261101-wdsh-openai",
+  "signal": "sig-20261101-wdsh",
+  "ai": "ChatGPT",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "769a9244f6c5",
+  "shows": "Washington Medicaid can authorize ElliQ at 99 dollars a month for eligible adults at home who need task reminders. The November 2026 manual does not say it pays for companionship or report use by older people.",
+  "claims": [{ "id": "companion-robots", "effect": "context" }],
+  "agrees": false,
+  "why": "The November 2026 manual confirms the 99 dollar monthly rate for ElliQ after approval. Adults aged 18 and up need help remembering a task. The manual gives no evidence of payment for companionship or use by older people, so this is context."
+}
