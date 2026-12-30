@@ -26,6 +26,7 @@
 - **[Shanghai adds a companion robot to its subsidised rental list for older residents](<https://english.shanghai.gov.cn/en-Public-Scitechcenter/20251203/862832b6dbd64530933663c380c4fa7f.html>)**\
   Shanghai Municipal People's Government (promotes city policies and public services), 2025-12-03. Shanghai added a companion robot to its list of devices that older people can rent. People aged 60 and above can get a subsidy of up to 70% on rentals. The page doesn't say how much the robot gets, or which public body pays.\
   _In the source:_ "The latest edition of Shanghai's rehabilitation assistive devices catalogue came into effect on Dec 1, encompassing smart devices such as a companion robot"\
+  _Checked by:_ two AIs\
   _Why it's here:_ A city helps older people rent such a robot. The page doesn't show that a public health service pays.
 - **[One in six people feels lonely, says the WHO](<https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death>)**\
   World Health Organization (United Nations agency for health), 2025-06-30. A WHO commission estimates that loneliness affects one in six people in the world and is linked to about 871,000 deaths a year. The link does not show that loneliness is the cause.\
@@ -57,6 +58,6 @@
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-29.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 5 source records. Last looked at on 2026-12-29.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/companion-robots.json)
