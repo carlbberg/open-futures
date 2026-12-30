@@ -34,7 +34,7 @@
       "why": "Robots could cover hours that nobody is free to cover."
     }
   ],
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-29",
   "search_log": [
     {
       "on": "2026-12-26",
@@ -48,10 +48,46 @@
       "looked_for": "against",
       "where": "Web search limited to PMC",
       "found": "A review of eight trials found no clear effect on loneliness."
+    },
+    {
+      "on": "2026-12-29",
+      "looked_for": "for",
+      "where": "Web search for public health or municipal funding of home companion robots",
+      "found": "Shanghai added a companion robot to its subsidised rental catalogue (sig-20251203-5u6x). Washington State Medicaid also funds ElliQ, logged in not_counted because automated quote checks could not open the source pages."
+    },
+    {
+      "on": "2026-12-29",
+      "looked_for": "against",
+      "where": "Web search and PMC for cancelled programmes, reimbursement refusals, and care-robot reviews",
+      "found": "A 2025 review of nine care-robot studies found no clear effect on depression or social frailty and low usability, though most studies tested physical assistive robots."
     }
   ],
-  "not_found": [],
-  "not_counted": [],
+  "not_found": [
+    "We found no public health service that formally refused or cancelled reimbursement for home companion robots."
+  ],
+  "not_counted": [
+    {
+      "says": "Washington State DSHS fully funds the ElliQ companion robot on a lease basis for eligible Medicaid recipients at home. Not counted as a signal because the source pages did not open in automated verification.",
+      "publisher": "Intuition Robotics",
+      "url": "https://elliq.com/pages/the-partners-program-dshs",
+      "opened": true,
+      "on": "2026-12-29"
+    },
+    {
+      "says": "A systematic review of nine studies on care robots for frail older adults found no statistically significant effect on depression or social frailty and generally low usability, but most included studies tested physical assistive robots rather than home companions.",
+      "publisher": "Digital Health (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374120/",
+      "opened": true,
+      "on": "2026-12-29"
+    },
+    {
+      "says": "Shanghai's rules say that the city's disability fund pays the rental subsidies, through the budget of its civil affairs bureau. That isn't a public health service. People on low incomes get 70%. Others get 50%, if they are 75 or older, or are 60 to 74 and need care.",
+      "publisher": "Shanghai Civil Affairs Bureau and Finance Bureau",
+      "url": "https://mzj.sh.gov.cn/cmsres/fb/fbd6509fe11d4904809dd8814ac18784/92a2beeb65141967ae0ca2680a65021b.pdf",
+      "opened": true,
+      "on": "2026-12-29"
+    }
+  ],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
   "approved_by": null,
