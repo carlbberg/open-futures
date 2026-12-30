@@ -17,8 +17,8 @@
   "claims": [
     {
       "id": "fewer-jobs-overall",
-      "effect": "expects",
-      "why": "He expects most digital knowledge-worker tasks to be automated by August 2027, with job losses unfolding over five or more years."
+      "effect": "context",
+      "why": "The quote is about tasks, not jobs. He expects job losses later, over five years or more."
     },
     {
       "id": "jobs-change-not-vanish",

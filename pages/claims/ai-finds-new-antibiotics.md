@@ -31,7 +31,7 @@
 ## What others say about the future
 
 - **[AI will design biology breakthroughs faster than labs can test them in 2027](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
-  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman expects AI to design proteins, antibodies and gene therapies faster than labs can test them. He predicts a monthly wave of breakthroughs on paper in 2027 as wet labs automate. He notes that animal and patient studies will still take years to finish.\
+  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman expects AI to design proteins, antibodies and gene therapies faster than labs can test them. He expects breakthroughs on paper every month in 2027. He says that testing will be the slow part, and that animal and patient studies still take years.\
   _In the source:_ "AI will design proteins, antibodies and gene therapies faster than labs can test them."
 
 ## Connected claims

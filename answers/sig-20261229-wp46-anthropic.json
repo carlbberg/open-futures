@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261229-wp46-anthropic",
+  "signal": "sig-20261229-wp46",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "539194d94aa1",
+  "shows": "He expects AI agents that earn their own money, pay for their own computing and can run whole companies. He wants them banned.",
+  "claims": [{ "id": "company-without-people", "effect": "expects" }],
+  "agrees": true,
+  "why": "I read the full text of the post, which the human editor copied from X. The quote is in it, word for word. Left out: Delaware is considering a law about this. It is only a draft. I had seen our record before I wrote my answer."
+}
