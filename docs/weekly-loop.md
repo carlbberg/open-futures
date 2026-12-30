@@ -16,15 +16,15 @@ and AI 3 are roles. Ideally they are different models from different companies. 
 The effect sets the lane, not the size of the change or who made it. One strict change makes the
 whole proposal strict. `src/lane.ts` does exactly this.
 
-| Lane                      | What puts a change there                                                                                                                    |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Goes in by itself**     | A repaired link, a new year of a figure, a search that found nothing, a signal that moves no claim                                          |
-| **Goes in, then we tell** | A claim goes down a level, goes up to early signs, or gets its first evidence against. A person can undo it                                 |
-| **Waits for a yes or no** | A claim goes up to plausible, or stops being contested. A new claim, or one with new words or links                                         |
-| **A person reads it**     | The text of a trend. A claim that becomes likely. An approval. The rules, the scripts and the instructions for AIs. The release into `main` |
+| Lane                      | What puts a change there                                                                                                                                                            |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Goes in by itself**     | A repaired link, a new year of a figure, a search that found nothing, a signal or quote that moves no prediction                                                                    |
+| **Goes in, then we tell** | A prediction goes down a level, goes up to early signs, or gets its first evidence against. A person can undo it                                                                    |
+| **Waits for a yes or no** | A prediction goes up to plausible, or stops being contested. A new prediction, or one with new words or links. An idea that somebody predicts now, or a prediction without a source |
+| **A person reads it**     | The text of a trend. A prediction that becomes likely. An approval. The rules, the scripts and the instructions for AIs. The release into `main`                                    |
 
 Moving down is quick and moving up is slow, because being too careful for a few days costs
-little. The aim is never to move claims up. It is to put each one where the evidence puts it.
+little. The aim is never to move predictions up. It is to put each one where the evidence puts it.
 
 ## Who checks a signal
 
@@ -37,7 +37,7 @@ flowchart TD
   verdict{"Is it fair?"}
   fix["AI 3 corrects the words"]
   ready["Checked by two AIs"]
-  gone["Deleted, with a note<br/>on the claim"]
+  gone["Deleted, with a note<br/>on the prediction"]
 
   found --> second --> agree
   agree -->|"yes"| ready
@@ -59,7 +59,7 @@ flowchart TD
   our summary.
 - **If they disagree, a third company decides.** After two "no" answers, the third corrects our words once,
   if the page is good. Otherwise the signal is deleted. Nobody asks a person.
-- **When AIs disagree on whether a fact counts, it doesn't.** It stays as background for the claim.
+- **When AIs disagree on whether a fact counts, it doesn't.** It stays as background.
 - **A corrected signal goes around again.** The one who corrected it counts as the first, and another company
   checks the new text.
 - **Finish before you start.** Gemini answers what waits for it before it searches again.
@@ -79,12 +79,13 @@ from the records in `draft` and on the branches that wait, so there is no list t
 1. **Check new signals** from a search, because other work waits for them.
 2. **Check old signals,** ten a day for each company, starting with the facts that the trends use.
 3. **Repair** what broke.
-4. **Read trends again** when their claims moved, and write the weekly page from Thursday on.
+4. **Read trends again** when their predictions moved, and write the weekly page from Thursday on.
 5. **Argue** against each card, then go through them with the human editor.
 6. **Test the checker** once a month.
 7. **Improve a skill,** when it went wrong in at least three different cases.
-8. **Review claims and trends,** with at most three cards waiting at once.
-9. **Search:** one search against a claim for each one that fills a gap. Nobody searches for the same
+8. **Review predictions, ideas and trends,** with at most three cards waiting at once.
+9. **Search:** one search against a prediction for each one that fills a gap. For an idea, the gap is a source that
+   predicts it. Nobody searches for the same
    thing again for 90 days. When more than 20 finished changes wait to go in, searching stops. That
    includes the ones that only need a merge.
 
@@ -103,29 +104,30 @@ is a job for the third. Each answer is a small file in `answers/`, so two AIs ne
 ## Drop a link
 
 A person can send any AI app a link in a session on this repository, with nothing else. The skill `add-link` does
-the rest. It reads the page, finds the original, writes up to three signals and links them to the claims they
-support or weaken. From there, nothing is special: another company checks them, the levels follow, and trends whose
-claims moved are read again. A dropped link gets no shortcut, because we all share what we already believe.
+the rest. It reads the page, finds the original, writes up to three signals or quotes and links them to the predictions and
+ideas they are about. From there, nothing is special: another company checks them, the levels follow, and trends whose
+predictions moved are read again. A dropped link gets no shortcut, because we all share what we already believe.
 
-## Claims and trends
+## Predictions, ideas and trends
 
-Signals say what happens now. Claims and trends say what it could mean, so a person decides every change.
+Signals say what happens now, and quotes say what others expect. We never predict anything ourselves. A person decides every
+change to a prediction, an idea or a trend.
 
 ```mermaid
 flowchart TD
-  predictions["AI 1 collects predictions,<br/>also from prediction markets"]
+  quotes["AI 1 collects quotes:<br/>what others predict"]
   news["AI 1 collects facts<br/>and odd news"]
-  loose["Checked signals<br/>that fit no claim"]
-  claim["AI 1 proposes a new claim,<br/>from three signals<br/>and at least one fact"]
+  loose["Checked quotes and signals<br/>that fit nowhere"]
+  new["AI 1 proposes a new prediction,<br/>from a quote that predicts it<br/>and at least one fact"]
   test["Searches for and against it<br/>move its level"]
-  tidy["Once a month, AI 1 proposes<br/>one better claim<br/>and one better trend"]
+  tidy["Once a month, AI 1 proposes<br/>one better prediction<br/>and one better trend"]
   over["When its year is over,<br/>AI 1 finds out<br/>what happened"]
   editor["The human editor<br/>decides"]
 
-  predictions --> loose
+  quotes --> loose
   news --> loose
-  loose --> claim
-  claim --> editor
+  loose --> new
+  new --> editor
   editor -->|"yes"| test
   test --> tidy
   test --> over
@@ -135,30 +137,32 @@ flowchart TD
   classDef ai fill:#dbeafe,stroke:#2563eb,color:#111827
   classDef person fill:#fde68a,stroke:#b45309,color:#111827
   classDef place fill:#e5e7eb,stroke:#6b7280,color:#111827
-  class predictions,news,claim,test,tidy,over ai
+  class quotes,news,new,test,tidy,over ai
   class editor person
   class loose place
 ```
 
-- **New claims grow from what fits nowhere.** Once a week, one AI collects what others predict. A new claim
-  needs three checked signals with different origins, and one of them must be a fact.
+- **No source, no prediction.** Once a week, one AI collects what others predict, as quotes. A new prediction starts from a
+  quote that fits nowhere. It needs three checked quotes or signals with different origins, and one of them must be a fact.
+- **An idea is something that nobody predicts,** as far as we know. It has no level. When a quote predicts it, it becomes a
+  prediction. When the last quote is withdrawn, a prediction becomes an idea.
 - **A prediction market is a place to find ideas, not proof.** People bet there on what will happen, sometimes
   with play money. Prices can be pushed, and they are weak for dates far away. So a script never lets a price
-  move a claim.
-- **When the year of a claim is over, we say what happened,** also when it turned out wrong. The claim keeps its
+  move a prediction.
+- **When the year of a prediction is over, we say what happened,** also when it turned out wrong. It keeps its
   words, and its page shows the answer.
-- **Once a month, one better claim and one better trend.** An AI may merge, link, reword, split or withdraw.
+- **Once a month, one better prediction or idea and one better trend.** An AI may merge, link, reword, split or withdraw.
   It never deletes. This starts when two AIs have checked at least half of the signals.
 - **At most three of these cards wait at once.** Each shows the old and the new words. An AI from another company
   argues against it, as for any card.
 
-`src/review.ts` works out these jobs, and refuses a new claim or trend without enough behind it.
+`src/review.ts` works out these jobs, and refuses a new prediction or trend without enough behind it.
 
 ## The weekly page
 
 A script works out the page from the records, so no AI chooses what the human editor sees. It has at most five cards.
 What already went in is only a list, and a person can ask to undo any of it.
-What waits for an answer comes first, and what more claims and trends rest on comes before the rest. One AI
+What waits for an answer comes first, and what more predictions and trends rest on comes before the rest. One AI
 writes why each change makes sense. An AI from another company writes the best argument against it.
 
 The human editor opens any of the apps and says "Use the weekly-hour skill". The page is also in `pages/weeks/`. The
@@ -258,7 +262,7 @@ search less often first. The old signals need checks more than we need new ones.
 | Write the cards and the changed trend passages | Claude           | Thu, 14:10           | 5 cards     | `write-week`                       |
 | Argue against each card                        | Codex            | Thu, 18:10           | 5 cards     | `argue-against`                    |
 | **Decide, read, think and publish**            | **Human editor** | **Friday, one hour** | **5 cards** | `weekly-hour`, never on a schedule |
-| Review claims and trends                       | Claude           | Wed, 13:10           | 2 changes   | `review-claims`                    |
+| Review predictions and trends                  | Claude           | Wed, 13:10           | 2 changes   | `review-predictions`               |
 | Find a pattern, and change one rule            | Claude           | Wed, 15:10           | 1 change    | `improve-skills`                   |
 | Try the new rule on old cases                  | Codex            | Wed, 18:10           | 6 cases     | `improve-skills`                   |
 | Hide known mistakes for Codex, count the catch | Claude           | Mon, 15:10           | 20 mistakes | `test-checker`                     |
