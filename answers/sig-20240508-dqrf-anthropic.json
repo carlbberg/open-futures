@@ -1,0 +1,12 @@
+{
+  "id": "sig-20240508-dqrf-anthropic",
+  "signal": "sig-20240508-dqrf",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "e4db113cafa7",
+  "shows": "In rats, halicin was poorly absorbed and quickly eliminated, so the authors call it unsuitable for infections of the whole body. All infected mice given 10 mg/kg survived while 66% of untreated mice died, so they see it as a candidate for gut infections; high doses caused slight kidney inflammation in rats.",
+  "predictions": [{ "id": "ai-finds-new-antibiotics", "effect": "context" }],
+  "agrees": true,
+  "why": "The summary showed only the hurdles. I added that it protected infected mice, and that the authors call it unsuitable for infections of the whole body. I also corrected the publication date from 8 to 9 May 2024, as the page says. The link stays context."
+}

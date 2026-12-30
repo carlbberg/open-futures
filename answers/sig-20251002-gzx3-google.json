@@ -1,0 +1,12 @@
+{
+  "id": "sig-20251002-gzx3-google",
+  "signal": "sig-20251002-gzx3",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2026-12-30",
+  "of": "fc7372e0222d",
+  "shows": "WHO's 2 October 2025 release reports the clinical antibacterial pipeline fell from 97 agents in 2023 to 90 in 2025, 17 priority antibacterials won marketing authorization since July 2017 with only two in a new chemical class, and 232 preclinical programmes spanned 148 groups where 90% of companies had fewer than 50 employees.",
+  "predictions": [{ "id": "ai-finds-new-antibiotics", "effect": "context" }],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}
