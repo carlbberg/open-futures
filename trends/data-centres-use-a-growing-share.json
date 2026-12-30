@@ -7,7 +7,7 @@
     "pt-BR": "Data centers usam cada vez mais da eletricidade do mundo, mesmo com tarefas de IA que gastam menos."
   },
   "wrong_if": "The share of the world's electricity that data centres use stops growing for several years.",
-  "claims": [
+  "predictions": [
     {
       "id": "data-centres-double",
       "why": "The total for all data centres."

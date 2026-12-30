@@ -2,7 +2,14 @@ import { about, answers, mark, sound, standing } from "./checks.js";
 import { type Improvement, type Lesson, ripe } from "./improve.js";
 import { isFact } from "./level.js";
 import type { Result } from "./quotes.js";
-import { cited, PARTS, type Records, type Signal } from "./records.js";
+import {
+  checkable,
+  cited,
+  futures,
+  PARTS,
+  type Records,
+  type Signal,
+} from "./records.js";
 import { release } from "./release.js";
 import { due, reviews } from "./review.js";
 import type { Waiting, Week } from "./week.js";
@@ -31,8 +38,9 @@ export interface Job {
 export interface OpenWork extends Waiting {
   /** The company that took the job. */
   by: string;
+  /** Its signals and its quotes. */
   signals: Signal[];
-  /** The new or changed signals that still need checks. */
+  /** The new or changed ones that still need checks. */
   unchecked: string[];
   /** It is ready, and nobody has to see it. */
   alone: boolean;
@@ -69,7 +77,7 @@ export const friday = (today: string): string =>
 
 /** Adds the answers that wait on other branches, so nobody repeats them. */
 function pool(r: Records, open: OpenWork[]): Signal[] {
-  return r.signals
+  return checkable(r)
     .filter((s) => s.status !== "withdrawn")
     .map((s) => {
       const said = open.flatMap((o) =>
@@ -107,7 +115,7 @@ export function jobs(
     links: Links;
     scans: string[];
     open: OpenWork[];
-    /** Trends whose claims moved since the text was last looked at. */
+    /** Trends whose predictions moved since the text was last looked at. */
     stale: string[];
     /** The months that had an exam. */
     exams: string[];
@@ -119,8 +127,8 @@ export function jobs(
   const inTrends = new Set(
     r.trends.flatMap((t) => cited(PARTS.flatMap((p) => t.text[p]).join(" "))),
   );
-  const trendClaims = new Set(
-    r.trends.flatMap((t) => t.claims.map((c) => c.id)),
+  const trendPredictions = new Set(
+    r.trends.flatMap((t) => t.predictions.map((c) => c.id)),
   );
 
   // New signals first: other work waits for them. A branch with only answers about old signals
@@ -206,35 +214,38 @@ export function jobs(
     }));
 
   const recent = (id: string, side: "for" | "against"): boolean =>
-    (r.claims.find((c) => c.id === id)?.search_log ?? []).some(
+    (futures(r).find((c) => c.id === id)?.search_log ?? []).some(
       (l) =>
         l.looked_for === side &&
         l.searched !== false &&
         Date.parse(at.today) - Date.parse(l.on) < REST * DAY,
     );
-  const claims = release(r)
-    .claims.filter(
-      (c) => c.status !== "withdrawn" && !c.outcome && !due(c, at.today),
-    )
+  const { predictions, ideas } = release(r);
+  const wanted = [...predictions, ...ideas]
+    .filter((c) => c.status !== "withdrawn" && !c.outcome && !due(c, at.today))
     .sort(
       (a, b) =>
-        Number(trendClaims.has(b.id)) - Number(trendClaims.has(a.id)) ||
+        Number(trendPredictions.has(b.id)) -
+          Number(trendPredictions.has(a.id)) ||
         a.missing.length - b.missing.length ||
         a.id.localeCompare(b.id),
     );
-  const against = claims
+  const against = wanted
     .filter((c) => !recent(c.id, "against"))
     .map((c): Job => ({
       id: `against-${c.id}`,
       kind: "search",
       what: `Look for facts against "${c.statement.en}"`,
     }));
-  const gaps = claims
+  const gaps = wanted
     .filter((c) => c.level !== "likely" && !recent(c.id, "for"))
     .map((c): Job => ({
       id: `gap-${c.id}`,
       kind: "search",
-      what: `Look for facts about "${c.statement.en}" It needs ${c.missing.join(", ")}`,
+      what:
+        c.level === null
+          ? `Look for a source that predicts "${c.statement.en}" Look for facts about it too`
+          : `Look for facts about "${c.statement.en}" It needs ${c.missing.join(", ")}`,
     }));
   const week = monday(at.today);
   const open: Job[] = at.scans.includes(week)
@@ -243,14 +254,14 @@ export function jobs(
         {
           id: `open-${week}`,
           kind: "search",
-          what: `Look for news that fits no claim, and write scans/${week}.md`,
+          what: `Look for news that fits no prediction or idea, and write scans/${week}.md`,
         },
       ];
   if (!at.scans.includes(`views-${week}`))
     open.push({
       id: `views-${week}`,
       kind: "search",
-      what: `Look for what others predict, also on prediction markets, and write scans/views-${week}.md`,
+      what: `Look for what others predict, also on prediction markets, add it as quotes, and write scans/views-${week}.md`,
     });
   const review = reviews(r, {
     ...{ today: at.today, week, scans: at.scans },
@@ -264,7 +275,7 @@ export function jobs(
   const write = at.stale.map((id): Job => ({
     id: `trend-${id}`,
     kind: "write",
-    what: `Read the text of the trend ${id} again, because its claims moved`,
+    what: `Read the text of the trend ${id} again, because its predictions moved`,
   }));
   const hour = friday(at.today);
   const page = at.open.find((o) => o.week?.id === hour)?.week;

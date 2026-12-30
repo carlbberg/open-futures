@@ -15,7 +15,7 @@
   "data_until": "2025-12-31",
   "quote": "Most antibiotics were reported as unavailable in at least three countries.",
   "factors": ["geopolitics", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-finds-new-antibiotics",
       "effect": "context",

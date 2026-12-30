@@ -14,7 +14,7 @@
   "data_until": "2020-04-14",
   "quote": "greater GPS use since initial testing was associated with a steeper decline in hippocampal-dependent spatial memory",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "skills-lost-to-ai",
       "effect": "context",

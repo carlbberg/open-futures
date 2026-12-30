@@ -1,0 +1,49 @@
+{
+  "id": "fewer-programmers",
+  "status": "draft",
+  "area": "technology",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "In 2040, the United States has fewer people working as programmers than in 2025.",
+    "pt-BR": "Em 2040, os Estados Unidos têm menos pessoas trabalhando como programadores do que em 2025."
+  },
+  "by": 2040,
+  "wrong_if": "Official US job figures show as many programmers in 2040 as in 2025, or more.",
+  "relations": [
+    {
+      "type": "part_of",
+      "prediction": "fewer-jobs-overall",
+      "why": "Programming is one of the jobs in the wider claim."
+    }
+  ],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search",
+      "found": "Search results say that US programmer jobs are falling and that software developer jobs are growing. The official US site doesn't allow automatic reading, so a person has to check it."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "The US government expects fewer programmers in ten years. That is a forecast.",
+      "publisher": "US Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/ooh/computer-and-information-technology/computer-programmers.htm",
+      "opened": false,
+      "on": "2026-12-28"
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

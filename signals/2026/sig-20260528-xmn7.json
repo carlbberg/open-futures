@@ -14,7 +14,7 @@
   "data_until": "2026-05-28",
   "quote": "The aim is to protect low-voltage networks from overloading",
   "factors": ["energy-climate"],
-  "claims": [
+  "predictions": [
     {
       "id": "home-electricity-limits",
       "effect": "supports",

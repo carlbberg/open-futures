@@ -15,7 +15,7 @@
   "data_until": "2025-10-20",
   "quote": "The incident was triggered by a latent defect within the service’s automated DNS management system",
   "factors": ["geopolitics"],
-  "claims": [
+  "predictions": [
     {
       "id": "one-fault-many-hospitals",
       "effect": "supports",

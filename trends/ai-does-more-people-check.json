@@ -7,7 +7,7 @@
     "pt-BR": "A IA faz mais do trabalho, e as pessoas passam de fazer a conferir."
   },
   "wrong_if": "AI's part of new code and of web visits stops growing for several years, or people go back to doing most of the work themselves.",
-  "claims": [
+  "predictions": [
     {
       "id": "ai-writes-all-code",
       "why": "Programming is where the change is easiest to measure."

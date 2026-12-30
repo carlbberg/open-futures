@@ -14,7 +14,7 @@
   "data_until": "2025-06-30",
   "quote": "with the adjustment burden falling disproportionately on entry-level workers",
   "factors": ["ai", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "fewer-first-jobs",
       "effect": "supports",

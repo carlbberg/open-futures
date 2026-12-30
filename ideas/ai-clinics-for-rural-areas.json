@@ -1,0 +1,56 @@
+{
+  "id": "ai-clinics-for-rural-areas",
+  "status": "draft",
+  "area": "health",
+  "factors": ["ai", "demography", "economy"],
+  "statement": {
+    "en": "By 2040, in at least ten OECD countries, most rural towns have a clinic where AI and robots do the first exam.",
+    "pt-BR": "Até 2040, em pelo menos dez países da OCDE, a maioria das cidades rurais tem uma clínica onde IA e robôs fazem o primeiro exame."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than ten OECD countries have such clinics in most of their rural towns.",
+  "relations": [
+    {
+      "type": "part_of",
+      "prediction": "ai-ends-health-worker-shortage",
+      "why": "It is one way to need fewer people in one place."
+    },
+    {
+      "type": "related",
+      "prediction": "small-hospitals-close",
+      "why": "One brings care closer to small towns and the other takes it away."
+    }
+  ],
+  "last_checked": "2026-12-29",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "Web search, then the pages themselves",
+      "found": "Exams done by a robot with the doctor far away. We found none done without any person."
+    },
+    {
+      "on": "2026-12-29",
+      "looked_for": "against",
+      "where": "Web search, then US HHS/ASTP, JUCM, Liaison Strategies, and PubMed Central",
+      "found": "Forward shut down after installing 5 of 3,200 planned AI CarePods; US rural hospitals lagged urban ones in predictive AI (56% vs 81%); 68% of Canadians preferred waiting two weeks for a human doctor over an immediate AI diagnosis."
+    }
+  ],
+  "not_found": [
+    "We found no exam done without any person.",
+    "We found no OECD-wide tally of rural clinics using AI or robots for first exams."
+  ],
+  "not_counted": [
+    {
+      "says": "Commentary review noting that AI has largely stayed out of rural and remote Australian hospitals due to workforce, connectivity, and local data limits, without new survey or trial figures.",
+      "publisher": "Australian Journal of Rural Health (via PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12123659/",
+      "opened": true,
+      "on": "2026-12-29"
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

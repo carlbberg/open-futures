@@ -15,7 +15,7 @@
   "data_until": "2018-12-31",
   "quote": "Among full-time workers the incidence of four-day work tripled during this period",
   "factors": ["economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "four-day-week",
       "effect": "context",

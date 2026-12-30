@@ -14,7 +14,7 @@
   "data_until": "2026-06-30",
   "quote": "Nearly seven in ten Americans support forcing AI companies to transfer half their stock to a public sovereign wealth fund",
   "factors": ["ai", "politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "every-adult-owns-a-share",
       "effect": "context",

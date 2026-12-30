@@ -1,0 +1,47 @@
+{
+  "id": "largest-companies-get-larger",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "By 2040, the ten largest companies are a bigger part of the world's stock markets than in 2025.",
+    "pt-BR": "Até 2040, as dez maiores empresas são uma parte maior das bolsas do mundo do que em 2025."
+  },
+  "by": 2040,
+  "wrong_if": "Their share of the value of all listed companies is the same as in 2025 or smaller.",
+  "relations": [
+    {
+      "type": "works_against",
+      "prediction": "one-person-billion",
+      "why": "If a few companies own the AI, it's harder for a small one to grow."
+    },
+    {
+      "type": "related",
+      "prediction": "ai-investment-crash",
+      "why": "A crash would make the largest companies smaller, at least for a time."
+    }
+  ],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "Ten shares were 22% of the world's stock markets at the end of 2025. Other index companies show growth since 2011, but we haven't opened their pages."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "The ten largest companies are over a quarter of an index of rich countries. That share grew four times in 15 years.",
+      "publisher": "MSCI",
+      "url": "https://www.msci.com/research-and-insights/blog-post/markets-in-focus-concentrating-on-diversification",
+      "opened": false,
+      "on": "2026-12-28"
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

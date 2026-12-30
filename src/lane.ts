@@ -1,5 +1,6 @@
 import { sound, status } from "./checks.js";
-import type { release } from "./release.js";
+import { isFact } from "./level.js";
+import type { Released, release } from "./release.js";
 
 type Release = ReturnType<typeof release>;
 
@@ -33,23 +34,42 @@ const byId = <T extends { id: string }>(items: T[]): Map<string, T> =>
 
 /** Records and what the build writes from them. Any other file is a rule, a tool or a text. */
 const RECORDS =
-  /^(answers|claims|signals|sources|trends)\/.+\.json$|^pages\/.+\.md$|^checks\/links\.json$|^docs\/source-check\.md$|^scans\/.+\.md$|^(notes|improvements)\/.+\.json$/;
+  /^(answers|ideas|predictions|quotes|signals|sources|trends)\/.+\.json$|^pages\/.+\.md$|^checks\/links\.json$|^docs\/source-check\.md$|^scans\/.+\.md$|^(notes|improvements)\/.+\.json$/;
 
-function claimChanges(before: Release, after: Release): Change[] {
-  const old = byId(before.claims);
-  const now = byId(after.claims);
+/** The predictions and the ideas, by their ids. */
+const futuresOf = (r: Release): Map<string, Released> =>
+  byId<Released>([...r.predictions, ...r.ideas]);
+
+function futureChanges(before: Release, after: Release): Change[] {
+  const old = futuresOf(before);
+  const now = futuresOf(after);
   const out: Change[] = [];
   for (const id of old.keys())
     if (!now.has(id)) out.push({ what: `${id}: removed`, lane: ASK });
   for (const [id, c] of now) {
     const was = old.get(id);
     if (!was) {
-      out.push({ what: `${id}: new claim`, lane: ASK });
+      out.push({
+        what: `${id}: new ${c.level === null ? "idea" : "prediction"}`,
+        lane: ASK,
+      });
       if (c.level === "likely" || c.approved_by !== null)
         out.push({ what: `${id}: likely, or approved`, lane: READ });
       continue;
     }
-    const step = ORDER.indexOf(c.level) - ORDER.indexOf(was.level);
+    if ((c.level === null) !== (was.level === null))
+      out.push({
+        what:
+          c.level === null
+            ? `${id}: now only an idea, because no quote predicts it`
+            : `${id}: now a prediction, because a quote predicts it. Its level is ${c.level}`,
+        lane: c.level === "likely" ? READ : ASK,
+      });
+    // An idea has no level that could move.
+    const step =
+      c.level === null || was.level === null
+        ? 0
+        : ORDER.indexOf(c.level) - ORDER.indexOf(was.level);
     if (step !== 0) {
       const what = `${id}: from ${was.level} to ${c.level}`;
       // Early signs says little yet, and two AIs checked each fact behind it.
@@ -71,7 +91,7 @@ function claimChanges(before: Release, after: Release): Change[] {
     if (!same(c.outcome, was.outcome))
       out.push({ what: `${id}: what happened`, lane: ASK });
     if (!same(c.relations, was.relations))
-      out.push({ what: `${id}: its links to claims changed`, lane: ASK });
+      out.push({ what: `${id}: its links to others changed`, lane: ASK });
     if (
       !same([c.approved_by, c.approved_on], [was.approved_by, was.approved_on])
     )
@@ -108,13 +128,16 @@ export function judge(
   after: Release,
   files: string[],
 ): Verdict {
-  const old = byId(before.signals);
+  const old = byId([...before.signals, ...before.quotes]);
+  const items = [...after.signals, ...after.quotes];
   const blocked: Verdict["blocked"] = [];
   const changes = [
-    ...claimChanges(before, after),
+    ...futureChanges(before, after),
     ...trendChanges(before, after),
   ];
-  for (const s of after.signals) {
+  const kind = (s: (typeof items)[number]): string =>
+    isFact(s.type) ? "signal" : "quote";
+  for (const s of items) {
     const was = old.get(s.id);
     if (s.checked_by !== (was?.checked_by ?? null))
       changes.push({ what: `${s.id}: a person's check changed`, lane: READ });
@@ -128,15 +151,15 @@ export function judge(
     });
     if (was && same(bare(was), bare(s))) continue;
     changes.push({
-      what: `${s.id}: signal ${was ? "changed" : "added"}`,
+      what: `${s.id}: ${kind(s)} ${was ? "changed" : "added"}`,
       lane: ALONE,
     });
     if (!sound(s)) blocked.push({ id: s.id, status: status(s) });
   }
-  const now = byId(after.signals);
-  for (const id of old.keys())
+  const now = byId(items);
+  for (const [id, s] of old)
     if (!now.has(id))
-      changes.push({ what: `${id}: signal removed`, lane: ALONE });
+      changes.push({ what: `${id}: ${kind(s)} removed`, lane: ALONE });
   const sources = byId(before.sources);
   for (const s of after.sources) {
     const was = sources.get(s.id);

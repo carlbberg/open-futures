@@ -14,7 +14,7 @@
   "data_until": "2026-08-25",
   "quote": "South Korea legally established and launched a national Climate Citizens’ Assembly in 2026",
   "factors": ["politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "lasting-citizens-assemblies",
       "effect": "supports",

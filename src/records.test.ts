@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { Records } from "./records.js";
-import { load, problems, sameLink } from "./records.js";
+import { checkable, futures, load, problems, sameLink } from "./records.js";
 import { clashes, linksOf, release } from "./release.js";
 
 let real: Records;
@@ -27,7 +27,7 @@ describe("the records", () => {
   it("all pass, and say honestly that no person has checked them", () => {
     expect(problems(real)).toEqual([]);
     expect(release(real).draft).toBe(
-      real.signals.some((s) => s.checked_by === null),
+      checkable(real).some((s) => s.checked_by === null),
     );
   });
 
@@ -71,35 +71,35 @@ describe("the records", () => {
       /unknown source/,
     ],
     [
-      "an unknown claim",
+      "an unknown prediction",
       (r) => {
-        const s = first(r.signals.filter((x) => x.claims.length > 0));
-        first(s.claims).id = "nothing";
+        const s = first(r.signals.filter((x) => x.predictions.length > 0));
+        first(s.predictions).id = "nothing";
       },
-      /unknown claim/,
+      /unknown prediction/,
     ],
     [
       "the same quote twice",
       (r) => {
-        const view = first(r.signals.filter((x) => x.type === "opinion"));
-        r.signals.push({ ...view, id: "other" });
+        const view = first(r.quotes.filter((x) => x.type === "opinion"));
+        r.quotes.push({ ...view, id: "other" });
       },
       /share this quote/,
     ],
     [
-      "a trend about a claim that doesn't exist",
+      "a trend about a prediction that doesn't exist",
       (r) => {
-        first(first(r.trends).claims).id = "nothing";
+        first(first(r.trends).predictions).id = "nothing";
       },
-      /unknown claim/,
+      /unknown prediction/,
     ],
     [
-      "a trend that uses a view as a fact",
+      "a trend that uses a quote as a fact",
       (r) => {
-        const view = first(r.signals.filter((s) => s.type === "opinion"));
+        const view = first(r.quotes.filter((s) => s.type === "opinion"));
         first(r.trends).text.why = [`Everybody says so {${view.id}}.`];
       },
-      /is a view, not a fact/,
+      /is a quote, not a fact/,
     ],
     [
       "a trend that says what happens today without a source",
@@ -116,17 +116,17 @@ describe("the records", () => {
       /500 words/,
     ],
     [
-      "a trend with two claims that contradict each other",
+      "a trend with two predictions that contradict each other",
       (r) => {
         const c = first(
-          r.claims.filter((x) =>
+          futures(r).filter((x) =>
             x.relations.some((l) => l.type === "contradicts"),
           ),
         );
         const other = first(
           c.relations.filter((l) => l.type === "contradicts"),
         );
-        first(r.trends).claims = [c.id, other.claim].map((id) => ({
+        first(r.trends).predictions = [c.id, other.prediction].map((id) => ({
           id,
           why: "x",
         }));
@@ -136,34 +136,95 @@ describe("the records", () => {
     [
       "an approval without a date",
       (r) => {
-        first(r.claims).approved_by = "someone";
+        first(r.predictions).approved_by = "someone";
       },
       /an approval needs/,
     ],
     [
-      "a claim related to itself",
+      "a prediction without a source",
       (r) => {
-        const c = first(r.claims);
-        c.relations = [{ type: "related", claim: c.id, why: "x" }];
+        const { id } = first(r.predictions);
+        r.quotes = r.quotes.filter(
+          (q) => !q.predictions.some((l) => l.id === id),
+        );
+      },
+      /nobody predicts this/,
+    ],
+    [
+      "a prediction that only a plan, a proposal or a scenario stands behind",
+      (r) => {
+        const { id } = first(r.predictions);
+        for (const q of r.quotes)
+          if (q.predictions.some((l) => l.id === id)) q.type = "plan";
+      },
+      /nobody predicts this/,
+    ],
+    [
+      "a prediction whose quotes only add context",
+      (r) => {
+        const { id } = first(r.predictions);
+        for (const l of r.quotes.flatMap((q) => q.predictions))
+          if (l.id === id) l.effect = "context";
+      },
+      /nobody predicts this/,
+    ],
+    [
+      "a prediction whose only quote was withdrawn",
+      (r) => {
+        const { id } = first(r.predictions);
+        for (const q of r.quotes)
+          if (q.predictions.some((l) => l.id === id)) q.status = "withdrawn";
+      },
+      /nobody predicts this/,
+    ],
+    [
+      "an idea that somebody predicts",
+      (r) => {
+        const q = first(r.quotes.filter((x) => x.type === "forecast"));
+        q.predictions.push({
+          ...{ id: first(r.ideas).id, effect: "expects", why: "x" },
+        });
+      },
+      /belongs in predictions/,
+    ],
+    [
+      "a quote among the signals",
+      (r) => {
+        r.signals.push(...r.quotes.splice(0, 1));
+      },
+      /belongs in quotes/,
+    ],
+    [
+      "a fact among the quotes",
+      (r) => {
+        r.quotes.push(...r.signals.splice(0, 1));
+      },
+      /belongs in signals/,
+    ],
+    [
+      "a prediction related to itself",
+      (r) => {
+        const c = first(r.predictions);
+        c.relations = [{ type: "related", prediction: c.id, why: "x" }];
       },
       /related to itself/,
     ],
     [
-      "two claims related twice",
+      "two predictions related twice",
       (r) => {
-        const c = first(r.claims.filter((x) => x.relations.length > 0));
+        const c = first(r.predictions.filter((x) => x.relations.length > 0));
         c.relations.push({ ...first(c.relations), type: "related" });
       },
       /related twice/,
     ],
     [
-      "claims that lead to each other in a circle",
+      "predictions that lead to each other in a circle",
       (r) => {
-        const [a, b, c] = r.claims;
-        if (!a || !b || !c) throw new Error("too few claims");
-        a.relations = [{ type: "leads_to", claim: b.id, why: "x" }];
-        b.relations = [{ type: "leads_to", claim: c.id, why: "x" }];
-        c.relations = [{ type: "leads_to", claim: a.id, why: "x" }];
+        const [a, b, c] = r.predictions;
+        if (!a || !b || !c) throw new Error("too few predictions");
+        a.relations = [{ type: "leads_to", prediction: b.id, why: "x" }];
+        b.relations = [{ type: "leads_to", prediction: c.id, why: "x" }];
+        c.relations = [{ type: "leads_to", prediction: a.id, why: "x" }];
       },
       /in a circle/,
     ],
@@ -220,12 +281,20 @@ describe("the records", () => {
       /additional properties/,
     ],
     [
-      "a prediction that supports a claim",
+      "a quote that supports a prediction",
+      "quotes",
+      (s) => {
+        s.predictions = [{ id: "x", effect: "supports", why: "x" }];
+      },
+      /effect/,
+    ],
+    [
+      "a fact that is a forecast",
       "signals",
       (s) => {
         s.type = "forecast";
       },
-      /effect/,
+      /type/,
     ],
     [
       "a fact without a summary",
@@ -236,8 +305,8 @@ describe("the records", () => {
       /summary/,
     ],
     [
-      "a claim that cannot be wrong",
-      "claims",
+      "a prediction that cannot be wrong",
+      "predictions",
       (c) => {
         delete c.wrong_if;
       },
@@ -245,15 +314,29 @@ describe("the records", () => {
     ],
   ])("refuse the file: %s", (_, kind, spoil, want) => {
     const dir = mkdtempSync(join(tmpdir(), "open-futures-"));
-    for (const d of ["schema", "sources", "signals", "claims", "trends"])
+    for (const d of [
+      "schema",
+      "sources",
+      "signals",
+      "quotes",
+      "predictions",
+      "ideas",
+      "trends",
+    ])
       cpSync(d, join(dir, d), { recursive: true });
     const signal = first(
-      real.signals.filter((s) => s.type === "event" && s.claims.length > 0),
+      real.signals.filter(
+        (s) => s.type === "event" && s.predictions.length > 0,
+      ),
     );
     const file =
       kind === "signals"
         ? join(dir, kind, "2026", `${signal.id}.json`)
-        : join(dir, kind, `${first(real.claims).id}.json`);
+        : join(
+            dir,
+            kind,
+            `${(kind === "quotes" ? first(real.quotes) : first(real.predictions)).id}.json`,
+          );
     const data = JSON.parse(readFileSync(file, "utf8")) as Record<
       string,
       unknown
@@ -263,18 +346,21 @@ describe("the records", () => {
     expect(() => load(dir)).toThrow(want);
   });
 
-  it("never let a trend change a claim, and count each origin once", () => {
+  it("never let a trend change a prediction, and count each origin once", () => {
     const without = copy();
     without.trends = [];
     const levels = (r: Records): string =>
-      JSON.stringify(release(r, "2026-12-29").claims);
+      JSON.stringify([
+        release(r, "2026-12-29").predictions,
+        release(r, "2026-12-29").ideas,
+      ]);
     expect(levels(without)).toBe(levels(real));
 
     const twice = copy();
-    const mine = new Set(first(twice.trends).claims.map((c) => c.id));
+    const mine = new Set(first(twice.trends).predictions.map((c) => c.id));
     const fact = first(
       twice.signals.filter((s) =>
-        s.claims.some((l) => l.effect === "supports" && mine.has(l.id)),
+        s.predictions.some((l) => l.effect === "supports" && mine.has(l.id)),
       ),
     );
     twice.signals.push({ ...fact, id: "same-study-again" });
@@ -284,18 +370,18 @@ describe("the records", () => {
   });
 
   it("show a relation from both ends", () => {
-    const c = first(real.claims.filter((x) => x.relations.length > 0));
+    const c = first(futures(real).filter((x) => x.relations.length > 0));
     const link = first(c.relations);
-    expect(linksOf(link.claim, real.claims)).toContainEqual(
-      expect.objectContaining({ claim: c.id, why: link.why }),
+    expect(linksOf(link.prediction, futures(real))).toContainEqual(
+      expect.objectContaining({ prediction: c.id, why: link.why }),
     );
   });
 
-  it("never let two claims that contradict each other both be likely", () => {
+  it("never let two predictions that contradict each other both be likely", () => {
     const a = {
       id: "a",
       level: "likely",
-      relations: [{ type: "contradicts" as const, claim: "b", why: "x" }],
+      relations: [{ type: "contradicts" as const, prediction: "b", why: "x" }],
     };
     expect(
       clashes([a, { id: "b", level: "plausible", relations: [] }]),
@@ -319,54 +405,55 @@ describe("the records", () => {
 function onDisk(change: (s: Records["signals"][number]) => void): Records {
   const root = mkdtempSync(join(tmpdir(), "views-"));
   for (const k of [
-    ...["schema", "trends", "claims", "signals", "sources"],
+    ...["schema", "trends", "predictions", "ideas"],
+    ...["signals", "quotes", "sources"],
     ...["answers", "weeks", "notes", "improvements"],
   ])
     if (existsSync(k)) cpSync(k, join(root, k), { recursive: true });
   const s = first(
-    structuredClone(load(root)).signals.filter((x) => x.type === "forecast"),
+    structuredClone(load(root)).quotes.filter((x) => x.type === "forecast"),
   );
   delete s.ai_checks;
+  // It must be the last quote of nothing, or its prediction would turn into an idea.
+  s.id = "sig-20260101-aaaa";
+  s.quote = "Other words";
   change(s);
-  writeFileSync(
-    join(root, "signals", "2026", `${s.id}.json`),
-    JSON.stringify(s),
-  );
+  writeFileSync(join(root, "quotes", `${s.id}.json`), JSON.stringify(s));
   return load(root);
 }
 
-describe("a prediction on disk", () => {
-  it("may fit no claim yet", () => {
+describe("a quote on disk", () => {
+  it("may fit no prediction yet", () => {
     let id = "";
     const r = onDisk((s) => {
       id = s.id;
-      s.claims = [];
+      s.predictions = [];
     });
-    expect(r.signals.find((s) => s.id === id)?.claims).toEqual([]);
+    expect(r.quotes.find((s) => s.id === id)?.predictions).toEqual([]);
   });
 
   it("doesn't count as a forecast that agrees when it only adds context", () => {
     const r = copy();
     const id = first(
-      release(r).claims.filter((c) => c.level === "plausible"),
+      release(r).predictions.filter((c) => c.level === "plausible"),
     ).id;
-    const base = first(r.signals.filter((s) => s.type === "forecast"));
+    const base = first(r.quotes.filter((s) => s.type === "forecast"));
     const missing = (effect: "expects" | "context"): string[] => {
       const more = ["a", "b"].map((x) => ({
         ...{ ...base, id: x, origin_id: x },
-        claims: [{ id, effect, why: "x" }],
+        predictions: [{ id, effect, why: "x" }],
       }));
-      const now = release({ ...r, signals: [...r.signals, ...more] });
-      return now.claims.find((c) => c.id === id)?.missing ?? [];
+      const now = release({ ...r, quotes: [...r.quotes, ...more] });
+      return now.predictions.find((c) => c.id === id)?.missing ?? [];
     };
     expect(missing("expects").join()).not.toContain("forecasts");
     expect(missing("context").join()).toContain("forecasts");
   });
 
-  it("never supports a claim", () => {
+  it("never supports a prediction", () => {
     expect(() =>
       onDisk((s) => {
-        first(s.claims).effect = "supports";
+        first(s.predictions).effect = "supports";
       }),
     ).toThrow(/effect/);
   });

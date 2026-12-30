@@ -14,7 +14,7 @@
   "data_until": "2024-12-31",
   "quote": "with 78 per cent of them relying on online, remote exams for summative assessment",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "tests-in-person-for-diplomas",
       "effect": "weakens",

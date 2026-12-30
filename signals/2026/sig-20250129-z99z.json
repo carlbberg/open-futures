@@ -15,7 +15,7 @@
   "data_until": "2020-12-31",
   "quote": "data centre electricity use only increased by 6% over the same period due to improvements in hardware and data centre efficiency",
   "factors": ["ai", "energy-climate"],
-  "claims": [
+  "predictions": [
     {
       "id": "data-centres-double",
       "effect": "weakens",

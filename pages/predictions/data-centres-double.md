@@ -1,0 +1,74 @@
+# Data centres double
+
+> By 2030, the world's data centres use twice as much electricity as in 2024.
+
+**Level:** [early signs, contested](../../docs/levels.md). 3 independent signals for it, 1 against it. To go up a level it needs 1 more independent signal.
+
+**It's wrong if:** The world's data centres use less than 830 terawatt-hours in 2030.
+
+## Who predicts it
+
+The sentence at the top is our wording, so that it can be checked. These sources say it in their own words.
+
+- **[By 2030, the world's data centres will use more than twice as much electricity as today](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13503725/>)**\
+  Springer Nature (commercial publisher of journals), 2026-08-24, forecast.\
+  _In the source:_ "By 2030, DC electricity use is projected to more than double, reaching approximately 945 TWh"\
+  _Compared with our sentence:_ Same change, same place and the same year.
+
+## Points towards it
+
+- **[Data centres went from 1.5% to 5% of Dutch electricity in eight years](<https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity>)**\
+  Statistics Netherlands (national statistics office, paid for by the state), 2026-11-18. The share grew every year from 2017 to 2025. The number of large data centres stayed about the same, but each used more. The figure for 2025 can still change.\
+  _In the source:_ "This represents 5.0 percent of the Netherlands’ total electricity consumption, an increase from 4.6 percent in 2024"\
+  _Why it's here:_ In one country, their use more than tripled in eight years, and still grew by 12% in 2025.
+- **[Data centres went from 5% to 23% of Ireland's electricity in ten years](<https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/>)**\
+  Central Statistics Office Ireland (national statistics office, paid for by the state), 2026-07-07. Their use grew every year from 2015 to 2025, and tripled from 2019 to 2025. In 2025 it grew by 10%, while everyone else used 2% more.\
+  _In the source:_ "The percentage share of total metered electricity consumption used by data centres rose to 23% in 2025 from 5% in 2015"\
+  _Why it's here:_ In one country, their use tripled in six years. The prediction needs the same in the whole world.
+- **[Data centres went from 1.0% to 1.5% of the world's electricity in five years](<https://ourworldindata.org/grapher/data-centers-share-electricity-demand.csv>)**\
+  Our World in Data (non-profit that uses figures from Ember, which campaigns for clean electricity), 2026-06-30. The share grew from 2020 to 2025. It also grew in the United States, from 2.6% to 4.9%, and in China, from 0.8% to 1.1%. The figures are estimates, and they cover all data centres, not only AI.\
+  _No quote:_ the link opens a table of figures.\
+  _Why it's here:_ Since 2020, their use has grown faster than the rest of the world's use of electricity.
+
+## Points against it
+
+- **[Data centres did far more work in the 2010s with almost the same electricity](<https://arxiv.org/pdf/2501.17805>)**\
+  arXiv (a free archive of papers that other researchers haven't always checked), 2025-01-29. From 2010 to 2020, internet traffic grew more than ten times. Data centres used only 6% more electricity, because machines and buildings got better.\
+  _In the source:_ "data centre electricity use only increased by 6% over the same period due to improvements in hardware and data centre efficiency"\
+  _Why it's here:_ It shows that better machines can cancel out ten years of growth.
+
+## Adds context, but doesn't count
+
+- **[Data centres used more than 4% of US electricity in 2024](<https://www.pewresearch.org/short-reads/2025/10/24/what-we-know-about-energy-use-at-us-data-centers-amid-the-ai-boom/>)**\
+  Pew Research Center (non-profit polling organisation that takes no policy positions), 2025-10-24. The International Energy Agency puts it at 183 terawatt-hours, about as much as Pakistan uses in a year.\
+  _In the source:_ "U.S. data centers consumed 183 terawatt-hours (TWh) of electricity in 2024, according to IEA estimates"\
+  _Why it's here:_ It gives the use of one country for one year.
+
+## Part of a trend
+
+- [Data centres use a growing share of electricity](<../trends/data-centres-use-a-growing-share.md>)
+
+## Connected predictions and ideas
+
+- **Leads to:** [Data centres raise bills](<../predictions/data-centres-raise-bills.md>). New power stations and lines cost money, and customers pay part of it.
+- **Leads to:** [Data centre limits](<../ideas/data-centre-limits.md>). When the grid is full, governments start to choose who gets connected.
+- **Leads to:** [AI tenth of electricity](<../predictions/ai-tenth-of-electricity.md>). AI is a main reason for new data centres.
+- **Held back by:** [AI investment crash](<../ideas/ai-investment-crash.md>). Less money for AI means fewer new data centres.
+
+## What we didn't find
+
+- We found no country where data centres used less electricity in 2025 than in 2024.
+
+## Seen, but not counted
+
+- The world's data centres used 17% more electricity in 2025 than in 2024. [International Energy Agency](<https://www.iea.org/reports/global-energy-review-2026/electricity-demand>) _(not opened: we only saw this in search results)_
+- The largest US grid now expects slightly less growth in demand than it did a year before. It still expects strong growth. [E&amp;E News](<https://www.eenews.net/articles/pjm-trims-projections-of-ai-driven-electricity-demand/>)
+- Data centres used about 4.4% of US electricity in 2023. [Lawrence Berkeley National Laboratory](<https://newscenter.lbl.gov/2025/01/15/berkeley-lab-report-evaluates-increase-in-electricity-demand-from-data-centers/>) _(not opened: we only saw this in search results)_
+
+**Last search for evidence:** for it, 2026-12-28; against it, 2026-12-28.
+
+---
+
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-28.
+
+[All trends, predictions and ideas](../README.md) · [The data behind this page](../../predictions/data-centres-double.json)

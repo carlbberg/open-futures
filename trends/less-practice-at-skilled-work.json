@@ -7,7 +7,7 @@
     "pt-BR": "Quando a IA faz mais do trabalho, iniciantes e especialistas praticam menos."
   },
   "wrong_if": "In rich countries, companies hire as many beginners in 2035 as in 2022, and long studies find no lost skills.",
-  "claims": [
+  "predictions": [
     {
       "id": "fewer-first-jobs",
       "why": "Beginners get fewer places to learn."

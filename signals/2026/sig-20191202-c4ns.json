@@ -14,7 +14,7 @@
   "data_until": "2019-12-02",
   "quote": "the reduction of working time does not lead to increased employment",
   "factors": ["economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "work-shared-by-law",
       "effect": "weakens",

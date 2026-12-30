@@ -1,0 +1,49 @@
+{
+  "id": "companies-must-prove-ai-works",
+  "status": "draft",
+  "area": "work-and-money",
+  "factors": ["ai", "politics-trust"],
+  "statement": {
+    "en": "By 2035, at least ten countries make companies prove what they say about their AI.",
+    "pt-BR": "Até 2035, pelo menos dez países obrigam as empresas a provar o que dizem sobre a sua IA."
+  },
+  "by": 2035,
+  "wrong_if": "Fewer than ten countries have such a rule in force.",
+  "relations": [
+    {
+      "type": "related",
+      "prediction": "ai-tested-before-use",
+      "why": "Both ask for proof before people trust an AI."
+    }
+  ],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search",
+      "found": "The United States and Italy have acted against companies that promised too much. The pages about these cases didn't open."
+    }
+  ],
+  "not_found": [],
+  "not_counted": [
+    {
+      "says": "In 2025, the US started more than a dozen cases against companies that exaggerated their AI.",
+      "publisher": "Holland & Knight",
+      "url": "https://www.hklaw.com/en/insights/publications/2026/08/operation-ai-comply-2-years-later-continued-enforcement",
+      "opened": true,
+      "on": "2026-12-28"
+    },
+    {
+      "says": "Three AI companies promised Italy to warn people that chatbots can be wrong.",
+      "publisher": "The Next Web",
+      "url": "https://thenextweb.com/news/agcm-deepseek-mistral-nova-ai-hallucination-probes",
+      "opened": true,
+      "on": "2026-12-28"
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

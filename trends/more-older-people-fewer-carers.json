@@ -7,7 +7,7 @@
     "pt-BR": "Há mais pessoas idosas, e menos parentes na idade certa para cuidar de cada uma."
   },
   "wrong_if": "In 2040, the European Union has at least 4.5 people aged 45 to 64 for each person aged 80 or over, as in 2025.",
-  "claims": [
+  "predictions": [
     {
       "id": "many-more-older-people",
       "why": "The number of people who may need care."

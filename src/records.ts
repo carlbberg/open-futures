@@ -4,7 +4,7 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import type { ValidateFunction } from "ajv";
 import type { AiCheck } from "./checks.js";
 import type { Effect, SignalType } from "./level.js";
-import { isFact } from "./level.js";
+import { isFact, predicts } from "./level.js";
 import { type Improvement, improvementProblems, type Note } from "./improve.js";
 import { reviewProblems } from "./review.js";
 import type { Week } from "./week.js";
@@ -19,12 +19,15 @@ export interface Source {
   credit: string;
   interest: string;
 }
-/** One dated thing: a fact, or a view about the future. The type says which. */
+/**
+ * One dated thing with a link. A fact lives in signals/, and what somebody says about the future
+ * in quotes/. Both are checked in the same way, so they share one shape.
+ */
 export interface Signal {
   id: string;
   status: "proposed" | "accepted" | "corrected" | "withdrawn";
   title: string;
-  /** A view may do without one: its title says it all. */
+  /** A quote may do without one: its title says it all. */
   summary?: string;
   url: string;
   source: string;
@@ -40,12 +43,12 @@ export interface Signal {
   data_from?: string;
   /** Facts only. */
   data_until?: string;
-  /** Views only: the year it gives. */
+  /** Quotes only: the year it gives. */
   by?: number | null;
   quote: string | null;
   factors?: string[];
-  /** What it says about a claim. A view only expects it. */
-  claims: { id: string; effect: Effect; why: string }[];
+  /** What it says about a prediction or an idea. A quote only expects it. */
+  predictions: { id: string; effect: Effect; why: string }[];
   added_by: string;
   used_ai: boolean;
   /** What each AI said when it opened the page. Read from answers/. See src/checks.ts. */
@@ -56,10 +59,15 @@ export interface Signal {
 }
 export interface Relation {
   type: "part_of" | "leads_to" | "works_against" | "contradicts" | "related";
-  claim: string;
+  /** The other prediction or idea. */
+  prediction: string;
   why: string;
 }
-export interface Claim {
+/**
+ * Something that could happen. The same shape is used for a prediction, which somebody made, and
+ * for an idea, which nobody predicts as far as we know. The folder says which one it is.
+ */
+export interface Prediction {
   id: string;
   status: "draft" | "frozen" | "withdrawn";
   area:
@@ -108,14 +116,14 @@ export const PARTS = [
   "meaning",
   "unknown",
 ] as const;
-/** A direction that several claims point to. It is a summary, and never evidence. */
+/** A direction that several predictions and ideas point to. It is a summary, and never evidence. */
 export interface Trend {
   id: string;
   status: "draft" | "frozen" | "withdrawn";
   title: string;
   statement: { en: string; "pt-BR": string };
   wrong_if: string;
-  claims: { id: string; why: string }[];
+  predictions: { id: string; why: string }[];
   /** Paragraphs. A signal id in curly brackets becomes a link to its source. */
   text: Record<(typeof PARTS)[number], string[]>;
   last_checked: string;
@@ -126,8 +134,12 @@ export interface Trend {
 }
 export interface Records {
   sources: Source[];
+  /** Facts only. */
   signals: Signal[];
-  claims: Claim[];
+  /** What others say about the future. */
+  quotes: Signal[];
+  predictions: Prediction[];
+  ideas: Prediction[];
   trends: Trend[];
   /** The pages of the weekly hour. They aren't part of the release. */
   weeks: Week[];
@@ -136,7 +148,24 @@ export interface Records {
   improvements: Improvement[];
 }
 
-const KINDS = ["sources", "signals", "claims", "trends"] as const;
+const byId = (a: { id: string }, b: { id: string }): number =>
+  a.id < b.id ? -1 : Number(a.id > b.id);
+/** Everything with a link that somebody has to check: the facts and the quotes. */
+export const checkable = (r: Pick<Records, "signals" | "quotes">): Signal[] =>
+  [...r.signals, ...r.quotes].sort(byId);
+/** Everything that could happen: the predictions and the ideas. */
+export const futures = (
+  r: Pick<Records, "predictions" | "ideas">,
+): Prediction[] => [...r.predictions, ...r.ideas].sort(byId);
+
+const KINDS = [
+  "sources",
+  "signals",
+  "quotes",
+  "predictions",
+  "ideas",
+  "trends",
+] as const;
 /** Read with the records, but never released. */
 const INSIDE = ["answers", "weeks", "notes", "improvements"] as const;
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -151,14 +180,17 @@ function folder(root: string, kind: string): { file: string; data: unknown }[] {
 }
 
 function schemas(root: string): Record<string, ValidateFunction> {
-  const ajv = new Ajv2020({ allErrors: true });
   return Object.fromEntries(
     [...KINDS, ...INSIDE]
-      .filter((k) => existsSync(join(root, "schema", `${k}.json`)))
-      .map((k) => [
-        k,
-        ajv.compile(read(join(root, "schema", `${k}.json`)) as object),
-      ]),
+      .map((k) => [k, k === "ideas" ? "predictions" : k] as const)
+      .filter(([, name]) => existsSync(join(root, "schema", `${name}.json`)))
+      .map(([k, name]) => {
+        const path = join(root, "schema", `${name}.json`);
+        return [
+          k,
+          new Ajv2020({ allErrors: true }).compile(read(path) as object),
+        ];
+      }),
   );
 }
 
@@ -178,11 +210,15 @@ function repeated(items: string[]): string[] {
 const words = (text: string): number => text.trim().split(/\s+/).length;
 
 /** True when following one kind of relation leads back to where it started. */
-function loops(claims: Claim[], type: Relation["type"], from: string): boolean {
+function loops(
+  predictions: Prediction[],
+  type: Relation["type"],
+  from: string,
+): boolean {
   const next = new Map(
-    claims.map((c) => [
+    predictions.map((c) => [
       c.id,
-      c.relations.filter((r) => r.type === type).map((r) => r.claim),
+      c.relations.filter((r) => r.type === type).map((r) => r.prediction),
     ]),
   );
   const seen = new Set<string>();
@@ -196,23 +232,37 @@ function loops(claims: Claim[], type: Relation["type"], from: string): boolean {
   return false;
 }
 
-/** The rules for the network of claims. */
-function claimProblems(r: Records): string[] {
+/** The rules for predictions and ideas, and for the links between them. */
+function predictionProblems(r: Records): string[] {
   const bad: string[] = [];
-  const claims = new Set(r.claims.map((c) => c.id));
-  for (const c of r.claims) {
+  const all = futures(r);
+  const known = new Set(all.map((c) => c.id));
+  const said = new Set(
+    r.quotes
+      .filter((q) => q.status !== "withdrawn")
+      .flatMap((q) => q.predictions.filter((l) => predicts(q.type, l.effect)))
+      .map((l) => l.id),
+  );
+  // No source, no prediction.
+  for (const c of r.predictions)
+    if (!said.has(c.id))
+      bad.push(`${c.id}: nobody predicts this, so it belongs in ideas/`);
+  for (const c of r.ideas)
+    if (said.has(c.id))
+      bad.push(`${c.id}: a quote predicts this, so it belongs in predictions/`);
+  for (const c of all) {
     if ((c.approved_by === null) !== (c.approved_on === null))
       bad.push(`${c.id}: an approval needs both a person and a date`);
     for (const l of c.relations) {
-      if (!claims.has(l.claim)) bad.push(`${c.id}: unknown claim ${l.claim}`);
-      if (l.claim === c.id) bad.push(`${c.id}: related to itself`);
+      if (!known.has(l.prediction))
+        bad.push(`${c.id}: unknown prediction ${l.prediction}`);
+      if (l.prediction === c.id) bad.push(`${c.id}: related to itself`);
     }
     for (const type of ["part_of", "leads_to"] as const)
-      if (loops(r.claims, type, c.id))
-        bad.push(`${c.id}: ${type} goes in a circle`);
+      if (loops(all, type, c.id)) bad.push(`${c.id}: ${type} goes in a circle`);
   }
-  const pairs = r.claims.flatMap((c) =>
-    c.relations.map((l) => [c.id, l.claim].sort().join(" and ")),
+  const pairs = all.flatMap((c) =>
+    c.relations.map((l) => [c.id, l.prediction].sort().join(" and ")),
   );
   for (const p of repeated(pairs)) bad.push(`${p}: related twice`);
   return bad;
@@ -228,19 +278,19 @@ const LONGEST = 500;
 /** The rules for trends. */
 function trendProblems(r: Records): string[] {
   const bad: string[] = [];
-  const claims = new Map(r.claims.map((c) => [c.id, c]));
-  const signals = new Map(r.signals.map((s) => [s.id, s]));
+  const predictions = new Map(futures(r).map((c) => [c.id, c]));
+  const signals = new Map(checkable(r).map((s) => [s.id, s]));
   for (const t of r.trends) {
     if ((t.approved_by === null) !== (t.approved_on === null))
       bad.push(`${t.id}: an approval needs both a person and a date`);
-    const mine = t.claims.map((c) => c.id);
+    const mine = t.predictions.map((c) => c.id);
     for (const id of repeated(mine)) bad.push(`${t.id}: ${id} is in it twice`);
     for (const id of mine) {
-      const claim = claims.get(id);
-      if (!claim) bad.push(`${t.id}: unknown claim ${id}`);
-      for (const l of claim?.relations ?? [])
-        if (l.type === "contradicts" && mine.includes(l.claim))
-          bad.push(`${t.id}: ${id} and ${l.claim} contradict each other`);
+      const prediction = predictions.get(id);
+      if (!prediction) bad.push(`${t.id}: unknown prediction ${id}`);
+      for (const l of prediction?.relations ?? [])
+        if (l.type === "contradicts" && mine.includes(l.prediction))
+          bad.push(`${t.id}: ${id} and ${l.prediction} contradict each other`);
     }
     const all = PARTS.flatMap((p) => t.text[p]).join(" ");
     if (words(all.replace(/ ?\{[^{}]*\}/g, "")) >= LONGEST)
@@ -250,7 +300,7 @@ function trendProblems(r: Records): string[] {
       if (!s || s.status === "withdrawn")
         bad.push(`${t.id}: unknown signal ${id}`);
       else if (!isFact(s.type))
-        bad.push(`${t.id}: ${id} is a view, not a fact`);
+        bad.push(`${t.id}: ${id} is a quote, not a fact`);
     }
     for (const p of t.text.now)
       if (cited(p).length === 0)
@@ -263,19 +313,23 @@ function trendProblems(r: Records): string[] {
 export function problems(r: Records): string[] {
   const bad: string[] = [];
   const sources = new Map(r.sources.map((s) => [s.id, s]));
-  const claims = new Set(r.claims.map((c) => c.id));
+  const predictions = new Set(futures(r).map((c) => c.id));
+  const all = checkable(r);
   for (const id of repeated(KINDS.flatMap((k) => r[k].map((x) => x.id))))
     bad.push(`${id}: this id is used twice`);
-  // One page can hold a fact and several views, but the same fact or quote goes in once.
-  for (const link of repeated(
-    r.signals.filter((s) => isFact(s.type)).map((s) => sameLink(s.url)),
-  ))
+  for (const s of r.signals)
+    if (!isFact(s.type))
+      bad.push(`${s.id}: not a fact, so it belongs in quotes/`);
+  for (const s of r.quotes)
+    if (isFact(s.type)) bad.push(`${s.id}: a fact, so it belongs in signals/`);
+  // One page can hold a fact and several quotes, but the same fact or quote goes in once.
+  for (const link of repeated(r.signals.map((s) => sameLink(s.url))))
     bad.push(`${link}: two facts share this link`);
   for (const s of repeated(
-    r.signals.flatMap((x) => (x.quote ? [sameLink(x.url) + x.quote] : [])),
+    all.flatMap((x) => (x.quote ? [sameLink(x.url) + x.quote] : [])),
   ))
-    bad.push(`${s}: two signals share this quote`);
-  for (const s of r.signals) {
+    bad.push(`${s}: two records share this quote`);
+  for (const s of all) {
     if (!sources.has(s.source)) bad.push(`${s.id}: unknown source ${s.source}`);
     if (s.quote && words(s.quote) > 25)
       bad.push(`${s.id}: the quote is over 25 words`);
@@ -287,11 +341,12 @@ export function problems(r: Records): string[] {
       bad.push(`${s.id}: a check needs both a person and a date`);
     if (s.status === "accepted" && s.checked_by === null)
       bad.push(`${s.id}: accepted, but no person has checked it`);
-    for (const c of s.claims)
-      if (!claims.has(c.id)) bad.push(`${s.id}: unknown claim ${c.id}`);
+    for (const c of s.predictions)
+      if (!predictions.has(c.id))
+        bad.push(`${s.id}: unknown prediction ${c.id}`);
   }
   bad.push(
-    ...claimProblems(r),
+    ...predictionProblems(r),
     ...trendProblems(r),
     ...reviewProblems(r),
     ...improvementProblems(r.notes, r.improvements),
@@ -299,9 +354,9 @@ export function problems(r: Records): string[] {
   return bad;
 }
 
-/** Puts each answer of an AI on its signal. */
+/** Puts each answer of an AI on its signal or quote. */
 function attach(r: Records, answers: AiCheck[]): string[] {
-  const signals = new Map(r.signals.map((s) => [s.id, s]));
+  const signals = new Map(checkable(r).map((s) => [s.id, s]));
   return answers.flatMap((a) => {
     const s = signals.get(a.signal);
     if (!s) return [`${a.id}: unknown signal ${a.signal}`];
@@ -314,6 +369,11 @@ function attach(r: Records, answers: AiCheck[]): string[] {
 
 /** Reads everything and stops with a list of problems if a single record is wrong. */
 export function load(root: string): Records {
+  // Records in the old layout would be left out without a word.
+  if (folder(root, "claims").length > 0)
+    throw new Error(
+      "claims/ is the old layout: use scripts/to-predictions.mjs",
+    );
   const check = schemas(root);
   const bad: string[] = [];
   const out: Record<string, unknown[]> = {};

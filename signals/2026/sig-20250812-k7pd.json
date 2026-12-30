@@ -14,7 +14,7 @@
   "data_until": "2022-03-09",
   "quote": "Continuous exposure to AI might reduce the ADR of standard non-AI assisted colonoscopy, suggesting a negative effect on endoscopist behaviour.",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "skills-lost-to-ai",
       "effect": "supports",

@@ -1,0 +1,26 @@
+{
+  "id": "sig-20241118-j99v",
+  "status": "proposed",
+  "title": "By 2042, most small hospitals will be gone",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11572004/",
+  "source": "springer-nature",
+  "published": "2024-11-18",
+  "opened_on": "2026-12-26",
+  "places": ["DE"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "smart-hospitals-delphi-2024",
+  "by": 2042,
+  "quote": "the number of hospitals has steadily decreased, so that predominantly only maximum care hospitals and specialist or private hospitals remain",
+  "predictions": [
+    {
+      "id": "small-hospitals-close",
+      "effect": "expects",
+      "why": "Same change. The panel says 2042, two years after the limit of this collection."
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

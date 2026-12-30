@@ -1,15 +1,22 @@
 import { standing } from "./checks.js";
-import { isFact, rate } from "./level.js";
-import type { Claim, Records, Relation, Signal } from "./records.js";
+import { rate } from "./level.js";
+import {
+  checkable,
+  futures,
+  type Prediction,
+  type Records,
+  type Relation,
+  type Signal,
+} from "./records.js";
 
 /** Goes up by one when something is removed, renamed or changes meaning. See docs/release-file.md. */
-export const FORMAT = 3;
+export const FORMAT = 4;
 
 /** The newest day any record was looked at. Used as "today", so two builds are the same. */
 export const asOf = (r: Records): string =>
   [
-    ...r.signals.map((s) => s.opened_on),
-    ...r.claims.map((c) => c.last_checked),
+    ...checkable(r).map((s) => s.opened_on),
+    ...futures(r).map((c) => c.last_checked),
     ...r.trends.map((t) => t.last_checked),
   ]
     .sort()
@@ -26,17 +33,17 @@ const OTHER_WAY = {
 
 export interface Link {
   type: Relation["type"] | "includes" | "follows_from" | "held_back_by";
-  claim: string;
+  prediction: string;
   why: string;
 }
 
-/** Every relation of one claim, whichever file it was written in. */
-export const linksOf = (id: string, claims: Claim[]): Link[] => [
-  ...claims.flatMap((c) => (c.id === id ? c.relations : [])),
-  ...claims.flatMap((c) =>
+/** Every relation of one prediction or idea, whichever file it was written in. */
+export const linksOf = (id: string, predictions: Prediction[]): Link[] => [
+  ...predictions.flatMap((c) => (c.id === id ? c.relations : [])),
+  ...predictions.flatMap((c) =>
     c.relations
-      .filter((l) => l.claim === id)
-      .map((l) => ({ type: OTHER_WAY[l.type], claim: c.id, why: l.why })),
+      .filter((l) => l.prediction === id)
+      .map((l) => ({ type: OTHER_WAY[l.type], prediction: c.id, why: l.why })),
   ),
 ];
 
@@ -45,11 +52,14 @@ const yearsOf = (s: Signal): number =>
     ? Number(s.data_until.slice(0, 4)) - Number(s.data_from.slice(0, 4))
     : 0;
 
-function claimsOf(r: Records) {
-  const signals = r.signals.filter((s) => s.status !== "withdrawn");
-  return r.claims.map((c) => {
-    const linked = signals.flatMap((s) =>
-      s.claims
+const live = (items: Signal[]): Signal[] =>
+  items.filter((s) => s.status !== "withdrawn");
+
+/** What the facts say about one of them. A quote never counts for a level. */
+function judged(c: Prediction, r: Records) {
+  const linked = (items: Signal[]) =>
+    live(items).flatMap((s) =>
+      s.predictions
         .filter((l) => l.id === c.id)
         .map((l) => ({
           id: s.id,
@@ -60,41 +70,43 @@ function claimsOf(r: Records) {
           years: yearsOf(s),
         })),
     );
-    const facts = linked.filter((s) => isFact(s.type));
-    const views = linked.filter((s) => !isFact(s.type));
-    return {
-      ...c,
-      ...rate({
-        signals: facts,
-        lookedAgainst: c.search_log.some((l) => l.looked_for === "against"),
-        forecasts: views
-          .filter((s) => s.type === "forecast" && s.effect === "expects")
-          .map((s) => s.origin),
-        approved: c.approved_by !== null,
-      }),
-      started_from: views.length > 0 ? "sources" : "an idea",
-      facts: facts.map((s) => s.id),
-      views: views.map((s) => s.id),
-      relations: linksOf(c.id, r.claims),
-    };
-  });
+  const signals = linked(r.signals);
+  const quotes = linked(r.quotes);
+  return {
+    ...c,
+    ...rate({
+      signals,
+      lookedAgainst: c.search_log.some((l) => l.looked_for === "against"),
+      forecasts: quotes
+        .filter((s) => s.type === "forecast" && s.effect === "expects")
+        .map((s) => s.origin),
+      approved: c.approved_by !== null,
+    }),
+    signals: signals.map((s) => s.id),
+    quotes: quotes.map((s) => s.id),
+    relations: linksOf(c.id, futures(r)),
+  };
 }
+/** Nobody predicts an idea, so it has no level. Its facts still show. */
+const ideaOf = (c: Prediction, r: Records) => ({
+  ...judged(c, r),
+  level: null,
+  missing: ["a source that predicts it"],
+});
 
 /**
- * Adds up the facts behind the claims of each trend. Every study or event counts once,
- * also when several claims use it. Nothing here goes back into a claim.
+ * Adds up the facts behind the predictions and ideas of each trend. Every study or event counts
+ * once, also when several of them use it. Nothing here goes back into a prediction.
  */
 function trendsOf(r: Records) {
-  const facts = r.signals.filter(
-    (s) => s.status !== "withdrawn" && isFact(s.type),
-  );
+  const facts = live(r.signals);
   return r.trends.map((t) => {
-    const mine = new Set(t.claims.map((c) => c.id));
+    const mine = new Set(t.predictions.map((c) => c.id));
     const origins = (effect: string): number =>
       new Set(
         facts
           .filter((s) =>
-            s.claims.some((l) => l.effect === effect && mine.has(l.id)),
+            s.predictions.some((l) => l.effect === effect && mine.has(l.id)),
           )
           .map((s) => s.origin_id),
       ).size;
@@ -106,57 +118,66 @@ function trendsOf(r: Records) {
   });
 }
 
-/** Two claims that can't both be true can't both be likely. */
+/** Two predictions that can't both be true can't both be likely. */
 export function clashes(
-  claims: { id: string; level: string; relations: Link[] }[],
+  predictions: { id: string; level: string; relations: Link[] }[],
 ): string[] {
   const likely = new Set(
-    claims.filter((c) => c.level === "likely").map((c) => c.id),
+    predictions.filter((c) => c.level === "likely").map((c) => c.id),
   );
-  return claims
+  return predictions
     .filter((c) => likely.has(c.id))
     .flatMap((c) =>
       c.relations
-        .filter((l) => l.type === "contradicts" && likely.has(l.claim))
-        .map((l) => `${c.id} and ${l.claim} contradict each other`),
+        .filter((l) => l.type === "contradicts" && likely.has(l.prediction))
+        .map((l) => `${c.id} and ${l.prediction} contradict each other`),
     );
 }
 
+/** What was checked, and by whom. */
+const withCheck = (items: Signal[]) =>
+  live(items).map((s) => ({ ...s, checked: standing(s) }));
+
 export function release(r: Records, today = asOf(r)) {
-  const signals = r.signals
-    .filter((s) => s.status !== "withdrawn")
-    .map((s) => ({ ...s, checked: standing(s) }));
-  const checked = signals.filter((s) => s.checked_by !== null).length;
-  const facts = signals.filter((s) => isFact(s.type)).length;
-  const claims = claimsOf(r);
-  const wrong = clashes(claims);
+  const signals = withCheck(r.signals);
+  const quotes = withCheck(r.quotes);
+  const all = [...signals, ...quotes];
+  const checked = all.filter((s) => s.checked_by !== null).length;
+  const predictions = r.predictions.map((c) => judged(c, r));
+  const wrong = clashes(predictions);
   if (wrong.length > 0) throw new Error(wrong.join("\n"));
-  const draft = checked < signals.length;
+  const draft = checked < all.length;
+  const unlinked = (items: Signal[]): number =>
+    items.filter((s) => s.predictions.length === 0).length;
   return {
     format: FORMAT,
     as_of: today,
     draft,
     notice: draft
       ? "Draft. Not every record has been checked by a person."
-      : "Every signal has been checked by a person.",
+      : "Every signal and quote has been checked by a person.",
     licence: "CC BY 4.0 for our own text. Sources keep their own terms.",
     credit: "Open Futures, https://github.com/carlbberg/open-futures",
     counts: {
-      claims: claims.length,
+      predictions: predictions.length,
+      ideas: r.ideas.length,
       trends: r.trends.length,
-      claims_from_an_idea: claims.filter((c) => c.started_from === "an idea")
-        .length,
       signals: signals.length,
-      facts,
-      views: signals.length - facts,
-      signals_checked_by_a_person: checked,
-      signals_checked_by_two_ais: signals.filter((s) => s.checked === "two AIs")
-        .length,
-      unlinked_signals: signals.filter((s) => s.claims.length === 0).length,
+      quotes: quotes.length,
+      checked_by_a_person: checked,
+      checked_by_two_ais: all.filter((s) => s.checked === "two AIs").length,
+      unlinked_signals: unlinked(signals),
+      unlinked_quotes: unlinked(quotes),
     },
     trends: trendsOf(r),
-    claims,
+    predictions,
+    ideas: r.ideas.map((c) => ideaOf(c, r)),
     signals,
+    quotes,
     sources: r.sources,
   };
 }
+
+type Release = ReturnType<typeof release>;
+export type Released =
+  Release["predictions"][number] | Release["ideas"][number];

@@ -14,7 +14,7 @@
   "data_until": "2026-07-21",
   "quote": "allowing them to skirt local building regulations and fast-track their approval through Whitehall",
   "factors": ["ai", "energy-climate"],
-  "claims": [
+  "predictions": [
     {
       "id": "data-centre-limits",
       "effect": "context",

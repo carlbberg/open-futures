@@ -14,7 +14,7 @@
   "data_until": "2023-12-31",
   "quote": "at least 54 have confirmed that they are still operating the policy one year later (89%)",
   "factors": ["economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "shorter-week",
       "effect": "supports",

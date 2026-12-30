@@ -15,7 +15,7 @@
   "data_until": "2024-09-30",
   "quote": "Small, rural, independent, government-owned, and critical access hospitals lagged in their adoption of predictive AI.",
   "factors": ["ai", "economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-clinics-for-rural-areas",
       "effect": "context",

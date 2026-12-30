@@ -7,7 +7,7 @@
     "pt-BR": "O número de empregos, médicos e professores se mantém enquanto a IA se espalha."
   },
   "wrong_if": "The share of adults with a job falls in most rich countries for several years, and studies show that AI is a main reason.",
-  "claims": [
+  "predictions": [
     {
       "id": "jobs-change-not-vanish",
       "why": "The total number of jobs."

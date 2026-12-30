@@ -14,7 +14,7 @@
   "data_until": "2025-10-31",
   "quote": "One-in-ten teens say they do all or most of their schoolwork with chatbots’ help.",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-teaches-people-cost-extra",
       "effect": "supports",

@@ -14,7 +14,7 @@
   "data_until": "2026-11-11",
   "quote": "Universities are being urged to consider returning to in-person and closed-book exams by the English regulator",
   "factors": ["ai", "politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "tests-in-person-for-diplomas",
       "effect": "supports",

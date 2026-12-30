@@ -15,7 +15,7 @@
   "data_until": "2025-04-30",
   "quote": "After restoring some vision in over 350 patients, support for the Argus II retinal implant system",
   "factors": ["economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "devices-without-maker",
       "effect": "context",

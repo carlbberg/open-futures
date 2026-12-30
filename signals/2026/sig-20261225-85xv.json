@@ -14,7 +14,7 @@
   "data_until": "2026-12-25",
   "quote": "The reports do not explain how the attackers used AI, and the investigation is still open.",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "ai-fault-or-attack-stops-services",
       "effect": "supports",

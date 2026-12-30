@@ -1,0 +1,62 @@
+{
+  "id": "fewer-teachers-because-of-ai",
+  "status": "draft",
+  "area": "education",
+  "factors": ["ai", "economy"],
+  "statement": {
+    "en": "By 2040, at least three countries have 20% fewer teachers per student than in 2025, because AI does part of the teaching.",
+    "pt-BR": "Até 2040, pelo menos três países têm 20% menos professores por aluno do que em 2025, porque a IA dá parte das aulas."
+  },
+  "by": 2040,
+  "wrong_if": "Fewer than three countries show this fall, or the ones that do give another reason.",
+  "relations": [
+    {
+      "type": "contradicts",
+      "prediction": "teachers-stay-with-ai",
+      "why": "One says that schools need fewer teachers. The other says that they keep them."
+    },
+    {
+      "type": "part_of",
+      "prediction": "fewer-jobs-overall",
+      "why": "Teaching is one of the jobs in the wider claim."
+    }
+  ],
+  "last_checked": "2026-12-27",
+  "search_log": [
+    {
+      "on": "2026-12-26",
+      "looked_for": "for",
+      "where": "The pages opened for the first batch of signals",
+      "found": "See the linked records.",
+      "searched": false
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "for",
+      "where": "Web search, then the originals that opened",
+      "found": "Some private US schools use AI for lessons. We found no country with fewer teachers per student because of it."
+    },
+    {
+      "on": "2026-12-27",
+      "looked_for": "against",
+      "where": "World Bank figures",
+      "found": "The world has more teachers per pupil than in 2005."
+    }
+  ],
+  "not_found": [
+    "We found no country with fewer teachers per student because of AI."
+  ],
+  "not_counted": [
+    {
+      "says": "Alpha, a group of private US schools, teaches with AI. It planned about 50 schools for 2026.",
+      "publisher": "Axios",
+      "url": "https://axios.com/2026/08/02/alpha-schools-ai-expansion-50-campuses",
+      "opened": false,
+      "on": "2026-12-28"
+    }
+  ],
+  "added_by": "AI assistant, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null
+}

@@ -14,7 +14,7 @@
   "data_until": "2026-06-01",
   "quote": "Nearly 6 in 10 Americans support a social media ban for those under 16",
   "factors": ["politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "no-social-media-under-15",
       "effect": "context",

@@ -14,7 +14,7 @@
   "data_until": "2026-10-14",
   "quote": "o texto reduz a jornada máxima de trabalho semanal de 44 para 40 horas",
   "factors": ["economy", "politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "shorter-week",
       "effect": "context",

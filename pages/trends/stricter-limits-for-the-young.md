@@ -4,7 +4,7 @@
 
 Phones came first. Now the limits reach social media, smart glasses and exams. Writing a rule is turning out to be easier than making it work.
 
-**Behind it:** 3 claims, with 6 independent facts for them and 1 against.
+**Behind it:** 3 ideas, with 6 independent facts for them and 1 against.
 
 **It's wrong if:** Fewer countries have such limits in 2035 than in 2026, or most of them take their bans back.
 
@@ -32,16 +32,18 @@ Growing up could mean getting access in steps, as with driving or alcohol. That 
 
 We have no study yet that shows what these bans do to learning or health. We also don't know if countries will keep them when today's devices look old.
 
-## The claims behind it
+## The predictions and ideas behind it
 
-| Claim | Level | For / against | Why it's here |
+An idea is something that nobody predicts, as far as we know.
+
+| Prediction or idea | Level | For / against | Why it's here |
 | --- | --- | --- | --- |
-| [No social media under 15](<../claims/no-social-media-under-15.md>) | early signs | 2 / 0 | The limit that reaches furthest outside school. |
-| [School bans on AI devices](<../claims/school-bans-on-ai-devices.md>) | early signs | 2 / 0 | The next devices after phones. |
-| [Tests in person for diplomas](<../claims/tests-in-person-for-diplomas.md>) | speculative, contested | 2 / 1 | Universities limit AI at the moment that counts. |
+| [No social media under 15](<../ideas/no-social-media-under-15.md>) | idea | 2 / 0 | The limit that reaches furthest outside school. |
+| [School bans on AI devices](<../ideas/school-bans-on-ai-devices.md>) | idea | 2 / 0 | The next devices after phones. |
+| [Tests in person for diplomas](<../ideas/tests-in-person-for-diplomas.md>) | idea | 2 / 1 | Universities limit AI at the moment that counts. |
 
 ---
 
-A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
+A trend sums up what its predictions and ideas have in common. It isn't extra proof, and it never changes the level of a prediction. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
 
-[All trends and claims](../README.md) · [The data behind this page](../../trends/stricter-limits-for-the-young.json)
+[All trends, predictions and ideas](../README.md) · [The data behind this page](../../trends/stricter-limits-for-the-young.json)

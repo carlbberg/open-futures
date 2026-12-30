@@ -14,7 +14,7 @@
   "data_until": "2021-12-31",
   "quote": "these two vendors now covering 71.7% of hospital beds",
   "factors": ["economy"],
-  "claims": [
+  "predictions": [
     {
       "id": "three-companies-health-records",
       "effect": "supports",

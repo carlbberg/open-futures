@@ -14,7 +14,7 @@
   "data_until": "2026-01-28",
   "quote": "There is a 4.15 point difference between the means of the treatment and control groups",
   "factors": ["ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "skills-lost-to-ai",
       "effect": "context",

@@ -4,7 +4,7 @@
 
 AI now finishes longer pieces of work than it could a year ago. In some jobs, people have stopped doing the task and started checking it. The change is clearest in programming.
 
-**Behind it:** 5 claims, with 7 independent facts for them and 2 against.
+**Behind it:** 3 predictions and 2 ideas, with 7 independent facts for them and 2 against.
 
 **It's wrong if:** AI's part of new code and of web visits stops growing for several years, or people go back to doing most of the work themselves.
 
@@ -32,18 +32,20 @@ Checking becomes a job of its own, and a harder one than it sounds. It is easy t
 
 We don't know how often people really check, and how often they just click yes. Most of these figures come from companies that sell AI or services around it. They gain if the change looks large.
 
-## The claims behind it
+## The predictions and ideas behind it
 
-| Claim | Level | For / against | Why it's here |
+An idea is something that nobody predicts, as far as we know.
+
+| Prediction or idea | Level | For / against | Why it's here |
 | --- | --- | --- | --- |
-| [AI writes all code](<../claims/ai-writes-all-code.md>) | plausible | 3 / 0 | Programming is where the change is easiest to measure. |
-| [AI acts without asking](<../claims/ai-acts-without-asking.md>) | speculative | 1 / 0 | The next step, when AI stops asking before it acts. |
-| [AI does AI research](<../claims/ai-does-ai-research.md>) | speculative, contested | 1 / 1 | The same change in research. |
-| [Most web visits by AI](<../claims/most-web-visits-by-ai.md>) | early signs | 2 / 0 | AI reads and searches in place of people. |
-| [AI buys for you](<../claims/ai-buys-for-you.md>) | speculative, contested | 0 / 1 | The same change at home, where people trust it less. |
+| [AI writes all code](<../predictions/ai-writes-all-code.md>) | plausible | 3 / 0 | Programming is where the change is easiest to measure. |
+| [AI acts without asking](<../ideas/ai-acts-without-asking.md>) | idea | 1 / 0 | The next step, when AI stops asking before it acts. |
+| [AI does AI research](<../ideas/ai-does-ai-research.md>) | idea | 1 / 1 | The same change in research. |
+| [Most web visits by AI](<../predictions/most-web-visits-by-ai.md>) | early signs | 2 / 0 | AI reads and searches in place of people. |
+| [AI buys for you](<../predictions/ai-buys-for-you.md>) | speculative, contested | 0 / 1 | The same change at home, where people trust it less. |
 
 ---
 
-A trend sums up what its claims have in common. It isn't extra proof, and it never changes the level of a claim. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
+A trend sums up what its predictions and ideas have in common. It isn't extra proof, and it never changes the level of a prediction. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
 
-[All trends and claims](../README.md) · [The data behind this page](../../trends/ai-does-more-people-check.json)
+[All trends, predictions and ideas](../README.md) · [The data behind this page](../../trends/ai-does-more-people-check.json)

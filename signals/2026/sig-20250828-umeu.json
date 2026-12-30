@@ -14,7 +14,7 @@
   "data_until": "2025-08-27",
   "quote": "This amount was distributed to the individual savings accounts of 3,565,966 Mongolian citizens",
   "factors": ["economy", "politics-trust"],
-  "claims": [
+  "predictions": [
     {
       "id": "every-adult-owns-a-share",
       "effect": "supports",

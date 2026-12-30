@@ -8,6 +8,9 @@ export type Effect = "supports" | "weakens" | "context" | "expects";
 
 export const isFact = (t: SignalType): t is Fact =>
   (FACTS as readonly string[]).includes(t);
+/** Only these say that something will, may or could happen. A plan or a wish doesn't. */
+export const predicts = (t: SignalType, effect: Effect): boolean =>
+  effect === "expects" && (t === "forecast" || t === "opinion");
 
 export type Level = "speculative" | "early signs" | "plausible" | "likely";
 
@@ -21,7 +24,7 @@ export interface Sign {
   /** How many years of change official figures show. */
   years?: number;
 }
-export interface ClaimEvidence {
+export interface Evidence {
   signals: Sign[];
   lookedAgainst: boolean;
   /** The origins of the forecasts that say the same. Opinions and scenarios are left out. */
@@ -43,10 +46,10 @@ const MEASURED: SignalType[] = ["official_series", "study", "survey"];
 const LASTING = 5;
 
 /**
- * How far a claim has moved from pure speculation. docs/levels.md says the same in plain
- * words. How many sources repeat a claim never raises it.
+ * How far a prediction has moved from pure speculation. docs/levels.md says the same in plain
+ * words. How many sources repeat a prediction never raises it.
  */
-export function rate(e: ClaimEvidence): Rating {
+export function rate(e: Evidence): Rating {
   const facts = e.signals.filter((s) => isFact(s.type));
   const pro = facts.filter((s) => s.effect === "supports");
   const origins = (items: Sign[]): number =>

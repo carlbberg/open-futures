@@ -15,7 +15,7 @@
   "data_until": "2025-12-31",
   "quote": null,
   "factors": ["economy", "ai"],
-  "claims": [
+  "predictions": [
     {
       "id": "jobs-change-not-vanish",
       "effect": "supports",

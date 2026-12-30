@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { guard } from "./improve.js";
 import { explain, judge, LANES } from "./lane.js";
-import { filesSince, git, lines, newFiles, recordsAt } from "./open.js";
+import { filesSince, git, lines, modern, newFiles, recordsAt } from "./open.js";
 import { load } from "./records.js";
 import { release } from "./release.js";
 import { unfit } from "./review.js";
@@ -41,7 +41,7 @@ export function approve(file: string, by: string, on: string): void {
 
 /**
  * Brings one job into draft. It judges the result again after joining, because two changes that are
- * harmless alone can move a claim together. Without a person's yes, only the first lane goes in.
+ * harmless alone can move a prediction together. Without a person's yes, only the first lane goes in.
  */
 export function merge(
   job: string,
@@ -61,6 +61,7 @@ export function merge(
         "origin/draft",
         "--",
         "src",
+        "scripts",
         "package.json",
         "schema",
       ),
@@ -72,10 +73,15 @@ export function merge(
   git("checkout", "-q", "--detach", "origin/draft");
   try {
     try {
-      git("merge", "--no-ff", "--no-commit", `origin/job/${job}`);
+      // Records move between folders only when a script or a person says so.
+      git(
+        ...["-c", "merge.directoryRenames=false", "merge"],
+        ...["--no-ff", "--no-commit", `origin/job/${job}`],
+      );
     } catch {
       untangle();
     }
+    modern(".");
     if (yes)
       for (const t of load(".").trends.filter((t) => t.approved_by === null))
         if (filesSince("origin/draft").includes(`trends/${t.id}.json`))
@@ -114,7 +120,7 @@ export function merge(
   } catch (e) {
     const said = e as { stdout?: Buffer | string; message?: string };
     git("reset", "-q", "--hard", "origin/draft");
-    git("clean", "-q", "-fd", "pages");
+    git("clean", "-q", "-fd", "pages", "quotes", "predictions", "ideas");
     throw new Error(
       `job/${job} stays out. ${said.message ?? ""}\n${String(said.stdout ?? "").slice(-1500)}`.trim(),
       { cause: e },
