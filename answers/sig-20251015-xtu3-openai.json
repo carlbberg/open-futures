@@ -1,0 +1,12 @@
+{
+  "id": "sig-20251015-xtu3-openai",
+  "signal": "sig-20251015-xtu3",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "190354163cf3",
+  "shows": "ITU estimates that internet use rose from 71% of the world population in 2024 to 74% in 2025, reaching six billion people.",
+  "claims": [{ "id": "nine-in-ten-online", "effect": "supports" }],
+  "agrees": false,
+  "why": "The global increase from 71% to 74% supports rising internet use. ITU gives 94% for high-income countries in 2025, not 84%."
+}

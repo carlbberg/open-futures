@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260107-ukr6-openai",
+  "signal": "sig-20260107-ukr6",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "141e1adbfa94",
+  "shows": "Ukraine announced plans for a spring 2026 beta of a Gemma-based national model financed by Kyivstar, with eventual state ownership and potential public service uses.",
+  "claims": [{ "id": "governments-run-own-ai", "effect": "supports" }],
+  "agrees": false,
+  "why": "The January 7 announcement confirms Kyivstar financing, planned state ownership and a spring 2026 beta. It identifies Google Gemma as the foundation, not Meta Llama."
+}

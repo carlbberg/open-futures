@@ -1,0 +1,12 @@
+{
+  "id": "sig-20251227-ptk3-openai",
+  "signal": "sig-20251227-ptk3",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "72ad535c67b0",
+  "shows": "Among 278 older adults using Hyodol in South Korea for six months, the share at high risk of depression fell 45% and loneliness scores improved. There was no control group or evidence of routine public coverage.",
+  "claims": [],
+  "agrees": false,
+  "why": "The 278 participants improved over six months, but there was no control group. The study cannot show the doll caused improvement in every participant. Research funding does not establish public coverage for companionship."
+}

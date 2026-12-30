@@ -1,0 +1,12 @@
+{
+  "id": "sig-20250814-mta9-openai",
+  "signal": "sig-20250814-mta9",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "1fef07ee8eb8",
+  "shows": "MIT reports that two AI-designed antibiotic candidates worked in mouse models of resistant infections, including MRSA. Both still need testing before clinical use.",
+  "claims": [{ "id": "ai-finds-new-antibiotics", "effect": "supports" }],
+  "agrees": true,
+  "why": "MIT reports over 36 million designs, DN1 clearing MRSA skin infection and NG1 working against resistant gonorrhoea in mice. These preclinical results directly advance antibiotic discovery without claiming human efficacy."
+}

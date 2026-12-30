@@ -1,0 +1,12 @@
+{
+  "id": "sig-20250630-qyjx-openai",
+  "signal": "sig-20250630-qyjx",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "3818b0282217",
+  "shows": "WHO estimates one person in six worldwide experiences loneliness and links it to more than 871,000 deaths annually. This association does not establish causation.",
+  "claims": [],
+  "agrees": false,
+  "why": "The June 30 release says one in six and links loneliness to more than 871,000 deaths annually. Saying it causes those deaths turns an association into a causal finding."
+}

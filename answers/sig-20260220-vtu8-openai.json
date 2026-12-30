@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260220-vtu8-openai",
+  "signal": "sig-20260220-vtu8",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "f9261f325381",
+  "shows": "Sources linked a reported 13-hour AWS disruption to Kiro. Amazon blamed misconfigured employee permissions and said only Cost Explorer in one mainland China region was affected.",
+  "claims": [],
+  "agrees": false,
+  "why": "The 13 hours came from sources cited by the FT. Amazon disputed AI causation, blamed access settings and limited the incident to Cost Explorer in one China region. The title asserts a disputed cause and the summary omits the denial."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sig-20220601-e2z6-openai",
+  "signal": "sig-20220601-e2z6",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "ee5919eb1c4b",
+  "shows": "NBER reports that four-day schedules tripled among full-time US workers from 1973 to 2018, adding over eight million workers. A wage penalty diminished over time, so full pay is not established.",
+  "claims": [],
+  "agrees": true,
+  "why": "The June 2022 abstract confirms the US tripling among full-time workers from 1973 to 2018 and similar growth in all three named countries. The wage penalty explains why this is only context for full pay."
+}

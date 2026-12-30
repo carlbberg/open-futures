@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260224-kjc7-openai",
+  "signal": "sig-20260224-kjc7",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "70db6cdb0e6c",
+  "shows": "CHOP reports that one child received a personalized CRISPR treatment in 2025 and improved without being cured. It does not document public reimbursement.",
+  "claims": [],
+  "agrees": false,
+  "why": "CHOP describes the first personalized CRISPR-based treatment, a narrower first than any personalized gene therapy. It confirms the infant and the February 2025 treatment but says nothing about public payment, so this is context."
+}

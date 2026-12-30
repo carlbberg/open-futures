@@ -1,0 +1,12 @@
+{
+  "id": "sig-20250729-hejh-openai",
+  "signal": "sig-20250729-hejh",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "30282eb943f1",
+  "shows": "In the 2025 Stack Overflow survey, 51% of professional developers reported daily AI tool use. Respondents also reported using AI to write code, generally for part of the task.",
+  "claims": [{ "id": "ai-writes-all-code", "effect": "supports" }],
+  "agrees": false,
+  "why": "The 84% and previous 76% concern all respondents, while 51% refers to professionals. Only 47.1% of all respondents used AI daily. Daily use by itself is only context for code authorship."
+}
