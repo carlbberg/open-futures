@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261229-hu72",
+  "status": "proposed",
+  "title": "AI labs will face overwhelming pressure to remove human researchers from the loop in 2027",
+  "summary": "Mustafa Suleyman says swarms of thousands of AI researchers already exist. He expects overwhelming pressure in 2027 to take human AI researchers out of the loop. He warns that autonomous self-improvement needs regulation and a coordinated slowdown now.",
+  "url": "https://x.com/mustafasuleyman/status/2137942334503370810",
+  "source": "mustafa-suleyman",
+  "published": "2026-12-29",
+  "opened_on": "2026-12-29",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "suleyman-ai-predictions-2027",
+  "by": 2027,
+  "quote": "The pressure to take those researchers completely out of that loop will be overwhelming",
+  "factors": ["ai"],
+  "claims": [
+    {
+      "id": "ai-does-ai-research",
+      "effect": "expects",
+      "why": "He expects overwhelming pressure in 2027 to remove human AI researchers from the loop as AI improves itself."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

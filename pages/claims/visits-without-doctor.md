@@ -38,6 +38,10 @@
 - **[One idea put to hospital experts: by 2032, nobody needs to talk to a doctor for a first conversation or a common diagnosis](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11572004/>)**\
   Springer Nature (commercial publisher of journals), 2024-11-18, forecast. They leaned towards yes, but did not agree.\
   _In the source:_ "direct doctor-patient communication will no longer be necessary for preliminary discussions and standard diagnoses"
+- **[AI medical diagnosis will beat top doctors via APIs worldwide in 2027](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
+  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman expects AI in 2027 to diagnose far better than any group of top doctors. He says developers worldwide will reach it via APIs long before most health systems use it. He predicts this will extend healthy lifespans for millions by 2030.\
+  _In the source:_ "AI will diagnose far better than any collection of top doctors and will be available via APIs to any developer around the world"\
+  _Checked by:_ two AIs
 
 ## Connected claims
 
@@ -49,6 +53,6 @@
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 6 source records. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 2 of 7 source records. Last looked at on 2026-12-26.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/visits-without-doctor.json)

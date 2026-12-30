@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261229-64hc",
+  "status": "proposed",
+  "title": "Frontier AI APIs will require risk-based identity checks in 2027",
+  "summary": "Mustafa Suleyman expects frontier AI APIs to require risk-based identity checks in 2027. He says access limits are spreading from cyber models to biology and large general models. He argues that technical regulators and outside auditors will be needed to keep labs honest.",
+  "url": "https://x.com/mustafasuleyman/status/2137942334503370810",
+  "source": "mustafa-suleyman",
+  "published": "2026-12-29",
+  "opened_on": "2026-12-29",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "opinion",
+  "origin_id": "suleyman-ai-predictions-2027",
+  "by": 2027,
+  "quote": "Those limits are spreading to the most powerful biology models and even large general purpose models for AI training.",
+  "factors": ["ai", "politics-trust"],
+  "claims": [
+    {
+      "id": "strongest-ai-kept-back",
+      "effect": "context",
+      "why": "He expects AI labs to gate frontier access with identity checks and calls for regulators to draw the line."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

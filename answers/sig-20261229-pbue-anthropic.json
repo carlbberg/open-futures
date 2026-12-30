@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261229-pbue-anthropic",
+  "signal": "sig-20261229-pbue",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "74a760cdcc23",
+  "shows": "The US and China agreed in September to set up a channel for big AI incidents. He expects its first use in 2027.",
+  "claims": [],
+  "agrees": true,
+  "why": "I read the full text of the post, which the human editor copied from X. The quote is in it, word for word. Nothing important is left out. I had seen our record before I wrote my answer."
+}

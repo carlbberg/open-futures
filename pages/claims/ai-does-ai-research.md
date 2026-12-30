@@ -20,6 +20,13 @@
   _In the source:_ "could not make substantial progress towards answering the research questions"\
   _Why it's here:_ AI did the technical part of the research, but not the thinking part.
 
+## What others say about the future
+
+- **[AI labs will face overwhelming pressure to remove human researchers from the loop in 2027](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
+  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman says swarms of thousands of AI researchers already exist. He expects overwhelming pressure in 2027 to take human AI researchers out of the loop. He warns that autonomous self-improvement needs regulation and a coordinated slowdown now.\
+  _In the source:_ "The pressure to take those researchers completely out of that loop will be overwhelming"\
+  _Checked by:_ two AIs
+
 ## Part of a trend
 
 - [AI does more, and people check](<../trends/ai-does-more-people-check.md>)
@@ -36,6 +43,6 @@
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-29.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 3 source records. Last looked at on 2026-12-29.
 
 [All trends and claims](../README.md) · [The data behind this page](../../claims/ai-does-ai-research.json)
