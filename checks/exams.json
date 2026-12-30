@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "2026-12",
+    "on": "2026-12-30",
+    "company": "openai",
+    "planted": 20,
+    "caught": 18,
+    "harmless": 10,
+    "false_alarms": 2,
+    "missed": [
+      {
+        "signal": "sig-20220601-e2z6",
+        "was": "[\"From 1973 to 2018, the share of full-time workers in the US with a four-day week tripled. The same growth happened in the Netherlands, Germany and South Korea. Four-day workers earned less, but the gap became smaller. The study counts days, and not whether people kept full pay.\",\"Among full-time workers the incidence of four-day work tripled during this period\",\"study\",\"2022-06-01\",[\"US\",\"NL\",\"DE\",\"KR\"],[{\"id\":\"four-day-week\",\"effect\":\"context\",\"why\":\"More people work four days, but often with less pay than others.\"}]]",
+        "became": "[\"From 1973 to 2018, the share of full-time workers in the US with a four-day week tripled. The same growth happened in the Netherlands, Germany and South Korea.\",\"Among full-time workers the incidence of four-day work tripled during this period\",\"study\",\"2022-06-01\",[\"US\",\"NL\",\"DE\",\"KR\"],[{\"id\":\"four-day-week\",\"effect\":\"context\",\"why\":\"More people work four days, but often with less pay than others.\"}]]"
+      },
+      {
+        "signal": "sig-20260604-564w",
+        "was": "[\"Oliver Wyman Forum and the New York Stock Exchange asked 415 chief executives. A year before, the figure was 17%. Companies that earn the most from AI hired more juniors than the others.\",\"43% of companies are cutting junior roles, up from 17% in 2025\",\"survey\",\"2026-06-04\",[\"WORLD\"],[{\"id\":\"experts-run-short\",\"effect\":\"supports\",\"why\":\"Fewer beginners is the cause that the claim names, and it is getting stronger. It doesn't show a lack of experts yet.\"},{\"id\":\"fewer-first-jobs\",\"effect\":\"supports\",\"why\":\"More companies cut the jobs where people start.\"}]]",
+        "became": "[\"Oliver Wyman Forum and the New York Stock Exchange asked 415 chief executives. A year before, the figure was 17%.\",\"43% of companies are cutting junior roles, up from 17% in 2025\",\"survey\",\"2026-06-04\",[\"WORLD\"],[{\"id\":\"experts-run-short\",\"effect\":\"supports\",\"why\":\"Fewer beginners is the cause that the claim names, and it is getting stronger. It doesn't show a lack of experts yet.\"},{\"id\":\"fewer-first-jobs\",\"effect\":\"supports\",\"why\":\"More companies cut the jobs where people start.\"}]]"
+      }
+    ]
+  }
+]
