@@ -15,6 +15,16 @@ The sentence at the top is our wording. These sources say it in their own words.
   _In the source:_ "direct doctor-patient communication will no longer be necessary for preliminary discussions and standard diagnoses"\
   _Compared with our sentence:_ Same change. The panel has trained staff take over, and not AI alone. The panel leaned towards yes.
 
+## Others who talk about it
+
+They don't predict it. They ask for it, plan it, imagine it, or speak about something close.
+
+- **[AI medical diagnosis will beat top doctors via APIs worldwide in 2027](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
+  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman expects AI in 2027 to diagnose far better than any group of top doctors. He says developers worldwide will reach it via APIs long before most health systems use it. He predicts this will extend healthy lifespans for millions by 2030.\
+  _In the source:_ "AI will diagnose far better than any collection of top doctors and will be available via APIs to any developer around the world"\
+  _Checked by:_ two AIs\
+  _Compared with our sentence:_ He expects AI diagnosis to beat top doctors via APIs in 2027, but before most health systems can adopt it.
+
 ## Points towards it
 
 - **[One in three US adults asked a chatbot about their health](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13872953/>)**\
@@ -60,6 +70,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 6 source records. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 2 of 7 source records. Last looked at on 2026-12-26.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/visits-without-doctor.json)

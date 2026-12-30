@@ -24,6 +24,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[Doctors found fewer growths without AI after working with it](<https://pubmed.ncbi.nlm.nih.gov/40816301/>)**\
   Elsevier (commercial publisher of journals), 2025-08-12. Four centres in Poland compared exams without AI before and after AI arrived. Doctors found growths in 28.4% of patients before, and in 22.4% after. The study looked back at records, so something else may explain part of the fall.\
   _In the source:_ "Continuous exposure to AI might reduce the ADR of standard non-AI assisted colonoscopy, suggesting a negative effect on endoscopist behaviour."\
+  _Checked by:_ two AIs\
   _Why it's here:_ Experienced doctors did worse without AI than doctors at the same centres did before it.
 
 ## Points against it
@@ -42,6 +43,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[People who practised writing with AI wrote better without it](<https://arxiv.org/abs/2502.02880>)**\
   arXiv (a free archive of papers that other researchers haven't always checked), 2025-02-05. Some people practised job letters with an AI tool, and others practised alone. Those with AI made less effort. In a later test without AI, they wrote better letters. The task was small, and it says nothing about years of work.\
   _In the source:_ "yet wrote better cover letters in no-AI writing tests"\
+  _Checked by:_ two AIs\
   _Why it's here:_ Beginners learned with AI here. The prediction is about experienced workers.
 - **[Drivers who used GPS more remembered routes less well](<https://pmc.ncbi.nlm.nih.gov/articles/PMC7156656/>)**\
   Springer Nature (commercial publisher of journals), 2020-04-14. A study of 50 drivers in Montreal found worse memory for places among those who used GPS most. Only 13 of them were tested again three years later, and heavy users had lost more.\
@@ -50,6 +52,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[Airline pilots who fly by hand less do it worse](<https://pubmed.ncbi.nlm.nih.gov/27076096/>)**\
   Sage (commercial publisher of journals), 2016-04-13. A test with 126 airline pilots found that long-haul pilots flew less precisely by hand. Recent practice mattered more than total experience.\
   _In the source:_ "Manual flying skills are subject to erosion due to a lack of practice on long-haul fleets"\
+  _Checked by:_ two AIs\
   _Why it's here:_ It shows how a skill fades without practice. It is about the autopilot, and not about AI.
 
 ## How we would check this
@@ -77,6 +80,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-28.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 3 of 8 source records. Last looked at on 2026-12-28.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/skills-lost-to-ai.json)

@@ -1,0 +1,12 @@
+{
+  "id": "sig-20210601-z74d-openai",
+  "signal": "sig-20210601-z74d",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "3be2d32fefd6",
+  "shows": "Icelandic trials involved over 2,500 workers, many moving from 40 to 35 or 36 hours without losing pay. Roughly 86% later worked shorter hours or gained the right to shorten them.",
+  "predictions": [{ "id": "shorter-week", "effect": "supports" }],
+  "agrees": true,
+  "why": "Pages 6–7 confirm two trials, over 2,500 participants and many moves from 40 to 35 or 36 hours without pay cuts. The title preserves the distinction between shorter hours and eligibility in the 86% figure. Omitting the exact percentage changes nothing material."
+}

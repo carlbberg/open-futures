@@ -18,8 +18,8 @@
   "predictions": [
     {
       "id": "one-fault-many-hospitals",
-      "effect": "supports",
-      "why": "One fault at one company stopped services in many places."
+      "effect": "context",
+      "why": "One fault stopped many services. The page doesn't say if any hospital was hit."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

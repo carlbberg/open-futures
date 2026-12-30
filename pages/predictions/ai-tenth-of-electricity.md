@@ -2,7 +2,7 @@
 
 > AI uses a large part of the world's electricity.
 
-**Level:** [no signals yet, contested](../../docs/levels.md). 0 independent signals for it, 1 against it. To go up a level it needs a first signal for it.
+**Level:** [no signals yet](../../docs/levels.md). 0 independent signals for it, 0 against it. To go up a level it needs a first signal for it.
 
 **When could this be common?** By 2050, say the sources that predict it.
 
@@ -14,13 +14,6 @@ The sentence at the top is our wording. These sources say it in their own words.
   PLOS (non-profit publisher. Authors pay to publish), 2026-03-11, forecast.\
   _In the source:_ "AI electricity consumption could reach up to 30% of global demand by 2050"\
   _Compared with our sentence:_ Same direction. The prediction sets a lower line for an earlier year.
-
-## Points against it
-
-- **[Data centres did far more work in the 2010s with almost the same electricity](<https://arxiv.org/pdf/2501.17805>)**\
-  arXiv (a free archive of papers that other researchers haven't always checked), 2025-01-29. From 2010 to 2020, internet traffic grew more than ten times. Data centres used only 6% more electricity, because machines and buildings got better.\
-  _In the source:_ "data centre electricity use only increased by 6% over the same period due to improvements in hardware and data centre efficiency"\
-  _Why it's here:_ The same could happen with AI, and then its share would stay small.
 
 ## Adds context, but doesn't count
 
@@ -48,6 +41,10 @@ The sentence at the top is our wording. These sources say it in their own words.
   arXiv (a free archive of papers that other researchers haven't always checked), 2025-08-21. Google measured its own service from May 2024 to May 2025. The figure is for text questions. It doesn't say if the total went up or down.\
   _In the source:_ "a 33x reduction in energy consumption and a 44x reduction in carbon footprint for the median Gemini Apps text prompt over one year"\
   _Why it's here:_ Each question needs less, but people may ask many more. Google sells this AI and measured it itself.
+- **[Data centres did far more work in the 2010s with almost the same electricity](<https://arxiv.org/pdf/2501.17805>)**\
+  arXiv (a free archive of papers that other researchers haven't always checked), 2025-01-29. From 2010 to 2020, internet traffic grew more than ten times. Data centres used only 6% more electricity, because machines and buildings got better.\
+  _In the source:_ "data centre electricity use only increased by 6% over the same period due to improvements in hardware and data centre efficiency"\
+  _Why it's here:_ It is about the years before AI grew. It says nothing about the share of AI.
 
 ## How we would check this
 

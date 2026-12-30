@@ -17,8 +17,8 @@
   "predictions": [
     {
       "id": "work-shared-by-law",
-      "effect": "weakens",
-      "why": "If sharing the hours doesn't give more people a job, governments have less reason to do it."
+      "effect": "context",
+      "why": "It shows what shorter hours do for jobs. It doesn't show what governments decide."
     }
   ],
   "added_by": "AI assistant, for Carlos Rosemberg",

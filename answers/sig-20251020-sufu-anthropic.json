@@ -1,0 +1,12 @@
+{
+  "id": "sig-20251020-sufu-anthropic",
+  "signal": "sig-20251020-sufu",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "d154069c0399",
+  "shows": "A fault in one Amazon region stopped many of its services for hours in October 2025. No hospital is named.",
+  "predictions": [{ "id": "one-fault-many-hospitals", "effect": "context" }],
+  "agrees": true,
+  "why": "The facts match the page. We disagreed on whether they count, so the link is context now."
+}

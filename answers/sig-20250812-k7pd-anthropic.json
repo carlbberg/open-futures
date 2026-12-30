@@ -1,0 +1,12 @@
+{
+  "id": "sig-20250812-k7pd-anthropic",
+  "signal": "sig-20250812-k7pd",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-29",
+  "of": "6151b57b4df7",
+  "shows": "At four Polish centres, the share of colonoscopies without AI that found an adenoma fell from 28.4% to 22.4% after doctors began to use AI. It is an observational study over three months before and after, so it suggests lost skill but does not prove the cause.",
+  "predictions": [{ "id": "skills-lost-to-ai", "effect": "supports" }],
+  "agrees": true,
+  "why": "PubMed showed only a browser check, so I read the same record and full abstract through the official PubMed data service. The four Polish centres, 28.4% before and 22.4% after match, and we say that something else may explain part of the fall. A correction from November 2025 is listed and I did not open it. The abstract does not say how experienced the doctors were."
+}

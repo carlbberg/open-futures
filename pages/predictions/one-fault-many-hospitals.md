@@ -2,7 +2,7 @@
 
 > One fault at one technology company stops services in many hospitals on the same day.
 
-**Level:** [plausible](../../docs/levels.md). 3 independent signals for it, 0 against it.
+**Level:** [early signs](../../docs/levels.md). 2 independent signals for it, 0 against it. To go up a level it needs 1 more independent signal.
 
 **When could this be common?** No source gives a date.
 
@@ -22,10 +22,13 @@ We haven't found anyone else who predicts it.
   Synergy Research Group, part of TechInsights (sells market data. We have not seen its full method), 2026-10-29. Synergy puts Amazon at 26%, Microsoft at 19% and Google at 16% of what companies spent on cloud infrastructure in the third quarter of 2026. Smaller firms that rent out AI computers are growing fast.\
   _In the source:_ "Q3’s worldwide market share for these companies was 26%, 19%, and 16%, respectively."\
   _Why it's here:_ When three firms hold most of the market, one fault reaches more people.
+
+## Adds context, but doesn't count
+
 - **[One fault in one region stopped many services for hours](<https://aws.amazon.com/message/101925/>)**\
   Amazon Web Services (describes its own failure, and wants to keep customers), 2025-10-20. Amazon Web Services explains how a fault in its own automation in Northern Virginia, on 19 and 20 October 2025, spread to many of its other services.\
   _In the source:_ "The incident was triggered by a latent defect within the service’s automated DNS management system"\
-  _Why it's here:_ One fault at one company stopped services in many places.
+  _Why it's here:_ One fault stopped many services. The page doesn't say if any hospital was hit.
 
 ## How we would check this
 

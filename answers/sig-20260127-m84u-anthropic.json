@@ -1,0 +1,15 @@
+{
+  "id": "sig-20260127-m84u-anthropic",
+  "signal": "sig-20260127-m84u",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "184d21116a80",
+  "shows": "In Finland, jobs for young people fell a little. The authors link it to the age of the workers, and not to AI.",
+  "predictions": [
+    { "id": "fewer-first-jobs", "effect": "context" },
+    { "id": "experts-run-short", "effect": "context" }
+  ],
+  "agrees": true,
+  "why": "I read the paper again. It says that the trends reflect the age of the population rather than AI, so that part stays, in clearer words. The link is context."
+}

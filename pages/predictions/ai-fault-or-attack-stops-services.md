@@ -15,6 +15,16 @@ The sentence at the top is our wording. These sources say it in their own words.
   _In the source:_ "An AI-generated bug or regression will cause a global outage across multiple industries."\
   _Compared with our sentence:_ Same event, but only for faulty code. The prediction also covers attacks, adds a number of countries, and gives it until 2030.
 
+## Others who talk about it
+
+They don't predict it. They ask for it, plan it, imagine it, or speak about something close.
+
+- **[Cyber attacks on critical infrastructure will get bigger in 2027](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
+  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman expects cyber incidents to surge in 2027 as attack costs fall and know-how spreads. He warns that critical national infrastructure cannot keep pace. He expects the next major attack to be bigger and reach wider.\
+  _In the source:_ "Cyber incidents will explode as the cost of attacks plummet, the know-how proliferates, and critical national infrastructure just can’t keep pace."\
+  _Checked by:_ two AIs\
+  _Compared with our sentence:_ He expects bigger attacks, but doesn't say that AI runs them or how many countries they reach.
+
 ## Points towards it
 
 - **[At least 34 banks in Bangladesh cut online services after attacks](<https://thenextweb.com/news/bangladesh-banks-cyberattacks-online-services-bank-of-india>)**\
@@ -61,6 +71,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 6 source records. Last looked at on 2026-12-27.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/ai-fault-or-attack-stops-services.json)

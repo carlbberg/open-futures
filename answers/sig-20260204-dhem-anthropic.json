@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260204-dhem-anthropic",
+  "signal": "sig-20260204-dhem",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "5989c944307d",
+  "shows": "TollBit counted one AI visit for every 31 by people at the end of 2025, and one for every 200 at the start.",
+  "predictions": [{ "id": "most-web-visits-by-ai", "effect": "supports" }],
+  "agrees": true,
+  "why": "The page doesn't say that these are the sites of its customers. I took that out, and added that some AI visits may be missed."
+}

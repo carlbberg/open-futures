@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261229-hu72-google",
+  "signal": "sig-20261229-hu72",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2026-12-30",
+  "of": "1afe68f4cb0d",
+  "shows": "In a 29 December 2026 post on X, Mustafa Suleyman predicts overwhelming pressure in 2027 to remove human AI researchers from the loop as recursive self-improvement accelerates.",
+  "predictions": [{ "id": "ai-does-ai-research", "effect": "expects" }],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}

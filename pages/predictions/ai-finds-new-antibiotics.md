@@ -12,6 +12,16 @@
 
 We haven't found anyone else who predicts it.
 
+## Others who talk about it
+
+They don't predict it. They ask for it, plan it, imagine it, or speak about something close.
+
+- **[AI will design biology breakthroughs faster than labs can test them in 2027](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
+  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman expects AI to design proteins, antibodies and gene therapies faster than labs can test them. He expects breakthroughs on paper every month in 2027. He says that testing will be the slow part, and that animal and patient studies still take years.\
+  _In the source:_ "AI will design proteins, antibodies and gene therapies faster than labs can test them."\
+  _Checked by:_ two AIs\
+  _Compared with our sentence:_ He expects rapid AI drug design on paper in 2027, while noting that animal and patient trials still take years.
+
 ## Points towards it
 
 - **[Antibiotics designed with AI worked in mice](<https://news.mit.edu/2025/using-generative-ai-researchers-design-compounds-kill-drug-resistant-bacteria-0814>)**\
@@ -54,6 +64,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 5 source records. Last looked at on 2026-12-26.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/ai-finds-new-antibiotics.json)

@@ -1,0 +1,12 @@
+{
+  "id": "sig-20250205-n3nr-openai",
+  "signal": "sig-20250205-n3nr",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "c2046f85567c",
+  "shows": "Participants who practised with AI exerted less effort yet wrote better cover letters on later unaided tests. The experiments address learning rather than long-term loss of established professional skills.",
+  "predictions": [],
+  "agrees": true,
+  "why": "The randomized comparison confirms lower effort during practice and better unaided cover letters. The other experiments also found learning gains. The summary preserves the narrow task and does not extrapolate to experienced workers over years."
+}

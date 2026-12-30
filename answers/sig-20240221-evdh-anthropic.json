@@ -1,0 +1,15 @@
+{
+  "id": "sig-20240221-evdh-anthropic",
+  "signal": "sig-20240221-evdh",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "765f134cde0a",
+  "shows": "At least 54 of 61 UK organisations kept the four-day week a year later, and at least 31 made it permanent.",
+  "predictions": [
+    { "id": "shorter-week", "effect": "context" },
+    { "id": "four-day-week", "effect": "supports" }
+  ],
+  "agrees": true,
+  "why": "The page and the report don't say that the organisations volunteered. I took that out. The page gives no hours, so the link to a shorter week is context."
+}

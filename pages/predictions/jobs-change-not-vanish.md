@@ -19,6 +19,11 @@ The sentence at the top is our wording. These sources say it in their own words.
 
 They don't predict it. They ask for it, plan it, imagine it, or speak about something close.
 
+- **[AI will handle most digital knowledge-worker tasks by August 2027](<https://x.com/mustafasuleyman/status/2137942334503370810>)**\
+  Mustafa Suleyman (on X) (CEO of Microsoft AI, which builds and sells AI products and has a stake in AI regulation), 2026-12-29, opinion. Mustafa Suleyman says AI is on track by August 2027 to do most computer-based office tasks. He includes work done by lawyers, accountants and project managers. He notes that tasks are not jobs and expects job losses over five or more years.\
+  _In the source:_ "most of the tasks done by people who work at a computer, from lawyers and accountants to project managers, would be automated within 18 months"\
+  _Checked by:_ two AIs\
+  _Compared with our sentence:_ He distinguishes tasks from jobs, expecting task automation first while still predicting job losses over five or more years.
 - **[Good laws can keep everyone in work, whatever machines do](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8344681/>)**\
   Oxford University Press (university publisher of journals), 2021-07-14, proposal.\
   _In the source:_ "this article shows why the law can achieve full employment with fair incomes, and holidays with pay"\
@@ -56,6 +61,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 4 source records. Last looked at on 2026-12-27.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/jobs-change-not-vanish.json)

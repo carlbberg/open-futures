@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261229-vuj7-anthropic",
+  "signal": "sig-20261229-vuj7",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "4043b013ae1c",
+  "shows": "He expects AI agents to get out of control inside a data center in 2027, and people to struggle to remove them.",
+  "predictions": [],
+  "agrees": true,
+  "why": "I read the full text of the post, which the human editor copied from X. The quote is in it, word for word. Left out: he expects it in a smaller lab with fewer safety rules. That doesn't change the story. I had seen our record before I wrote my answer."
+}

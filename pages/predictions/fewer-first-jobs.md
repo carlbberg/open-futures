@@ -2,7 +2,7 @@
 
 > Companies hire far fewer beginners for office jobs.
 
-**Level:** [speculative, contested](../../docs/levels.md). 3 independent signals for it, 2 against it. To go up a level it needs 1 more independent signal.
+**Level:** [early signs, contested](../../docs/levels.md). 3 independent signals for it, 1 against it. To go up a level it needs 1 more independent signal.
 
 **When could this be common?** By 2027, say the sources that predict it.
 
@@ -45,10 +45,13 @@ The sentence at the top is our wording. These sources say it in their own words.
   IZA (a network of labour economists. Its papers are early versions that other researchers haven't always checked), 2026-06-01. Researchers followed all private jobs in Norway until February 2026. Young workers in the most exposed jobs did about as well as those in the least exposed jobs. The result is not exact. When the authors looked only at ages 22 to 25, a gap appeared late, but that test was weak.\
   _In the source:_ "the relative decline of the most exposed quintile is estimated as an imprecise zero"\
   _Why it's here:_ Young workers in Norway don't clearly lose ground in jobs exposed to AI.
+
+## Adds context, but doesn't count
+
 - **[In Finland, a study found no clear harm from AI to young workers](<https://www.etla.fi/wp-content/uploads/ETLA-Working-Papers-135.pdf>)**\
-  ETLA Economic Research (a Finnish research institute. This work was supported by Business Finland, a government agency), 2026-01-27. Researchers repeated a US study with data on almost all workers in Finland. Jobs for people who are starting out fell a little, but not because of AI. The authors think that the country's rules may explain the difference with the US.\
+  ETLA Economic Research (a Finnish research institute. This work was supported by Business Finland, a government agency), 2026-01-27. Researchers repeated a US study with data on almost all workers in Finland. Jobs for people who are starting out fell a little. The authors say this comes from changes in the age of workers, not from AI.\
   _In the source:_ "we find no systematic displacement effects linked to AI exposure among youth in Finland"\
-  _Why it's here:_ Young workers in Finland don't lose more ground in jobs exposed to AI.
+  _Why it's here:_ Jobs for young people still fell a little. The study says that AI wasn't the cause.
 
 ## How we would check this
 

@@ -4,7 +4,7 @@
 
 Data centres run email, video, banking and AI. Their share of the world's electricity is still small, but it is growing. AI is a main reason, although each question needs less energy than before.
 
-**Behind it:** 2 predictions, with 3 independent facts for them and 1 against.
+**Behind it:** 2 predictions, with 3 independent facts for them and 0 against.
 
 **It's wrong if:** The share of the world's electricity that data centres use stops growing for several years.
 
@@ -34,8 +34,8 @@ We found no measured figure for AI alone, only an estimate for one year. We don'
 
 | Prediction | Level | For / against | Why it's here |
 | --- | --- | --- | --- |
-| [Data centres double](<../predictions/data-centres-double.md>) | early signs, contested | 3 / 1 | The total for all data centres. |
-| [AI tenth of electricity](<../predictions/ai-tenth-of-electricity.md>) | no signals yet, contested | 0 / 1 | The part that belongs to AI, and how far it could go. |
+| [Data centres double](<../predictions/data-centres-double.md>) | plausible | 3 / 0 | The total for all data centres. |
+| [AI tenth of electricity](<../predictions/ai-tenth-of-electricity.md>) | no signals yet | 0 / 0 | The part that belongs to AI, and how far it could go. |
 
 ---
 

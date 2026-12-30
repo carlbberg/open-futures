@@ -2,7 +2,7 @@
 
 > People, not robots, still give most of the care that older people get.
 
-**Level:** [speculative](../../docs/levels.md). 1 independent signal for it, 0 against it. To go up a level it needs 1 more independent signal.
+**Level:** [no signals yet](../../docs/levels.md). 0 independent signals for it, 0 against it. To go up a level it needs a first signal for it.
 
 **When could this be common?** No source gives a date.
 
@@ -15,12 +15,12 @@ The sentence at the top is our wording. These sources say it in their own words.
   _In the source:_ "for the foreseeable future, human caregivers will remain integral to older adults’ care, working alongside SARs in both formal and informal settings"\
   _Compared with our sentence:_ It says the same. SARs are robots made to keep people company.
 
-## Points towards it
+## Adds context, but doesn't count
 
 - **[About one in four care providers in Japan had any care robot](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12910932/>)**\
-  Springer Nature (commercial publisher of journals), 2026-02-18. The study used surveys of 4,688 providers of homes for older people, over three years. 26.7% had at least one robot, for lifting, washing, watching or company. The authors say that use is still limited.\
+  Springer Nature (commercial publisher of journals), 2026-02-18. The study used surveys of 4,688 providers of homes for older people, over three years. 26.7% had at least one robot for care. Only about half of the providers answered, so the figure may be off.\
   _In the source:_ "Of the 4,688 LTC providers, 1,250 (26.7%) adopted care robots."\
-  _Why it's here:_ Even in a country that promotes care robots, most providers had none.
+  _Why it's here:_ It counts providers with a robot. It doesn't count the hours of care that people give.
 
 ## How we would check this
 

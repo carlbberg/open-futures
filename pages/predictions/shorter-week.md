@@ -2,7 +2,7 @@
 
 > Full-time workers work fewer days or hours a week.
 
-**Level:** [early signs](../../docs/levels.md). 2 independent signals for it, 0 against it. To go up a level it needs 1 more independent signal.
+**Level:** [speculative](../../docs/levels.md). 1 independent signal for it, 0 against it. To go up a level it needs 1 more independent signal.
 
 **When could this be common?** By 2030, say the sources that predict it.
 
@@ -30,13 +30,10 @@ They don't predict it. They ask for it, plan it, imagine it, or speak about some
 
 ## Points towards it
 
-- **[Most companies kept the four-day week a year after the trial](<https://autonomy.work/portfolio/making-it-stick/>)**\
-  Autonomy Institute (think tank that supports a shorter working week), 2024-02-21. Of 61 organisations in the UK trial of 2022, at least 54 still had the policy a year later, and at least 31 had made it permanent. The organisations had volunteered, so they are not typical.\
-  _In the source:_ "at least 54 have confirmed that they are still operating the policy one year later (89%)"\
-  _Why it's here:_ Most companies that tried a shorter week kept it. The authors campaign for a shorter week.
 - **[Most workers in Iceland won shorter hours or the right to them](<https://autonomy.work/wp-content/uploads/2021/06/ICELAND_4DW.pdf>)**\
   Autonomy Institute (think tank that supports a shorter working week), 2021-06-01. After two trials with more than 2,500 people, unions agreed on shorter hours. Many went from 40 hours a week to 35 or 36. The authors support a shorter week.\
   _In the source:_ "roughly 86% of Iceland’s entire working population has now either moved to working shorter hours or have gained the right"\
+  _Checked by:_ two AIs\
   _Why it's here:_ Many workers moved close to 35 hours. The authors campaign for a shorter week.
 
 ## Adds context, but doesn't count
@@ -45,6 +42,10 @@ They don't predict it. They ask for it, plan it, imagine it, or speak about some
   Senado Federal (Brazil) (reports on its own votes), 2026-10-14. The change to the constitution cuts the longest week from 44 to 40 hours, with two days off and the same pay. It passed by 75 votes to 1. The Senate said that it would now become part of the constitution.\
   _In the source:_ "o texto reduz a jornada máxima de trabalho semanal de 44 para 40 horas"\
   _Why it's here:_ Legal hours fall in a large country, but not to 35.
+- **[Most companies kept the four-day week a year after the trial](<https://autonomy.work/portfolio/making-it-stick/>)**\
+  Autonomy Institute (think tank that supports a shorter working week), 2024-02-21. In the UK trial of 2022, 61 organisations tried a four-day week. A year later, at least 54 still had it, and at least 31 had made it permanent. Only 28 joined the longer study.\
+  _In the source:_ "at least 54 have confirmed that they are still operating the policy one year later (89%)"\
+  _Why it's here:_ It shows companies that keep a four-day week. The page doesn't say how many hours people work.
 
 ## How we would check this
 
@@ -67,6 +68,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 6 source records. Last looked at on 2026-12-26.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/shorter-week.json)
