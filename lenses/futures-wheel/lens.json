@@ -1,0 +1,24 @@
+{
+  "id": "futures-wheel",
+  "question": {
+    "en": "If this happens, what comes next?",
+    "pt-BR": "Se isso acontecer, o que vem depois?"
+  },
+  "method": {
+    "name": "Futures Wheel",
+    "by": "Jerome C. Glenn",
+    "year": 1971,
+    "url": "https://mcguinnessinstitute.org/wp-content/uploads/2024/11/06-FuturesWheel.pdf"
+  },
+  "limits": {
+    "stones": [4, 6],
+    "next_first": [3, 3],
+    "next_later": [1, 2],
+    "deepest": 3,
+    "question": 60,
+    "short": 34,
+    "says": 100,
+    "because": 120,
+    "facts": 3
+  }
+}

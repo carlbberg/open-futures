@@ -1,0 +1,21 @@
+{
+  "name": "open-futures-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "check": "tsc && vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/karla": "^6.0.1",
+    "@fontsource/young-serif": "^6.0.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

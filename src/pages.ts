@@ -59,13 +59,13 @@ const NAMES: Record<string, string> = {
 };
 
 /** Records are plain text, so nothing in them may turn into formatting, a link or HTML. */
-const text = (s: string): string =>
+export const text = (s: string): string =>
   s
     .replace(/\s+/g, " ")
     .trim()
     .replace(/[\\`*_[\]<>|~$#]/g, "\\$&")
     .replace(/&/g, "&amp;");
-const link = (label: string, to: string): string =>
+export const link = (label: string, to: string): string =>
   `[${text(label)}](<${to.replace(/[<>\s]/g, encodeURIComponent)}>)`;
 
 /** A page has a short name too, so its id is written as words. */

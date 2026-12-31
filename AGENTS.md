@@ -37,4 +37,7 @@ npm run build
   if they don't match.
 - When a page, a rule or a script gets in your way during a job, write it down with the command `note`. It is
   how the skills get better. Don't fix the skill yourself.
+- `lenses/` holds what we read into the predictions, and `site/` draws it. Read `docs/lenses.md` before you touch either. Never
+  put evidence into a lens: it names predictions, and the build adds the rest. After a change in `site/`, run
+  `npm run build && npm --prefix site run check` and look at it on a phone too.
 - Never put a key in a file.
