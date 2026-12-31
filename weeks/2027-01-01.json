@@ -3,7 +3,7 @@
   "since": "c9b0a606d5f8d573775ef0015fddf4aded4a5ae5",
   "until": "c9b0a606d5f8d573775ef0015fddf4aded4a5ae5",
   "written_by": "anthropic",
-  "argued_by": null,
+  "argued_by": "openai",
   "summary": "This is the first weekly page, so there is no older week to compare it with. We read four trends again, and three still hold. One sentence in the fourth was wrong, and that is card 2.",
   "numbers": {},
   "cards": [
@@ -20,7 +20,7 @@
       "kind": "read",
       "changes": ["skills/check-signals/SKILL.md: a rule, a tool or a text"],
       "reason": "This rule is already in use. Pull request 58 put it into the draft on 30 December. The script still lists the old branch, so it shows up here. A yes changes nothing. A no means that somebody has to take the rule out again.",
-      "against": "",
+      "against": "The old rule already told checkers to reject summaries that left out a crucial fact. A checker can now write “nothing important” without naming a single result they checked. A yes here would leave that weakness in place.",
       "answer": null,
       "note": ""
     },
@@ -37,7 +37,7 @@
       "kind": "read",
       "changes": ["less-practice-at-skilled-work: trend changed"],
       "reason": "The old text said that people used AI for about ten minutes. The study is by Grace Liu and others, on arXiv. It saw the effect after a session of 10 to 15 minutes. That includes the part without AI. A yes puts the new sentence in and approves the whole text again.",
-      "against": "",
+      "against": "The new sentence still puts Liu’s volunteers alongside experienced doctors. Liu’s team tested people immediately after removing AI and could not say whether the effect lasted even hours. A brief drop in performance tells us little about experts losing skills over time.",
       "answer": null,
       "note": ""
     }
