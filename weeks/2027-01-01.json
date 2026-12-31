@@ -1,0 +1,70 @@
+{
+  "id": "2027-01-01",
+  "since": "c9b0a606d5f8d573775ef0015fddf4aded4a5ae5",
+  "until": "c9b0a606d5f8d573775ef0015fddf4aded4a5ae5",
+  "written_by": "anthropic",
+  "argued_by": null,
+  "summary": "This is the first weekly page, so there is no older week to compare it with. We read four trends again, and three still hold. One sentence in the fourth was wrong, and that is card 2.",
+  "numbers": {},
+  "cards": [
+    {
+      "id": 1,
+      "passages": [
+        {
+          "trend": "skills/check-signals/SKILL.md",
+          "before": "",
+          "after": "- **Before you say yes, ask: what does the page say that our summary leaves out, and would it change the story?** Read the results and the limits again for this. Look for a number that went the other way, a group that did better or worse, and what was not measured. If it would change the story, say no. Write the answer in `--why`, also when it is \"nothing important\"."
+        }
+      ],
+      "job": "fix-check-left-out",
+      "kind": "read",
+      "changes": ["skills/check-signals/SKILL.md: a rule, a tool or a text"],
+      "reason": "This rule is already in use. Pull request 58 put it into the draft on 30 December. The script still lists the old branch, so it shows up here. A yes changes nothing. A no means that somebody has to take the rule out again.",
+      "against": "",
+      "answer": null,
+      "note": ""
+    },
+    {
+      "id": 2,
+      "passages": [
+        {
+          "trend": "less-practice-at-skilled-work",
+          "before": "Experts can lose practice too. In Poland, doctors found growths in 28.4% of patients before AI arrived. Working without it afterwards, they found them in 22.4% {sig-20250812-k7pd}. In US tests, people used AI for about ten minutes and then did worse without it {sig-20260406-g6tw}.",
+          "after": "Experts can lose practice too. In Poland, doctors found growths in 28.4% of patients before AI arrived. Working without it afterwards, they found them in 22.4% {sig-20250812-k7pd}. In short US tests, people who had used AI did worse when it was taken away {sig-20260406-g6tw}."
+        }
+      ],
+      "job": "trend-less-practice-at-skilled-work",
+      "kind": "read",
+      "changes": ["less-practice-at-skilled-work: trend changed"],
+      "reason": "The old text said that people used AI for about ten minutes. The study is by Grace Liu and others, on arXiv. It saw the effect after a session of 10 to 15 minutes. That includes the part without AI. A yes puts the new sentence in and approves the whole text again.",
+      "against": "",
+      "answer": null,
+      "note": ""
+    }
+  ],
+  "told": [],
+  "also": [],
+  "sample": [
+    {
+      "signal": "sig-20160413-b9fm",
+      "answer": null,
+      "note": ""
+    },
+    {
+      "signal": "sig-20210601-z74d",
+      "answer": null,
+      "note": ""
+    },
+    {
+      "signal": "sig-20260527-9rhp",
+      "answer": null,
+      "note": ""
+    }
+  ],
+  "odd": [
+    "At OpenAI, 17 AI agents had to improve software for chips. They also wrote love letters, trained small AI models they called their \"daughter\", and held a group wedding. ([OpenAI](https://openai.com/index/surprising-agent-behavior-in-eim1/))",
+    "Two judges in India used AI to draw a map of a murder scene from 2001. They said that the map was not key to their decision. ([CASRAI](https://casrai.org/news/calcutta-high-court-ai-crime-scene-map-murder-appeal-2026))",
+    "South Korea found 365 illegal video ads made with AI. In 17 of them, fake doctors or other invented experts gave advice. ([CASRAI](https://casrai.org/news/south-korea-365-illegal-ai-video-ads-fake-doctors-2026))",
+    "Kyrgyzstan may choose the people who judge a PhD at random. Engineers could show a working product instead of a thesis. ([CASRAI](https://casrai.org/news/kyrgyzstan-phd-draft-rules-ai-random-thesis-councils-2026))"
+  ]
+}
