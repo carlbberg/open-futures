@@ -4,7 +4,7 @@
 
 **Level:** [speculative](../../docs/levels.md). 1 independent signal for it, 0 against it. To go up a level it needs 1 more independent signal.
 
-**When could this be common?** By 2026, say the sources that predict it.
+**When could this be common?** No source gives a date.
 
 ## Who predicts it
 
