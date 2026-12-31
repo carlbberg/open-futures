@@ -1,0 +1,994 @@
+{
+  "id": "2026-12",
+  "lens": "futures-triangle",
+  "written_on": "2026-12-31",
+  "added_by": "Claude, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null,
+  "questions": [
+    {
+      "id": "first-doctor",
+      "prediction": "visits-without-doctor",
+      "name": {
+        "en": "First doctor",
+        "pt-BR": "Primeiro médico"
+      },
+      "question": {
+        "en": "Will AI be your first doctor?",
+        "pt-BR": "A IA vai ser seu primeiro médico?"
+      },
+      "push": {
+        "strands": [
+          {
+            "id": "already-ask",
+            "signal": "sig-20261215-6kk6",
+            "of": "visits-without-doctor",
+            "short": {
+              "en": "Some already ask",
+              "pt-BR": "Tem gente que já pergunta"
+            },
+            "because": {
+              "en": "When asking a machine turns into a habit, the waiting room may come second.",
+              "pt-BR": "Quando perguntar à máquina vira hábito, a sala de espera pode ficar para depois."
+            }
+          },
+          {
+            "id": "more-patients",
+            "prediction": "many-more-older-people",
+            "short": {
+              "en": "Longer lines",
+              "pt-BR": "Filas maiores"
+            },
+            "because": {
+              "en": "More older people may need more doctors. In a long line, a quick answer looks good.",
+              "pt-BR": "Mais idosos podem precisar de mais médicos. Numa fila longa, uma resposta rápida cai bem."
+            }
+          },
+          {
+            "id": "phone-at-night",
+            "short": {
+              "en": "The phone is right there",
+              "pt-BR": "O celular está ali do lado"
+            },
+            "says": {
+              "en": "At night, your phone may be closer than any clinic.",
+              "pt-BR": "De madrugada, o celular pode estar mais perto do que qualquer clínica."
+            },
+            "because": {
+              "en": "We may ask whoever answers first.",
+              "pt-BR": "A gente pode acabar perguntando a quem responde primeiro."
+            }
+          }
+        ],
+        "wins": {
+          "en": "You could tell your phone about the cough first, simply because everybody does.",
+          "pt-BR": "Você poderia contar da tosse primeiro ao celular, só porque todo mundo faz assim."
+        }
+      },
+      "pull": {
+        "strands": [
+          {
+            "id": "better-than-the-best",
+            "signal": "sig-20261229-rh98",
+            "of": "visits-without-doctor",
+            "short": {
+              "en": "Better than the best",
+              "pt-BR": "Melhor que os melhores"
+            },
+            "because": {
+              "en": "If that came true, asking a person first could start to feel like a risk.",
+              "pt-BR": "Se isso virasse verdade, perguntar primeiro a uma pessoa poderia até parecer um risco."
+            }
+          },
+          {
+            "id": "no-silly-question",
+            "short": {
+              "en": "No question is silly",
+              "pt-BR": "Nenhuma pergunta é boba"
+            },
+            "says": {
+              "en": "Anyone could ask anything, at any hour, without feeling ashamed.",
+              "pt-BR": "Qualquer um poderia perguntar qualquer coisa, a qualquer hora, sem vergonha."
+            },
+            "because": {
+              "en": "Some worries may never reach a doctor, because it feels silly to ask.",
+              "pt-BR": "Algumas preocupações talvez nunca cheguem ao médico, porque perguntar parece bobagem."
+            }
+          }
+        ],
+        "wins": {
+          "en": "A small worry could get a good answer right away, even far from any hospital.",
+          "pt-BR": "Uma preocupação pequena poderia ter uma boa resposta na hora, mesmo longe de um hospital."
+        }
+      },
+      "weight": {
+        "strands": [
+          {
+            "id": "rather-wait",
+            "signal": "sig-20260527-9rhp",
+            "of": "ai-clinics-for-rural-areas",
+            "short": {
+              "en": "Many would rather wait",
+              "pt-BR": "Muita gente prefere esperar"
+            },
+            "because": {
+              "en": "Being ill can be scary. We may want a face, and not only an answer.",
+              "pt-BR": "Ficar doente pode dar medo. Talvez a gente queira um rosto, e não só uma resposta."
+            }
+          },
+          {
+            "id": "kiosks-that-closed",
+            "signal": "sig-20241121-3kfs",
+            "of": "visits-without-doctor",
+            "short": {
+              "en": "The kiosks that closed",
+              "pt-BR": "As cabines que fecharam"
+            },
+            "because": {
+              "en": "A machine can be ready long before patients, places and prices are.",
+              "pt-BR": "Uma máquina pode ficar pronta bem antes dos pacientes, dos lugares e dos preços."
+            }
+          },
+          {
+            "id": "who-answers",
+            "short": {
+              "en": "Somebody has to answer for it",
+              "pt-BR": "Alguém precisa responder por isso"
+            },
+            "says": {
+              "en": "A doctor can be held responsible. With an AI, it may not be clear who is.",
+              "pt-BR": "Um médico responde pelo que faz. Com uma IA, pode não ficar claro quem responde."
+            },
+            "because": {
+              "en": "Rules like this may feel slow. They could also protect you on a bad day.",
+              "pt-BR": "Regras assim podem parecer lentas. Mas podem proteger você num dia ruim."
+            }
+          }
+        ],
+        "wins": {
+          "en": "You might still sit in a waiting room, and somebody who knows your name calls you in.",
+          "pt-BR": "Você talvez ainda espere numa salinha, até alguém que sabe seu nome chamar você."
+        }
+      }
+    },
+    {
+      "id": "four-days",
+      "prediction": "four-day-week",
+      "name": {
+        "en": "Four days",
+        "pt-BR": "Quatro dias"
+      },
+      "question": {
+        "en": "Will you work four days a week?",
+        "pt-BR": "Você vai trabalhar quatro dias por semana?"
+      },
+      "push": {
+        "strands": [
+          {
+            "id": "iceland",
+            "signal": "sig-20210601-z74d",
+            "of": "shorter-week",
+            "short": {
+              "en": "Iceland cut its hours",
+              "pt-BR": "A Islândia cortou horas"
+            },
+            "because": {
+              "en": "It isn't four days yet. But it shows that hours can be agreed on, and not only dreamed of.",
+              "pt-BR": "Ainda não são quatro dias. Mas mostra que dá para combinar horas, e não só sonhar com elas."
+            }
+          },
+          {
+            "id": "tried-and-kept",
+            "signal": "sig-20240221-evdh",
+            "of": "four-day-week",
+            "short": {
+              "en": "They tried it and kept it",
+              "pt-BR": "Testaram e mantiveram"
+            },
+            "because": {
+              "en": "A boss may find it easier to copy others than to go first.",
+              "pt-BR": "Um chefe pode achar mais fácil copiar os outros do que ser o primeiro."
+            }
+          },
+          {
+            "id": "hours-by-law",
+            "prediction": "work-shared-by-law",
+            "short": {
+              "en": "The law could step in",
+              "pt-BR": "A lei pode entrar em cena"
+            },
+            "because": {
+              "en": "If a law cuts hours, one whole day off could be the simplest way to do it.",
+              "pt-BR": "Se uma lei cortar horas, um dia inteiro de folga poderia ser o jeito mais simples."
+            }
+          }
+        ],
+        "wins": {
+          "en": "Four days could become normal quietly, one workplace after another.",
+          "pt-BR": "Quatro dias poderiam virar o normal sem alarde, uma empresa depois da outra."
+        }
+      },
+      "pull": {
+        "strands": [
+          {
+            "id": "day-of-your-own",
+            "short": {
+              "en": "A day that is yours",
+              "pt-BR": "Um dia só seu"
+            },
+            "says": {
+              "en": "One free day in the week could belong to nobody but you.",
+              "pt-BR": "Um dia livre na semana poderia ser só seu, e de mais ninguém."
+            },
+            "because": {
+              "en": "It is easy to picture, so it may be easy to want.",
+              "pt-BR": "É fácil de imaginar, então pode ser fácil de querer."
+            }
+          },
+          {
+            "id": "more-than-a-job",
+            "prediction": "group-matters-more-than-job",
+            "short": {
+              "en": "You are more than your job",
+              "pt-BR": "Você é mais que seu emprego"
+            },
+            "because": {
+              "en": "With more free time, a band, a team or a garden could say more about you.",
+              "pt-BR": "Com mais tempo livre, uma banda, um time ou uma horta poderiam dizer mais sobre você."
+            }
+          },
+          {
+            "id": "many-expect-it",
+            "signal": "sig-20220901-ehpv",
+            "of": "four-day-week",
+            "short": {
+              "en": "Many expect it",
+              "pt-BR": "Muita gente espera por isso"
+            },
+            "because": {
+              "en": "What people expect, they may start to ask for.",
+              "pt-BR": "O que as pessoas esperam, elas podem começar a pedir."
+            }
+          }
+        ],
+        "wins": {
+          "en": "On Thursday evening it could already feel like Friday, and Friday is for what you love.",
+          "pt-BR": "Na quinta à noite já poderia parecer sexta, e a sexta seria para o que você ama."
+        }
+      },
+      "weight": {
+        "strands": [
+          {
+            "id": "always-open",
+            "short": {
+              "en": "Somebody has to be there",
+              "pt-BR": "Alguém tem que estar lá"
+            },
+            "says": {
+              "en": "Hospitals, shops and buses may still need people every day.",
+              "pt-BR": "Hospitais, lojas e ônibus podem continuar precisando de gente todo dia."
+            },
+            "because": {
+              "en": "Somebody's free day could be the day when you need help.",
+              "pt-BR": "O dia de folga de alguém poderia ser o dia em que você precisa de ajuda."
+            }
+          },
+          {
+            "id": "same-work",
+            "short": {
+              "en": "The same work in less time",
+              "pt-BR": "O mesmo trabalho em menos tempo"
+            },
+            "says": {
+              "en": "Some work may not shrink. It could just get more hurried.",
+              "pt-BR": "Alguns trabalhos talvez não encolham. Poderiam só ficar mais corridos."
+            },
+            "because": {
+              "en": "A short week that leaves you exhausted would miss the point.",
+              "pt-BR": "Uma semana curta que deixa você exausto perderia o sentido."
+            }
+          }
+        ],
+        "wins": {
+          "en": "Five days might stay, and so might the doors that are open when you need them.",
+          "pt-BR": "Os cinco dias talvez fiquem, e também as portas abertas quando você precisa."
+        }
+      }
+    },
+    {
+      "id": "first-job",
+      "prediction": "fewer-first-jobs",
+      "name": {
+        "en": "First job",
+        "pt-BR": "Primeiro emprego"
+      },
+      "question": {
+        "en": "Will it be harder to get your first job?",
+        "pt-BR": "Vai ser mais difícil conseguir o primeiro emprego?"
+      },
+      "push": {
+        "strands": [
+          {
+            "id": "sweden",
+            "signal": "sig-20260316-9mvj",
+            "of": "fewer-first-jobs",
+            "short": {
+              "en": "It shows in Sweden",
+              "pt-BR": "Já aparece na Suécia"
+            },
+            "because": {
+              "en": "One country isn't every country. But others may be watching.",
+              "pt-BR": "Um país não é todos os países. Mas outros podem estar de olho."
+            }
+          },
+          {
+            "id": "leaders-say-so",
+            "signal": "sig-20260604-564w",
+            "of": "fewer-first-jobs",
+            "short": {
+              "en": "Some bosses say so",
+              "pt-BR": "Alguns chefes dizem que sim"
+            },
+            "because": {
+              "en": "When some companies stop hiring beginners, others may do the same.",
+              "pt-BR": "Quando algumas empresas param de contratar iniciantes, outras podem fazer igual."
+            }
+          },
+          {
+            "id": "simple-parts",
+            "prediction": "ai-writes-all-code",
+            "short": {
+              "en": "AI takes the simple parts",
+              "pt-BR": "A IA fica com a parte simples"
+            },
+            "because": {
+              "en": "Beginners often learn on simple tasks. AI may take those first.",
+              "pt-BR": "Quem começa costuma aprender com tarefas simples. A IA pode ficar com elas primeiro."
+            }
+          },
+          {
+            "id": "teaching-takes-time",
+            "short": {
+              "en": "Teaching takes time",
+              "pt-BR": "Ensinar leva tempo"
+            },
+            "says": {
+              "en": "Showing somebody how it works could cost hours that a busy team doesn't have.",
+              "pt-BR": "Mostrar como se faz poderia custar horas que uma equipe corrida não tem."
+            },
+            "because": {
+              "en": "Asking an AI may look faster than teaching a person.",
+              "pt-BR": "Pedir a uma IA pode parecer mais rápido do que ensinar uma pessoa."
+            }
+          }
+        ],
+        "wins": {
+          "en": "You could look for a long time, because every team already has its AI.",
+          "pt-BR": "Você poderia procurar por muito tempo, porque cada equipe já tem a sua IA."
+        }
+      },
+      "pull": {
+        "strands": [
+          {
+            "id": "some-see-it-coming",
+            "signal": "sig-20261217-9d8u",
+            "of": "fewer-first-jobs",
+            "short": {
+              "en": "Somebody sees it coming",
+              "pt-BR": "Tem quem já espere por isso"
+            },
+            "because": {
+              "en": "If companies expect it, they may plan for it, and so help it to happen.",
+              "pt-BR": "Se as empresas esperam por isso, podem se planejar, e assim ajudar a acontecer."
+            }
+          },
+          {
+            "id": "skip-the-boring-part",
+            "short": {
+              "en": "Skip the boring part",
+              "pt-BR": "Pular a parte chata"
+            },
+            "says": {
+              "en": "You could skip the years of copying numbers from one table to another.",
+              "pt-BR": "Você poderia pular os anos de copiar números de uma tabela para outra."
+            },
+            "because": {
+              "en": "Some people would love to start with the interesting part.",
+              "pt-BR": "Algumas pessoas adorariam começar pela parte interessante."
+            }
+          },
+          {
+            "id": "own-boss",
+            "prediction": "start-own-company-first",
+            "short": {
+              "en": "Be your own boss",
+              "pt-BR": "Ser seu próprio chefe"
+            },
+            "because": {
+              "en": "If one person with AI could do a lot, waiting to be hired may feel slow.",
+              "pt-BR": "Se uma pessoa com IA pudesse fazer muito, esperar uma vaga pode parecer lento."
+            }
+          }
+        ],
+        "wins": {
+          "en": "You could start with a hard and interesting problem, with an AI at your side.",
+          "pt-BR": "Você poderia começar com um problema difícil e interessante, com uma IA do lado."
+        }
+      },
+      "weight": {
+        "strands": [
+          {
+            "id": "norway",
+            "signal": "sig-20260601-vk8a",
+            "of": "fewer-first-jobs",
+            "short": {
+              "en": "Not so in Norway",
+              "pt-BR": "Na Noruega, não"
+            },
+            "because": {
+              "en": "If young workers keep up in one country, others may manage it too.",
+              "pt-BR": "Se os jovens acompanham o ritmo em um país, talvez dê certo em outros também."
+            }
+          },
+          {
+            "id": "experts-were-beginners",
+            "prediction": "experts-run-short",
+            "short": {
+              "en": "Experts start as beginners",
+              "pt-BR": "Todo especialista já começou"
+            },
+            "because": {
+              "en": "If nobody is taught now, who could do the hard work later?",
+              "pt-BR": "Se ninguém aprende agora, quem poderia fazer o trabalho difícil depois?"
+            }
+          },
+          {
+            "id": "ai-can-teach",
+            "signal": "sig-20250205-n3nr",
+            "of": "experts-run-short",
+            "short": {
+              "en": "AI could teach them too",
+              "pt-BR": "A IA também poderia ensinar"
+            },
+            "because": {
+              "en": "It was a small task. Still, beginners who learn faster could be worth hiring.",
+              "pt-BR": "Era uma tarefa pequena. Mesmo assim, iniciantes que aprendem mais rápido poderiam valer a vaga."
+            }
+          },
+          {
+            "id": "a-first-chance",
+            "short": {
+              "en": "Somebody gave them a chance",
+              "pt-BR": "Alguém deu uma chance a eles"
+            },
+            "says": {
+              "en": "Some bosses may remember who gave them their first chance.",
+              "pt-BR": "Alguns chefes talvez se lembrem de quem deu a primeira chance a eles."
+            },
+            "because": {
+              "en": "A habit can be kind. This one could keep a door open.",
+              "pt-BR": "Um hábito pode ser gentil. Este poderia manter uma porta aberta."
+            }
+          }
+        ],
+        "wins": {
+          "en": "Somebody could still sit next to you in your first week, and show you how it is done.",
+          "pt-BR": "Alguém ainda poderia sentar do seu lado na primeira semana e mostrar como se faz."
+        }
+      }
+    },
+    {
+      "id": "growing-old",
+      "prediction": "companion-robots",
+      "name": {
+        "en": "Growing old",
+        "pt-BR": "Envelhecer"
+      },
+      "question": {
+        "en": "Will a robot keep you company when you are old?",
+        "pt-BR": "Um robô vai fazer companhia a você na velhice?"
+      },
+      "push": {
+        "strands": [
+          {
+            "id": "washington-pays",
+            "signal": "sig-20261101-wdsh",
+            "of": "companion-robots",
+            "short": {
+              "en": "One US state pays for one",
+              "pt-BR": "Um estado dos EUA já paga"
+            },
+            "because": {
+              "en": "When one public programme pays for a robot, others have something to copy.",
+              "pt-BR": "Quando um programa público paga por um robô, outros têm o que copiar."
+            }
+          },
+          {
+            "id": "shanghai-list",
+            "signal": "sig-20251203-5u6x",
+            "of": "companion-robots",
+            "short": {
+              "en": "On a list in Shanghai",
+              "pt-BR": "Na lista em Xangai"
+            },
+            "because": {
+              "en": "On an ordinary list, a robot may look less like science fiction.",
+              "pt-BR": "Numa lista comum, um robô pode parecer menos ficção científica."
+            }
+          },
+          {
+            "id": "fewer-hands",
+            "prediction": "few-relatives-to-care",
+            "short": {
+              "en": "Fewer hands in the family",
+              "pt-BR": "Menos mãos na família"
+            },
+            "because": {
+              "en": "When fewer relatives can visit, a voice in the room may seem better than silence.",
+              "pt-BR": "Com menos parentes para visitar, uma voz na sala pode parecer melhor que o silêncio."
+            }
+          }
+        ],
+        "wins": {
+          "en": "A robot could sit on your table because it came with the care, and nobody asked you.",
+          "pt-BR": "Um robô poderia estar na sua mesa porque veio junto com o cuidado, sem ninguém perguntar."
+        }
+      },
+      "pull": {
+        "strands": [
+          {
+            "id": "always-a-voice",
+            "short": {
+              "en": "A voice that is always there",
+              "pt-BR": "Uma voz que está sempre ali"
+            },
+            "says": {
+              "en": "Something could always answer, even in the middle of the night.",
+              "pt-BR": "Algo poderia sempre responder, mesmo no meio da noite."
+            },
+            "because": {
+              "en": "Being old and alone can be a scary picture. This one calms it.",
+              "pt-BR": "Ficar velho e sozinho pode ser uma imagem assustadora. Esta acalma."
+            }
+          },
+          {
+            "id": "staying-home",
+            "short": {
+              "en": "Staying at home",
+              "pt-BR": "Continuar em casa"
+            },
+            "says": {
+              "en": "With a little help, you could stay longer in the home that you know.",
+              "pt-BR": "Com uma ajudinha, você poderia ficar mais tempo na casa que conhece."
+            },
+            "because": {
+              "en": "For some, home may matter more than who or what helps them there.",
+              "pt-BR": "Para alguns, a casa pode importar mais do que quem, ou o que, ajuda ali."
+            }
+          }
+        ],
+        "wins": {
+          "en": "You could laugh with a robot in the morning, and tell your grandchild about it at night.",
+          "pt-BR": "Você poderia rir com um robô de manhã e contar para o seu neto à noite."
+        }
+      },
+      "weight": {
+        "strands": [
+          {
+            "id": "care-is-people",
+            "prediction": "people-still-do-the-caring",
+            "short": {
+              "en": "Care comes from people",
+              "pt-BR": "Cuidado vem de gente"
+            },
+            "because": {
+              "en": "Holding a hand may be part of caring, and not something to hand over.",
+              "pt-BR": "Segurar a mão pode fazer parte do cuidado, e não ser algo para passar adiante."
+            }
+          },
+          {
+            "id": "slow-in-japan",
+            "signal": "sig-20260218-8zh5",
+            "of": "people-still-do-the-caring",
+            "short": {
+              "en": "Not everywhere, even in Japan",
+              "pt-BR": "Nem no Japão é geral"
+            },
+            "because": {
+              "en": "Robots may need money, repairs and time to learn. That could slow things down.",
+              "pt-BR": "Robôs podem pedir dinheiro, conserto e treino. Isso poderia deixar tudo mais lento."
+            }
+          },
+          {
+            "id": "feels-like-leaving",
+            "short": {
+              "en": "It can feel like leaving",
+              "pt-BR": "Pode parecer abandono"
+            },
+            "says": {
+              "en": "Leaving a parent with a machine may feel like sending them away.",
+              "pt-BR": "Deixar a mãe ou o pai com uma máquina pode parecer abandono."
+            },
+            "because": {
+              "en": "This weight could protect something that we love: the visit.",
+              "pt-BR": "Este peso poderia proteger algo que a gente ama: a visita."
+            }
+          }
+        ],
+        "wins": {
+          "en": "Somebody could still come by, sit down, and stay for coffee.",
+          "pt-BR": "Alguém ainda poderia passar, sentar e ficar para o café."
+        }
+      }
+    },
+    {
+      "id": "exams",
+      "prediction": "tests-in-person-for-diplomas",
+      "name": {
+        "en": "Exams",
+        "pt-BR": "Provas"
+      },
+      "question": {
+        "en": "Will your exams move back into a room?",
+        "pt-BR": "Suas provas vão voltar para a sala?"
+      },
+      "push": {
+        "strands": [
+          {
+            "id": "sydney",
+            "signal": "sig-20261125-5hjj",
+            "of": "tests-in-person-for-diplomas",
+            "short": {
+              "en": "Sydney is doing it",
+              "pt-BR": "Sydney vai fazer isso"
+            },
+            "because": {
+              "en": "When one large university goes first, others may find it easier.",
+              "pt-BR": "Quando uma universidade grande vai primeiro, outras podem achar mais fácil."
+            }
+          },
+          {
+            "id": "advice-in-england",
+            "signal": "sig-20261111-xa87",
+            "of": "tests-in-person-for-diplomas",
+            "short": {
+              "en": "Advice in England",
+              "pt-BR": "Um conselho na Inglaterra"
+            },
+            "because": {
+              "en": "Advice isn't a rule. But universities may listen to those who watch over them.",
+              "pt-BR": "Conselho não é regra. Mas as universidades podem ouvir quem fiscaliza."
+            }
+          },
+          {
+            "id": "who-wrote-this",
+            "short": {
+              "en": "Who wrote this?",
+              "pt-BR": "Quem escreveu isto?"
+            },
+            "says": {
+              "en": "When you write at home, a teacher may not know if it was you or an AI.",
+              "pt-BR": "Se você escreve em casa, o professor pode não saber se foi você ou uma IA."
+            },
+            "because": {
+              "en": "A room is an old and simple answer to a new doubt.",
+              "pt-BR": "Uma sala é uma resposta antiga e simples para uma dúvida nova."
+            }
+          },
+          {
+            "id": "skills-can-fade",
+            "prediction": "skills-lost-to-ai",
+            "short": {
+              "en": "Skills could fade",
+              "pt-BR": "Habilidades podem sumir"
+            },
+            "because": {
+              "en": "If people lose skills by leaning on AI, schools may want to see you work without it.",
+              "pt-BR": "Se a gente perde habilidade ao se apoiar na IA, a escola pode querer ver você sem ela."
+            }
+          }
+        ],
+        "wins": {
+          "en": "You could sit in a hall with a pen, because nobody found a quicker answer to AI.",
+          "pt-BR": "Você poderia fazer prova a caneta num salão, porque ninguém achou resposta mais rápida para a IA."
+        }
+      },
+      "pull": {
+        "strands": [
+          {
+            "id": "a-diploma-to-trust",
+            "short": {
+              "en": "A diploma people trust",
+              "pt-BR": "Um diploma que vale"
+            },
+            "says": {
+              "en": "Your diploma could show what you can do, and not what your computer can do.",
+              "pt-BR": "Seu diploma poderia mostrar o que você sabe fazer, e não o que seu computador faz."
+            },
+            "because": {
+              "en": "Trust could be worth a lot on the day when you look for work.",
+              "pt-BR": "A confiança poderia valer muito no dia em que você procurar trabalho."
+            }
+          },
+          {
+            "id": "the-same-for-all",
+            "short": {
+              "en": "The same for everybody",
+              "pt-BR": "Igual para todo mundo"
+            },
+            "says": {
+              "en": "In one room without devices, money for a better AI might matter less.",
+              "pt-BR": "Numa sala sem aparelhos, ter dinheiro para uma IA melhor talvez pese menos."
+            },
+            "because": {
+              "en": "Fairness is a picture that can bring very different people together.",
+              "pt-BR": "Justiça é uma imagem que pode juntar pessoas bem diferentes."
+            }
+          },
+          {
+            "id": "a-professor-expects-it",
+            "signal": "sig-20260629-4eu8",
+            "of": "tests-in-person-for-diplomas",
+            "short": {
+              "en": "A professor expects it",
+              "pt-BR": "Um professor espera por isso"
+            },
+            "because": {
+              "en": "Somebody who gives exams says it. That may make others think about it too.",
+              "pt-BR": "Quem diz isso aplica provas. Pode fazer outros pensarem no assunto também."
+            }
+          }
+        ],
+        "wins": {
+          "en": "You could walk out of the hall tired and proud, and nobody doubts your diploma.",
+          "pt-BR": "Você poderia sair do salão com cansaço e orgulho, e ninguém duvidaria do seu diploma."
+        }
+      },
+      "weight": {
+        "strands": [
+          {
+            "id": "exams-moved-home",
+            "signal": "sig-20260818-v7kx",
+            "of": "tests-in-person-for-diplomas",
+            "short": {
+              "en": "Exams had moved home",
+              "pt-BR": "As provas foram para casa"
+            },
+            "because": {
+              "en": "What moved online may be slow and expensive to move back.",
+              "pt-BR": "O que foi para a internet pode ser lento e caro de trazer de volta."
+            }
+          },
+          {
+            "id": "far-from-the-room",
+            "short": {
+              "en": "The room can be far away",
+              "pt-BR": "A sala pode ficar longe"
+            },
+            "says": {
+              "en": "For some, the room may be too far, or there may be a child at home.",
+              "pt-BR": "Para alguns, a sala pode ser longe demais, ou pode ter uma criança em casa."
+            },
+            "because": {
+              "en": "Exams from home could let in people who would have to stay out. That is worth something.",
+              "pt-BR": "Provas em casa poderiam incluir quem ficaria de fora. Isso tem valor."
+            }
+          },
+          {
+            "id": "life-is-no-exam-room",
+            "short": {
+              "en": "Life is no exam room",
+              "pt-BR": "A vida não é sala de prova"
+            },
+            "says": {
+              "en": "At work, you may use AI every day. A test without it could feel old.",
+              "pt-BR": "No trabalho, você talvez use IA todo dia. Uma prova sem ela poderia parecer antiga."
+            },
+            "because": {
+              "en": "Some teachers may prefer to change the questions, and not the room.",
+              "pt-BR": "Alguns professores talvez prefiram mudar as perguntas, e não a sala."
+            }
+          }
+        ],
+        "wins": {
+          "en": "You could still write at home, with a coffee, and talk about your work afterwards.",
+          "pt-BR": "Você ainda poderia escrever em casa, com um café, e conversar sobre o trabalho depois."
+        }
+      }
+    },
+    {
+      "id": "social-media",
+      "prediction": "no-social-media-under-15",
+      "name": {
+        "en": "Social media",
+        "pt-BR": "Redes sociais"
+      },
+      "question": {
+        "en": "Will children grow up without social media?",
+        "pt-BR": "As crianças vão crescer sem redes sociais?"
+      },
+      "push": {
+        "strands": [
+          {
+            "id": "schools-went-first",
+            "signal": "sig-20250123-t945",
+            "of": "school-bans-on-ai-devices",
+            "short": {
+              "en": "Schools went first",
+              "pt-BR": "As escolas foram primeiro"
+            },
+            "because": {
+              "en": "Where phones are already out of the classroom, the next rule may feel smaller.",
+              "pt-BR": "Onde o celular já saiu da sala de aula, a próxima regra pode parecer menor."
+            }
+          },
+          {
+            "id": "australia",
+            "signal": "sig-20260619-y8wh",
+            "of": "no-social-media-under-15",
+            "short": {
+              "en": "Australia has a law",
+              "pt-BR": "A Austrália tem uma lei"
+            },
+            "because": {
+              "en": "One law can give others courage. It may also show them what is hard.",
+              "pt-BR": "Uma lei pode dar coragem a outros países. Também pode mostrar o que é difícil."
+            }
+          },
+          {
+            "id": "the-next-device",
+            "prediction": "school-bans-on-ai-devices",
+            "short": {
+              "en": "One ban after another",
+              "pt-BR": "Uma proibição puxa a outra"
+            },
+            "because": {
+              "en": "Once a country bans one thing for children, the next ban may come more easily.",
+              "pt-BR": "Depois que um país proíbe uma coisa para crianças, a próxima pode vir mais fácil."
+            }
+          }
+        ],
+        "wins": {
+          "en": "The app could ask your age and shut the door. Some would look for a window.",
+          "pt-BR": "O aplicativo poderia perguntar a idade e fechar a porta. Alguns procurariam uma janela."
+        }
+      },
+      "pull": {
+        "strands": [
+          {
+            "id": "bored-together",
+            "short": {
+              "en": "Bored together, outside",
+              "pt-BR": "Tédio junto, lá fora"
+            },
+            "says": {
+              "en": "Children could get bored, go outside, and find each other there.",
+              "pt-BR": "As crianças poderiam ficar entediadas, sair e se encontrar lá fora."
+            },
+            "because": {
+              "en": "Some adults may miss a childhood like that, and want to give it back.",
+              "pt-BR": "Alguns adultos talvez sintam falta de uma infância assim, e queiram devolvê-la."
+            }
+          },
+          {
+            "id": "smaller-groups",
+            "prediction": "small-social-networks",
+            "short": {
+              "en": "Small groups of friends",
+              "pt-BR": "Grupos pequenos de amigos"
+            },
+            "because": {
+              "en": "A few good friends could be all that some children wanted from it.",
+              "pt-BR": "Alguns bons amigos poderiam ser tudo o que certas crianças queriam dali."
+            }
+          },
+          {
+            "id": "more-countries",
+            "signal": "sig-20260101-mq6w",
+            "of": "no-social-media-under-15",
+            "short": {
+              "en": "More countries could follow",
+              "pt-BR": "Mais países podem ir atrás"
+            },
+            "because": {
+              "en": "When it sounds as if it is coming anyway, saying yes may get easier.",
+              "pt-BR": "Quando parece que vai acontecer de todo jeito, dizer sim pode ficar mais fácil."
+            }
+          }
+        ],
+        "wins": {
+          "en": "After school, the street could be loud again.",
+          "pt-BR": "Depois da aula, a rua poderia voltar a ser barulhenta."
+        }
+      },
+      "weight": {
+        "strands": [
+          {
+            "id": "friends-are-there",
+            "short": {
+              "en": "Their friends are there",
+              "pt-BR": "Os amigos estão lá"
+            },
+            "says": {
+              "en": "For some, the best friend may live far away, and a screen is the only door.",
+              "pt-BR": "Para alguns, o melhor amigo pode morar longe, e a tela é a única porta."
+            },
+            "because": {
+              "en": "This weight could protect something that matters: a place to belong.",
+              "pt-BR": "Este peso poderia proteger algo importante: um lugar para pertencer."
+            }
+          },
+          {
+            "id": "a-way-around",
+            "short": {
+              "en": "There may be a way around",
+              "pt-BR": "Pode ter um jeitinho"
+            },
+            "says": {
+              "en": "A clever child could find a way in.",
+              "pt-BR": "Uma criança esperta poderia achar um jeito de entrar."
+            },
+            "because": {
+              "en": "A rule may not do much if nobody at home helps with it.",
+              "pt-BR": "Uma regra pode não fazer muito se ninguém em casa ajudar."
+            }
+          }
+        ],
+        "wins": {
+          "en": "Children could stay online, and adults could learn to sit next to them.",
+          "pt-BR": "As crianças poderiam continuar na rede, e os adultos poderiam aprender a sentar do lado."
+        }
+      }
+    }
+  ],
+  "titles": {
+    "sig-20261215-6kk6": "Um em cada três adultos dos EUA fez perguntas de saúde a um chatbot",
+    "sig-20240221-evdh": "A maioria das empresas manteve a semana de quatro dias um ano depois do teste",
+    "sig-20220901-ehpv": "A maioria dos trabalhadores em uma pesquisa britânica espera uma semana de quatro dias com salário integral até 2030",
+    "sig-20260316-9mvj": "Na Suécia, jovens perdem espaço em empregos expostos à IA",
+    "sig-20260604-564w": "43% dos líderes de empresas dizem que estão cortando vagas para iniciantes",
+    "sig-20260601-vk8a": "Na Noruega, jovens em empregos expostos à IA acompanham os outros",
+    "sig-20260218-8zh5": "No Japão, cerca de um em cada quatro serviços de cuidado tinha algum robô para isso",
+    "sig-20261125-5hjj": "A Universidade de Sydney vai fazer provas presenciais com todos os estudantes a partir de 2027",
+    "sig-20261111-xa87": "Órgão que fiscaliza as universidades da Inglaterra sugere que elas pensem em provas presenciais",
+    "sig-20260629-4eu8": "Mais universidades vão voltar a ter algumas provas presenciais, diz um professor",
+    "sig-20260818-v7kx": "A maioria das universidades do Reino Unido ainda usava provas on-line feitas em casa em 2024",
+    "sig-20260619-y8wh": "A Austrália proíbe redes sociais para menores de 16 anos, mas a maioria ainda tem conta",
+    "sig-20260101-mq6w": "Mais países provavelmente vão definir uma idade mínima para as redes sociais",
+    "sig-20250812-k7pd": "Médicos acharam menos lesões sem IA depois de trabalhar com ela",
+    "sig-20160413-b9fm": "Pilotos de avião que voam menos no manual voam pior no manual",
+    "sig-20121212-t6yk": "Dividir o trabalho salvou empregos na crise, mas não por muito tempo",
+    "sig-20260527-9rhp": "68% dos canadenses preferem esperar duas semanas por um médico a receber na hora um diagnóstico de IA",
+    "sig-20250205-n3nr": "Quem treinou a escrita com IA escreveu melhor depois, mesmo sem ela",
+    "sig-20250123-t945": "Quarenta por cento dos sistemas de ensino proíbem celular na escola",
+    "sig-20261101-wdsh": "O estado de Washington paga um robô com IA na casa de quem precisa de cuidados",
+    "sig-20250901-ayyb": "Hospitais rurais dos EUA usam mais IA para fazer previsões, mas ainda menos que os das cidades",
+    "sig-20241121-3kfs": "A Forward começou a fechar suas clínicas depois de instalar 5 cabines CarePod. Planejava 3.200 por ano",
+    "sig-20251203-5u6x": "Xangai inclui um robô de companhia na lista de aluguel subsidiado para idosos",
+    "sig-20261229-rh98": "O diagnóstico por IA vai superar os melhores médicos, via APIs, no mundo todo em 2027",
+    "sig-20261217-9d8u": "Iniciantes podem ter mais dificuldade para conseguir emprego de escritório em 2027",
+    "sig-20210601-z74d": "A maioria dos trabalhadores da Islândia conquistou jornadas menores ou o direito a elas"
+  },
+  "seen": {
+    "ai-clinics-for-rural-areas": "speculative | In rural areas, AI and robots do the first exam at the clinic.",
+    "ai-writes-all-code": "early signs | AI writes the code, and people decide what it should do.",
+    "companion-robots": "early signs | Public health services pay for robots that keep older people company at home.",
+    "experts-run-short": "speculative | Companies can't find enough experienced experts, because they stopped hiring beginners.",
+    "few-relatives-to-care": "speculative | There are fewer relatives to care for each older person in Europe.",
+    "fewer-first-jobs": "early signs, contested | Companies hire far fewer beginners for office jobs.",
+    "four-day-week": "speculative | A four-day week with full pay becomes common.",
+    "group-matters-more-than-job": "no signals yet | A group or a hobby says more about people than their job does.",
+    "many-more-older-people": "speculative | There are many more older people in the world.",
+    "no-social-media-under-15": "early signs | More countries ban social media for children.",
+    "people-still-do-the-caring": "no signals yet | People, not robots, still give most of the care that older people get.",
+    "school-bans-on-ai-devices": "early signs | More countries ban AI glasses and similar devices at school.",
+    "shorter-week": "speculative | Full-time workers work fewer days or hours a week.",
+    "skills-lost-to-ai": "speculative, contested | Experienced workers lose skills when they lean on AI.",
+    "small-social-networks": "no signals yet | People spend more time in small online groups than on large social networks.",
+    "start-own-company-first": "no signals yet, contested | More young people start out by working for themselves.",
+    "tests-in-person-for-diplomas": "speculative, contested | Universities go back to tests in person, to stop cheating with AI.",
+    "visits-without-doctor": "early signs | For common illnesses, people see AI first and not a doctor.",
+    "work-shared-by-law": "early signs | The law cuts everyone's working hours so that more people can have a job."
+  }
+}
