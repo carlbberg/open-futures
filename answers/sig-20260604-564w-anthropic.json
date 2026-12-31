@@ -1,0 +1,15 @@
+{
+  "id": "sig-20260604-564w-anthropic",
+  "signal": "sig-20260604-564w",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-31",
+  "of": "0913ed6eab8e",
+  "shows": "A survey of 415 chief executives by the Oliver Wyman Forum and the New York Stock Exchange found that 43% of companies are cutting junior roles, up from 17% in 2025. The article also says that some go the other way: IBM plans to triple entry-level hiring in the U.S., and companies that lead on returns from AI hire juniors more often than those that struggle (24% against 17%).",
+  "predictions": [
+    { "id": "fewer-first-jobs", "effect": "supports" },
+    { "id": "experts-run-short", "effect": "supports" }
+  ],
+  "agrees": true,
+  "why": "The 415 chief executives, 43% and 17% match, and so does the point that companies leading on AI returns hire more juniors (24% against 17%). We leave out that IBM plans to triple entry-level hiring in the U.S. and that Gartner expects more jobs from 2028. That is one company and one forecast, and our summary already shows a group that goes the other way. Cutting junior roles is the change in one prediction and the stated cause in the other."
+}

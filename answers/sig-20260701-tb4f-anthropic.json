@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260701-tb4f-anthropic",
+  "signal": "sig-20260701-tb4f",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-31",
+  "of": "c80f6d5f54bf",
+  "shows": "In a Pew survey of 9,750 U.S. adults in May and June 2026, 56% support banning under-16s from social media, 21% oppose it and 23% are not sure. It measures opinion, not a law, though the page says California is considering one.",
+  "predictions": [{ "id": "no-social-media-under-15", "effect": "context" }],
+  "agrees": true,
+  "why": "56%, 21% and 23% match, and the survey ran from May 26 to June 1, 2026. We leave out that adults of 65 and over are at 49% and that support for parental consent is higher, at 85%. Neither changes the story. It is opinion and not a law, so linking it to no prediction as evidence is right."
+}

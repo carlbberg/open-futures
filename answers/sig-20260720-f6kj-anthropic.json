@@ -1,0 +1,15 @@
+{
+  "id": "sig-20260720-f6kj-anthropic",
+  "signal": "sig-20260720-f6kj",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-31",
+  "of": "26c7427ce0cd",
+  "shows": "The author estimates that AI used around 0.5% of the world's electricity in 2025, about a third of the 1.5% used by all data centres. In the IEA base case, data centres reach 3% in 2030, with AI about half of that. Another source puts data centres about 60% higher, partly because it counts crypto mining.",
+  "predictions": [
+    { "id": "ai-tenth-of-electricity", "effect": "context" },
+    { "id": "data-centres-double", "effect": "expects" }
+  ],
+  "agrees": true,
+  "why": "0.5% and one third (155 of 485 TWh) match, and the summary says the author worked it out from figures by the International Energy Agency. We leave out that S&P puts all data centres about 60% higher, largely because it counts crypto mining, and the projection of 3% for data centres in 2030. The first is about a different scope and the second is a forecast, so the story about 2025 stays the same."
+}

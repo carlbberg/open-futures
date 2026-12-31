@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260616-3ygk-anthropic",
+  "signal": "sig-20260616-3ygk",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-31",
+  "of": "d4dbb8439e17",
+  "shows": "The UK government announced a ban on social media for under-16s, following Australia. The restrictions should start in spring 2027, after detailed proposals go to Parliament by the end of 2026, and how age will be checked is still open.",
+  "predictions": [{ "id": "no-social-media-under-15", "effect": "expects" }],
+  "agrees": false,
+  "why": "The words are fair: announced in June 2026, start planned for spring 2027, detailed rules still to come. The link is not. On this page the ban is a plan that is not in force, and how age will be checked is not decided. A plan does not show that one more country bans it, so supports is too strong. It should be context, or a quote that expects it by 2027."
+}
