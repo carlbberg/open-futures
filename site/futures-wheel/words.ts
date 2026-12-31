@@ -8,6 +8,7 @@ const en = {
   about:
     "Some steps are predictions from our records. The rest is imagined. Nothing here is certain.",
   draft: "Draft",
+  lenses: "Open Futures, all lenses",
   other: "Português",
   clean: "Clear",
   cleanLong: "Clear the water and start again",
@@ -79,6 +80,7 @@ const pt: typeof en = {
   about:
     "Alguns passos são previsões dos nossos registros. O resto é imaginado. Nada aqui é certo.",
   draft: "Rascunho",
+  lenses: "Open Futures, todas as lentes",
   other: "English",
   clean: "Limpar",
   cleanLong: "Limpar a água e começar de novo",

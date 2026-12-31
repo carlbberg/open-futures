@@ -53,7 +53,7 @@ function wide(s: number, turn = 0): Bands {
 }
 /** The first drop of a stone: a body of ink, and thin lines around it that touch the others. */
 const BODY = 0.6;
-function first(s: number): Bands {
+export function first(s: number): Bands {
   const body = wide(s).map(([edge, ink]): Bands[number] => [edge * BODY, ink]);
   const rings = 4;
   const lines = Array.from({ length: rings }, (_, i): Bands => {

@@ -111,6 +111,10 @@ body:not(.home, .reading) #top nav {
   border-radius: 999px;
   background: var(--paper);
 }
+#top a {
+  padding-block: 12px;
+  pointer-events: auto;
+}
 #top nav {
   display: flex;
   pointer-events: auto;

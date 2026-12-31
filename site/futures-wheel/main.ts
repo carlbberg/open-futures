@@ -575,7 +575,16 @@ function draw(): void {
     : undefined;
   const unfolded = Boolean(panel.querySelector("details[open]"));
   top.replaceChildren(
-    el("span", {}, `Open Futures${wheel.draft ? `. ${w.draft}` : ""}`),
+    el(
+      "span",
+      {},
+      el(
+        "a",
+        { href: "../#futures-wheel", "aria-label": w.lenses },
+        "Open Futures",
+      ),
+      wheel.draft && `. ${w.draft}`,
+    ),
     el(
       "nav",
       {},
