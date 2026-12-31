@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260507-r5py-openai",
+  "signal": "sig-20260507-r5py",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-31",
+  "of": "5aa72b6d6476",
+  "shows": "Eight randomized trials with 611 older adults showed a small pooled benefit for depressive symptoms. Loneliness results varied widely with no significant overall effect, and the interventions included conversational agents as well as robots.",
+  "predictions": [{ "id": "companion-robots", "effect": "context" }],
+  "agrees": true,
+  "why": "The May 7 review includes eight trials and 611 participants. The small depression benefit and uncertain loneliness result match. Varied loneliness estimates reinforce the caution, and no payment claim is made."
+}

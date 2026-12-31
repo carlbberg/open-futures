@@ -32,6 +32,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[A second study of the same exam found no lost skills](<https://pubmed.ncbi.nlm.nih.gov/42235541/>)**\
   Thieme (commercial publisher of journals), 2026-06-03. In Norway, 13 doctors did 5,013 exams before, during and after using AI. After the AI was removed, they found about as many growths as before. The study was planned in advance, but it is small.\
   _In the source:_ "In non-CADe-assisted colonoscopy, no upskilling or deskilling was observed following a period of CADe exposure."\
+  _Checked by:_ two AIs\
   _Why it's here:_ It looked for lost skills after AI was removed, and didn't find any.
 
 ## Adds context, but doesn't count
@@ -80,6 +81,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 3 of 8 source records. Last looked at on 2026-12-28.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 4 of 8 source records. Last looked at on 2026-12-28.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/skills-lost-to-ai.json)

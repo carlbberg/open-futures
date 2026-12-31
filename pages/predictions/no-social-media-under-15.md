@@ -35,6 +35,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[More than half of countries now ban phones at school](<https://world-education-blog.org/2026/03/19/phone-bans-in-schools-are-spreading-worldwide-as-the-policy-debate-rages-on/>)**\
   UNESCO, Global Education Monitoring Report (United Nations report that argued for limits on phones in class), 2026-03-19. UNESCO counted 114 education systems with a national ban in March 2026. In June 2023, it was fewer than one in four countries.\
   _In the source:_ "114 education systems now have a national ban on mobile phones in schools, representing 58% of countries worldwide"\
+  _Checked by:_ two AIs\
   _Why it's here:_ It is about school, not about social media at home.
 
 ## How we would check this
@@ -68,6 +69,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 5 source records. Last looked at on 2026-12-26.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/no-social-media-under-15.json)

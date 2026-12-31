@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260406-g6tw-openai",
+  "signal": "sig-20260406-g6tw",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-31",
+  "of": "12d78dfe5327",
+  "shows": "Randomized trials with 1,222 participants found immediate gains with AI but poorer independent performance and more quitting on reasoning and reading tasks. They did not demonstrate lasting skill loss in experienced workers.",
+  "predictions": [{ "id": "skills-lost-to-ai", "effect": "context" }],
+  "agrees": false,
+  "why": "Three US experiments show less persistence after assistance. The paper reports 13 to 15 minutes for whole experiments, not ten minutes of AI use. Immediate task performance does not show experienced workers losing skills."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260319-w4t6-openai",
+  "signal": "sig-20260319-w4t6",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-31",
+  "of": "92874ab22206",
+  "shows": "By March 2026, 114 education systems had national school phone bans, up from 24% of countries in June 2023 to 58%. The count covers phones, not AI glasses.",
+  "predictions": [{ "id": "school-bans-on-ai-devices", "effect": "context" }],
+  "agrees": true,
+  "why": "The March 2026 count of 114 systems or 58% and June 2023 share of 24% match. Both links are background because the policy covers phones. No material qualification is missing."
+}
