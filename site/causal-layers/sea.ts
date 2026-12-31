@@ -61,17 +61,19 @@ vec3 agx(vec3 c){
   float l = dot(c,vec3(.2126,.7152,.0722)); c = l+1.22*(pow(max(c,0.),vec3(1.2))-l);
   c = mat3(1.19687900512017,-.0528968517574562,-.0529716355144438,-.0980208811401368,1.15190312990417,-.0980434501171241,-.0990297440797205,-.0989611768448433,1.15107367264116)*c;
   return clamp(c,0.,1.); }
+`;
+const FINISH = `
 uniform vec3 shade;
 vec3 finish(vec3 c, vec2 s){
   float k = shade.x*max(1.-smoothstep(shade.y*.45,shade.y*1.25,s.x), smoothstep(shade.z-.16,shade.z+.12,s.y));
-  c *= 1.-k; float edge = length((s-.5)*vec2(1.,.9)); c *= 1.-.55*smoothstep(.38,.85,edge);
+  c = mix(c,waterLow*.35+vec3(.0008,.0016,.002),k); float edge = length((s-.5)*vec2(1.,.9)); c *= 1.-.55*smoothstep(.38,.85,edge);
   return agx(c)+(hash(gl_FragCoord.xy+fract(T)*61.)-.5)/160.; }
 `;
 
-const PLACE = `${COMMON}
+const PLACE = `${COMMON}${FINISH}
 in vec2 at; out vec4 color;
 uniform sampler2D light[${String(LIGHTS)}], far, clear; uniform vec3 weight[${String(LIGHTS)}];
-uniform vec4 frame; uniform vec3 way; uniform float haze, off, alpha, dark, surface; uniform vec2 lamp; uniform vec4 spot;
+uniform vec4 frame; uniform vec3 way; uniform float haze, first, off, alpha, dark, surface; uniform vec2 lamp; uniform vec4 spot;
 uniform vec3 eyeAt, right, up, ahead, ray; uniform vec2 lens; uniform vec3 mouth;
 
 /** A net of light, as the surface throws it on the ground: the lines where two slow waves are equal. */
@@ -85,7 +87,7 @@ vec3 above(vec3 d, vec2 s){
   for (int i = 0; i < 6; i++) { float r = float(i)*2.4+.5; vec2 k = vec2(cos(r),sin(r)); float ph = dot(k,q)*f+T*(.9+.35*float(i))*.8+2.*noise(p*.35*f+float(i)*7.+T*.12); g += k*cos(ph)*a*f; a *= .56; f *= 1.75; }
   g *= fade; vec3 n = normalize(vec3(-g,1.)); float c = dot(d,n), s2 = 1.7689*(1.-c*c);
   float open = 1.-smoothstep(.86,1.02,s2); vec3 o = normalize(1.33*d+(sqrt(max(0.,1.-s2))-1.33*c)*n);
-  vec3 sunny = normalize(-ray); float m = max(0.,dot(o,normalize(vec3(sunny.xy*.95,sunny.z))));
+  vec3 sunny = normalize(-ray); sunny.xy *= 1.33; sunny.z = sqrt(max(.01,1.-dot(sunny.xy,sunny.xy))); float m = max(0.,dot(o,sunny));
   vec3 sky = mix(vec3(.55,.80,.95),vec3(.20,.46,.72),smoothstep(.2,1.,o.z))*1.15 + mix(vec3(1.,.93,.8),vec3(1.,.78,.5),other)*(pow(m,900.)*60.+pow(m,60.)*2.6+pow(m,8.)*.55);
   vec3 r = reflect(d,n); vec3 deep = mix(waterMid,waterLow,clamp(-r.z*1.3,0.,1.))*(.7+1.2*max(0.,g.x+.02))+waterUp*pow(max(0.,1.+r.z),6.)*.35;
   vec3 look = mix(deep,sky*day,open*open); vec3 lost = exp(-t*haze*thick*soak*.55); return look*lost+openWater(s)*(1.-lost); }
@@ -107,19 +109,19 @@ void main(){
   float seen = textureGrad(clear,clamp(uv,0.,1.),dx,dy).r; vec3 c = vec3(0.), l;
   l = textureGrad(light[0],uv,dx,dy).rgb; vec3 soft = l*l*weight[0]; vec3 hard = vec3(0.), lamps = vec3(0.), glow = vec3(0.);
   vec3 d = normalize(ahead+right*(uv.x-.5)*lens.x-up*(uv.y-.5)*lens.y);
-  float dist = -log(max(seen,.004))/haze;
+  float dist = -log(max(seen,.004))/haze; { float n = textureLod(far,uv,0.).r; dist = mix(first/max(n,.05),dist,smoothstep(1.6,2.6,dist/first)); }
   if (dark < .5) { l = textureGrad(light[1],uv,dx,dy).rgb; hard = l*l*weight[1];
     vec3 w = eyeAt+d*(dist/max(.2,dot(d,ahead))); vec2 g = (w.xy-ray.xy*(w.z/ray.z)); float far_ = smoothstep(.10,.55,seen); hard *= sun*mix(1.,.42+1.25*net(g*NET),far_); }
   else { l = textureGrad(light[1],uv,dx,dy).rgb; vec3 a = l*l*weight[1]; l = textureGrad(light[2],uv,dx,dy).rgb; vec3 b = l*l*weight[2]; l = textureGrad(light[3],uv,dx,dy).rgb; vec3 e = l*l*weight[3];
-    float x = lamp.x*2.-1.; lamps = a*max(0.,-x)+b*(1.-abs(x))+e*max(0.,x); vec2 q = (s-lamp)*vec2(page.x/page.y,1.); float r = length(q)/(page.x > page.y ? 1. : .8); lamps *= .10+1.5*exp(-r*r*5.5);
+    float x = lamp.x*2.-1.; lamps = a*max(0.,-x)+b*(1.-abs(x))+e*max(0.,x); vec2 q = (s-lamp)*vec2(page.x/page.y,1.); float r = length(q)/(page.x > page.y ? 1. : .8); lamps *= .16+2.6*exp(-r*r*4.5);
     l = textureGrad(light[4],uv,dx,dy).rgb; glow = l*l*weight[4]; }
   c = soft*day+hard*day+lamps+glow;
   vec2 look = (s-spot.xy)*vec2(page.x/page.y,1.); c *= 1.+spot.w*exp(-dot(look,look)/(spot.z*spot.z));
   float more = 1.+7.*off*off; vec3 left = pow(vec3(max(seen,1e-4)),soak*thick*more)*inside; vec3 water = openWater(s);
-  if (surface > .5 && seen < .003 && d.z > 0.) { water = mix(water,above(d,s),inside*(1.-smoothstep(.0,.5,abs(off)))); left = vec3(0.); }
+  if (surface > .5 && seen < .12 && d.z > 0.) { float gap = 1.-smoothstep(.01,.12,seen); water = mix(water,above(d,s),gap*inside*(1.-smoothstep(.0,.5,abs(off)))); left *= 1.-gap; }
   float front = 1.-pow(max(seen,1e-4)*inside,thick*.8);
   // Beams from above, thinner where something stands close to the eye.
-  { vec2 q = s-vec2(BEAM); float a = q.x/(q.y+.06); float b = noise(vec2(a*7.+T*.07,T*.05))*noise(vec2(a*17.-T*.05,3.+T*.08)); b = smoothstep(.16,.62,b)*exp(-max(0.,q.y)*1.5); water += beams*b*waterUp*2.6*(1.-abs(off)); c += beams*b*waterUp*.35*front; }
+  { vec2 q = s-vec2(BEAM); float a = q.x/(q.y+.06); float w = .5+.5*sin(q.x*3.+T*.1); float b = .5*noise(vec2(a*9.+T*.06,T*.05))+.3*noise(vec2(a*23.-T*.05,3.+T*.08))+.2*noise(vec2(a*51.+T*.04,9.+T*.1)); b = smoothstep(.42,.86,b)*(.55+.45*w)*exp(-max(0.,q.y)*1.35)*smoothstep(1.7,.2,abs(a)); water += beams*b*waterUp*2.6*(1.-abs(off)); c += beams*b*waterUp*.35*front; }
   if (dark > .5) { vec2 q = (s-lamp)*vec2(page.x/page.y,1.); water += vec3(.030,.055,.062)*exp(-dot(q,q)*5.)*(1.-other*.6);
     vec2 m = vec2((mouth.x-frame.x)/frame.z+.5,(mouth.y-off*.5-frame.y)/frame.w+.5); vec2 h = (s-m)*vec2(page.x/page.y,1.); float r = length(h);
     water += other*vec3(1.,.50,.15)*(.10/(.16+r*r*9.)*.55); c += other*vec3(1.,.55,.18)*.05/(.03+r*r*6.)*front*.5;
@@ -139,7 +141,7 @@ void main(){ float t = T*alive; float own = who.x*6.283; float lap = who.w < .5 
   float size = school.w*(.55+.75*who.z); vec2 dir = normalize(to*vec2(page.x/page.y,1.)+vec2(0.,.12*sin(t*.6+own))); vec2 q = p; q.y *= .33;
   q.y += .10*sin(t*(7.+who.x*3.)+own+q.x*3.)*(.5-q.x*.5); float turn = clamp(abs(dir.x)*1.6,.25,1.); q.x *= turn;
   vec2 o = dir*q.x+vec2(-dir.y,dir.x)*q.y; vec2 s = mid+stray+o*size*vec2(page.y/page.x,1.); s.y -= rise; body = p; spotAt = s; fade = shown*(.45+.55*who.z); gl_Position = vec4(s.x*2.-1.,1.-s.y*2.,0.,1.); }`;
-const FISH = `${COMMON}
+const FISH = `${COMMON}${FINISH}
 in vec2 body; in float fade; in vec2 spotAt; out vec4 color; uniform sampler2D clear; uniform vec4 frame; uniform float before;
 void main(){ float x = body.x, y = body.y; float back = x*.5+.5; float shape = .62*sqrt(max(0.,back*1.02-.14))*pow(max(0.,1.05-back),.55)*1.7; float in_ = smoothstep(shape+.05,shape-.05,abs(y));
   float tail = smoothstep(.06,-.02,abs(y)-(.62*(.30-back)*2.2+.06))*step(back,.30)*step(.35*abs(y)-.0,back+.02); float a = max(in_*step(.10,back),tail)*fade;
@@ -445,6 +447,7 @@ export class Sea {
     program.set("frame", frame);
     program.set("way", [wx, wy, 0]);
     program.set("haze", p.haze);
+    program.set("first", p.first);
     program.set("off", off);
     program.set("alpha", alpha);
     program.set("dark", n > 2 ? 1 : 0);

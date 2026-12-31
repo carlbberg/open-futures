@@ -15,6 +15,8 @@ export interface Place {
   clear: string;
   aspect: number;
   haze: number;
+  /** How far away the closest thing is, in metres. */
+  first: number;
   /** The camera that took the pictures, in metres. The surface is at a height of 0 in the first place. */
   eye: {
     at: Three;
@@ -73,6 +75,7 @@ type Name = keyof typeof meta;
 interface Made {
   white: Record<string, number>;
   haze: number;
+  near: number;
   size: [number, number];
   at: Three;
   look: Three;
@@ -108,6 +111,7 @@ function place(name: Name, own: Own): Place {
     clear: url(`${name}-clear`),
     aspect: w / h,
     haze: m.haze,
+    first: m.near,
     eye: {
       at: m.at,
       right,

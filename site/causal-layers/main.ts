@@ -45,8 +45,8 @@ let moved = true;
 let sea: Sea | null = null;
 try {
   sea = new Sea(canvas);
-} catch {
-  reading = true;
+} catch (e) {
+  fail(e);
 }
 
 // ---------- The pictures ----------
@@ -64,7 +64,8 @@ async function fetchPlaces(): Promise<void> {
     document.body.classList.add("wet");
   }
 }
-function fail(): void {
+function fail(why?: unknown): void {
+  if (why instanceof Error) console.warn(why.message);
   sea = null;
   reading = true;
   draw();
@@ -76,9 +77,11 @@ canvas.addEventListener("webglcontextlost", (e) => {
 
 // ---------- Going up and down ----------
 
+/** The part of the panel that scrolls. The buttons below it always stay in sight. */
+const words = (): Element => panel.firstElementChild ?? panel;
 function show(focus = true): void {
   draw();
-  panel.scrollTop = 0;
+  words().scrollTop = 0;
   if (!focus) return;
   const place = dive
     ? panel.querySelector<HTMLElement>("h2")
@@ -214,23 +217,16 @@ function draw(): void {
   moved = true;
 }
 
-/** Where the headlines float on the first view, as a part of the page. A row for each number of them. */
-const SPOTS: Record<"wide" | "tall", [number, number][]> = {
-  wide: [
-    [0.6, 0.38],
-    [0.83, 0.47],
-    [0.55, 0.6],
-    [0.78, 0.68],
-    [0.6, 0.83],
-  ],
-  tall: [
-    [0.4, 0.43],
-    [0.62, 0.522],
-    [0.38, 0.614],
-    [0.63, 0.706],
-    [0.42, 0.798],
-  ],
-};
+/** Where the headlines float on the first view, as a part of the page. */
+const SPOTS: [number, number][] = [
+  [0.6, 0.38],
+  [0.83, 0.47],
+  [0.55, 0.6],
+  [0.78, 0.68],
+  [0.6, 0.83],
+];
+/** On a phone they float in the space between the words above and the words below. */
+const SIDES = [0.4, 0.62, 0.37, 0.63, 0.43];
 /** Short names in the sea: the headlines at the start, and what stands in a layer. */
 function float(): HTMLElement[] {
   const w = WORDS[lang];
@@ -297,10 +293,9 @@ const steps = new Steps();
 /** Words that don't fit scroll first. Only then does the dive go on. */
 const scrolls = (target: EventTarget | null, way: number): boolean => {
   if (!(target instanceof Node) || !panel.contains(target)) return false;
-  const room = panel.scrollHeight - panel.clientHeight;
-  return (
-    room > 4 && (way > 0 ? panel.scrollTop < room - 2 : panel.scrollTop > 2)
-  );
+  const box = words();
+  const room = box.scrollHeight - box.clientHeight;
+  return room > 4 && (way > 0 ? box.scrollTop < room - 2 : box.scrollTop > 2);
 };
 addEventListener(
   "wheel",
@@ -420,8 +415,15 @@ let look: Look | null = null;
 
 /** The part of the page that the words leave free, as a part of its height. */
 const free = (): number =>
-  tall ? (dive ? panel.offsetTop / innerHeight : 0.36) : 1;
+  tall ? (dive ? panel.offsetTop : home.offsetTop) / innerHeight : 1;
 
+/** The space for the headlines on a phone: where it starts, and how high it is. */
+function between(): [number, number] {
+  const from = home.querySelector("p")?.getBoundingClientRect().bottom ?? 0;
+  const to =
+    home.querySelector("small")?.getBoundingClientRect().top ?? innerHeight;
+  return [from + 8, to - from - 14];
+}
 function names(v: Look): void {
   const nodes = [...tags.children] as HTMLElement[];
   const [w, h] = [innerWidth, innerHeight];
@@ -429,12 +431,16 @@ function names(v: Look): void {
   const calm = still.matches ? 0 : 1;
   const lowest = free() * h;
   const quiet = Math.abs(deep - goal) > 0.22;
+  const [from, high] = tall && !dive ? between() : [0, 0];
   nodes.forEach((node, i) => {
     let x: number, y: number;
     if (!dive) {
-      const spot = SPOTS[tall ? "tall" : "wide"][i] ?? [0.5, 0.5];
-      x = spot[0] * w + Math.sin(clock * 0.5 + i * 2) * 5 * calm;
-      y = spot[1] * h + Math.sin(clock * 0.8 + i * 1.7) * 6 * calm;
+      const spot = SPOTS[i] ?? [0.5, 0.5];
+      x = (tall ? (SIDES[i] ?? 0.5) : spot[0]) * w;
+      y = tall ? from + (high * i) / nodes.length : spot[1] * h;
+      const swing = tall ? Math.min(6, high / nodes.length - 44) : 6;
+      x += Math.sin(clock * 0.5 + i * 2) * 5 * calm;
+      y += Math.sin(clock * 0.8 + i * 1.7) * Math.max(0, swing) * calm;
     } else {
       const [tx, ty, near] = place?.tags[i] ?? [0.5, 0.5, 0];
       const p = sea?.where(goal, tx, ty, near, v) ?? {
@@ -444,7 +450,9 @@ function names(v: Look): void {
       [x, y] = [p.x, Math.min(lowest - 60, p.y)];
     }
     const half = node.offsetWidth / 2 + 10;
-    x = Math.min(w - half, Math.max(half, x));
+    // Names keep away from the words and from the line.
+    const left = dive && !tall ? panel.offsetWidth + half : half;
+    x = Math.min(w - half - (dive ? 44 : 0), Math.max(left, x));
     node.style.transform = `translate(-50%, 0) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     node.classList.toggle("here", !quiet);
   });
@@ -498,7 +506,7 @@ function frame(now: number): void {
     eye,
     lamp,
     spot: [0, 0, 1, 0],
-    shade: tall ? [shaded, 0, free() + 0.02] : [shaded, 0.42, 2],
+    shade: tall ? [shaded * 0.86, 0, free() + 0.02] : [shaded * 0.84, 0.42, 2],
     time: calm ? 12 : clock,
     alive: calm ? 0 : 1,
   };

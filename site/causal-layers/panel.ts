@@ -15,6 +15,11 @@ export interface Acts {
 type Kid = Node | false | null;
 const kids = (...all: Kid[]): Node[] =>
   all.filter((x): x is Node => Boolean(x));
+/** The words scroll if they have to. The buttons stay where they are. */
+const board = (acts: HTMLElement, ...all: Kid[]): Node[] => [
+  el("div", { class: "words" }, ...kids(...all)),
+  acts,
+];
 const button = (label: string, act: () => void, kind = ""): HTMLElement =>
   el("button", { type: "button", class: kind, click: act }, label);
 
@@ -61,7 +66,12 @@ export function layerPanel(
               acts.tell(o);
             },
           },
-          (o ? d.other.story : d.story).image[lang],
+          el("span", { class: "short" }, o ? w.other : w.old),
+          el(
+            "span",
+            { class: "long" },
+            (o ? d.other.story : d.story).image[lang],
+          ),
         ),
       ),
     );
@@ -86,7 +96,8 @@ export function layerPanel(
     );
   if (layer === 0)
     return other
-      ? kids(
+      ? board(
+          moves(button(w.topics, acts.home, "main"), down(w.again)),
           head,
           which,
           kind(w.headline, true),
@@ -98,26 +109,19 @@ export function layerPanel(
             el("b", {}, w.headlineWas),
             ` ${d.surface.says[lang]}`,
           ),
-          moves(button(w.topics, acts.home, "main"), down(w.again)),
         )
-      : kids(
+      : board(
+          moves(down(w.dive), button(w.topics, acts.home)),
           head,
           which,
           kind(w.known, false),
           el("h2", { tabindex: "-1" }, d.surface.says[lang]),
-          moves(down(w.dive), button(w.topics, acts.home)),
           known(d.surface.prediction, lang, false),
           d.surface.fact && nearby(d, lang),
         );
   if (layer === BOTTOM) {
     const s = other ? d.other.story : d.story;
-    return kids(
-      head,
-      which,
-      kind(s.known ? w.proverb : w.image, true),
-      el("h2", { tabindex: "-1", class: "story" }, s.image[lang]),
-      el("p", { class: "tells" }, s.says[lang]),
-      other && el("p", { class: "why" }, w.otherHint),
+    return board(
       moves(
         other
           ? button(
@@ -135,11 +139,31 @@ export function layerPanel(
               "main",
             ),
       ),
+      head,
+      which,
+      kind(s.known ? w.proverb : w.image, true),
+      el("h2", { tabindex: "-1", class: "story" }, s.image[lang]),
+      el("p", { class: "tells" }, s.says[lang]),
+      other && el("p", { class: "why" }, w.otherHint),
     );
   }
-  if (!thing) return kids(head, which, moves(down(w.deeper)));
+  if (!thing) return board(moves(down(w.deeper)), head, which);
   const before = thingsIn(d, layer, false);
-  return kids(
+  return board(
+    other
+      ? el(
+          "div",
+          { class: "acts" },
+          button(
+            w.up,
+            () => {
+              acts.go(layer - 1);
+            },
+            "main",
+          ),
+          down(w.deeper),
+        )
+      : moves(down(w.deeper)),
     head,
     which,
     thing.prediction ? kind(w.known, false) : kind(w.ours, true),
@@ -174,20 +198,6 @@ export function layerPanel(
         el("b", {}, w.before),
         ` ${before.map((t) => t.short[lang]).join(". ")}.`,
       ),
-    other
-      ? el(
-          "div",
-          { class: "acts" },
-          button(
-            w.up,
-            () => {
-              acts.go(layer - 1);
-            },
-            "main",
-          ),
-          down(w.deeper),
-        )
-      : moves(down(w.deeper)),
     thing.prediction && known(thing.prediction, lang, false),
   );
 }

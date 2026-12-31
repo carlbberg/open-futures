@@ -148,22 +148,22 @@ def one():
     ship = model("ship_pinnace"); hull = [o for o in ship.objects if o.name.startswith("wdg") or "sail" in o.name.lower()]
     for o in hull: ship.objects.unlink(o)
     old([ship], coat=(.12, .13, .08), much=.75, dust=0, fine=.7)
-    place(ship, (-5.5, 19, .3) if not TALL else (-3.4, 20, .3), turn=2.5, scale=.62, tilt=(.03, .05))
-    buoy = model("ocean_buoy"); old([buoy], coat=(.10, .12, .05), much=.55, dust=0, fine=3); at = (3.4, 7.6) if not TALL else (1.35, 7.2)
+    place(ship, (-3.9, 8.6, .15) if not TALL else (-2.0, 9.4, .15), turn=2.28 if not TALL else 2.5, scale=.42, tilt=(.03, .06))
+    buoy = model("ocean_buoy"); old([buoy], coat=(.10, .12, .05), much=.55, dust=0, fine=3); at = (4.0, 7.4) if not TALL else (1.75, 7.6)
     place(buoy, (*at, -.02), turn=.6, scale=1.25, tilt=(.10, -.12)); chain((at[0] - .1, at[1], -1.0), (at[0] + .8, at[1] + 1.2, -9.5), .19, rust(), 0)
-    ring = model("lifebuoy"); place(ring, (.35, 6.0, -.04) if not TALL else (-.75, 6.0, -.04), turn=.5, tilt=(math.pi / 2 - .22, .1), scale=1.05)
-    for i, (part, x, y, t) in enumerate((("burgundy", -1.35, 4.6, .9), ("alsace", 1.75, 5.2, 2.2))):
-        if TALL: x, y = ((.38, 4.5), (-.2, 8.6))[i]
+    ring = model("lifebuoy"); place(ring, (1.5, 5.1, -.04) if not TALL else (.35, 4.6, -.04), turn=.5, tilt=(math.pi / 2 - .22, .1), scale=1.05)
+    for i, (part, x, y, t) in enumerate((("burgundy", .55, 6.3, .9), ("alsace", 2.6, 4.6, 2.2))):
+        if TALL: x, y = ((-.55, 5.4), (1.0, 6.4))[i]
         place(model("wine_bottles_01", part=f"wine_bottles_01_{part}"), (x, y, -.1), turn=t, tilt=(1.15, .3), scale=1.0)
-    names = parts("postcard_set_01"); spots = [(-.55, 4.9), (-.25, 5.4), (.9, 4.4), (-2.4, 6.4), (-1.9, 7.4), (2.1, 6.8), (1.1, 8.4), (-.9, 8.8), (2.7, 9.6), (-3.2, 9.4)]
+    names = parts("postcard_set_01"); spots = [(.3, 4.5), (-.4, 5.2), (1.2, 3.9), (3.3, 6.0), (2.0, 7.4), (2.7, 6.9), (.9, 8.6), (-.2, 7.4), (3.0, 9.6), (5.4, 8.2), (1.7, 11), (4.4, 11.5)]
     for i, (x, y) in enumerate(spots):
         if TALL: x *= .55
         z, tilt = (-.02, (math.pi / 2 + rnd.normal(0, .08), rnd.normal(0, .08))) if i % 3 else (-.3 - .12 * i, (rnd.uniform(.5, 2.4), rnd.uniform(-.6, .6)))
         place(model("postcard_set_01", part=names[(i * 3 + 1) % len(names)]), (x, y, z), turn=rnd.uniform(0, 6.3), tilt=tilt, scale=2.1)
     dome(1.0, .42, .10); sun = light("SUN", (0, 0, 9), 4.2, look=(-1.6, -2.2, 0), radius=.03)
-    sun.rotation_euler = Vector((-.34, -.52, -1)).to_track_quat("-Z", "Y").to_euler()
-    if TALL: camera((0, 0, -4.4), (.05, 6, -2.9), lens=25)
-    else: camera((0, 0, -4.2), (.1, 6, -2.3), lens=23)
+    sun.rotation_euler = Vector((-.30, -.60, -1)).to_track_quat("-Z", "Y").to_euler()
+    if TALL: camera((0, 0, -5.4), (.05, 6, -1.4), lens=25)
+    else: camera((0, 0, -5.5), (.1, 6, -.55), lens=23)
     # Nothing above the water is seen from below: the page draws the surface itself.
     lid = ground(lambda x, y: 0 * x, x=(-400, 400), y=(-50, 900), steps=(2, 2), material=plain("lid", (0, 0, 0), 1), name="lid")
     for k in ("diffuse", "glossy", "transmission", "volume_scatter", "shadow"): setattr(lid, f"visible_{k}", False)
@@ -289,7 +289,7 @@ np.savez_compressed(raw / "all.npz", clear=clear.astype(np.float16), half=half.a
 if FINAL:
     from PIL import Image
     to = Path(__file__).parent.parent / "causal-layers/place"; name = f"{STATION}{'t' if TALL else ''}"; q = {1: 80, 2: 78, 3: 78, 4: 80}[STATION]
-    white = {k: float(np.percentile(v, 99.8)) for k, v in light_.items()}
+    white = {k: max(.02, float(np.percentile(v[clear > .02], 99.8))) for k, v in light_.items()}
     for k, v in light_.items(): pack({k: v}, to, name, quality=q, white=white[k])
     pack_depth(half, to, name, near=near); a = clear * 255 + np.random.default_rng(2).uniform(-.5, .5, clear.shape)
     Image.fromarray(np.clip(a + .5, 0, 255).astype(np.uint8)).save(to / f"{name}-clear.webp", quality=88, method=6)
@@ -297,7 +297,7 @@ if FINAL:
     c = s.camera; sun = next((o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "SUN"), None); ahead = c.matrix_world.to_quaternion() @ Vector((0, 0, -1))
     ray = sun.matrix_world.to_quaternion() @ Vector((0, 0, -1)) if sun else Vector((0, 0, -1)); r = lambda v: [round(float(x), 4) for x in v]
     file = to / "places.json"; places = json.loads(file.read_text()) if file.exists() else {}
-    places[name] = {"white": {k: round(v, 4) for k, v in white.items()}, "haze": HAZE, "size": [W, H], "at": r(c.location), "look": r(c.location + ahead * 10), "lens": c.data.lens, "ray": r(ray)}
+    places[name] = {"white": {k: round(v, 4) for k, v in white.items()}, "haze": HAZE, "near": near, "size": [W, H], "at": r(c.location), "look": r(c.location + ahead * 10), "lens": c.data.lens, "ray": r(ray)}
     file.write_text(json.dumps(dict(sorted(places.items())), indent=2) + "\n"); print(name, places[name])
 else:
     from PIL import Image

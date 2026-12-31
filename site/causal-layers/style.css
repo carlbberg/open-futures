@@ -196,15 +196,14 @@ button.main:hover {
   top: 0;
   left: 0;
   max-width: min(300px, 74vw);
-  padding: 8px 4px;
+  padding: 10px 12px;
   border: 0;
-  border-radius: 0;
-  background: none;
+  border-radius: 2px;
+  background: rgb(3 24 32 / 0.5);
   font: 400 19px/1.2 var(--serif);
   text-align: center;
-  text-shadow:
-    0 0 3px rgb(4 23 31 / 0.55),
-    0 0 18px rgb(4 23 31 / 0.85);
+  text-shadow: 0 0 10px rgb(4 23 31 / 0.6);
+  text-wrap: balance;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.7s;
@@ -218,7 +217,7 @@ button.main:hover {
 .tag-name::after {
   content: "";
   position: absolute;
-  inset: auto 4px 2px;
+  inset: auto 0 0;
   border-bottom: 1.5px solid currentcolor;
 }
 .tag-name.ours::after {
@@ -229,7 +228,11 @@ button.main:hover {
 }
 .tag-name.headline {
   font-size: clamp(24px, 2.2vw, 34px);
-  font-weight: 360;
+  font-weight: 380;
+  background: none;
+  text-shadow:
+    0 0 3px rgb(4 23 31 / 0.55),
+    0 0 18px rgb(4 23 31 / 0.85);
   letter-spacing: -0.015em;
   transition-delay: calc(0.4s + var(--turn) * 0.16s);
 }
@@ -251,17 +254,27 @@ button.main:hover {
   bottom: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
   width: min(38vw, 540px);
   max-height: calc(100% - 64px);
-  padding: 20px 26px max(5vh, 28px) var(--gap);
+  padding: 0 0 max(5vh, 28px) var(--gap);
+}
+.words {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  /* Room for the ring around what has the focus. */
+  margin-left: -6px;
+  padding: 20px 26px 22px 6px;
   overflow: hidden auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--hair) transparent;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
 }
-#panel > * {
+#panel .words > * {
   flex: none;
   animation: rise 0.9s var(--swim) both;
 }
@@ -343,6 +356,7 @@ button.word:hover {
 }
 .acts {
   display: flex;
+  flex: none;
   flex-wrap: wrap;
   gap: 10px;
 }
@@ -359,6 +373,9 @@ button.word:hover {
   background: none;
   color: var(--soft);
   font: italic 400 17px/1.2 var(--serif);
+}
+.which .short {
+  display: none;
 }
 .which [aria-pressed="true"] {
   border-color: var(--lamp);
@@ -459,6 +476,16 @@ button.word:hover {
 #line .on {
   color: var(--light);
 }
+/* Only where you are has a name, until somebody wants to go somewhere else. */
+#line button span {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+#line .on span,
+#line:hover span,
+#line:focus-within span {
+  opacity: 1;
+}
 #line i {
   position: absolute;
   right: 10px;
@@ -527,22 +554,22 @@ button.word:hover {
 /* A phone keeps the picture on top, and the words below it. */
 @media (max-aspect-ratio: 4/5) {
   #home {
-    top: 64px;
+    top: 15%;
     right: var(--gap);
-    bottom: auto;
-    gap: 12px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    grid-template-rows: auto auto 1fr;
+    gap: 10px;
     width: auto;
   }
   #home h1 {
-    font-size: clamp(46px, 14vw, 84px);
+    font-size: clamp(44px, 13.5vw, 84px);
   }
   #home p {
     max-width: 21em;
     font-size: 18px;
   }
   #home small {
-    position: fixed;
-    inset: auto var(--gap) max(14px, env(safe-area-inset-bottom));
+    align-self: end;
     font-size: 13px;
   }
   .tag-name.headline {
@@ -554,12 +581,22 @@ button.word:hover {
   }
   #panel {
     width: 100%;
-    max-height: 52%;
-    min-height: 44%;
-    padding: 14px var(--gap) max(22px, env(safe-area-inset-bottom));
-    gap: 13px;
-    -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent);
-    mask-image: linear-gradient(#000 calc(100% - 26px), transparent);
+    height: 52%;
+    padding: 0 var(--gap) max(16px, env(safe-area-inset-bottom));
+  }
+  .words {
+    flex: 1 1 auto;
+    gap: 12px;
+    padding-block: 10px 24px;
+    padding-right: 0;
+  }
+  /* The names in the picture do the same. */
+  .also,
+  .which .long {
+    display: none;
+  }
+  .which .short {
+    display: inline;
   }
   #panel h2 {
     font-size: clamp(25px, 7vw, 40px);
