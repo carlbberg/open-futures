@@ -179,7 +179,7 @@ export class Scene {
     };
     this.shade = this.target(
       1536,
-      1106,
+      1206,
       gl.DEPTH_COMPONENT16,
       gl.DEPTH_COMPONENT,
       gl.UNSIGNED_SHORT,
@@ -189,7 +189,7 @@ export class Scene {
       gl.TEXTURE_COMPARE_MODE,
       gl.COMPARE_REF_TO_TEXTURE,
     );
-    this.hide = this.target(384, 276, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE);
+    this.hide = this.target(384, 302, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE);
     this.one = { fb: gl.createFramebuffer(), tex: gl.createTexture() };
     this.many = gl.createFramebuffer();
     this.colour = gl.createRenderbuffer();
@@ -723,7 +723,7 @@ export class Scene {
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.shade.fb);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, null);
-    gl.viewport(0, 0, 1536, 1106);
+    gl.viewport(0, 0, 1536, 1206);
     gl.disable(gl.BLEND);
     gl.enable(gl.DEPTH_TEST);
     gl.depthMask(true);
@@ -742,7 +742,7 @@ export class Scene {
 
     // What the table can't see of the room.
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.hide.fb);
-    gl.viewport(0, 0, 384, 276);
+    gl.viewport(0, 0, 384, 302);
     gl.clearColor(1, 1, 1, 1);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.BLEND);

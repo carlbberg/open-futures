@@ -230,10 +230,16 @@ function wake(seconds = 5): void {
   before = now();
   requestAnimationFrame(frame);
 }
+/** Where a tug on a rope started, and where the ring goes back to. */
+let back: Point | null = null;
+/** Where the arrow keys want the ring. Heavy ropes may stop it a little earlier. */
+let wanted: Point | null = null;
 /** Moves the ring somewhere without a hand. */
 function send(to: Point): void {
   hand = null;
   ring.classList.remove("held");
+  back = null;
+  wanted = to;
   ropes.hold(to);
   if (still.matches) {
     ropes.settle();
@@ -260,7 +266,6 @@ function tug(f: Force): void {
   back = { x, y };
   wake();
 }
-let back: Point | null = null;
 
 const under = (e: PointerEvent): Point => {
   const box = canvas.getBoundingClientRect();
@@ -279,14 +284,10 @@ function letGo(): void {
 }
 ring.addEventListener("pointerdown", (e) => {
   if (e.button !== 0 || !scene) return;
-  // A second finger wants to zoom, and not to pull.
-  if (hand) {
-    letGo();
-    return;
-  }
+  if (hand) return;
   const p = under(e);
   hand = { id: e.pointerId, dx: ropes.ring.x - p.x, dy: ropes.ring.y - p.y };
-  errand = back = null;
+  errand = back = wanted = null;
   ring.setPointerCapture(e.pointerId);
   ring.classList.add("held");
   ropes.hold({ ...ropes.ring });
@@ -304,6 +305,10 @@ for (const end of ["pointerup", "pointercancel", "lostpointercapture"] as const)
   ring.addEventListener(end, (e) => {
     if (hand?.id === e.pointerId) letGo();
   });
+// Whoever puts down a second finger, anywhere, wants to zoom.
+addEventListener("pointerdown", (e) => {
+  if (hand && e.pointerId !== hand.id) letGo();
+});
 const KEYS: Record<string, [number, number] | undefined> = {
   ArrowLeft: [-1, 0],
   ArrowRight: [1, 0],
@@ -319,7 +324,7 @@ ring.addEventListener("keydown", (e) => {
   const k = KEYS[e.key];
   if (!k) return;
   e.preventDefault();
-  const from = errand?.to ?? ropes.ring;
+  const from = wanted ?? ropes.ring;
   const far = Math.hypot(from.x + k[0] * 0.03, from.y + k[1] * 0.03);
   const s = far > REACH ? REACH / far : 1;
   send({ x: (from.x + k[0] * 0.03) * s, y: (from.y + k[1] * 0.03) * s });

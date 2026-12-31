@@ -20,7 +20,7 @@ const en = {
   } as Record<Force, string>,
   about: {
     push: "This rope is the present. It pushes with what is happening now.",
-    pull: "This rope is the future. It pulls with a picture that somebody finds beautiful.",
+    pull: "This rope is the future. It pulls with a picture that somebody expects or wishes for.",
     weight:
       "This rope is the past. Some of its weight is only habit, and some protects what we love.",
   } as Record<Force, string>,
@@ -70,7 +70,7 @@ const pt: typeof en = {
   },
   about: {
     push: "Esta corda é o presente. Ela empurra com o que acontece agora.",
-    pull: "Esta corda é o futuro. Ela puxa com uma imagem que alguém acha bonita.",
+    pull: "Esta corda é o futuro. Ela puxa com uma imagem que alguém espera ou deseja.",
     weight:
       "Esta corda é o passado. Parte do peso é só costume, e parte protege o que a gente ama.",
   },

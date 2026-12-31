@@ -3,7 +3,7 @@ import { WHERE } from "./view";
 
 export const PATH = 52;
 /** The part of the table that the shadows are worked out for: left, right, near, far. */
-export const SHADE = [-0.8, 0.56, -0.48, 0.5] as const;
+export const SHADE = [-0.8, 0.6, -0.48, 0.62] as const;
 const f = (n: number): string => n.toFixed(5);
 const box = ([a, b, c, d]: readonly [number, number, number, number]): string =>
   `vec4(${f(a)},${f(c)},${f(b - a)},${f(d - c)})`;

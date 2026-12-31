@@ -43,7 +43,7 @@ Read `docs/lenses.md` first. Its rules are above this skill.
 - **Put it on the right rope.** Push is what already happens, so it takes facts and no quotes. Pull is a picture that
   somebody wants or expects, so it takes quotes and no facts. Weight takes habits, laws, buildings, fears, and records that
   are background or point against the prediction.
-- **`because` says why it pulls that way.** It is our reading, so it says "could" or "may".
+- **`because` says why it pulls that way.** It is our reading: "could" or "may".
 - **A pull has to be tempting.** If nobody would want the picture, it is a push that looks like one.
 - **Weight isn't the villain.** On each rope of the past, one strand protects something that people love. Say what.
 - **`wins` is a moment and not a verdict.** All three should be livable, and none may read as
