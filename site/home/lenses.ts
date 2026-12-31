@@ -52,7 +52,7 @@ export const LENSES: [Lens, ...Lens[]] = [
       "pt-BR":
         "Quatro portas, e outro futuro atrás de cada uma. Suas escolhas mostram quem você poderia ser lá.",
     },
-    href: "https://carlosrosemberg.com/futures/",
+    href: "https://carlosrosemberg.com/open-futures/four-doors/",
     state: { en: "Open, a game", "pt-BR": "Aberta, é um jogo" },
     fog: ["#f8e6c4", "#eebf93"],
     roam: [1.1, 0.3, 0.3],
