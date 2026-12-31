@@ -12,7 +12,7 @@ People often learn a job by doing its simple tasks first. AI is now good at many
 
 In a survey of 415 chief executives, 43% said they were cutting junior jobs. A year before, it was 17% ([TechTarget](<https://www.techtarget.com/searchcio/feature/Survey-finds-CEOs-cutting-junior-roles>)). In the United States, workers aged 22 to 25 lose ground in jobs exposed to AI. Their employment is about 19% below what less exposed jobs would suggest ([Stanford Digital Economy Lab](<https://digitaleconomy.stanford.edu/news/canariesaug26/>)). In Sweden, the same group fell 5.5% behind ([Örebro University](<https://www.oru.se/globalassets/oru-sv/institutioner/hh/workingpapers/workingpapers2026/wp-2-2026.pdf>)).
 
-Experts can lose practice too. In Poland, doctors found growths in 28.4% of patients before AI arrived. Working without it afterwards, they found them in 22.4% ([Elsevier](<https://pubmed.ncbi.nlm.nih.gov/40816301/>)). In US tests, people used AI for about ten minutes and then did worse without it ([arXiv](<https://arxiv.org/abs/2604.04721>)).
+Experts can lose practice too. In Poland, doctors found growths in 28.4% of patients before AI arrived. Working without it afterwards, they found them in 22.4% ([Elsevier](<https://pubmed.ncbi.nlm.nih.gov/40816301/>)). In short US tests, people who had used AI did worse when it was taken away ([arXiv](<https://arxiv.org/abs/2604.04721>)).
 
 ## Why it may be happening (our reading)
 
@@ -46,6 +46,6 @@ We don't know why close neighbours like Sweden and Norway show different results
 
 ---
 
-A trend sums up what its predictions have in common. It isn't extra proof, and it never changes the level of a prediction. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
+A trend sums up what its predictions have in common. It isn't extra proof, and it never changes the level of a prediction. An AI assistant wrote this text. No person has approved the text yet. Last looked at on 2026-12-31.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../trends/less-practice-at-skilled-work.json)

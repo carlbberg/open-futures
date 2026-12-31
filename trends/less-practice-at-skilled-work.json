@@ -27,7 +27,7 @@
     ],
     "now": [
       "In a survey of 415 chief executives, 43% said they were cutting junior jobs. A year before, it was 17% {sig-20260604-564w}. In the United States, workers aged 22 to 25 lose ground in jobs exposed to AI. Their employment is about 19% below what less exposed jobs would suggest {sig-20260812-k4tx}. In Sweden, the same group fell 5.5% behind {sig-20260316-9mvj}.",
-      "Experts can lose practice too. In Poland, doctors found growths in 28.4% of patients before AI arrived. Working without it afterwards, they found them in 22.4% {sig-20250812-k7pd}. In US tests, people used AI for about ten minutes and then did worse without it {sig-20260406-g6tw}."
+      "Experts can lose practice too. In Poland, doctors found growths in 28.4% of patients before AI arrived. Working without it afterwards, they found them in 22.4% {sig-20250812-k7pd}. In short US tests, people who had used AI did worse when it was taken away {sig-20260406-g6tw}."
     ],
     "why": [
       "Simple tasks are the easiest to hand to AI, and they are also how beginners learn. For one company, hiring fewer beginners saves money today. The cost comes years later, and every company shares it. Skills also fade without use. Pilots who fly less by hand do it less precisely {sig-20160413-b9fm}."
@@ -45,9 +45,9 @@
       "We don't know why close neighbours like Sweden and Norway show different results."
     ]
   },
-  "last_checked": "2026-12-29",
+  "last_checked": "2026-12-31",
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,
-  "approved_by": "Carlos Rosemberg",
-  "approved_on": "2026-12-29"
+  "approved_by": null,
+  "approved_on": null
 }
