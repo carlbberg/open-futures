@@ -9,10 +9,13 @@ What will stand there at the end is already in the first picture, small, on the 
 import sys
 from kit import *
 
-if "," in sys.argv[3]:  # Several moments, one after the other, in one turn.
-    import runpy
-    for one in sys.argv[3].split(","): sys.argv[3] = one; runpy.run_path(__file__, run_name="__main__")
+if "," in sys.argv[3]:  # Several moments in one turn. Each one gets its own process, because Blender keeps the memory of the last.
+    import subprocess
+    wait_for_turn()
+    for one in sys.argv[3].split(","): subprocess.run([sys.executable, __file__, *sys.argv[1:3], one, *sys.argv[4:]], env={**os.environ, "HAS_TURN": "1"})
     sys.exit()
+import kit
+if os.environ.get("HAS_TURN"): kit._turn = True
 OUT, VIEW, NOW = sys.argv[1], sys.argv[2], int(sys.argv[3])
 W = int(sys.argv[4]) if len(sys.argv) > 4 else 640
 SAMPLES = int(sys.argv[5]) if len(sys.argv) > 5 else 8
@@ -21,26 +24,32 @@ RES, FAR = ("2k", "4k") if FINAL else ("1k", "2k")
 H = W * 9 // 16 if VIEW == "wide" else W * 2
 
 # ---------- The eight moments ----------
-# sky, how strong, where the sun stands (from the right, 90 is straight ahead; height), its power and colour,
+# sky, how bright, its tint, where its light stands (90 is straight ahead, 0 is to the right),
 # leaves left, how far the old tree leans or has fallen (degrees), the height of the new tree in metres,
-# how green, how many flowers, air: haze, mist in the valley, its two colours (away from and towards the sun)
-KEYS = "sky power sun lamp colour leaves lean new green bloom haze mist cool warm".split()
+# how green, how many flowers, haze, and mist in the valley
+KEYS = "sky power tint az leaves lean new green bloom haze mist".split()
 MOMENTS = [dict(zip(KEYS, m)) for m in [
-    ("qwantani_late_afternoon_puresky", 1.0, (113, 13), 5.0, (1, .72, .42), .80, 0, .40, .10, .05, .0011, .000, (.50, .50, .52), (1.5, .95, .52)),
-    ("qwantani_sunset_puresky", 1.0, (110, 3), 2.6, (1, .50, .22), .50, 0, .50, .14, .07, .0014, .002, (.24, .21, .27), (1.2, .52, .22)),
-    ("qwantani_dusk_2_puresky", 1.0, (108, -4), 0.0, (1, .5, .3), .22, 1.5, .70, .20, .10, .0014, .004, (.050, .066, .115), (.20, .13, .13)),
-    ("qwantani_night_puresky", 1.0, (35, 38), .10, (.62, .76, 1), .05, 4, 1.0, .30, .16, .0012, .006, (.006, .010, .020), (.008, .012, .022)),
-    ("qwantani_moonrise_puresky", 1.0, (35, 48), .12, (.62, .76, 1), .0, 80, 1.7, .42, .26, .0016, .012, (.012, .018, .032), (.018, .026, .042)),
-    ("qwantani_dawn_puresky", 1.0, (66, -2), 0.0, (1, .7, .6), .0, 81, 2.7, .58, .42, .0016, .012, (.14, .17, .25), (.55, .36, .30)),
-    ("qwantani_sunrise_puresky", 1.0, (64, 6), 3.0, (1, .66, .38), .0, 82, 4.4, .78, .68, .0012, .007, (.42, .46, .56), (1.5, .95, .60)),
-    ("qwantani_morning_puresky", 1.25, (22, 27), 5.5, (1, .92, .78), .0, 83, 7.2, 1.0, 1.0, .0007, .0015, (.62, .72, .86), (1.1, 1.05, .95)),
+    ("qwantani_late_afternoon_puresky", .85, (1.42, .98, .56), 116, .95, 0, .40, .10, .05, .0012, .001),
+    ("qwantani_sunset_puresky", .62, (1.10, .93, .82), 113, .55, 0, .50, .14, .07, .0013, .002),
+    ("qwantani_dusk_2_puresky", .30, (.86, .94, 1.12), 112, .25, 1.5, .70, .20, .10, .0012, .003),
+    ("qwantani_night_puresky", .11, (.62, .84, 1.35), 82, .06, 4, 1.0, .30, .16, .0010, .004),
+    ("qwantani_moonrise_puresky", .16, (.70, .88, 1.15), 60, .0, 80, 1.7, .42, .26, .0016, .010),
+    ("qwantani_dawn_puresky", .50, (1.0, .97, .98), 64, .0, 81, 2.7, .58, .42, .0014, .009),
+    ("qwantani_sunrise_puresky", .85, (1.12, .97, .84), 62, .0, 82, 4.4, .78, .68, .0011, .005),
+    ("kloofendal_48d_partly_cloudy_puresky", 1.55, (1.05, 1.0, .93), 12, .0, 83, 7.2, 1.0, 1.0, .0006, .001),
 ]]
 M = MOMENTS[NOW]
+# How bright a sky is, where its light comes from, and which colour it has at the horizon, away from the light and near it.
+def read_sky(name):
+    u = files(name)["hdri"]["1k"]["hdr"]["url"]; a = linear(get(u, CACHE / name / Path(u).name)); h, w, _ = a.shape
+    v, x = np.unravel_index(np.argmax(a.sum(-1)), (h, w)); low = np.minimum(a[h // 2 - 26:h // 2 - 4], 6).mean(0); s_ = lambda c: np.roll(low, w // 2 - x, 0)[c]
+    return (.5 - (x + .5) / w) * math.tau, max(1.0, 90 - (v + .5) / h * 180), s_(slice(0, w // 5)).mean(0), s_(slice(w // 2 - 40, w // 2 + 40)).mean(0)
 aim = lambda az, up: Vector((math.cos(math.radians(az)) * math.cos(math.radians(up)), math.sin(math.radians(az)) * math.cos(math.radians(up)), math.sin(math.radians(up))))
-SUN = aim(*M["sun"])
 
 s = start(W, H, SAMPLES, exposure=0)
 s.cycles.transparent_max_bounces = 24
+THERE, UP, COOL, WARM = read_sky(M["sky"]); SUN = aim(M["az"], UP); COOL, WARM = (tuple(float(c * k * M["power"]) for c, k in zip(x, M["tint"])) for x in (COOL, WARM))
+print("the light stands", round(UP, 1), "degrees high, the air is", np.round(COOL, 3), np.round(WARM, 3))
 
 # ---------- The land: a meadow on a shoulder, a valley, and three ridges behind each other ----------
 
@@ -63,14 +72,33 @@ def ridge(base, top, at, wide, size, lean):
         shape = np.exp(-((y - crest) / wide) ** 2)
         return base + top * shape * (.80 + .34 * rough(x + lean * 900, y * .7, size, 8) + lean * x / size * .16) + top * .05 * rough(x, y, size * .2, 6)
     return f
+import time; _t = time.time()
+def tell(what): print(f"{what}: {time.time() - _t:.0f} s", flush=True)
 R1, R2, R3 = ridge(-26, 34, 260, 90, 120, -.35), ridge(-30, 88, 620, 190, 260, .55), ridge(-30, 260, 1700, 480, 620, -.2)
 
-meadow = surface("aerial_grass_rock", RES, 5, tint=(.62, .52, .36)); slope = surface("aerial_grass_rock", RES, 70, bump=.4, tint=(.75, .8, .7))
+meadow = surface("aerial_grass_rock", RES, 5, tint=(.50, .41, .27)); slope = surface("aerial_grass_rock", RES, 70, bump=.4, tint=(.75, .8, .7))
 ground(near, x=(-46, 46), y=(-14, 60), steps=(300, 260), material=meadow, name="near")
 ground(R1, x=(-330, 330), y=(56, 420), steps=(420, 220), material=slope, name="first ridge")
 ground(R2, x=(-800, 800), y=(400, 1000), steps=(420, 160), material=slope, name="second ridge")
 ground(R3, x=(-2300, 2300), y=(950, 2600), steps=(460, 160), material=slope, name="third ridge")
 z = lambda f, x, y: float(f(np.array(float(x)), np.array(float(y))))
+
+# ---------- Thousands of things ----------
+
+_heap = {}
+def put(box, at, turn=0.0, size=1.0, tilt=(0, 0)):
+    """Like place(), for things that come in thousands: they are only noted here, and `plant` sets them all at once."""
+    _heap.setdefault(box, []).append((*at, tilt[0], tilt[1], turn, size))
+def plant():
+    for box, rows in _heap.items():
+        a = np.array(rows, np.float32); m = bpy.data.meshes.new(f"many {box.name}"); m.from_pydata(a[:, :3].tolist(), [], [])
+        m.attributes.new("turn", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", a[:, 3:6].ravel()); m.attributes.new("size", "FLOAT", "POINT").data.foreach_set("value", a[:, 6])
+        o = bpy.data.objects.new(m.name, m); bpy.context.scene.collection.objects.link(o); t = bpy.data.node_groups.new(m.name, "GeometryNodeTree")
+        t.interface.new_socket("g", in_out="INPUT", socket_type="NodeSocketGeometry"); t.interface.new_socket("g", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+        n, l = t.nodes, t.links; i, e, c = n.new("GeometryNodeInstanceOnPoints"), n.new("NodeGroupOutput"), n.new("GeometryNodeCollectionInfo"); c.inputs["Collection"].default_value = box; c.transform_space = "ORIGINAL"
+        r, s_ = n.new("GeometryNodeInputNamedAttribute"), n.new("GeometryNodeInputNamedAttribute"); r.data_type = "FLOAT_VECTOR"; r.inputs["Name"].default_value = "turn"; s_.data_type = "FLOAT"; s_.inputs["Name"].default_value = "size"
+        l.new(n.new("NodeGroupInput").outputs[0], i.inputs["Points"]); l.new(c.outputs[0], i.inputs["Instance"]); l.new(r.outputs[0], i.inputs["Rotation"]); l.new(s_.outputs[0], i.inputs["Scale"]); l.new(i.outputs[0], e.inputs[0])
+        o.modifiers.new("many", "NODES").node_group = t
 
 # ---------- Leaves that fall ----------
 
@@ -87,11 +115,10 @@ def solid(m):
             if mix.inputs[1].links[0].from_node == x: return fac[0].from_socket
             k = n.new("ShaderNodeMath"); k.operation = "SUBTRACT"; k.inputs[0].default_value = 1; l.new(fac[0].from_socket, k.inputs[1]); return k.outputs[0]
 def surface_of(m): return next(x for x in m.node_tree.nodes if x.type == "OUTPUT_MATERIAL" and x.inputs["Surface"].links).inputs["Surface"]
-KEEP = {}
 def thin(m, keep, turn=None, how=0.0):
     """Keeps a part of the leaves, each one whole, and turns the colour of the rest."""
     n, l = nodes(m); g = n.new("ShaderNodeNewGeometry"); c = n.new("ShaderNodeMath"); c.operation = "LESS_THAN"; c.inputs[1].default_value = keep; l.new(g.outputs["Random Per Island"], c.inputs[0])
-    KEEP[m.name] = c.outputs[0]; s_ = surface_of(m); x = n.new("ShaderNodeMixShader"); t_ = n.new("ShaderNodeBsdfTransparent")
+    c.name = "keep"; s_ = surface_of(m); x = n.new("ShaderNodeMixShader"); t_ = n.new("ShaderNodeBsdfTransparent")
     l.new(c.outputs[0], x.inputs[0]); l.new(t_.outputs[0], x.inputs[1]); l.new(s_.links[0].from_socket, x.inputs[2]); l.new(x.outputs[0], s_)
     if turn: colour(m, turn, how)
 def colour(m, to, how, bright=2.4):
@@ -102,6 +129,7 @@ def colour(m, to, how, bright=2.4):
         grey = n.new("ShaderNodeHueSaturation"); grey.inputs["Saturation"].default_value = 0; grey.inputs["Value"].default_value = bright; l.new(src, grey.inputs["Color"])
         t = n.new("ShaderNodeMix"); t.data_type = "RGBA"; t.blend_type = "MULTIPLY"; t.inputs["Factor"].default_value = 1; t.inputs["B"].default_value = (*to, 1); l.new(grey.outputs[0], t.inputs["A"])
         x = n.new("ShaderNodeMix"); x.data_type = "RGBA"; x.inputs["Factor"].default_value = how; l.new(src, x.inputs["A"]); l.new(t.outputs["Result"], x.inputs["B"]); l.new(x.outputs["Result"], dst)
+def clear(m): n, l = nodes(m); l.new(n.new("ShaderNodeBsdfTransparent").outputs[0], surface_of(m)); m["clear"] = 1
 def own(box, name):
     """A copy with its own materials, so that one tree can change and the others don't."""
     new = bpy.data.collections.new(name); done = {}
@@ -112,6 +140,7 @@ def own(box, name):
             c.data.materials[i] = done[m]
     return new, {m.name: done[m] for m in done}
 
+tell("land")
 # ---------- The old tree ----------
 
 OLD = (-6.9, 18)
@@ -122,7 +151,10 @@ for name, m in mats.items():
     if NOW > 4 and "leaves" not in name: colour(m, (.30, .36, .16), .16 * (NOW - 4))
 at = (OLD[0], OLD[1], z(near, *OLD) - .15 - .1 * max(0, NOW - 4))
 fall = math.radians(M["lean"])
-if NOW < 4: place(old, at, turn=2.5, scale=3.0, tilt=(0, fall))
+full, extra = own(old, "full")  # The same leaves once more, turned a little, so that the crown is full.
+for name, m in extra.items():
+    if "leaves" not in name: clear(m)
+if NOW < 4: place(old, at, turn=2.5, scale=3.0, tilt=(0, fall)); place(full, (at[0] + .1, at[1], at[2]), turn=2.75, scale=2.95, tilt=(0, fall))
 else:
     e = place(old, (at[0] + .4, at[1] - .5, at[2] + .55 - .12 * (NOW - 4)), turn=2.5, scale=3.0)
     e.rotation_mode = "QUATERNION"
@@ -136,9 +168,13 @@ rnd = np.random.default_rng(5)
 new, mats = own(model("jacaranda_tree", RES, "jacaranda_tree_LOD0"), "new")
 for name, m in mats.items():
     if "leaves" in name: colour(m, (.60, .40, 1.0), .8 * max(0, M["bloom"] - .3) / .7, 3.6)
+more, extra = own(new, "more")
+for name, m in extra.items():
+    if "leaves" not in name: clear(m)
 NEW = [(6.0, 13.0, 1.0, .4), (13.5, 24, .72, 2.1), (3.2, 24, .5, 4.0), (15.5, 17, .8, 5.0)]
 for x, y, k, turn in NEW:
     place(new, (x, y, z(near, x, y) - .03), turn=turn, scale=M["new"] * k / 19.3)
+    if NOW > 3: place(more, (x, y, z(near, x, y) - .03), turn=turn + .5, scale=M["new"] * k / 19.3 * .97)
 
 # ---------- Grass and flowers ----------
 
@@ -149,7 +185,8 @@ def meadow_points(n, x, y, seed, power=1.0):
 G = [model("grass_medium_01", part=p) for p in ("tall_a_LOD0", "tall_b_LOD0", "mid_c_LOD0", "small_a_LOD0")]
 y0 = 2.0 if VIEW == "wide" else -12
 pts = [(x, y, z(near, x, y)) for x, y in meadow_points(15000 if VIEW == "wide" else 19000, None, (y0, 46), 21, 1.35)]
-scatter(G, pts, seed=3, scale=(1.0, 2.3))
+q = np.random.default_rng(3)
+for p in pts: put(G[q.integers(len(G))], p, q.uniform(0, math.tau), q.uniform(1.0, 2.3), q.normal(0, .06, 2))
 FLOWERS = ["celandine_01", "flower_ursinia", "flower_heliophila", "flower_empodium", "dandelion_01"]
 def set_of(name):
     ps = [p for p in parts(name) if "LOD0" in p and "geo" not in p] or [p for p in parts(name) if "LOD" not in p]
@@ -159,18 +196,19 @@ q = np.random.default_rng(8)
 for x, y in meadow_points(4200, None, (y0 + .8, 30), 22, 1.3):
     late = q.random(); b = F[q.integers(len(F))]; turn, k = q.uniform(0, math.tau), q.uniform(1.0, 1.9)
     grown = np.clip((bloom - late * .9) * 4, 0, 1) * (1 if x > -2 else .8)
-    if grown > .05: place(b, (x, y, z(near, x, y)), turn, k * grown)
+    if grown > .05: put(b, (x, y, z(near, x, y)), turn, k * grown)
 ferns = [model("fern_02", part=p) for p in ("fern_02_a", "fern_02_b", "fern_02_c")]
 for x, y in zip(q.normal(-3.4, 3.2, 46), q.normal(13.2, 1.5, 46)):
     late, turn, k = q.random(), q.uniform(0, math.tau), q.uniform(.7, 1.5)
     grown = np.clip((bloom - .15 - late * .7) * 3, 0, 1)
-    if grown > .05: place(ferns[q.integers(3)], (x, y, z(near, x, y) - .02), turn, k * grown)
+    if grown > .05: put(ferns[q.integers(3)], (x, y, z(near, x, y) - .02), turn, k * grown)
 rocks = [model("rock_moss_set_01", part=p) for p in parts("rock_moss_set_01")[:5]]
 for x, y, k in ((-1.9, 9.2, .55), (-1.2, 9.7, .3), (8.8, 10.8, .5), (2.4, 19, .8), (-10, 12.5, .7), (14, 26, 1.2)):
     place(rocks[q.integers(5)], (x, y, z(near, x, y) - .1), q.uniform(0, 6), k)
 for m in bpy.data.materials:
-    if m.name.startswith("grass_medium"): colour(m, (.52, .37, .15), .72 * (1 - green)) 
+    if m.name.startswith("grass_medium"): colour(m, (.74, .50, .19), .8 * (1 - green), 3.2) 
 
+tell("meadow")
 # ---------- Woods on the ridges ----------
 
 wood = model("tree_small_02", "1k", "tree_small_02_LOD0"); wood2 = model("island_tree_01", "1k", "island_tree_01_LOD0"); fir = model("fir_sapling_medium", "1k", "fir_sapling_medium_a_LOD0")
@@ -180,27 +218,27 @@ def woods(f, n, x, y, size, seed, dense):
     for _ in range(n):
         a, b = q.uniform(*x), q.uniform(*y)
         if rough(a + seed * 77, b, dense, 4) < .1: continue
-        place([wood, wood2, fir][q.choice(3, p=(.4, .3, .3))], (a, b, z(f, a, b) - .2), q.uniform(0, 6), q.uniform(*size))
+        put([wood, wood2, fir][q.choice(3, p=(.4, .3, .3))], (a, b, z(f, a, b) - .2), q.uniform(0, 6), q.uniform(*size))
 woods(R1, 1500, (-230, 230), (70, 290), (1.2, 2.4), 1, 40)
 woods(R2, 2600, (-560, 560), (430, 700), (1.6, 3.0), 2, 90)
 woods(near, 26, (-30, 30), (40, 58), (.7, 1.3), 3, 8)
 
+plant()
+
 # ---------- A few people live here ----------
 
 if 1 <= NOW <= 5:
-    lit = plain("window", (1, .62, .28), glow={1: 6, 2: 5, 3: 1.2, 4: 1.0, 5: 3}[NOW]); lit["window"] = 1
-    for a, b in ((-28, 118), (-24, 121), (-19.5, 117), (14, 150), (19, 148), (58, 170), (-70, 160)):
-        if NOW in (4, 5) and a < -20: continue
-        bpy.ops.mesh.primitive_cube_add(size=1, location=(a, b, z(R1, a, b) + 2.0)); o = bpy.context.object; o.scale = (.75, .3, .8); o.data.materials.append(lit)
+    lit = plain("window", (1, .62, .28), glow={1: 20, 2: 30, 3: 24, 4: 16, 5: 16}[NOW]); lit["window"] = 1
+    for a, b in ((-31, 186), (-26, 193), (-17, 188), (12, 204), (24, 198), (31, 207), (62, 215), (-74, 200)):
+        if NOW in (4, 5) and a < 0: continue
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(a, b, z(R1, a, b) + 3.5)); o = bpy.context.object; o.scale = (.9, .3, .8); o.data.materials.append(lit)
 
+tell("woods")
 # ---------- Sky ----------
 
-name = M["sky"]; f = files(name)["hdri"]; small = image(f["1k"]["hdr"]["url"], CACHE / name / Path(f["1k"]["hdr"]["url"]).name)
-w_, h_ = small.size; a = np.empty(w_ * h_ * small.channels, np.float32); small.pixels.foreach_get(a); a = a.reshape(h_, w_, small.channels)[..., :3].sum(-1)
-v, u = np.unravel_index(np.argmax(a), a.shape); there = (.5 - (u + .5) / w_) * math.tau
-print("sky", name, "sun at height", round((v / h_ - .5) * 180, 1), "mean", round(float(a[h_ // 2:].mean() / 3), 4), "max", round(float(a.max() / 3), 1))
-w = sky(name, "8k" if FINAL else "4k", M["power"], turn=there - math.radians(M["sun"][0]))
-if M["lamp"]: light("SUN", (0, 0, 30), M["lamp"], M["colour"], look=Vector((0, 0, 30)) - SUN, radius=math.radians(1.2 if NOW not in (3, 4) else 2))
+w = sky(M["sky"], "8k" if FINAL else "2k", M["power"], turn=THERE - math.radians(M["az"]), tint=M["tint"])
+
+if NOW in (3, 4): light("SUN", (0, 0, 30), .10, (.60, .74, 1), look=Vector((0, 0, 30)) - aim(-60, 38), radius=.3)  # The moon, high behind us.
 
 # ---------- Air: haze with distance, mist where the land is low ----------
 
@@ -223,7 +261,7 @@ tau = num("MULTIPLY", num("MAXIMUM", num("SUBTRACT", far, 12), 0), num("ADD", nu
 much = num("MULTIPLY", num("SUBTRACT", 1, num("EXPONENT", num("MULTIPLY", tau, -1))), path.outputs["Is Camera Ray"])
 dot = n.new("ShaderNodeVectorMath"); dot.operation = "DOT_PRODUCT"; l.new(geo.outputs["Incoming"], dot.inputs[0]); dot.inputs[1].default_value = -Vector((SUN.x, SUN.y, max(SUN.z, 0))).normalized()
 tosun = num("POWER", num("MAXIMUM", dot.outputs["Value"], 0), 6)
-mixc = n.new("ShaderNodeMix"); mixc.data_type = "RGBA"; l.new(tosun, mixc.inputs["Factor"]); mixc.inputs["A"].default_value = (*M["cool"], 1); mixc.inputs["B"].default_value = (*M["warm"], 1)
+mixc = n.new("ShaderNodeMix"); mixc.data_type = "RGBA"; l.new(tosun, mixc.inputs["Factor"]); mixc.inputs["A"].default_value = (*COOL, 1); mixc.inputs["B"].default_value = (*WARM, 1)
 l.new(much, out.inputs[0]); l.new(num("SUBTRACT", 1, much), out.inputs[1]); l.new(mixc.outputs["Result"], out.inputs[2])
 
 def breathe(m):
@@ -234,25 +272,25 @@ def breathe(m):
     a = solid(m); n, l = nodes(m); air = n.new("ShaderNodeGroup"); air.node_tree = g; e = n.new("ShaderNodeEmission"); l.new(air.outputs["colour"], e.inputs["Color"])
     f = air.outputs["much"]
     if a: f = num("MULTIPLY", f, a)
-    if m.name in KEEP: f = num("MULTIPLY", f, KEEP[m.name])
+    if "keep" in n: f = num("MULTIPLY", f, n["keep"].outputs[0])
     x = n.new("ShaderNodeMixShader"); l.new(f, x.inputs[0]); l.new(s_.links[0].from_socket, x.inputs[1]); l.new(e.outputs[0], x.inputs[2]); l.new(x.outputs[0], s_)
 for m in bpy.data.materials:
-    if m.node_tree and not m.get("window"): breathe(m)
+    if m.node_tree and not m.get("window") and not m.get("clear"): breathe(m)
 
 # The sky fades into the same air at the horizon, and gets stars at night.
 n, l = w.node_tree.nodes, w.node_tree.links; back = n["Background"]; was = back.inputs["Color"].links[0].from_socket
 co = n.new("ShaderNodeTexCoord"); xyz = n.new("ShaderNodeSeparateXYZ"); l.new(co.outputs["Generated"], xyz.inputs[0]); path = n.new("ShaderNodeLightPath")
 dot = n.new("ShaderNodeVectorMath"); dot.operation = "DOT_PRODUCT"; l.new(co.outputs["Generated"], dot.inputs[0]); dot.inputs[1].default_value = Vector((SUN.x, SUN.y, max(SUN.z, 0))).normalized()
-mixc = n.new("ShaderNodeMix"); mixc.data_type = "RGBA"; l.new(num("POWER", num("MAXIMUM", dot.outputs["Value"], 0), 6), mixc.inputs["Factor"]); mixc.inputs["A"].default_value = (*M["cool"], 1); mixc.inputs["B"].default_value = (*M["warm"], 1)
-haze = num("MULTIPLY", num("EXPONENT", num("MULTIPLY", num("MAXIMUM", xyz.outputs["Z"], 0), -14 if NOW != 7 else -9)), num("MULTIPLY", path.outputs["Is Camera Ray"], .85))
+mixc = n.new("ShaderNodeMix"); mixc.data_type = "RGBA"; l.new(num("POWER", num("MAXIMUM", dot.outputs["Value"], 0), 6), mixc.inputs["Factor"]); mixc.inputs["A"].default_value = (*COOL, 1); mixc.inputs["B"].default_value = (*WARM, 1)
+haze = num("MULTIPLY", num("EXPONENT", num("MULTIPLY", num("MAXIMUM", xyz.outputs["Z"], 0), -14)), num("MULTIPLY", path.outputs["Is Camera Ray"], .85))
 x = n.new("ShaderNodeMix"); x.data_type = "RGBA"; l.new(haze, x.inputs["Factor"]); l.new(was, x.inputs["A"]); l.new(mixc.outputs["Result"], x.inputs["B"]); l.new(x.outputs["Result"], back.inputs["Color"])
 
+tell("air")
 # ---------- The camera ----------
 
 eye = z(near, 0, 0) + 1.75
 if VIEW == "wide": camera((0, 0, eye), (0, 20, eye + 1.75), lens=27)
 else: camera((-.6, -9.5, z(near, 0, -9.5) + 1.8), (-.3, 14, 2.2), lens=26)
-s.view_settings.exposure = {0: -.3, 1: .2, 2: 1.4, 3: 3.4, 4: 3.2, 5: 1.4, 6: 0, 7: -.4}[NOW]
 
 Path(OUT).mkdir(parents=True, exist_ok=True)
 if FINAL:

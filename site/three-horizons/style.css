@@ -1,0 +1,835 @@
+@font-face {
+  font-family: "Marcellus";
+  src: url("./fonts/marcellus.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  /* Smoked glass over the picture, and paper like the card next to a work in a museum. */
+  --smoke: rgb(22 23 18 / 0.72);
+  --light: #fbf5e8;
+  --ink: #22201a;
+  --soft: #595446;
+  --paper: #fbf7ee;
+  --line: #d8cfbc;
+  --fact: #12683a;
+  --said: #6b2fc4;
+  /* The three horizons: last light, night air, new leaves. */
+  --first: #f2b45c;
+  --second: #a9c4e6;
+  --third: #c5de8f;
+  --gap: 28px;
+  --display: "Marcellus", "Optima", Georgia, serif;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #1b1d17;
+  color: var(--ink);
+  font:
+    17px/1.5 "Karla Variable",
+    system-ui,
+    sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+main {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body.reading {
+  overflow: auto;
+  background: var(--paper);
+}
+body.reading main {
+  position: static;
+  touch-action: auto;
+  cursor: auto;
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+canvas.gone {
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+body.reading canvas {
+  display: none;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+h1:focus,
+h2:focus {
+  outline: none;
+}
+p {
+  text-wrap: pretty;
+}
+button {
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--light);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--ink);
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+/* ---------- The bar at the top ---------- */
+
+#top {
+  position: fixed;
+  z-index: 4;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px var(--gap);
+  color: var(--light);
+  font-size: 15px;
+  pointer-events: none;
+}
+#top p,
+#top nav {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  border-radius: 4px;
+  background: var(--smoke);
+  pointer-events: auto;
+}
+#top a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  text-decoration: none;
+}
+#top a:hover,
+#top button:hover {
+  text-decoration: underline;
+}
+#top span {
+  padding: 0 14px 0 13px;
+  border-left: 1px solid rgb(251 245 232 / 0.35);
+}
+#top button {
+  padding: 0 14px;
+}
+
+/* ---------- Words in the sky ---------- */
+
+#sky {
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  pointer-events: none;
+}
+.sign {
+  position: absolute;
+  top: 88px;
+  width: min(33vw, 480px);
+  animation: come 1.2s both;
+}
+.sign.intro,
+.sign.first {
+  right: calc(var(--gap) + 2vw);
+}
+.sign.second {
+  right: calc(var(--gap) + 2vw);
+}
+.sign.third {
+  left: calc(var(--gap) + 2vw);
+  width: min(38vw, 540px);
+}
+.sign h1 {
+  font-size: clamp(36px, 4.4vw, 66px);
+}
+.sign h2 {
+  font-size: clamp(26px, 2.6vw, 38px);
+}
+.sign p {
+  max-width: 26em;
+  margin: 14px 0 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.sign .ask {
+  max-width: 17em;
+  margin-top: 26px;
+  font: 400 clamp(22px, 2.1vw, 31px) / 1.22 var(--display);
+}
+.ask small {
+  display: block;
+  margin-bottom: 6px;
+  font:
+    600 15px/1.3 "Karla Variable",
+    system-ui,
+    sans-serif;
+}
+.night #sky {
+  color: var(--light);
+}
+body.open .sign.first,
+body.open .sign.second,
+body.open .sign.third {
+  display: none;
+}
+@keyframes come {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- The lights ---------- */
+
+.light {
+  --own: var(--first);
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  color: var(--light);
+}
+.light.second {
+  --own: var(--second);
+}
+.light.third {
+  --own: var(--third);
+}
+.light.here {
+  z-index: 2;
+}
+.light i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.light i::before,
+.light i::after {
+  content: "";
+  grid-area: 1 / 1;
+  border-radius: 50%;
+}
+.light i::before {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(
+    closest-side,
+    #fff 0 9%,
+    var(--own) 17%,
+    color-mix(in srgb, var(--own) 34%, transparent) 38%,
+    transparent
+  );
+  transform: scale(calc(0.42 + var(--size) * 0.95));
+  animation: breathe 5s ease-in-out infinite alternate;
+}
+.light:nth-child(3n) i::before {
+  animation-delay: -2s;
+}
+.light:nth-child(3n + 1) i::before {
+  animation-delay: -4s;
+}
+@keyframes breathe {
+  from {
+    opacity: 0.78;
+  }
+}
+/* A solid ring is a prediction. A broken one is imagined. */
+.light i::after {
+  width: 26px;
+  height: 26px;
+  border: 1.5px dashed var(--light);
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.light.known i::after {
+  border-style: solid;
+}
+.light.here i::after {
+  opacity: 1;
+}
+.light span {
+  position: absolute;
+  top: 4px;
+  left: 42px;
+  width: max-content;
+  max-width: 190px;
+  padding: 7px 12px 8px;
+  border: 1.5px dashed rgb(251 245 232 / 0.75);
+  border-radius: 4px;
+  background: var(--smoke);
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: left;
+  text-wrap: balance;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+.light.known span {
+  border-style: solid;
+}
+.light.left span {
+  right: 42px;
+  left: auto;
+}
+.light.here span,
+.light:hover span,
+.light:focus-visible span {
+  opacity: 1;
+}
+.light.here span {
+  pointer-events: auto;
+}
+.light:hover,
+.light:focus-visible {
+  z-index: 3;
+}
+.light:hover span,
+.light.open span {
+  background: var(--light);
+  color: var(--ink);
+}
+.light.known.open span,
+.light.known:hover span {
+  border-color: var(--ink);
+}
+.light:not(.known).open span,
+.light:not(.known):hover span {
+  border-color: var(--soft);
+}
+.light:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.light:focus-visible i {
+  outline: 3px solid var(--light);
+  box-shadow: 0 0 0 7px var(--ink);
+}
+.pulling .light {
+  pointer-events: none;
+}
+
+/* ---------- Time ---------- */
+
+#dock {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 0 40px;
+  padding: 72px var(--gap) 14px;
+  background: linear-gradient(transparent, rgb(16 17 13 / 0.82) 46%);
+  color: var(--light);
+  pointer-events: none;
+}
+#dock > * {
+  pointer-events: auto;
+}
+.parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: end;
+  margin-left: -12px;
+}
+.parts button {
+  padding: 0 12px;
+  font: 400 19px/1.2 var(--display);
+}
+.parts [aria-pressed="true"],
+.stops [aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+.parts button:hover,
+.stops button:hover {
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+.track {
+  position: relative;
+  height: 62px;
+  cursor: grab;
+}
+.track svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.track path {
+  fill: none;
+  stroke: var(--first);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.track .second {
+  stroke: var(--second);
+}
+.track .third {
+  stroke: var(--third);
+}
+.head {
+  position: absolute;
+  top: -6px;
+  bottom: -2px;
+  width: 0;
+  border-left: 1.5px solid var(--light);
+  pointer-events: none;
+}
+.head i {
+  position: absolute;
+  left: -7px;
+  width: 13px;
+  height: 13px;
+  margin-top: -6px;
+  border: 2px solid #14150f;
+  border-radius: 50%;
+  background: var(--first);
+}
+.head i.second {
+  background: var(--second);
+}
+.head i.third {
+  background: var(--third);
+}
+.track input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: grab;
+  touch-action: none;
+}
+.track:focus-within:has(:focus-visible) {
+  outline: 3px solid var(--light);
+  outline-offset: 8px;
+}
+.stops {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 -14px;
+}
+.stops button {
+  padding: 0 14px;
+  color: var(--first);
+  font-size: 16px;
+  font-weight: 600;
+}
+.stops .second {
+  color: var(--second);
+}
+.stops .third {
+  color: var(--third);
+}
+#dock small {
+  grid-row: 2;
+  grid-column: 1;
+  align-self: center;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* ---------- The card ---------- */
+
+#panel {
+  position: absolute;
+  z-index: 3;
+  top: 88px;
+  right: calc(var(--gap) + 1vw);
+  width: min(412px, 40vw);
+  max-height: calc(100% - 250px);
+  padding: 24px 26px 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.35);
+  cursor: auto;
+  touch-action: pan-y;
+  user-select: text;
+  -webkit-user-select: text;
+  animation: come 0.5s both;
+}
+#panel.third {
+  right: auto;
+  left: calc(var(--gap) + 1vw);
+}
+#panel p {
+  margin: 12px 0 0;
+}
+#panel .kicker {
+  margin: 0 0 8px;
+  padding-left: 12px;
+  border-left: 5px solid var(--first);
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+#panel.second .kicker {
+  border-color: #6f93c4;
+}
+#panel.third .kicker {
+  border-color: #7da339;
+}
+#panel h2 {
+  font-size: 27px;
+  line-height: 1.16;
+}
+.tag {
+  width: fit-content;
+  padding: 3px 11px 4px;
+  border: 1.5px dashed var(--soft);
+  border-radius: 4px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.tag.known {
+  border: 1.5px solid var(--ink);
+}
+.leads {
+  font-weight: 600;
+}
+.leads::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 11px;
+  margin-right: 9px;
+  border-radius: 6px;
+  background: var(--first);
+}
+.leads.new::before {
+  background: #a3c65c;
+}
+.leads.both::before {
+  background: linear-gradient(90deg, var(--first) 50%, #a3c65c 50%);
+}
+.kind {
+  font-weight: 700;
+}
+.mark {
+  font-weight: 700;
+}
+.fact .mark {
+  color: var(--fact);
+}
+.quote .mark,
+.said .mark {
+  color: var(--said);
+}
+.quote a {
+  font-style: italic;
+}
+.seeds {
+  margin-top: 14px;
+}
+.seeds ul,
+#panel section.known ul {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.seeds li,
+section.known li {
+  display: grid;
+  line-height: 1.35;
+}
+li small {
+  color: var(--soft);
+  font-size: 14px;
+}
+section.known {
+  margin-top: 16px;
+  padding: 12px 15px 6px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  font-size: 15.5px;
+}
+section.known > p {
+  margin: 0 !important;
+}
+section.known > a {
+  display: inline-block;
+  padding-block: 11px;
+}
+summary {
+  padding: 10px 0;
+  cursor: pointer;
+}
+#panel :focus-visible,
+#text :focus-visible {
+  outline-color: var(--said);
+  box-shadow: none;
+}
+.acts {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 8px;
+  margin: 16px -26px 0;
+  padding: 10px 26px 16px;
+  background: var(--paper);
+}
+.acts button {
+  border: 1.5px solid var(--ink);
+  font-weight: 600;
+}
+.acts .main,
+.acts button:hover {
+  background: var(--ink);
+  color: var(--light);
+}
+
+/* ---------- Everything as text ---------- */
+
+body.reading #top {
+  background: var(--paper);
+  padding-block: 8px;
+}
+#text {
+  max-width: 42em;
+  margin: 0 auto;
+  padding: 100px var(--gap) 80px;
+}
+#text h1 {
+  font-size: clamp(34px, 6vw, 52px);
+}
+#text h2 {
+  margin-top: 64px;
+  font-size: 36px;
+}
+#text h3 {
+  margin-top: 30px;
+  font-size: 22px;
+}
+#text > section ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#text .item {
+  margin-top: 14px;
+  padding: 2px 0 6px 18px;
+  border-left: 1px solid var(--line);
+}
+#text .item p {
+  margin: 4px 0 0;
+}
+#text .item .tag {
+  margin: 6px 0;
+}
+#text section.known {
+  margin: 10px 0 6px;
+}
+#text section.known li {
+  margin-top: 8px;
+}
+#text .ask {
+  margin-top: 28px;
+  font: 400 26px/1.25 var(--display);
+}
+#text footer {
+  margin-top: 64px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- A phone ---------- */
+
+@media (max-width: 760px) and (orientation: portrait) {
+  :root {
+    --gap: 14px;
+  }
+  #top {
+    padding: 8px var(--gap);
+    font-size: 14px;
+  }
+  #top a,
+  #top button {
+    padding: 0 11px;
+  }
+  #top span {
+    padding: 0 11px;
+  }
+  .sign,
+  .sign.third {
+    top: 64px;
+    right: var(--gap) !important;
+    left: var(--gap) !important;
+    width: auto;
+  }
+  .sign h1 {
+    font-size: clamp(29px, 8.6vw, 40px);
+  }
+  .sign h2 {
+    font-size: 25px;
+  }
+  .sign p {
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 1.32;
+  }
+  .sign .ask {
+    margin-top: 12px;
+    font-size: 21px;
+  }
+  .light span {
+    max-width: 128px;
+    padding: 5px 9px 6px;
+    font-size: 14.5px;
+  }
+  #dock {
+    display: block;
+    padding: 60px var(--gap) 8px;
+  }
+  .parts {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    margin: 0 -8px 6px;
+    overflow-x: auto;
+  }
+  .parts button {
+    padding: 0 8px;
+    font-size: 16.5px;
+    white-space: nowrap;
+  }
+  .track {
+    height: 46px;
+    margin: 0 8px;
+  }
+  .stops {
+    margin: 0 -6px;
+  }
+  .stops button {
+    padding: 0 14px;
+    font-size: 15px;
+  }
+  #dock small {
+    display: block;
+    font-size: 12.5px;
+  }
+  #panel,
+  #panel.third {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-height: 50dvh;
+    padding: 18px 18px 0;
+    border-radius: 10px 10px 0 0;
+  }
+  #panel h2 {
+    font-size: 22px;
+  }
+  #panel p {
+    margin-top: 9px;
+  }
+  .acts {
+    margin: 12px -18px 0;
+    padding: 8px 18px 12px;
+  }
+}
+/* A phone on its side. */
+@media (max-height: 480px) {
+  #top {
+    padding-block: 6px;
+  }
+  .sign {
+    top: 60px;
+  }
+  .sign h1 {
+    font-size: 28px;
+  }
+  .sign h2,
+  .sign .ask {
+    font-size: 20px;
+  }
+  .sign p {
+    margin-top: 6px;
+    font-size: 15px;
+  }
+  #panel {
+    top: 58px;
+    max-height: calc(100% - 66px);
+  }
+  #dock {
+    padding-top: 30px;
+  }
+  .track {
+    height: 38px;
+  }
+  .light span {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  #top {
+    display: none;
+  }
+}

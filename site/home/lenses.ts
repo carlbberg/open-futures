@@ -120,6 +120,8 @@ export const LENSES: [Lens, ...Lens[]] = [
       "pt-BR":
         "Vá para a direita para avançar no tempo. Um jeito de viver some enquanto outro cresce.",
     },
+    href: "./three-horizons/",
+    state: { en: "Open, first draft", "pt-BR": "Aberta, em rascunho" },
     fog: ["#d9ecc0", "#97c583"],
     roam: [1.6, 0.25, 0.35],
     start: [0, 0.05],
