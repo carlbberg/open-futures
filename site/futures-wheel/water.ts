@@ -14,7 +14,7 @@ export interface Ripple {
 }
 
 /** More than this, and the oldest strokes of a finger are forgotten. */
-export const MOST = 1024;
+export const MOST = 1536;
 const RIPPLES = 12;
 
 const VERTEX = `#version 300 es

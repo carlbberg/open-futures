@@ -51,7 +51,8 @@ site/<method>/                 the drawing. It reads only the file above
    as waiting, with a link. The level of a prediction counts them all, and the drawing says so.
 3. **No percentages and no scores.** A level is about evidence. It isn't a chance.
 4. **No year as if a source had said it.**
-5. **It says "draft"** until Carlos has read the edition and `approved_by` holds his name. Nobody else fills that in.
+5. **It says "draft"** until Carlos has read the edition and `approved_by` holds his name. Nobody else fills that in. The picture that
+   people keep says it too.
 6. **English and Portuguese from the start,** written for a 17-year-old.
 7. **Everybody can get in.** Each drawing works with a keyboard and on a phone, stays still for people who ask for less
    motion, and has all of its content as text.
@@ -65,6 +66,8 @@ This is the plan. Nothing runs it yet.
 2. An AI writes a new edition, `lenses/<method>/<year>-<month>.json`, and changes only the passages on that list. If nothing
    moved, there is no new edition.
 3. An AI from another company argues against it: which step doesn't follow, and what is missing.
+   It also checks every sentence against the records: nothing may sound surer than its prediction, and nothing that we made up
+   may read as a record.
 4. `npm run -s lenses -- --seen` notes how the predictions stand, and `npx prettier --write lenses` tidies the file.
 5. Carlos reads the changes and approves them, or not.
 

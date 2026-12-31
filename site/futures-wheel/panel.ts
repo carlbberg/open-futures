@@ -5,17 +5,18 @@ import type { Spot } from "./pond";
 import { WORDS } from "./words";
 
 /** What the records say. A fact, a quote and our own words never look the same. */
-function known(p: About, lang: Lang): HTMLElement {
+function known(p: About, lang: Lang, named = true): HTMLElement {
   const w = WORDS[lang];
   return el(
     "section",
     { class: "known" },
-    el("p", { class: "kind" }, w.known),
+    named && el("p", { class: "kind" }, w.known),
     el(
       "p",
       {},
       `${w.level}: `,
       el("strong", {}, w.levels[p.level] ?? p.level),
+      p.contested && ` (${w.contested})`,
       `. ${w.counts(p.signals_for, p.signals_against)}`,
     ),
     p.evidence.shown.length === 0
@@ -23,7 +24,11 @@ function known(p: About, lang: Lang): HTMLElement {
       : el(
           "details",
           {},
-          el("summary", {}, `${w.seen} (${String(p.evidence.checked)})`),
+          el(
+            "summary",
+            {},
+            `${w.seen} (${p.evidence.shown.length < p.evidence.checked ? `${String(p.evidence.shown.length)} ${w.of} ` : ""}${String(p.evidence.checked)})`,
+          ),
           el(
             "ul",
             {},
@@ -46,7 +51,12 @@ function known(p: About, lang: Lang): HTMLElement {
             ),
           ),
         ),
-    p.evidence.waiting > 0 && el("p", {}, w.waiting(p.evidence.waiting)),
+    p.evidence.waiting > 0 &&
+      el(
+        "p",
+        {},
+        w.waiting(p.evidence.waiting, p.signals_for + p.signals_against > 0),
+      ),
     out(w.all, p.page),
   );
 }
@@ -73,13 +83,16 @@ export function spotPanel(s: Spot, lang: Lang, acts: Acts): Node[] {
         { class: "way" },
         ...way.map((x) => button(x.item.short[lang], () => acts.go(x.item.id))),
       ),
+    el(
+      "p",
+      { class: item.prediction ? "tag known" : "tag" },
+      item.prediction ? w.known : w.ours,
+    ),
     el("h2", { tabindex: "-1" }, item.says[lang]),
     item.because &&
       el("p", { class: "why" }, el("b", {}, w.why), ` ${item.because[lang]}`),
     el("p", { class: "hint" }, item.next.length > 0 ? w.touch : w.end),
-    item.prediction
-      ? known(item.prediction, lang)
-      : el("p", { class: "ours" }, w.ours),
+    item.prediction && known(item.prediction, lang, false),
     actions(lang, acts),
   ].filter((x): x is HTMLElement => Boolean(x));
 }
@@ -104,9 +117,9 @@ export function meetPanel(
   const w = WORDS[lang];
   return [
     el("p", { class: "kind" }, `${w.meet}: ${names.join(" + ")}`),
+    el("p", { class: "tag" }, w.ours),
     el("h2", { tabindex: "-1" }, t.says[lang]),
     el("p", { class: "why" }, el("b", {}, w.why), ` ${t.because[lang]}`),
-    el("p", { class: "ours" }, w.ours),
     actions(lang, acts),
   ];
 }
@@ -114,6 +127,7 @@ export function meetPanel(
 /** Everything at once, for a screen reader, for paper, or for whoever would rather read. */
 export function asText(lang: Lang): Node[] {
   const w = WORDS[lang];
+  const mine = (): HTMLElement => el("p", { class: "ours" }, w.ours);
   const list = (items: Item[]): HTMLElement =>
     el(
       "ul",
@@ -127,15 +141,9 @@ export function asText(lang: Lang): Node[] {
             "p",
             {},
             `${c.says[lang]} `,
-            el("em", {}, c.because?.[lang] ?? ""),
+            el("em", {}, `${w.why} ${c.because?.[lang] ?? ""}`),
           ),
-          c.prediction &&
-            el(
-              "p",
-              { class: "kind" },
-              `${w.known}. ${w.level}: ${w.levels[c.prediction.level] ?? ""}. `,
-              out(w.all, c.prediction.page),
-            ),
+          c.prediction ? known(c.prediction, lang) : mine(),
           c.next.length > 0 && list(c.next),
         ),
       ),
@@ -144,13 +152,18 @@ export function asText(lang: Lang): Node[] {
     wheel.stones.find((s) => s.id === id)?.short[lang] ?? "";
   return [
     el("h2", {}, wheel.question[lang]),
-    el("p", {}, wheel.approved_by === null ? w.notice : w.approved),
+    el(
+      "p",
+      {},
+      wheel.approved_by === null ? `${w.notice} ${w.approved}` : w.approved,
+    ),
     ...wheel.stones.map((s) =>
       el(
         "section",
         {},
         el("h3", {}, s.question[lang]),
         el("p", {}, s.says[lang]),
+        s.prediction && known(s.prediction, lang),
         list(s.next),
       ),
     ),
@@ -165,8 +178,15 @@ export function asText(lang: Lang): Node[] {
           el(
             "li",
             {},
-            el("strong", {}, `${name(t.stones[0])} + ${name(t.stones[1])}`),
-            el("p", {}, `${t.says[lang]} `, el("em", {}, t.because[lang])),
+            el("strong", {}, t.short[lang]),
+            el("p", {}, `${name(t.stones[0])} + ${name(t.stones[1])}`),
+            el(
+              "p",
+              {},
+              `${t.says[lang]} `,
+              el("em", {}, `${w.why} ${t.because[lang]}`),
+            ),
+            mine(),
           ),
         ),
       ),

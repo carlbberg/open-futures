@@ -60,6 +60,7 @@ export interface Lens {
     next_first: Range;
     next_later: Range;
     deepest: number;
+    question: number;
     short: number;
     says: number;
     because: number;
@@ -142,7 +143,7 @@ export function lensProblems({ lens, editions }: Wheel, r: Release): string[] {
         say(`${c.id}: the drawing takes ${span(max.next_later)} next to it`);
     }
     for (const x of [...e.stones, ...items, ...e.together])
-      for (const key of ["short", "says", "because"] as const)
+      for (const key of ["question", "short", "says", "because"] as const)
         for (const l of LANGS) {
           const words = (x as Partial<Record<typeof key, Words>>)[key]?.[l];
           if (words && words.length > max[key])
@@ -180,24 +181,26 @@ function evidence(p: Prediction, r: Release, e: Edition, most: number) {
     ({ s }) => s.checked === "two AIs" || s.checked === "a person",
   );
   const quotes = new Set(r.quotes.map((q) => q.id));
+  checked.sort(
+    (a, b) =>
+      ORDER.indexOf(a.effect) - ORDER.indexOf(b.effect) ||
+      b.s.published.localeCompare(a.s.published),
+  );
+  // Whatever has to be left out, it is never the only fact that points the other way.
+  const against = checked.findIndex((x) => x.effect === "weakens");
+  if (against >= most)
+    checked.splice(most - 1, 0, ...checked.splice(against, 1));
   return {
-    shown: checked
-      .sort(
-        (a, b) =>
-          ORDER.indexOf(a.effect) - ORDER.indexOf(b.effect) ||
-          b.s.published.localeCompare(a.s.published),
-      )
-      .slice(0, most)
-      .map(({ s, effect }) => ({
-        id: s.id,
-        kind: quotes.has(s.id) ? ("quote" as const) : ("fact" as const),
-        effect,
-        title: { en: s.title, "pt-BR": e.titles[s.id] ?? null },
-        publisher:
-          r.sources.find((x) => x.id === s.source)?.publisher ?? s.source,
-        url: s.url,
-        published: s.published,
-      })),
+    shown: checked.slice(0, most).map(({ s, effect }) => ({
+      id: s.id,
+      kind: quotes.has(s.id) ? ("quote" as const) : ("fact" as const),
+      effect,
+      title: { en: s.title, "pt-BR": e.titles[s.id] ?? null },
+      publisher:
+        r.sources.find((x) => x.id === s.source)?.publisher ?? s.source,
+      url: s.url,
+      published: s.published,
+    })),
     checked: checked.length,
     waiting: mine.length - checked.length,
   };

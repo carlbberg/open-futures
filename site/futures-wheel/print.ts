@@ -1,6 +1,6 @@
 import type { Lang } from "../shared/lang";
 import { wheel } from "./data";
-import { PALETTE, type Pond } from "./pond";
+import { PALETTE, pairOf, type Pond } from "./pond";
 import { Water, type Camera } from "./water";
 import { WORDS } from "./words";
 
@@ -28,7 +28,7 @@ export async function makePrint(
 ): Promise<HTMLCanvasElement> {
   await document.fonts.ready;
   const w = WORDS[lang];
-  const art = { w: W - EDGE * 2, h: 900 };
+  const art = { w: W - EDGE * 2, h: 800 };
   const at = pond.opened.flatMap((id) => {
     const s = pond.spots.get(id);
     return s ? [{ ...pond.at(s), r: s.reach * 1.5 }] : [];
@@ -70,23 +70,47 @@ export async function makePrint(
     y += 52;
   }
   c.font = '500 27px "Karla Variable", sans-serif';
-  y += 10;
-  const steps = pond.opened.flatMap(
-    (id) => pond.spots.get(id)?.item.short[lang] ?? [],
-  );
-  const way = lines(c, steps.join("  /  "), art.w);
-  const room = 5;
-  way.slice(0, room).forEach((l, i) => {
-    c.fillText(i === room - 1 && way.length > room ? `${l} …` : l, EDGE, y);
-    y += 36;
-  });
+  y += 6;
+  // The steps, in order. The line under each one says where it comes from.
+  const steps = [
+    ...pond.opened.flatMap((id) => pond.spots.get(id)?.item ?? []),
+    ...wheel.together
+      .filter((t) =>
+        pond.meetings.has(pairOf(t.stones[0] ?? "", t.stones[1] ?? "")),
+      )
+      .map((t) => ({ short: t.short, prediction: null })),
+  ];
+  const [row, rows, gap] = [46, 4, 30];
+  let [x, line] = [EDGE, 0];
+  c.lineWidth = 2.5;
+  c.strokeStyle = c.fillStyle;
+  for (const [i, s] of steps.entries()) {
+    const words = s.short[lang];
+    const wide = c.measureText(words).width;
+    const more = `+ ${String(steps.length - i)}`;
+    if (x + wide > W - EDGE) [x, line] = [EDGE, line + 1];
+    const last = line === rows - 1 && i < steps.length - 1;
+    if (last && x + wide + gap + c.measureText(more).width > W - EDGE) {
+      c.fillText(more, x, y + line * row);
+      break;
+    }
+    c.fillText(words, x, y + line * row);
+    c.setLineDash(s.prediction ? [] : [7, 6]);
+    c.beginPath();
+    c.moveTo(x, y + line * row + 33);
+    c.lineTo(x + wide, y + line * row + 33);
+    c.stroke();
+    x += wide + gap;
+  }
   c.fillStyle = "#565b61";
   c.font = '400 23px "Karla Variable", sans-serif';
-  c.fillText(w.imagined, EDGE, H - EDGE - 50);
-  c.fillText(
+  const small = [
+    w.imagined,
+    ...(wheel.approved_by === null ? [w.notice] : []),
     "Open Futures, github.com/carlbberg/open-futures",
-    EDGE,
-    H - EDGE - 20,
-  );
+  ];
+  small.forEach((l, i) => {
+    c.fillText(l, EDGE, H - EDGE + 8 - (small.length - i) * 30);
+  });
   return page;
 }

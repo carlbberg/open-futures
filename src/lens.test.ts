@@ -136,6 +136,25 @@ describe("the futures wheel", () => {
     expect(after?.waiting).toBe((before?.waiting ?? 0) - 1);
   });
 
+  it("never leaves out the only fact that points the other way", () => {
+    const r = structuredClone(out);
+    const p = "fewer-first-jobs";
+    const facts = r.signals.slice(0, real.lens.limits.facts + 1);
+    for (const s of [...r.signals, ...r.quotes])
+      s.predictions = s.predictions.filter((l) => l.id !== p);
+    facts.forEach((s, i) => {
+      s.checked = "two AIs";
+      s.predictions = [
+        { id: p, effect: i === 0 ? "weakens" : "supports" },
+      ] as typeof s.predictions;
+    });
+    const seen = lensRelease(real, r).stones.find((s) => s.prediction?.id === p)
+      ?.prediction?.evidence;
+    expect(seen?.shown).toHaveLength(real.lens.limits.facts);
+    expect(seen?.checked).toBe(facts.length);
+    expect(seen?.shown.map((s) => s.effect)).toContain("weakens");
+  });
+
   it("is a draft until a person approves it", () => {
     const w = copy();
     newest(w).approved_by = null;

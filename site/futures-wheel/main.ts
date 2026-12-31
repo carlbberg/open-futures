@@ -6,7 +6,7 @@ import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { wheel, type Meeting, type Stone } from "./data";
 import type { Point } from "./marble";
 import { asText, meetPanel, spotPanel, type Acts } from "./panel";
-import { PALETTE, Pond, type Spot } from "./pond";
+import { PALETTE, Pond, pairOf, type Spot } from "./pond";
 import { makePrint } from "./print";
 import { plop } from "./sound";
 import { Water, type Camera, type Ripple } from "./water";
@@ -42,8 +42,12 @@ let sound = false;
 let reading = false;
 /** The stone somebody followed last. The next one meets it. */
 let last: string | null = null;
-/** The pairs that met already. They meet once. */
-const pairs = new Set<string>();
+/** The meeting that somebody came from, so that Back leads there again. */
+let cameFrom: View | null = null;
+/** Somebody moved the ink, so there is something to wash away. */
+let touched = false;
+/** When the clear water has pushed all the ink off the page. */
+let cleanAt = Infinity;
 
 const start = performance.now();
 const now = (): number => (performance.now() - start) / 1000;
@@ -77,7 +81,9 @@ await Promise.race([
   new Promise((done) => setTimeout(done, 1200)),
 ]).catch(() => undefined);
 introduce();
-let pond = new Pond(wheel, ...room());
+/** Where the ink may be. The words can change after the first drops, for example the language. */
+let space = room();
+let pond = new Pond(wheel, ...space);
 if (still.matches) for (const o of pond.ops) o.at = -99;
 let ripples: Ripple[] = [];
 let cam: Camera = { x: 0, y: 0, zoom: innerHeight / 2 };
@@ -145,14 +151,16 @@ function target(): Camera {
   ];
   const base = innerHeight / 2;
   const pad = pond.radius * 1.9;
+  const [, top, bottom] = space;
   const zoom = Math.min(
     innerWidth / (x1 - x0 + pad),
-    ((pond.bottom - pond.top) * base) / (y1 - y0 + pad),
+    ((bottom - top) * base) / (y1 - y0 + pad),
   );
-  if (zoom > base * 0.95) return { x: 0, y: 0, zoom: base };
+  const same = top < pond.top + 0.01 && bottom > pond.bottom - 0.01;
+  if (same && zoom > base * 0.95) return { x: 0, y: 0, zoom: base };
   return {
     x: (x0 + x1) / 2,
-    y: (y0 + y1) / 2 - ((pond.top + pond.bottom) * base) / 2 / zoom,
+    y: (y0 + y1) / 2 - ((top + bottom) * base) / 2 / zoom,
     zoom,
   };
 }
@@ -171,6 +179,13 @@ let meeting: HTMLElement | null = null;
 let meetFrom = 0;
 let floating: { spot: Spot; node: HTMLElement; from: number }[] = [];
 function floaters(): void {
+  // While the ink washes away there is nothing to name.
+  if (cleanAt < Infinity) {
+    floating = [];
+    meeting = null;
+    labels.replaceChildren();
+    return;
+  }
   const focus = view.at === "spot" ? pond.spots.get(view.id) : undefined;
   const items: Spot[] =
     view.at === "home"
@@ -190,6 +205,13 @@ function floaters(): void {
         click: () => choose(spot.item.id),
       },
       el("span", {}, words[lang]),
+      // The edge of the label says this to the eye.
+      view.at === "spot" &&
+        el(
+          "span",
+          { class: "unseen" },
+          `, ${spot.item.prediction ? WORDS[lang].theirs : WORDS[lang].mine}`,
+        ),
     );
     const fresh = spot.parent && !spot.open && pond.busyUntil() > t;
     return {
@@ -214,15 +236,23 @@ interface Box {
   w: number;
   h: number;
 }
-/** Names never lie on top of each other. The later one moves down. */
-function place(box: Box, taken: Box[]): Box {
-  for (const o of taken)
-    if (
-      Math.abs(box.x - o.x) < (box.w + o.w) / 2 + 4 &&
-      box.y < o.y + o.h + 6 &&
-      o.y < box.y + box.h + 6
-    )
-      box = { ...box, y: o.y + o.h + 6 };
+/** Names never lie on top of each other. The later one moves down, or up where there is no room. */
+function place(box: Box, taken: Box[], lowest: number): Box {
+  const hits = (y: number): Box | undefined =>
+    taken.find(
+      (o) =>
+        Math.abs(box.x - o.x) < (box.w + o.w) / 2 + 4 &&
+        y < o.y + o.h + 5 &&
+        o.y < y + box.h + 5,
+    );
+  const go = (down: boolean): number => {
+    let y = box.y;
+    for (let o = hits(y), n = 0; o && n < taken.length; o = hits(y), n++)
+      y = down ? o.y + o.h + 6 : o.y - box.h - 6;
+    return y;
+  };
+  const down = go(true);
+  box = { ...box, y: down + box.h > lowest ? go(false) : down };
   taken.push(box);
   return box;
 }
@@ -230,6 +260,8 @@ function float(t: number): void {
   const f = free();
   const home = view.at === "home";
   const taken: Box[] = [];
+  // The panel or the notice begins here.
+  const lowest = home ? ((space[2] + 1) / 2) * innerHeight + 4 : f.y + f.h - 4;
   const put = (
     node: HTMLElement,
     p: Point,
@@ -238,14 +270,12 @@ function float(t: number): void {
   ): void => {
     const [w, h] = [node.offsetWidth, node.offsetHeight];
     const x = Math.min(f.x + f.w - w / 2 - 6, Math.max(f.x + w / 2 + 6, p.x));
-    const box = place(
-      { x, y: Math.min(p.y + drop, innerHeight - h - 4), w, h },
-      taken,
-    );
+    const y = Math.max(f.y + 4, Math.min(p.y + drop, lowest - h));
+    const box = place({ x, y, w, h }, taken, lowest);
     node.style.transform = `translate(-50%, 0) translate(${box.x.toFixed(1)}px, ${box.y.toFixed(1)}px)`;
     node.classList.toggle("here", here);
   };
-  const met = view.at === "meet" ? pond.metAt(t) : null;
+  const met = view.at === "meet" ? pond.metAt(pairOf(...view.pair), t) : null;
   if (met && meeting)
     put(meeting, onPage(met), -meeting.offsetHeight / 2, t > meetFrom);
   // On the first view the question lies on the lower edge of its ink. Later the name hangs
@@ -273,7 +303,12 @@ function show(next: View): void {
   }
   draw();
   panel.scrollTop = 0;
-  panel.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
+  const place =
+    next.at === "home"
+      ? (floating.find((f) => f.spot.item.id === last)?.node ??
+        intro.querySelector<HTMLElement>("h1"))
+      : panel.querySelector<HTMLElement>("h2");
+  place?.focus({ preventScroll: true });
 }
 function choose(id: string): void {
   const s = pond.spots.get(id);
@@ -281,16 +316,19 @@ function choose(id: string): void {
   const before = last;
   const t = still.matches ? -99 : now() + 0.15;
   pond.open(id, t);
+  touched = true;
   splash(pond.at(s), s.parent ? 0.7 : 1);
-  const pair = [id, before].sort().join("+");
-  if (!s.parent && before && before !== id && !pairs.has(pair)) {
+  if (view.at === "meet") cameFrom = view;
+  else if (view.at === "home") cameFrom = null;
+  if (view.at === "home" && before && before !== id) {
     const what = wheel.together.find(
       (m) => m.stones.includes(id) && m.stones.includes(before),
     );
     const other = pond.spots.get(before);
     if (what && other) {
-      pairs.add(pair);
-      splash(pond.meet(other, s, still.matches ? -99 : t + 1.5), 1, 1.6);
+      // The drop falls once. Its words come back whenever somebody touches the same two.
+      if (!pond.meetings.has(pairOf(before, id)))
+        splash(pond.meet(other, s, still.matches ? -99 : t + 1.5), 1, 1.6);
       last = id;
       show({ at: "meet", pair: [before, id], what });
       return;
@@ -298,13 +336,51 @@ function choose(id: string): void {
   }
   show({ at: "spot", id });
 }
+/**
+ * One large drop of clear water in the middle pushes everything off the page, as it would on real
+ * water. Then the six stones fall again.
+ */
+const WASH = 1.5;
+function wash(): void {
+  last = null;
+  cameFrom = null;
+  touched = false;
+  ripples = [];
+  view = { at: "home" };
+  if (still.matches) renew(-99);
+  else {
+    const t = now();
+    const at = target();
+    pond.clear(
+      at,
+      (3 * Math.hypot(innerWidth, innerHeight)) / at.zoom,
+      t,
+      WASH,
+    );
+    splash(at, 1);
+    cleanAt = t + WASH * 0.75;
+  }
+  draw();
+  intro.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
+}
+function renew(t: number): void {
+  cleanAt = Infinity;
+  // The title is still right. Making it again would lose the place of somebody who uses a keyboard.
+  space = room();
+  pond = new Pond(wheel, ...space);
+  for (const o of pond.ops) o.at += t;
+  cam = target();
+  floaters();
+  moved = true;
+}
 const acts: Acts = {
   go: (id) => {
     show({ at: "spot", id });
   },
   back: () => {
     const s = view.at === "spot" ? pond.spots.get(view.id) : undefined;
-    show(s?.parent ? { at: "spot", id: s.parent.item.id } : { at: "home" });
+    if (s?.parent) show({ at: "spot", id: s.parent.item.id });
+    else show((s && cameFrom) ?? { at: "home" });
   },
   home: () => {
     show({ at: "home" });
@@ -314,7 +390,27 @@ const acts: Acts = {
 
 async function print(): Promise<void> {
   const w = WORDS[lang];
-  const page = await makePrint(pond, lang);
+  const close = (): HTMLElement =>
+    el(
+      "button",
+      {
+        type: "button",
+        click: () => {
+          dialog.close();
+        },
+      },
+      w.close,
+    );
+  const page = await makePrint(pond, lang).catch(() => null);
+  if (!page) {
+    dialog.replaceChildren(
+      el("h2", { id: "print-title" }, w.print),
+      el("p", {}, w.noPrint),
+      close(),
+    );
+    dialog.showModal();
+    return;
+  }
   const url = page.toDataURL("image/jpeg", 0.92);
   const blob = await (await fetch(url)).blob().catch(() => null);
   const file =
@@ -323,7 +419,7 @@ async function print(): Promise<void> {
   // A preview inside another page can't save files, so it only shows the picture.
   const framed = window.self !== window.top;
   dialog.replaceChildren(
-    el("h2", {}, w.print),
+    el("h2", { id: "print-title" }, w.print),
     el("p", {}, w.printHint),
     el("img", {
       src: url,
@@ -335,16 +431,7 @@ async function print(): Promise<void> {
     el(
       "div",
       { class: "acts" },
-      el(
-        "button",
-        {
-          type: "button",
-          click: () => {
-            dialog.close();
-          },
-        },
-        w.close,
-      ),
+      close(),
       !framed &&
         el(
           "a",
@@ -377,28 +464,50 @@ function introduce(): void {
   const w = WORDS[lang];
   intro.hidden = reading || view.at !== "home";
   intro.replaceChildren(
-    el("h1", {}, wheel.question[lang]),
-    el("p", {}, last ? w.second : w.lead),
-    el("small", {}, wheel.approved_by === null ? w.notice : w.approved),
+    el("h1", { tabindex: "-1" }, wheel.question[lang]),
+    el("p", {}, last ? w.second : w.lead(wheel.stones.length)),
+    el(
+      "small",
+      {},
+      wheel.approved_by === null ? `${w.notice} ${w.approved}` : w.approved,
+    ),
   );
 }
+const cleaner = (): HTMLElement =>
+  el(
+    "button",
+    {
+      type: "button",
+      id: "clean",
+      hidden: !touched,
+      "aria-label": WORDS[lang].cleanLong,
+      click: wash,
+    },
+    WORDS[lang].clean,
+  );
 function draw(): void {
   const w = WORDS[lang];
   document.documentElement.lang = lang;
   document.title = wheel.question[lang];
-  const flip = (label: string, act: () => void): HTMLElement =>
-    el("button", { type: "button", click: act }, label);
+  const flip = (id: string, label: string, act: () => void): HTMLElement =>
+    el("button", { type: "button", id, click: act }, label);
+  const held = top.contains(document.activeElement)
+    ? document.activeElement?.id
+    : undefined;
+  const unfolded = Boolean(panel.querySelector("details[open]"));
   top.replaceChildren(
     el("span", {}, `Open Futures${wheel.draft ? `. ${w.draft}` : ""}`),
     el(
       "nav",
       {},
+      !reading && cleaner(),
       water &&
         !reading &&
         el(
           "button",
           {
             type: "button",
+            id: "sound",
             "aria-pressed": String(sound),
             click: () => {
               sound = !sound;
@@ -409,18 +518,20 @@ function draw(): void {
           w.sound,
         ),
       water &&
-        flip(reading ? w.asWater : w.asText, () => {
+        flip("read", reading ? w.asWater : w.asText, () => {
           reading = !reading;
           draw();
           scrollTo(0, 0);
         }),
-      flip(w.other, () => {
+      flip("other", w.other, () => {
         lang = lang === "en" ? "pt-BR" : "en";
         keepLang(lang);
         draw();
       }),
     ),
   );
+  // The buttons are new, so whoever stood on one of them has to be put back there.
+  if (held) document.getElementById(held)?.focus();
   document.body.classList.toggle("reading", reading);
   document.body.classList.toggle("home", view.at === "home");
   text.hidden = !reading;
@@ -430,6 +541,7 @@ function draw(): void {
       : []),
   );
   introduce();
+  if (!intro.hidden) space = room();
   const s = view.at === "spot" ? pond.spots.get(view.id) : undefined;
   panel.hidden = reading || view.at === "home";
   if (view.at === "meet")
@@ -442,6 +554,8 @@ function draw(): void {
       ),
     );
   else panel.replaceChildren(...(s ? spotPanel(s, lang, acts) : []));
+  if (held === "other" && unfolded)
+    panel.querySelector("details")?.setAttribute("open", "");
   labels.hidden = reading;
   floaters();
   moved = true;
@@ -464,6 +578,8 @@ canvas.addEventListener("pointermove", (e) => {
   pond.stir(onWater(finger.x, finger.y), dx * k, dy * k, 64 / cam.zoom, now());
   finger = { x: e.clientX, y: e.clientY };
   stirred = true;
+  touched = true;
+  get("clean").hidden = false;
   moved = true;
 });
 /** A touch that didn't move is a drop. One that moved has stirred the water, and that is all. */
@@ -480,7 +596,8 @@ canvas.addEventListener("click", (e) => {
 for (const end of ["pointerup", "pointercancel"])
   canvas.addEventListener(end, () => (finger = null));
 addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !dialog.open && view.at !== "home") acts.back();
+  if (e.key === "Escape" && !dialog.open && !reading && view.at !== "home")
+    acts.back();
 });
 
 function size(): void {
@@ -492,18 +609,29 @@ function size(): void {
   if (Math.abs(aspect / pond.aspect - 1) > 0.2) {
     const was = intro.hidden;
     intro.hidden = false;
-    pond = pond.again(...room());
+    space = room();
+    pond = pond.again(...space);
     intro.hidden = was;
-    if (view.at === "meet") {
-      const [a, b] = view.pair.map((id) => pond.spots.get(id));
-      if (a && b) pond.meet(a, b, -99);
-    }
     cam = target();
     floaters();
   }
   moved = true;
 }
 addEventListener("resize", size);
+// A phone may take the drawing away from a page in the background, and give it back later.
+canvas.addEventListener("webglcontextlost", (e) => {
+  e.preventDefault();
+});
+canvas.addEventListener("webglcontextrestored", () => {
+  try {
+    water = new Water(canvas, PALETTE);
+  } catch {
+    water = null;
+    reading = true;
+    draw();
+  }
+  moved = true;
+});
 
 // Slower machines get a coarser picture while things move, never a slower one.
 let quality = 0.75;
@@ -518,6 +646,7 @@ function frame(): void {
   if (before > 0 && t - before > 0.034 && !fine)
     quality = Math.max(0.45, quality * 0.97);
   before = t;
+  if (t >= cleanAt) renew(t);
   const to = target();
   const ease = still.matches ? 1 : 1 - Math.exp(-step * 3.2);
   const far =

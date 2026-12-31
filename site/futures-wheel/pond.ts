@@ -97,13 +97,16 @@ export interface Spot {
 /** How each step gets smaller. The camera goes closer, so it looks the same. */
 const SMALLER = 0.52;
 
+/** One name for two stones, whichever came first. */
+export const pairOf = (a: string, b: string): string => [a, b].sort().join("+");
+
 /** Everything that floats: what was dropped where, and what it stands for. */
 export class Pond {
   ops: Op[] = [];
   spots = new Map<string, Spot>();
   opened: string[] = [];
-  /** Where the last two met, and how much had happened to the water by then. */
-  met: { at: Point; since: number } | null = null;
+  /** Where two stones met, and how much had happened to the water by then. */
+  meetings = new Map<string, { at: Point; since: number }>();
   radius = 0.2;
   /**
    * The unit is half the height of the page. The stones share the space between top and bottom,
@@ -217,8 +220,9 @@ export class Pond {
     return p;
   }
 
-  metAt(now = Infinity): Point | null {
-    return this.met && this.drift(this.met.at, this.met.since, now);
+  metAt(pair: string, now = Infinity): Point | null {
+    const m = this.meetings.get(pair);
+    return m ? this.drift(m.at, m.since, now) : null;
   }
 
   /** Where a spot is now. Later drops push it away. */
@@ -237,7 +241,7 @@ export class Pond {
       if (i < 0) return;
       this.ops.splice(i, 1);
       for (const s of this.spots.values()) if (s.since > i) s.since--;
-      if (this.met && this.met.since > i) this.met.since--;
+      for (const m of this.meetings.values()) if (m.since > i) m.since--;
     }
   }
 
@@ -283,16 +287,25 @@ export class Pond {
     return s;
   }
 
-  /** A drop of both inks where two stones meet. */
+  /** A drop of both inks where two stones meet. They leave it only once. */
   meet(a: Spot, b: Spot, now: number, lasts = 1.5): Point {
     const [p, q] = [this.at(a), this.at(b)];
     const at = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
     this.ops.push(
       ...rosette(at, this.radius * 0.95, mixed(a.stone, b.stone), now, lasts),
     );
-    this.met = { at, since: this.ops.length };
+    this.meetings.set(pairOf(a.item.id, b.item.id), {
+      at,
+      since: this.ops.length,
+    });
     this.room();
     return at;
+  }
+
+  /** A drop of clear water, so large that no ink is left where anybody looks. */
+  clear(at: Point, r: number, now: number, lasts: number): void {
+    this.ops.push({ x: at.x, y: at.y, r, ink: 0, full: 1, at: now, lasts });
+    this.room();
   }
 
   stir(at: Point, dx: number, dy: number, r: number, now: number): void {
@@ -305,6 +318,10 @@ export class Pond {
     const next = new Pond(this.wheel, aspect, top, bottom);
     for (const o of next.ops) o.at = -99;
     for (const id of this.opened) next.open(id, -99);
+    for (const pair of this.meetings.keys()) {
+      const [a, b] = pair.split("+").map((id) => next.spots.get(id));
+      if (a && b) next.meet(a, b, -99);
+    }
     return next;
   }
 

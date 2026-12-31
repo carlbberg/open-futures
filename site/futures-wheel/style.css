@@ -4,6 +4,8 @@
   --soft: #4a4f55;
   --paper: #fffdf8;
   --water: #fbf3e6;
+  /* Not quite solid. Chromium leaves out parts of a canvas that lies under something solid. */
+  --veil: color-mix(in srgb, var(--water) 98%, transparent);
   --line: #d9d4c8;
   /* The same three colours as the diagrams of the project. */
   --fact: #12683a;
@@ -51,6 +53,7 @@ h3 {
   line-height: 1.08;
   text-wrap: balance;
 }
+h1:focus,
 h2:focus {
   outline: none;
 }
@@ -198,7 +201,8 @@ body:not(.home, .reading) #top nav {
 }
 .label.met {
   max-width: 250px;
-  outline: 0;
+  outline: 1.5px dashed var(--paper);
+  outline-offset: -5px;
   background: var(--ink);
   color: var(--paper);
   font:
@@ -265,7 +269,33 @@ body:not(.home, .reading) #top nav {
   border-radius: 12px;
   font-size: 15.5px;
 }
-.known {
+.tag {
+  width: fit-content;
+  padding: 4px 11px;
+  border: 1.5px dashed var(--soft);
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+#panel .tag {
+  margin: 0 0 11px;
+}
+.tag.known {
+  border: 1.5px solid var(--ink);
+}
+.unseen {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+section.known > a {
+  display: inline-block;
+  padding-block: 11px;
+}
+section.known {
   margin-top: 18px;
 }
 section.known {
@@ -343,16 +373,16 @@ li small {
   margin: 0 auto;
   padding: 80px var(--gap) 80px;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px) and (orientation: portrait) {
   #top {
-    background: var(--water);
+    background: var(--veil);
   }
 }
 body.reading #water {
   display: none;
 }
 body.reading #top {
-  background: var(--water);
+  background: var(--veil);
   pointer-events: auto;
 }
 #text h2 {
@@ -385,7 +415,7 @@ dialog {
   padding: 24px;
   border: 0;
   border-radius: 18px;
-  background: var(--water);
+  background: var(--veil);
   color: inherit;
 }
 dialog::backdrop {
@@ -405,7 +435,7 @@ dialog img {
   box-shadow: 0 10px 30px rgb(23 24 29 / 0.28);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px) and (orientation: portrait) {
   :root {
     --gap: 16px;
   }
@@ -414,13 +444,20 @@ dialog img {
     padding-inline: var(--gap) 6px;
     font-size: 14px;
   }
+  #top > span {
+    line-height: 1.2;
+  }
   #top button {
-    padding-inline: 8px;
+    padding-inline: 6px;
     font-size: 14px;
   }
   #intro {
-    top: 52px;
+    top: 50px;
+    right: 0;
+    left: 0;
     display: block;
+    padding: 2px var(--gap) 6px;
+    background: var(--veil);
   }
   #intro h1 {
     font-size: clamp(28px, 8.4vw, 38px);
@@ -436,7 +473,7 @@ dialog img {
     left: 0;
     max-width: none;
     padding: 7px var(--gap) 8px;
-    background: var(--water);
+    background: var(--veil);
     font-size: 13px;
     line-height: 1.3;
   }
@@ -445,7 +482,7 @@ dialog img {
     font-size: 15px;
   }
   .label.stone {
-    max-width: min(46vw, 178px);
+    max-width: min(42vw, 166px);
     padding: 6px 10px 7px;
     font-size: 16px;
   }
@@ -459,7 +496,7 @@ dialog img {
     padding: 10px 0 14px;
   }
   .acts button {
-    padding-inline: 12px;
+    padding-inline: 10px;
     font-size: 15px;
   }
   #panel {
@@ -493,15 +530,32 @@ dialog img {
     font-size: 12.5px;
   }
   .label.stone {
-    max-width: 210px;
-    min-height: 40px;
+    max-width: min(30vw, 210px);
     padding: 5px 10px;
     font-size: 15px;
   }
   #panel {
-    padding-top: 58px;
+    padding-top: 54px;
+  }
+  #panel .acts {
+    position: static;
   }
   #panel h2 {
     font-size: 23px;
   }
+}
+
+/* In the text there are many of these, so they stay small. */
+#text .ours {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 10px;
+}
+#text section.known {
+  max-width: 34em;
+  margin: 8px 0 14px;
+}
+#text .known .kind {
+  color: inherit;
+  font-weight: 700;
 }
