@@ -22,13 +22,13 @@ Edition 2026-12. The method is [Futures Wheel](<https://mcguinnessinstitute.org/
 
 ## What if offices hired far fewer beginners?
 
-**Companies hire far fewer beginners for office jobs.** ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs)
+**Companies hire far fewer beginners for office jobs.** ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs, and there are facts against it)
 
 - **Experts run out.** Companies can't find enough experienced experts, because they stopped hiring beginners. _Why:_ People who never start can't become experts. ([Experts run short](<../predictions/experts-run-short.md>), speculative)
   - **Retired people are called back.** Companies pay retired workers to teach what nobody else knows. _Why:_ They may be the last ones who learned the work from the beginning.
     - **The last lesson goes to the AI.** Some retired experts are paid to teach a machine, and not a beginner. _Why:_ A machine keeps every lesson and never leaves for another company.
   - **Paying to practise.** People pay to practise on made-up clients, patients and court cases. _Why:_ When companies are short of experts, practice is worth paying for.
-- **More young people start alone.** More young people start out by working for themselves. _Why:_ If companies hire fewer beginners, some start on their own. ([Start own company first](<../predictions/start-own-company-first.md>), no signals yet)
+- **More young people start alone.** More young people start out by working for themselves. _Why:_ If companies hire fewer beginners, some start on their own. ([Start own company first](<../predictions/start-own-company-first.md>), no signals yet, and there are facts against it)
   - **Failure goes on the CV.** Employers ask which of your companies failed, and what you learned. _Why:_ If you have no first job to show, what you tried can be your proof.
   - **The boss is seventeen.** A teenager runs a small company, with AI as the whole staff. _Why:_ If AI can do a beginner's work, a beginner can use it too.
 - **Paid to take beginners.** Governments pay companies to take on beginners. _Why:_ If training people costs more than using AI, someone outside the company has to pay.
@@ -73,7 +73,7 @@ Edition 2026-12. The method is [Futures Wheel](<https://mcguinnessinstitute.org/
 
 **Data centres use much more electricity than today.** ([Data centres double](<../predictions/data-centres-double.md>), plausible)
 
-- **Your power bill pays for it.** Data centres make electricity bills go up in the United States. _Why:_ Buildings full of computers need new power stations, and customers may have to pay a part. ([Data centres raise bills](<../predictions/data-centres-raise-bills.md>), speculative)
+- **Your power bill pays for it.** Data centres make electricity bills go up in the United States. _Why:_ Buildings full of computers need new power stations, and customers may have to pay a part. ([Data centres raise bills](<../predictions/data-centres-raise-bills.md>), speculative, and there are facts against it)
   - **The machines owe the town.** Towns ask data centres to pay for schools and buses before they build. _Why:_ When people see their own bill go up, they want something back.
   - **The street makes its own power.** Neighbours share solar panels and batteries, and need the power grid less. _Why:_ The more the grid costs, the more it pays to need it less.
     - **Who is left on the power grid?** Those who can't afford solar panels pay more for the grid. _Why:_ When others buy less power, the same lines still have to be paid for.
