@@ -102,7 +102,15 @@ function free(): { x: number; y: number; w: number; h: number } {
     ? { x: box.right, y: 56, w: w - box.right, h: h - 56 }
     : { x: 0, y: 56, w, h: Math.max(180, box.top - 56) };
 }
+/** How far somebody has zoomed and moved away from where the camera would look by itself. */
+let held: { x: number; y: number; zoom: number } | null = null;
 function target(): Camera {
+  const to = base();
+  return held
+    ? { x: to.x + held.x, y: to.y + held.y, zoom: to.zoom * held.zoom }
+    : to;
+}
+function base(): Camera {
   const f = free();
   const look = (p: Point, zoom: number): Camera => ({
     x: p.x - (f.x + f.w / 2 - innerWidth / 2) / zoom,
@@ -137,7 +145,10 @@ function target(): Camera {
       );
     }
   }
-  // The ink takes more room with every drop. When a stone would leave the page, step back.
+  return whole();
+}
+/** All of the stones. The ink takes more room with every drop, so step back when one would leave. */
+function whole(): Camera {
   const all = wheel.stones.flatMap((s) => {
     const spot = pond.spots.get(s.id);
     return spot ? [pond.at(spot)] : [];
@@ -163,6 +174,64 @@ function target(): Camera {
     y: (y0 + y1) / 2 - ((top + bottom) * base) / 2 / zoom,
     zoom,
   };
+}
+/** Two fingers were at one place and are at another. The water between them goes along. */
+function zoomBy(from: Point, to: Point, by: number): void {
+  const [near, all, f] = [base(), whole(), free()];
+  const zoom = Math.min(
+    near.zoom * 4,
+    Math.max(Math.min(near.zoom, all.zoom), cam.zoom * by),
+  );
+  const p = onWater(from.x, from.y);
+  // Nobody gets lost on empty water.
+  const keep = (
+    v: number,
+    own: number,
+    mid: number,
+    page: number,
+    seen: number,
+    off: number,
+  ): number => {
+    const far = Math.max(
+      0,
+      page / 2 / all.zoom - (seen / 2 - Math.abs(off)) / zoom,
+    );
+    return Math.min(
+      Math.max(mid + far, own),
+      Math.max(Math.min(mid - far, own), v),
+    );
+  };
+  cam = {
+    x: keep(
+      p.x - (to.x - innerWidth / 2) / zoom,
+      near.x,
+      all.x,
+      innerWidth,
+      f.w,
+      f.x + f.w / 2 - innerWidth / 2,
+    ),
+    y: keep(
+      p.y - (to.y - innerHeight / 2) / zoom,
+      near.y,
+      all.y,
+      innerHeight,
+      f.h,
+      f.y + f.h / 2 - innerHeight / 2,
+    ),
+    zoom,
+  };
+  held = { x: cam.x - near.x, y: cam.y - near.y, zoom: zoom / near.zoom };
+  moved = true;
+}
+/** Almost back is back. */
+function settle(): void {
+  if (
+    held &&
+    Math.abs(Math.log(held.zoom)) < 0.08 &&
+    Math.hypot(held.x, held.y) * cam.zoom < 40
+  )
+    held = null;
+  moved = true;
 }
 const onPage = (p: Point): Point => ({
   x: (p.x - cam.x) * cam.zoom + innerWidth / 2,
@@ -259,6 +328,7 @@ function place(box: Box, taken: Box[], lowest: number): Box {
 function float(t: number): void {
   const f = free();
   const home = view.at === "home";
+  const top = held && home ? ((space[1] + 1) / 2) * innerHeight : f.y;
   const taken: Box[] = [];
   // The panel or the notice begins here.
   const lowest = home ? ((space[2] + 1) / 2) * innerHeight + 4 : f.y + f.h - 4;
@@ -270,7 +340,7 @@ function float(t: number): void {
   ): void => {
     const [w, h] = [node.offsetWidth, node.offsetHeight];
     const x = Math.min(f.x + f.w - w / 2 - 6, Math.max(f.x + w / 2 + 6, p.x));
-    const y = Math.max(f.y + 4, Math.min(p.y + drop, lowest - h));
+    const y = Math.max(top + 4, Math.min(p.y + drop, lowest - h));
     const box = place({ x, y, w, h }, taken, lowest);
     node.style.transform = `translate(-50%, 0) translate(${box.x.toFixed(1)}px, ${box.y.toFixed(1)}px)`;
     node.classList.toggle("here", here);
@@ -282,7 +352,18 @@ function float(t: number): void {
   // under its point.
   for (const { spot, node, from } of floating) {
     const drop = home ? pond.radius * cam.zoom * 0.96 - node.offsetHeight : 13;
-    put(node, onPage(pond.at(spot, t)), drop, t >= from);
+    const p = onPage(pond.at(spot, t));
+    // Somebody who zoomed in sees only the names of what is there.
+    const r = home ? pond.radius * cam.zoom * 0.7 : 0;
+    if (
+      held &&
+      (p.x + r < f.x ||
+        p.x - r > f.x + f.w ||
+        p.y + r < top ||
+        p.y - r > lowest)
+    )
+      node.classList.remove("here");
+    else put(node, p, drop, t >= from);
   }
 }
 
@@ -297,6 +378,7 @@ function splash(p: Point, strength: number, later = 0): void {
 }
 function show(next: View): void {
   view = next;
+  held = null;
   if (next.at === "spot") {
     const s = pond.spots.get(next.id);
     if (s) last = stoneOf(s).item.id;
@@ -345,6 +427,7 @@ function wash(): void {
   last = null;
   cameFrom = null;
   touched = false;
+  held = null;
   ripples = [];
   view = { at: "home" };
   if (still.matches) renew(-99);
@@ -565,7 +648,78 @@ function draw(): void {
 
 let finger: Point | null = null;
 let stirred = false;
+
+/** Every finger on the water or on a name. One stirs. Two zoom and move, and never stir. */
+const fingers = new Map<number, Point>();
+let zoomed = false;
+const grip = (): { mid: Point; wide: number } | null => {
+  const [a, b] = [...fingers.values()];
+  return a && b
+    ? {
+        mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+        wide: Math.max(24, Math.hypot(a.x - b.x, a.y - b.y)),
+      }
+    : null;
+};
+for (const place of [canvas, labels]) {
+  place.addEventListener("pointerdown", (e) => {
+    // The first finger is always a new start, even if the page missed how the last one left.
+    if (e.isPrimary) {
+      fingers.clear();
+      zoomed = false;
+    }
+    if (fingers.size < 2)
+      fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (fingers.size > 1) {
+      zoomed = true;
+      finger = null;
+    }
+  });
+  // On a trackpad, the same movement arrives as a wheel with Ctrl.
+  place.addEventListener(
+    "wheel",
+    (e) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      const at = { x: e.clientX, y: e.clientY };
+      zoomBy(at, at, Math.exp(-Math.max(-40, Math.min(40, e.deltaY)) * 0.01));
+      settle();
+    },
+    { passive: false },
+  );
+}
+addEventListener("pointermove", (e) => {
+  if (!fingers.has(e.pointerId)) return;
+  const from = grip();
+  fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  const to = grip();
+  if (from && to) zoomBy(from.mid, to.mid, to.wide / from.wide);
+});
+for (const end of ["pointerup", "pointercancel"] as const)
+  addEventListener(end, (e) => {
+    if (fingers.delete(e.pointerId) && zoomed) settle();
+  });
+labels.addEventListener(
+  "click",
+  (e) => {
+    // Fingers that zoomed didn't choose the name under them. A click of the keyboard has no detail.
+    if (zoomed && e.detail > 0) e.stopPropagation();
+  },
+  true,
+);
+// The keyboard can reach a name that lies outside of what is zoomed in on.
+labels.addEventListener("focusin", (e) => {
+  if (held && e.target instanceof Element && !e.target.matches(".here")) {
+    held = null;
+    moved = true;
+  }
+});
+
 canvas.addEventListener("pointerdown", (e) => {
+  if (zoomed) {
+    canvas.setPointerCapture(e.pointerId);
+    return;
+  }
   finger = { x: e.clientX, y: e.clientY };
   stirred = false;
   canvas.setPointerCapture(e.pointerId);
@@ -584,7 +738,7 @@ canvas.addEventListener("pointermove", (e) => {
 });
 /** A touch that didn't move is a drop. One that moved has stirred the water, and that is all. */
 canvas.addEventListener("click", (e) => {
-  if (stirred) return;
+  if (stirred || zoomed) return;
   const hit = floating.find(({ spot }) => {
     const p = onPage(pond.at(spot));
     const r = view.at === "home" ? pond.radius * cam.zoom * 0.85 : 26;
@@ -611,6 +765,7 @@ function size(): void {
     intro.hidden = false;
     space = room();
     pond = pond.again(...space);
+    held = null;
     intro.hidden = was;
     cam = target();
     floaters();

@@ -160,6 +160,7 @@ body:not(.home, .reading) #top nav {
 
 .label {
   position: fixed;
+  touch-action: none;
   z-index: 1;
   top: 0;
   left: 0;
