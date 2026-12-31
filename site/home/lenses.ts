@@ -59,7 +59,7 @@ export const LENSES: [Lens, ...Lens[]] = [
     start: [-0.34, 0],
   },
   {
-    id: "cone",
+    id: "futures-cone",
     method: { en: "Futures cone", "pt-BR": "Cone de futuros" },
     question: {
       en: "What could happen at all?",
@@ -76,7 +76,7 @@ export const LENSES: [Lens, ...Lens[]] = [
     start: [-0.62, 0.05],
   },
   {
-    id: "signposts",
+    id: "backcasting",
     method: { en: "Backcasting", "pt-BR": "Do futuro para hoje" },
     question: {
       en: "How would we know that it is coming?",
@@ -93,7 +93,7 @@ export const LENSES: [Lens, ...Lens[]] = [
     start: [0, 0.02],
   },
   {
-    id: "triangle",
+    id: "futures-triangle",
     method: { en: "Futures triangle", "pt-BR": "Triângulo de futuros" },
     question: {
       en: "What pushes, what pulls, what holds on?",
@@ -109,7 +109,7 @@ export const LENSES: [Lens, ...Lens[]] = [
     start: [0, 0],
   },
   {
-    id: "horizons",
+    id: "three-horizons",
     method: { en: "Three horizons", "pt-BR": "Três horizontes" },
     question: {
       en: "What is ending, and what is being born?",
@@ -125,7 +125,7 @@ export const LENSES: [Lens, ...Lens[]] = [
     start: [0, 0.05],
   },
   {
-    id: "layers",
+    id: "causal-layers",
     method: { en: "Layers", "pt-BR": "Camadas" },
     question: {
       en: "What lies underneath?",

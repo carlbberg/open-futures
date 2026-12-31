@@ -1,65 +1,9 @@
 import type { Lang } from "../shared/lang";
 import { el, out } from "../shared/dom";
-import { wheel, type About, type Item, type Meeting } from "./data";
+import { known } from "../shared/evidence";
+import { wheel, type Item, type Meeting } from "./data";
 import type { Spot } from "./pond";
 import { WORDS } from "./words";
-
-/** What the records say. A fact, a quote and our own words never look the same. */
-function known(p: About, lang: Lang, named = true): HTMLElement {
-  const w = WORDS[lang];
-  return el(
-    "section",
-    { class: "known" },
-    named && el("p", { class: "kind" }, w.known),
-    el(
-      "p",
-      {},
-      `${w.level}: `,
-      el("strong", {}, w.levels[p.level] ?? p.level),
-      p.contested && ` (${w.contested})`,
-      `. ${w.counts(p.signals_for, p.signals_against)}`,
-    ),
-    p.evidence.shown.length === 0
-      ? p.evidence.waiting > 0 && el("p", {}, w.none)
-      : el(
-          "details",
-          {},
-          el(
-            "summary",
-            {},
-            `${w.seen} (${p.evidence.shown.length < p.evidence.checked ? `${String(p.evidence.shown.length)} ${w.of} ` : ""}${String(p.evidence.checked)})`,
-          ),
-          el(
-            "ul",
-            {},
-            ...p.evidence.shown.map((s) =>
-              el(
-                "li",
-                { class: s.kind },
-                el(
-                  "span",
-                  { class: "mark" },
-                  `${s.kind === "fact" ? w.fact : w.quote}, ${w.effects[s.effect] ?? s.effect}`,
-                ),
-                out(s.title[lang] ?? s.title.en, s.url),
-                el(
-                  "small",
-                  {},
-                  `${s.publisher}, ${s.published.slice(0, 4)}${s.title[lang] === null ? ` (${w.inEnglish})` : ""}`,
-                ),
-              ),
-            ),
-          ),
-        ),
-    p.evidence.waiting > 0 &&
-      el(
-        "p",
-        {},
-        w.waiting(p.evidence.waiting, p.signals_for + p.signals_against > 0),
-      ),
-    out(w.all, p.page),
-  );
-}
 
 const button = (label: string, act: () => void, kind = ""): HTMLElement =>
   el("button", { type: "button", class: kind, click: act }, label);

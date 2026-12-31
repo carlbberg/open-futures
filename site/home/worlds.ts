@@ -5,11 +5,11 @@
 export type World =
   | "futures-wheel"
   | "four-doors"
-  | "cone"
-  | "signposts"
-  | "triangle"
-  | "horizons"
-  | "layers";
+  | "futures-cone"
+  | "backcasting"
+  | "futures-triangle"
+  | "three-horizons"
+  | "causal-layers";
 
 /** Six stones of ink take this many drops at most. */
 export const DROPS = 96;
@@ -303,9 +303,9 @@ vec3 world(vec2 p, vec2 m){
 export const WORLDS: Record<World, string> = {
   "futures-wheel": WHEEL,
   "four-doors": DOORS,
-  cone: CONE,
-  signposts: ROAD,
-  triangle: ROPE,
-  horizons: HILLS,
-  layers: DIVE,
+  "futures-cone": CONE,
+  backcasting: ROAD,
+  "futures-triangle": ROPE,
+  "three-horizons": HILLS,
+  "causal-layers": DIVE,
 };

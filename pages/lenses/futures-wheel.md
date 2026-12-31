@@ -1,8 +1,8 @@
 # If this happens, what comes next?
 
-> **This is our own reading, not evidence.** It says what could follow if a prediction came true. This edition is a draft.
+> **This is our own reading, not evidence.** It says what could follow if a prediction came true. Each line follows from the one it stands under. This edition is a draft.
 
-Edition 2026-12. The method is the [Futures Wheel](<https://mcguinnessinstitute.org/wp-content/uploads/2024/11/06-FuturesWheel.pdf>), by Jerome C. Glenn, from 1971. Each line follows from the one it stands under. A line with a link and a level is one of our predictions. The others are only here.
+Edition 2026-12. The method is [Futures Wheel](<https://mcguinnessinstitute.org/wp-content/uploads/2024/11/06-FuturesWheel.pdf>), by Jerome C. Glenn, from 1971. A line with a link and a level is one of our predictions. The others are only here.
 
 ## What if AI, not a doctor, saw you for a flu?
 
