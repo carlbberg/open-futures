@@ -1,6 +1,6 @@
 # If this happens, what comes next?
 
-> **This is our own reading, not evidence.** It says what could follow if a prediction came true. An AI wrote it. No person has approved it yet.
+> **This is our own reading, not evidence.** It says what could follow if a prediction came true. This edition is a draft.
 
 Edition 2026-12. The method is the [Futures Wheel](<https://mcguinnessinstitute.org/wp-content/uploads/2024/11/06-FuturesWheel.pdf>), by Jerome C. Glenn, from 1971. Each line follows from the one it stands under. A line with a link and a level is one of our predictions. The others are only here.
 
@@ -121,4 +121,4 @@ Edition 2026-12. The method is the [Futures Wheel](<https://mcguinnessinstitute.
 
 ---
 
-This page is written by `npm run build` from [the edition](../../lenses/futures-wheel/2026-12.json). [All trends and predictions](../README.md)
+Made by people and AI, with several rounds of review. This page is written by `npm run build` from [the edition](../../lenses/futures-wheel/2026-12.json). [All trends and predictions](../README.md)

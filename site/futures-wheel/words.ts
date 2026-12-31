@@ -4,8 +4,8 @@ const en = {
   lead: (n: number) =>
     `${["Four", "Five", "Six"][n - 4] ?? n} drops of ink, ${["four", "five", "six"][n - 4] ?? n} changes. Touch one and follow the rings.`,
   second: "Now touch another one, and see where the two meet.",
-  notice: "Draft. An AI wrote it, and no person has approved it yet.",
-  approved:
+  made: "Made by people and AI, with several rounds of review.",
+  about:
     "Some steps are predictions from our records. The rest is imagined. Nothing here is certain.",
   draft: "Draft",
   other: "Português",
@@ -75,8 +75,8 @@ const pt: typeof en = {
   lead: (n) =>
     `${["Quatro", "Cinco", "Seis"][n - 4] ?? n} gotas de tinta, ${["quatro", "cinco", "seis"][n - 4] ?? n} mudanças. Toque em uma e siga os anéis.`,
   second: "Agora toque em outra e veja onde as duas se encontram.",
-  notice: "Rascunho. Uma IA escreveu, e nenhuma pessoa aprovou ainda.",
-  approved:
+  made: "Feito por pessoas e IA, com várias rodadas de revisão.",
+  about:
     "Alguns passos são previsões dos nossos registros. O resto é imaginado. Nada aqui é certo.",
   draft: "Rascunho",
   other: "English",

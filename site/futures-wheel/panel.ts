@@ -152,11 +152,7 @@ export function asText(lang: Lang): Node[] {
     wheel.stones.find((s) => s.id === id)?.short[lang] ?? "";
   return [
     el("h2", {}, wheel.question[lang]),
-    el(
-      "p",
-      {},
-      wheel.approved_by === null ? `${w.notice} ${w.approved}` : w.approved,
-    ),
+    el("p", {}, w.about),
     ...wheel.stones.map((s) =>
       el(
         "section",
@@ -197,5 +193,6 @@ export function asText(lang: Lang): Node[] {
       `${w.method(wheel.method.by, wheel.method.year)} `,
       out(wheel.method.name, wheel.method.url),
     ),
+    ...(wheel.used_ai ? [el("p", {}, el("small", {}, w.made))] : []),
   ];
 }

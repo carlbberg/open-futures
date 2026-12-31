@@ -106,8 +106,8 @@ export async function makePrint(
   c.font = '400 23px "Karla Variable", sans-serif';
   const small = [
     w.imagined,
-    ...(wheel.approved_by === null ? [w.notice] : []),
-    "Open Futures, github.com/carlbberg/open-futures",
+    ...(wheel.used_ai ? [w.made] : []),
+    `Open Futures${wheel.draft ? ` (${w.draft.toLowerCase()})` : ""}, github.com/carlbberg/open-futures`,
   ];
   small.forEach((l, i) => {
     c.fillText(l, EDGE, H - EDGE + 8 - (small.length - i) * 30);

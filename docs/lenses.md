@@ -51,8 +51,9 @@ site/<method>/                 the drawing. It reads only the file above
    as waiting, with a link. The level of a prediction counts them all, and the drawing says so.
 3. **No percentages and no scores.** A level is about evidence. It isn't a chance.
 4. **No year as if a source had said it.**
-5. **It says "draft"** until Carlos has read the edition and `approved_by` holds his name. Nobody else fills that in. The picture that
-   people keep says it too.
+5. **It says "draft"** until Carlos has read the edition and `approved_by` holds his name. Nobody else fills that in. The word stands
+   in the header and on the picture that people keep. That AI helped is a footnote, next to the rounds of review: neither
+   "an AI wrote it" nor silence would be fair.
 6. **English and Portuguese from the start,** written for a 17-year-old.
 7. **Everybody can get in.** Each drawing works with a keyboard and on a phone, stays still for people who ask for less
    motion, and has all of its content as text.

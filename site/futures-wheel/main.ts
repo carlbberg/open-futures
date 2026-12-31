@@ -549,11 +549,7 @@ function introduce(): void {
   intro.replaceChildren(
     el("h1", { tabindex: "-1" }, wheel.question[lang]),
     el("p", {}, last ? w.second : w.lead(wheel.stones.length)),
-    el(
-      "small",
-      {},
-      wheel.approved_by === null ? `${w.notice} ${w.approved}` : w.approved,
-    ),
+    el("small", {}, wheel.used_ai ? `${w.about} ${w.made}` : w.about),
   );
 }
 const cleaner = (): HTMLElement =>
@@ -667,6 +663,8 @@ for (const place of [canvas, labels]) {
     if (e.isPrimary) {
       fingers.clear();
       zoomed = false;
+      stirred = false;
+      finger = { x: e.clientX, y: e.clientY };
     }
     if (fingers.size < 2)
       fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -694,16 +692,20 @@ addEventListener("pointermove", (e) => {
   fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   const to = grip();
   if (from && to) zoomBy(from.mid, to.mid, to.wide / from.wide);
+  else stir(e);
 });
 for (const end of ["pointerup", "pointercancel"] as const)
   addEventListener(end, (e) => {
-    if (fingers.delete(e.pointerId) && zoomed) settle();
+    if (!fingers.delete(e.pointerId)) return;
+    finger = null;
+    if (zoomed) settle();
   });
 labels.addEventListener(
   "click",
   (e) => {
-    // Fingers that zoomed didn't choose the name under them. A click of the keyboard has no detail.
-    if (zoomed && e.detail > 0) e.stopPropagation();
+    // Fingers that zoomed or stirred didn't choose the name under them. A click of the keyboard
+    // has no detail.
+    if ((zoomed || stirred) && e.detail > 0) e.stopPropagation();
   },
   true,
 );
@@ -716,15 +718,9 @@ labels.addEventListener("focusin", (e) => {
 });
 
 canvas.addEventListener("pointerdown", (e) => {
-  if (zoomed) {
-    canvas.setPointerCapture(e.pointerId);
-    return;
-  }
-  finger = { x: e.clientX, y: e.clientY };
-  stirred = false;
   canvas.setPointerCapture(e.pointerId);
 });
-canvas.addEventListener("pointermove", (e) => {
+function stir(e: PointerEvent): void {
   if (!finger) return;
   const [dx, dy] = [e.clientX - finger.x, e.clientY - finger.y];
   if (Math.hypot(dx, dy) < 22) return;
@@ -735,7 +731,7 @@ canvas.addEventListener("pointermove", (e) => {
   touched = true;
   get("clean").hidden = false;
   moved = true;
-});
+}
 /** A touch that didn't move is a drop. One that moved has stirred the water, and that is all. */
 canvas.addEventListener("click", (e) => {
   if (stirred || zoomed) return;
@@ -747,8 +743,6 @@ canvas.addEventListener("click", (e) => {
   if (hit) choose(hit.spot.item.id);
   else splash(onWater(e.clientX, e.clientY), 0.35);
 });
-for (const end of ["pointerup", "pointercancel"])
-  canvas.addEventListener(end, () => (finger = null));
 addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !dialog.open && !reading && view.at !== "home")
     acts.back();

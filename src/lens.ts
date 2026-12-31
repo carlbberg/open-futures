@@ -370,7 +370,7 @@ export function lensPages(all: Wheel[], r: Release): Map<string, string> {
         `pages/lenses/${d.lens}.md`,
         `${[
           `# ${text(d.question.en)}`,
-          `> **This is our own reading, not evidence.** It says what could follow if a prediction came true. ${d.used_ai ? "An AI wrote it. " : ""}${d.approved_by === null ? "No person has approved it yet." : `${text(d.approved_by)} approved it on ${d.approved_on ?? ""}.`}`,
+          `> **This is our own reading, not evidence.** It says what could follow if a prediction came true. ${d.approved_by === null ? "This edition is a draft." : `${text(d.approved_by)} approved it on ${d.approved_on ?? ""}.`}`,
           `Edition ${d.edition}. The method is the ${link(m.name, m.url)}, by ${text(m.by)}, from ${String(m.year)}. Each line follows from the one it stands under. A line with a link and a level is one of our predictions. The others are only here.`,
           ...d.stones.flatMap((s) => [
             `## ${text(s.question.en)}`,
@@ -385,7 +385,7 @@ export function lensPages(all: Wheel[], r: Release): Map<string, string> {
             )
             .join("\n"),
           "---",
-          `This page is written by \`npm run build\` from [the edition](../../lenses/${d.lens}/${d.edition}.json). [All trends and predictions](../README.md)`,
+          `${d.used_ai ? "Made by people and AI, with several rounds of review. " : ""}This page is written by \`npm run build\` from [the edition](../../lenses/${d.lens}/${d.edition}.json). [All trends and predictions](../README.md)`,
         ].join("\n\n")}\n`,
       ];
     }),
