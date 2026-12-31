@@ -34,6 +34,7 @@ schema/lenses/<method>.json    the rules that every edition must meet
 pages/lenses/<method>.md       the same edition as a page to read. The build writes it
 dist/data/lenses/<method>.json the edition joined with today's evidence. The build writes it
 site/<method>/                 the drawing. It reads only the file above
+site/index.html, site/home/    the index: all lenses, each one a glass in the fog
 ```
 
 - **The analysis** holds our words, and the ids of the predictions they start from. It never copies a level or a count.
@@ -41,6 +42,9 @@ site/<method>/                 the drawing. It reads only the file above
   drawing without anybody touching either one.
 - **The drawing** takes any number of steps that the limits in `lens.json` allow. It changes only when the format changes, and
   then `LENS_FORMAT` in `src/lens.ts` goes up.
+- **The index** takes the word lens as it is. The future is fog, and each glass shows a world in it. A lens that isn't built
+  says so, and shows a first sketch. When a lens opens, it gets an `href` in `site/home/lenses.ts`. A test fails if one is
+  missing. The pictures in the index are drawn and hold no evidence.
 - A withdrawn prediction leaves the drawing in the next build, with the steps that rested on it.
 
 ## Rules
@@ -78,7 +82,7 @@ This is the plan. Nothing runs it yet.
 npm ci
 npm --prefix site ci
 npm run build                # writes the data that the drawings read
-npm --prefix site run dev    # then open /futures-wheel/
+npm --prefix site run dev    # then open / or /futures-wheel/
 npm run site                 # the finished pages, in site/dist
 ```
 
@@ -89,7 +93,6 @@ npm run site                 # the finished pages, in site/dist
 1. Five people who don't work with foresight try the Futures Wheel, without help. Afterwards, each one says what they remember,
    and which parts were facts. If they mix up the two, the drawing changes before anything else is built.
 2. Carlos reads and approves the first edition.
-3. An index page with the two worlds that exist, the Futures Wheel and the four doors. Each new lens adds itself.
-4. A copy of `site/dist` goes to `carlosrosemberg.com/open-futures/`, through a pull request there each time an edition is
+3. A copy of `site/dist` goes to `carlosrosemberg.com/open-futures/`, through a pull request there each time an edition is
    approved.
-5. The other lenses, one at a time, in the order above.
+4. The other lenses, one at a time, in the order above.

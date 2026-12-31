@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "check": "tsc --noEmit && eslint . && prettier --check . && vitest run",
+    "check": "tsc --noEmit && eslint . && prettier --check . && vitest run --dir src",
     "build": "tsc -p tsconfig.build.json && node dist/main.js",
     "sources": "tsc -p tsconfig.build.json && node dist/sources.js",
     "lenses": "tsc -p tsconfig.build.json && node dist/lenses.js",

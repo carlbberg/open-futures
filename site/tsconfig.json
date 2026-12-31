@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["shared", "futures-wheel", "vite.config.ts"]
+  "include": ["shared", "home", "futures-wheel", "vite.config.ts"]
 }
