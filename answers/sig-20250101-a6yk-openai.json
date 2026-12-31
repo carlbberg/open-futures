@@ -1,0 +1,14 @@
+{
+  "id": "sig-20250101-a6yk-openai",
+  "signal": "sig-20250101-a6yk",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-31",
+  "of": "efe7c7e769b6",
+  "shows": "The UN projects that 57.7% of workers worldwide will be in informal employment by 2026, down from 57.8% in 2024 even as the number rises by 38 million. It describes gaps in social security, legal protection or workplace safety.",
+  "predictions": [
+    { "id": "most-workers-without-contract", "effect": "expects" }
+  ],
+  "agrees": true,
+  "why": "The UN projects 57.7% for 2026, correctly rounded to 58%. The rise of 38 million in headcount does not change the majority share. It was already 57.8% in 2024, so 2026 is a forecast observation, not a date for crossing half or a forecast to 2040."
+}
