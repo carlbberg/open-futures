@@ -1,7 +1,9 @@
+import { futuresCone } from "./futures-cone.js";
 import { futuresWheel } from "./futures-wheel.js";
 import type { AnyMethod } from "./kit.js";
 
 /** One for each folder in lenses/. A new method adds its line here, and nothing else changes. */
 export const METHODS: Record<string, AnyMethod | undefined> = {
+  "futures-cone": futuresCone as unknown as AnyMethod,
   "futures-wheel": futuresWheel as unknown as AnyMethod,
 };

@@ -1,0 +1,204 @@
+{
+  "id": "2026-12",
+  "lens": "futures-cone",
+  "written_on": "2026-12-31",
+  "added_by": "Claude, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null,
+  "predictions": [
+    {
+      "id": "ai-first",
+      "prediction": "visits-without-doctor",
+      "short": {
+        "en": "AI before the doctor",
+        "pt-BR": "IA antes do médico"
+      },
+      "because": {
+        "en": "A phone answers in the middle of the night. Most clinics don't.",
+        "pt-BR": "O celular responde no meio da madrugada. O consultório, quase nunca."
+      }
+    },
+    {
+      "id": "first-job",
+      "prediction": "fewer-first-jobs",
+      "short": {
+        "en": "A first job is hard to get",
+        "pt-BR": "Primeiro emprego é raridade"
+      },
+      "because": {
+        "en": "The simple tasks that beginners learn from may be the first ones that AI does.",
+        "pt-BR": "As tarefas simples, que ensinam quem começa, podem ser as primeiras que a IA faz."
+      }
+    },
+    {
+      "id": "no-feed",
+      "prediction": "no-social-media-under-15",
+      "short": {
+        "en": "Childhood without a feed",
+        "pt-BR": "Infância sem feed"
+      },
+      "because": {
+        "en": "When one country says no, it may get easier for the next one.",
+        "pt-BR": "Quando um país diz não, pode ficar mais fácil para o próximo."
+      }
+    },
+    {
+      "id": "walk",
+      "prediction": "doctors-prescribe-company",
+      "short": {
+        "en": "A walk on prescription",
+        "pt-BR": "Caminhada com receita médica"
+      },
+      "because": {
+        "en": "Loneliness can make people ill, and no pill keeps you company.",
+        "pt-BR": "A solidão pode adoecer, e nenhum comprimido faz companhia."
+      }
+    },
+    {
+      "id": "shirt",
+      "prediction": "clothes-made-after-order",
+      "short": {
+        "en": "A shirt that waits for you",
+        "pt-BR": "A camisa que espera por você"
+      },
+      "because": {
+        "en": "Nobody likes to make a shirt that nobody buys.",
+        "pt-BR": "Ninguém gosta de costurar uma camisa que vai ficar na loja."
+      }
+    },
+    {
+      "id": "small-groups",
+      "prediction": "small-social-networks",
+      "short": {
+        "en": "Back to small groups",
+        "pt-BR": "De volta aos grupos pequenos"
+      },
+      "because": {
+        "en": "It may be easier to be yourself with a few friends than in front of everyone.",
+        "pt-BR": "Pode ser mais fácil ser você mesmo com poucos amigos do que na frente de todo mundo."
+      }
+    },
+    {
+      "id": "hobby",
+      "prediction": "group-matters-more-than-job",
+      "short": {
+        "en": "Your hobby says who you are",
+        "pt-BR": "Seu hobby diz quem você é"
+      },
+      "because": {
+        "en": "If jobs change all the time, people may look for something steadier to belong to.",
+        "pt-BR": "Se o trabalho muda toda hora, as pessoas podem procurar um grupo que fique."
+      }
+    },
+    {
+      "id": "hands",
+      "prediction": "people-still-do-the-caring",
+      "short": {
+        "en": "People still do the caring",
+        "pt-BR": "Gente ainda cuida de gente"
+      },
+      "because": {
+        "en": "A hand to hold may be the last thing that we want from a machine.",
+        "pt-BR": "Uma mão para segurar talvez seja a última coisa que a gente queira de uma máquina."
+      }
+    }
+  ],
+  "imagined": [
+    {
+      "id": "dream",
+      "thing": "bed",
+      "short": {
+        "en": "Meet me in a dream",
+        "pt-BR": "Te encontro no sonho"
+      },
+      "says": {
+        "en": "Friends could visit each other in a dream, and talk about it at breakfast.",
+        "pt-BR": "Amigos poderiam se visitar em um sonho e comentar tudo no café da manhã."
+      },
+      "because": {
+        "en": "A dream would have to become a place where two people can go.",
+        "pt-BR": "Um sonho teria que virar um lugar aonde duas pessoas conseguem ir."
+      }
+    },
+    {
+      "id": "whale-vote",
+      "thing": "whale",
+      "short": {
+        "en": "The whales have a say",
+        "pt-BR": "As baleias dão palpite"
+      },
+      "says": {
+        "en": "Whales could help to decide where ships may go.",
+        "pt-BR": "As baleias poderiam ajudar a decidir por onde os navios passam."
+      },
+      "because": {
+        "en": "We would have to understand what they tell each other. Then we would have to listen.",
+        "pt-BR": "A gente teria que entender o que elas dizem umas às outras. E, depois, escutar."
+      }
+    },
+    {
+      "id": "job-word",
+      "thing": "clock",
+      "short": {
+        "en": "What was a job?",
+        "pt-BR": "O que era um emprego?"
+      },
+      "says": {
+        "en": "Children could ask what a job was, the way they ask about the telegraph today.",
+        "pt-BR": "As crianças poderiam perguntar o que era um emprego, como hoje perguntam do telégrafo."
+      },
+      "because": {
+        "en": "Everybody would need enough to live on without one, and other ways to feel useful.",
+        "pt-BR": "Todo mundo precisaria ter o suficiente para viver sem um, e outros jeitos de se sentir útil."
+      }
+    },
+    {
+      "id": "moon-born",
+      "thing": "moon",
+      "short": {
+        "en": "Born on the Moon",
+        "pt-BR": "Nascido na Lua"
+      },
+      "says": {
+        "en": "Some people could call the Moon home, and find the Earth far too heavy.",
+        "pt-BR": "Algumas pessoas poderiam chamar a Lua de casa e achar a Terra pesada demais."
+      },
+      "because": {
+        "en": "It would have to be a good place to grow up, and not only to visit.",
+        "pt-BR": "Lá teria que ser um bom lugar para crescer, e não só para visitar."
+      }
+    },
+    {
+      "id": "grown-house",
+      "thing": "tree",
+      "short": {
+        "en": "A house that grows",
+        "pt-BR": "Uma casa que cresce"
+      },
+      "says": {
+        "en": "You could plant a house, and move in when it has grown.",
+        "pt-BR": "Você poderia plantar uma casa e se mudar quando ela crescesse."
+      },
+      "because": {
+        "en": "Trees would have to learn to follow a plan, and we would have to learn to wait.",
+        "pt-BR": "As árvores teriam que aprender a seguir a planta da casa, e a gente, a esperar."
+      }
+    }
+  ],
+  "titles": {
+    "sig-20241121-3kfs": "A Forward começou a fechar suas clínicas depois de instalar 5 cabines CarePod. Planejava 3.200 por ano",
+    "sig-20261229-rh98": "O diagnóstico por IA vai superar os melhores médicos, via APIs, no mundo todo em 2027",
+    "sig-20261217-9d8u": "Iniciantes podem ter mais dificuldade para conseguir emprego de escritório em 2027"
+  },
+  "seen": {
+    "clothes-made-after-order": "no signals yet | Many clothes are made only after someone orders them.",
+    "doctors-prescribe-company": "speculative | Doctors prescribe a club, a walk or a visit, and the health service pays.",
+    "fewer-first-jobs": "early signs, contested | Companies hire far fewer beginners for office jobs.",
+    "group-matters-more-than-job": "no signals yet | A group or a hobby says more about people than their job does.",
+    "no-social-media-under-15": "early signs | More countries ban social media for children.",
+    "people-still-do-the-caring": "no signals yet | People, not robots, still give most of the care that older people get.",
+    "small-social-networks": "no signals yet | People spend more time in small online groups than on large social networks.",
+    "visits-without-doctor": "early signs | For common illnesses, people see AI first and not a doctor."
+  }
+}
