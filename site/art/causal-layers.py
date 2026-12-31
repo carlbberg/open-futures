@@ -148,7 +148,7 @@ def one():
     ship = model("ship_pinnace"); hull = [o for o in ship.objects if o.name.startswith("wdg") or "sail" in o.name.lower()]
     for o in hull: ship.objects.unlink(o)
     old([ship], coat=(.12, .13, .08), much=.75, dust=0, fine=.7)
-    place(ship, (-7.5, 27, 0) if not TALL else (-3.6, 25, 0), turn=2.62, scale=.8, tilt=(.03, .05))
+    place(ship, (-5.5, 19, .3) if not TALL else (-3.4, 20, .3), turn=2.5, scale=.62, tilt=(.03, .05))
     buoy = model("ocean_buoy"); old([buoy], coat=(.10, .12, .05), much=.55, dust=0, fine=3); at = (3.4, 7.6) if not TALL else (1.35, 7.2)
     place(buoy, (*at, -.02), turn=.6, scale=1.25, tilt=(.10, -.12)); chain((at[0] - .1, at[1], -1.0), (at[0] + .8, at[1] + 1.2, -9.5), .19, rust(), 0)
     ring = model("lifebuoy"); place(ring, (.35, 6.0, -.04) if not TALL else (-.75, 6.0, -.04), turn=.5, tilt=(math.pi / 2 - .22, .1), scale=1.05)
@@ -162,8 +162,8 @@ def one():
         place(model("postcard_set_01", part=names[(i * 3 + 1) % len(names)]), (x, y, z), turn=rnd.uniform(0, 6.3), tilt=tilt, scale=2.1)
     dome(1.0, .42, .10); sun = light("SUN", (0, 0, 9), 4.2, look=(-1.6, -2.2, 0), radius=.03)
     sun.rotation_euler = Vector((-.34, -.52, -1)).to_track_quat("-Z", "Y").to_euler()
-    if TALL: camera((0, 0, -2.7), (.05, 6, -1.45), lens=26)
-    else: camera((0, 0, -2.35), (.1, 6, -1.35), lens=24)
+    if TALL: camera((0, 0, -4.4), (.05, 6, -2.9), lens=25)
+    else: camera((0, 0, -4.2), (.1, 6, -2.3), lens=23)
     # Nothing above the water is seen from below: the page draws the surface itself.
     lid = ground(lambda x, y: 0 * x, x=(-400, 400), y=(-50, 900), steps=(2, 2), material=plain("lid", (0, 0, 0), 1), name="lid")
     for k in ("diffuse", "glossy", "transmission", "volume_scatter", "shadow"): setattr(lid, f"visible_{k}", False)
@@ -219,18 +219,18 @@ def three():
     bed = seabed(lambda x, y: .8 * waves(x * .5, y * .5) + ripples(x, y) * 1.5, (-110, 110), (-4, 160), (640, 620), surface("coast_sand_03", "2k", 5, tint=(.9, .9, .86)))
     head, king, horse = model("marble_bust_01", "2k"), model("gothic_statue", "2k"), model("horse_statue_01")
     old([head], coat=(.17, .19, .12), much=.5, dust=.75, metal=0, fine=.55); old([king], coat=(.14, .24, .20), much=.95, dust=.6, metal=.15, fine=.6); old([horse], much=.8, dust=.7, metal=0, fine=.5)
-    x, y = (-6.4, 15) if not TALL else (-1.9, 15); place(head, (x, y, bed(x, y) - 3.4), turn=.85, scale=27, tilt=(.05, -.10))
-    x, y = (9.2, 25) if not TALL else (5.6, 30); place(king, (x, y, bed(x, y) - 1.2), turn=-.75, scale=9.2, tilt=(-.02, .05))
-    x, y = (3.2, 58) if not TALL else (-9, 62); place(horse, (x, y, bed(x, y) - 2), turn=2.4, scale=75, tilt=(.02, .06))
+    x, y = (6.2, 15) if not TALL else (2.2, 15.5); place(head, (x, y, bed(x, y) - 3.4), turn=-.80, scale=27, tilt=(.05, .10))
+    x, y = (-3.6, 27) if not TALL else (-5.0, 27); place(king, (x, y, bed(x, y) - 1.2), turn=.7, scale=9.4, tilt=(-.02, -.05))
+    x, y = (27, 52) if not TALL else (14, 60); place(horse, (x, y, bed(x, y) - 2), turn=2.4, scale=80, tilt=(.02, .06))
     whale = cut("bronze_whale_statue", lambda x, y, z: z > .47); old([whale], coat=(.05, .055, .06), much=1.2, dust=0, metal=0, fine=.3); lo, hi = bounds(whale); print("whale", lo, hi)
-    place(whale, (7, 46, 13) if not TALL else (-1.5, 44, 21), turn=1.9, scale=11, tilt=(-.25, .12))
-    rocks = [model("namaqualand_boulder_02"), model("boulder_01"), model("rock_face_01")]; old(rocks, much=.7, dust=.8, fine=.6)
-    for x, y, s in [(-1.2, 9, 1.4), (4.2, 11, 2.2), (-10, 12, 2.4), (2.6, 18, 2.2), (12, 17, 3.4), (-14, 24, 5), (17, 30, 5)] + [(rnd.uniform(-60, 60), rnd.uniform(34, 120), rnd.uniform(3, 9)) for _ in range(26)]:
-        place(rocks[rnd.integers(2 if y < 20 else 3)], (x * (.55 if TALL and y < 14 else 1), y, bed(x, y) - .2 * s), rnd.uniform(0, 6), s, tuple(rnd.normal(0, .1, 2)))
+    place(whale, (3.4, 40, 14.5) if not TALL else (1.5, 40, 20), turn=1.9, scale=9, tilt=(-.25, .12))
+    rocks = [model("namaqualand_boulder_02"), model("boulder_01")]; old(rocks, much=.7, dust=.8, fine=.6)
+    for x, y, s in [(-1.2, 9, 1.4), (4.2, 11, 2.2), (-10, 12, 2.4), (2.6, 18, 2.2), (12.5, 17, 3.4), (-14, 24, 5), (17, 30, 5)] + [(rnd.uniform(-60, 60), rnd.uniform(38, 120), rnd.uniform(3, 8)) for _ in range(26)]:
+        place(rocks[rnd.integers(2)], (x * (.55 if TALL and y < 14 else 1), y, bed(x, y) - .2 * s), rnd.uniform(0, 6), s, tuple(rnd.normal(0, .1, 2)))
     fans = [fan(f"fan{i}", c, i, 1.0) for i, c in enumerate(((.42, .10, .16), (.55, .28, .08), (.34, .14, .36)))]
     for x, y, s in [(3.4, 8.6, 2.4), (4.6, 9.6, 1.8), (-1.6, 8.0, 1.5), (-9.6, 11.4, 2.6), (6.6, 14, 2.8), (-3.0, 11.0, 1.3), (1.6, 13, 1.8), (11, 15.5, 3)]: x *= .5 if TALL and y < 12 else 1; place(fans[rnd.integers(3)], (x, y, bed(x, y) - .05), rnd.uniform(-.5, .5), s)
     scatter([weed(f"weed{i}", 30, 1.3, seed=i) for i in range(3)], [(x, y, bed(x, y)) for x, y in zip(rnd.normal(0, 14, 260), rnd.uniform(8, 36, 260))], 3, (.5, 1.3))
-    dome(.9, .34, .09); sun = light("SUN", (0, 0, 9), 4.2, radius=.05); sun.rotation_euler = Vector((.34, -.05, -1)).to_track_quat("-Z", "Y").to_euler()
+    dome(.9, .34, .09); sun = light("SUN", (0, 0, 9), 4.2, radius=.05); sun.rotation_euler = Vector((.36, .06, -1)).to_track_quat("-Z", "Y").to_euler()
     if TALL: camera((.4, -1, 3.6), (.3, 20, 8.6), lens=24)
     else: camera((.4, -1, 3.2), (.6, 20, 6.4), lens=25)
     return {"sky": ["sky"], "sun": [sun]}, 7.0
@@ -248,7 +248,7 @@ def four():
             a = np.linspace(0, broken * 1.45, 12); pts = [(side * wide * k * math.sin(min(t, 1.62)) * (1.02 if t < 1.2 else 1) + rnd.normal(0, .015), y + .05 * math.sin(t * 3 + i), -.35 + high * k * (1 - math.cos(t)) * 1.18) for t in a]
             k2 = rnd.uniform(.88, 1.12); spar(pts, square(.27 * k2, .22 * k2), wood, "rib", .035, i * 5 + side)
     spar([(.05, y, bed(0, y) + .02 - .3 * max(0, 9.5 - y) ** .5) for y in np.linspace(7.6, 26, 9)], square(.38, .3), wood, "keel", .04)
-    for z, s in ((1.2, 1), (2.6, 1), (1.7, -1), (.8, -1)): tube([(s * wide * (1 - .032 * (y - 4)) * math.sin(math.acos(max(-1, 1 - (z + .35) / (high * 1.18)))) , y, z - .02 * y) for y in np.linspace(6.2 + z, 22, 8)], square(.07, .3), wood, "plank", .02, z * 9)
+    for z, s in ((1.2, 1), (2.6, 1), (1.7, -1), (.8, -1)): spar([(s * wide * (1 - .032 * (y - 4)) * math.sin(math.acos(max(-1, 1 - (z + .35) / (high * 1.18)))) , y, z - .02 * y) for y in np.linspace(6.2 + z, 22, 8)], square(.07, .3), wood, "plank", .02, z * 9)
     old([o for o in bpy.data.objects if o.name.startswith(("rib", "keel", "plank"))], coat=(.17, .16, .11), much=.7, dust=.8, fine=2)
     urn, jug, brass, pot = model("antique_ceramic_vase_01", "2k"), model("jug_01"), model("brass_vase_01"), model("ceramic_vase_01")
     old([urn], coat=(.20, .18, .13), much=.85, dust=.9, fine=7); old([brass], coat=(.12, .20, .16), much=.85, dust=.7, metal=.5, fine=8); old([pot, jug], coat=(.22, .19, .13), much=1.1, dust=.9, fine=6)
@@ -293,7 +293,12 @@ if FINAL:
     for k, v in light_.items(): pack({k: v}, to, name, quality=q, white=white[k])
     pack_depth(half, to, name, near=near); a = clear * 255 + np.random.default_rng(2).uniform(-.5, .5, clear.shape)
     Image.fromarray(np.clip(a + .5, 0, 255).astype(np.uint8)).save(to / f"{name}-clear.webp", quality=88, method=6)
-    print(name, {k: round(v, 3) for k, v in white.items()}, "near", near, "haze", HAZE)
+    # The page needs the camera too, to know where on the ground the light moves.
+    c = s.camera; sun = next((o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "SUN"), None); ahead = c.matrix_world.to_quaternion() @ Vector((0, 0, -1))
+    ray = sun.matrix_world.to_quaternion() @ Vector((0, 0, -1)) if sun else Vector((0, 0, -1)); r = lambda v: [round(float(x), 4) for x in v]
+    file = to / "places.json"; places = json.loads(file.read_text()) if file.exists() else {}
+    places[name] = {"white": {k: round(v, 4) for k, v in white.items()}, "haze": HAZE, "size": [W, H], "at": r(c.location), "look": r(c.location + ahead * 10), "lens": c.data.lens, "ray": r(ray)}
+    file.write_text(json.dumps(dict(sorted(places.items())), indent=2) + "\n"); print(name, places[name])
 else:
     from PIL import Image
     tint = {1: (.10, .42, .46), 2: (.07, .30, .27), 3: (.03, .16, .30), 4: (.004, .012, .022)}[STATION]; soak = np.array({1: (1.7, 1, .9), 2: (2., 1, 1.15), 3: (2.6, 1.15, 1), 4: (1.6, 1.05, 1)}[STATION])
