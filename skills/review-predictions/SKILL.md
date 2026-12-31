@@ -39,7 +39,8 @@ words in a sentence. Never delete a prediction or a trend. Set its `status` to `
    - `wrong_if` names what somebody will measure, and what would prove it wrong.
 4. Copy the shape of a recent file in `predictions/`, in English and Brazilian Portuguese. In `search_log`, say which records it came from, with `searched` set to `false`. Add links to others nearby.
    `approved_by` and `approved_on` are `null`.
-5. Link the records to it. A fact is `supports`, `weakens` or `context`. A quote is `expects` only if it says the same as our title, or nearly. Its `by` is the year that the source gives, or `null`. In `why`, say what is different, such as the place or who it is about. A market is
+5. Link the records to it. A fact is `supports`, `weakens` or `context`. A quote is `expects` only if it says the same as our title, or nearly. Its `by` is the year that the source gives, or `null`.
+   Use the year only if the source says that the change in our title could happen by then. In `why`, say what is different, such as the place or who it is about. A market is
    `context`. Then use the command `found` for each one, because a new link needs a new check.
 
 **We may predict something ourselves,** when a fact supports it. Write `ours`, with `since` as today and `why` in one or two
