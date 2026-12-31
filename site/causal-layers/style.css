@@ -58,7 +58,7 @@ body.reading {
   height: 100%;
   opacity: 0;
   transition: opacity 1.6s;
-  touch-action: none;
+  touch-action: pinch-zoom;
 }
 .wet #sea {
   opacity: 1;
@@ -136,7 +136,12 @@ button.main:hover {
   justify-content: space-between;
   gap: 12px;
   min-height: 60px;
-  padding: 6px var(--gap);
+  padding: 6px var(--gap) 22px;
+  background: linear-gradient(
+    rgb(3 24 32 / 0.6),
+    rgb(3 24 32 / 0.48) 50%,
+    transparent
+  );
   font-size: 15px;
   font-weight: 600;
   text-shadow: 0 0 14px rgb(4 23 31 / 0.75);
@@ -207,7 +212,7 @@ button.main:hover {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.7s;
-  touch-action: none;
+  touch-action: pinch-zoom;
 }
 .tag-name.here {
   opacity: 1;
@@ -229,7 +234,13 @@ button.main:hover {
 .tag-name.headline {
   font-size: clamp(24px, 2.2vw, 34px);
   font-weight: 380;
-  background: none;
+  letter-spacing: -0.015em;
+  background: radial-gradient(
+    closest-side,
+    rgb(3 24 32 / 0.6),
+    rgb(3 24 32 / 0.5) 65%,
+    transparent
+  );
   text-shadow:
     0 0 3px rgb(4 23 31 / 0.55),
     0 0 18px rgb(4 23 31 / 0.85);
@@ -360,6 +371,23 @@ button.word:hover {
   flex-wrap: wrap;
   gap: 10px;
 }
+.hint {
+  flex-basis: 100%;
+  color: var(--soft);
+  font-size: 14px;
+}
+.finger,
+.touch .hint {
+  display: none;
+}
+.touch .finger {
+  display: block;
+}
+.method {
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
 .which {
   display: flex;
   flex-wrap: wrap;
@@ -449,6 +477,15 @@ button.word:hover {
   width: 1px;
   background: var(--hair);
 }
+/* A soft shade behind it, for when the sun stands there. */
+#line::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -8px 0 auto;
+  width: 54px;
+  background: radial-gradient(closest-side, rgb(3 24 32 / 0.6), transparent);
+}
 #line button {
   position: relative;
   display: flex;
@@ -478,6 +515,9 @@ button.word:hover {
 }
 /* Only where you are has a name, until somebody wants to go somewhere else. */
 #line button span {
+  padding: 3px 10px;
+  border-radius: 2px;
+  background: rgb(3 24 32 / 0.7);
   opacity: 0;
   transition: opacity 0.4s;
 }
@@ -561,6 +601,19 @@ button.word:hover {
     gap: 10px;
     width: auto;
   }
+  #home::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -40px -40px auto;
+    height: 270px;
+    background: radial-gradient(
+      closest-side,
+      rgb(3 24 32 / 0.62),
+      rgb(3 24 32 / 0.5) 60%,
+      transparent
+    );
+  }
   #home h1 {
     font-size: clamp(44px, 13.5vw, 84px);
   }
@@ -576,8 +629,9 @@ button.word:hover {
     font-size: clamp(23px, 6.2vw, 34px);
   }
   .tag-name:not(.headline) {
-    max-width: 44vw;
-    font-size: 17px;
+    max-width: none;
+    font-size: 16px;
+    white-space: nowrap;
   }
   #panel {
     width: 100%;
@@ -622,7 +676,8 @@ button.word:hover {
   #line i {
     top: calc(24px + var(--deep, 0) * (100% - 48px));
   }
-  #line button:not(.on) span {
+  /* The panel says where you are. */
+  #line button span {
     position: absolute;
     overflow: hidden;
     width: 1px;

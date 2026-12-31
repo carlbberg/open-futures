@@ -13,6 +13,8 @@ export interface Place {
   /** How near everything is, and how clear the water in front of it is. */
   far: string;
   clear: string;
+  /** The same distance with more steps, where a net of light lies on the ground. */
+  exact: string | null;
   aspect: number;
   haze: number;
   /** How far away the closest thing is, in metres. */
@@ -109,6 +111,7 @@ function place(name: Name, own: Own): Place {
     })),
     far: url(`${name}-depth`),
     clear: url(`${name}-clear`),
+    exact: urls[`./place/${name}-exact.webp`] ?? null,
     aspect: w / h,
     haze: m.haze,
     first: m.near,
@@ -146,9 +149,9 @@ const WIDE: Place[] = [
     school: [0.66, 0.42, 0.6, 0.013],
     before: 0.45,
     tags: [
-      [0.4, 0.3, 0.3],
-      [0.53, 0.36, 0.2],
-      [0.8, 0.62, 0.4],
+      [0.5, 0.24, 0.3],
+      [0.62, 0.36, 0.2],
+      [0.78, 0.6, 0.4],
     ],
   }),
   place("3", {
@@ -157,11 +160,11 @@ const WIDE: Place[] = [
     net: 0.55,
     mouth: [0, 0, 0],
     fish: [14, 70],
-    school: [0.55, 0.5, 1.2, 0.008],
+    school: [0.55, 0.5, 1.2, 0.011],
     before: 0.55,
     tags: [
       [0.42, 0.3, 0.2],
-      [0.76, 0.24, 0.4],
+      [0.8, 0.13, 0.4],
       [0.6, 0.6, 0.3],
     ],
   }),
@@ -196,9 +199,9 @@ const TALL: Place[] = [
     school: [0.55, 0.24, 0.6, 0.011],
     before: 0.45,
     tags: [
-      [0.32, 0.2, 0.3],
-      [0.5, 0.3, 0.2],
-      [0.68, 0.42, 0.4],
+      [0.3, 0.15, 0.3],
+      [0.73, 0.23, 0.2],
+      [0.28, 0.36, 0.4],
     ],
   }),
   place("3t", {
@@ -210,8 +213,8 @@ const TALL: Place[] = [
     school: [0.45, 0.25, 1.2, 0.008],
     before: 0.55,
     tags: [
-      [0.3, 0.3, 0.2],
-      [0.68, 0.2, 0.4],
+      [0.27, 0.36, 0.2],
+      [0.62, 0.15, 0.4],
       [0.5, 0.42, 0.3],
     ],
   }),
@@ -219,7 +222,7 @@ const TALL: Place[] = [
     at: [0.5, 0.5],
     beam: [0.5, -0.3],
     net: 1,
-    mouth: [0.52, 0.4, 0.6],
+    mouth: [0.5, 0.26, 0.6],
     fish: [0, 12],
     school: [0.5, 0.2, 0.4, 0.009],
     before: 0.5,

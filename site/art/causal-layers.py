@@ -162,7 +162,7 @@ def one():
         place(model("postcard_set_01", part=names[(i * 3 + 1) % len(names)]), (x, y, z), turn=rnd.uniform(0, 6.3), tilt=tilt, scale=2.1)
     dome(1.0, .42, .10); sun = light("SUN", (0, 0, 9), 4.2, look=(-1.6, -2.2, 0), radius=.03)
     sun.rotation_euler = Vector((-.30, -.60, -1)).to_track_quat("-Z", "Y").to_euler()
-    if TALL: camera((0, 0, -5.4), (.05, 6, -1.4), lens=25)
+    if TALL: camera((0, 0, -5.4), (.05, 6, -2.1), lens=25)
     else: camera((0, 0, -5.5), (.1, 6, -.55), lens=23)
     # Nothing above the water is seen from below: the page draws the surface itself.
     lid = ground(lambda x, y: 0 * x, x=(-400, 400), y=(-50, 900), steps=(2, 2), material=plain("lid", (0, 0, 0), 1), name="lid")
@@ -184,8 +184,8 @@ def two():
             pts = [(x + lean[0] * z + .02 * math.sin(z * 2 + i), y + lean[1] * z, base + z) for z in np.linspace(0, 11, 12)]
             spar(pts, round_(r), wood, "post", .03, i * 7 + side)
         a, b = ((-4.7, -1.4) if not TALL else (-2.7, .2)); z = 4.2 if not TALL else 5.2
-        tube([(a, y, z), ((a + b) / 2, y, z + rnd.normal(0, .04)), (b, y, z)], square(.2, .24), wood, "beam", .02, i)
-        if i % 2 == 0: tube([(a, y + .1, 1.0), ((a + b) / 2, y + .1, z / 2 + .4), (b, y + .1, z - .2)], square(.09, .2), wood, "brace", .015, i)
+        spar([(a, y, z), ((a + b) / 2, y, z + rnd.normal(0, .04)), (b, y, z)], square(.2, .24), wood, "beam", .02, i)
+        if i % 2 == 0: spar([(a, y + .1, 1.0), ((a + b) / 2, y + .1, z / 2 + .4), (b, y + .1, z - .2)], square(.09, .2), wood, "brace", .015, i)
     old([o for o in bpy.data.objects if o.name.startswith(("post", "beam", "brace"))], coat=(.15, .17, .07), much=.85, dust=.4, fine=1.6)
     # A line of old pipes that comes from behind you and goes on into the haze.
     iron = surface("rusty_metal_03", "1k", 1.2, tint=(.75, .7, .66)); xs = (lambda y: 1.7 + .16 * y - .0022 * y * y) if not TALL else (lambda y: .95 + .07 * y - .001 * y * y)
@@ -209,7 +209,7 @@ def two():
     spots = [(rnd.normal(cx, 1.1), rnd.normal(cy, 1.3)) for cx, cy, n in ((4.9, 6.2, 34), (-3.6, 5.4, 26), (7.5, 11, 40), (-6, 10, 40), (1.0, 13, 26), (11, 18, 50), (-9, 19, 50)) for _ in range(n)]
     scatter(green, [(x * (.6 if TALL and y < 9 else 1), y, bed(x * (.6 if TALL and y < 9 else 1), y) - .02) for x, y in spots if y > 3.4], 5, (.5, 1.25))
     dome(.8, .36, .10); sun = light("SUN", (0, 0, 9), 4.6, radius=.035); sun.rotation_euler = Vector((-.32, -.30, -1)).to_track_quat("-Z", "Y").to_euler()
-    if TALL: camera((.1, -.6, 1.75), (.05, 9, 2.75), lens=25)
+    if TALL: camera((.1, -.6, 2.1), (.05, 9, 1.25), lens=25)
     else: camera((.1, -.4, 1.5), (.35, 9, 2.35), lens=24)
     return {"sky": ["sky"], "sun": [sun]}, 2.0
 
@@ -231,7 +231,7 @@ def three():
     for x, y, s in [(3.4, 8.6, 2.4), (4.6, 9.6, 1.8), (-1.6, 8.0, 1.5), (-9.6, 11.4, 2.6), (6.6, 14, 2.8), (-3.0, 11.0, 1.3), (1.6, 13, 1.8), (11, 15.5, 3)]: x *= .5 if TALL and y < 12 else 1; place(fans[rnd.integers(3)], (x, y, bed(x, y) - .05), rnd.uniform(-.5, .5), s)
     scatter([weed(f"weed{i}", 30, 1.3, seed=i) for i in range(3)], [(x, y, bed(x, y)) for x, y in zip(rnd.normal(0, 14, 260), rnd.uniform(8, 36, 260))], 3, (.5, 1.3))
     dome(.9, .34, .09); sun = light("SUN", (0, 0, 9), 4.2, radius=.05); sun.rotation_euler = Vector((.36, .06, -1)).to_track_quat("-Z", "Y").to_euler()
-    if TALL: camera((.4, -1, 3.6), (.3, 20, 8.6), lens=24)
+    if TALL: camera((.4, -1, 3.8), (.3, 20, 3.9), lens=24)
     else: camera((.4, -1, 3.2), (.6, 20, 6.4), lens=25)
     return {"sky": ["sky"], "sun": [sun]}, 7.0
 
@@ -251,7 +251,7 @@ def four():
     for z, s in ((1.2, 1), (2.6, 1), (1.7, -1), (.8, -1)): spar([(s * wide * (1 - .032 * (y - 4)) * math.sin(math.acos(max(-1, 1 - (z + .35) / (high * 1.18)))) , y, z - .02 * y) for y in np.linspace(6.2 + z, 22, 8)], square(.07, .3), wood, "plank", .02, z * 9)
     old([o for o in bpy.data.objects if o.name.startswith(("rib", "keel", "plank"))], coat=(.17, .16, .11), much=.7, dust=.8, fine=2)
     urn, jug, brass, pot = model("antique_ceramic_vase_01", "2k"), model("jug_01"), model("brass_vase_01"), model("ceramic_vase_01")
-    old([urn], coat=(.20, .18, .13), much=.85, dust=.9, fine=7); old([brass], coat=(.12, .20, .16), much=.85, dust=.7, metal=.5, fine=8); old([pot, jug], coat=(.22, .19, .13), much=1.1, dust=.9, fine=6)
+    old([urn], coat=(.17, .16, .11), much=.42, dust=.9, fine=3); old([brass], coat=(.12, .20, .16), much=.85, dust=.7, metal=.5, fine=8); old([pot, jug], coat=(.22, .19, .13), much=1.1, dust=.9, fine=6)
     big = (.12, 6.3) if not TALL else (.0, 6.6); place(urn, (*big, bed(*big) - .22), turn=.5, scale=3.0, tilt=(.10, .20))
     for b, x, y, s, t in ((pot, -.55, 5.2, 1.5, (1.35, .2)), (urn, 1.25, 7.5, 1.7, (.1, -.35)), (brass, -.62, 6.9, 1.5, (-.12, .16)), (pot, .95, 5.35, 1.15, (.1, .25)), (urn, -1.75, 8.2, 2.1, (1.2, .5)), (pot, 1.9, 9.4, 2.0, (.1, .2)), (brass, 1.0, 4.75, .85, (1.4, .3))):
         if TALL: x *= .72
@@ -267,7 +267,7 @@ def four():
         x *= .7 if TALL else 1; lamps[name] = [light("SPOT", (x * .42, 1.0, 2.5), 900, look=(x * .62, 7, .55), angle=1.0, blend=.9, radius=.05)]
     # The other story shines out of the old jar.
     mouth = (big[0] - .05, big[1] - .05, 1.62); lamps["story"] = [light("POINT", mouth, 420, radius=.16), light("POINT", (big[0] - .3, big[1] - 1.1, .5), 60, radius=.3), light("POINT", (.2, 12.5, 1.6), 330, radius=.5)]
-    if TALL: camera(eye, (0, 7, 1.75), lens=26)
+    if TALL: camera((0, .2, 1.75), (0, 7, -.75), lens=26)
     else: camera(eye, (0, 7, 1.45), lens=25)
     return {"sky": ["sky"], **lamps}, 3.6
 
@@ -284,8 +284,8 @@ if STATION == 1:
     ray = np.stack([(xx + .5 - W) * f / 2, -(yy + .5 - H) * f / 2, -np.ones_like(xx, float)], -1) @ m[:3, :3].T; z = m[2, 3] + ray[..., 2] * far; far = np.where(np.abs(z) < .004, 1e10, far)
 HAZE = {1: .055, 2: .055, 3: .022, 4: .06}[STATION]
 clear = np.exp(-far * HAZE).reshape(H, 2, W, 2).mean((1, 3)); half = np.minimum.reduce([far[a::4, b::4] for a in range(4) for b in range(4)])
-light_ = {k: linear(raw / f"{k}.exr") for k in groups}
-np.savez_compressed(raw / "all.npz", clear=clear.astype(np.float16), half=half.astype(np.float32), **{k: v.astype(np.float16) for k, v in light_.items()})
+fine = far[2::4, 2::4]; light_ = {k: linear(raw / f"{k}.exr") for k in groups}
+np.savez_compressed(raw / "all.npz", clear=clear.astype(np.float16), half=half.astype(np.float32), fine=fine.astype(np.float32), **{k: v.astype(np.float16) for k, v in light_.items()})
 if FINAL:
     from PIL import Image
     to = Path(__file__).parent.parent / "causal-layers/place"; name = f"{STATION}{'t' if TALL else ''}"; q = {1: 80, 2: 78, 3: 78, 4: 80}[STATION]
@@ -293,6 +293,9 @@ if FINAL:
     for k, v in light_.items(): pack({k: v}, to, name, quality=q, white=white[k])
     pack_depth(half, to, name, near=near); a = clear * 255 + np.random.default_rng(2).uniform(-.5, .5, clear.shape)
     Image.fromarray(np.clip(a + .5, 0, 255).astype(np.uint8)).save(to / f"{name}-clear.webp", quality=88, method=6)
+    # The net of light needs to know exactly where the ground is, so here near / distance has twelve bits: eight in red and four in green.
+    if STATION in (2, 3):
+        v = np.clip(near / fine * 4095 + .5, 0, 4095).astype(np.uint16); Image.fromarray(np.stack([(v >> 4), (v & 15) * 17, v * 0], -1).astype(np.uint8)).save(to / f"{name}-exact.webp", lossless=True, quality=100, method=6)
     # The page needs the camera too, to know where on the ground the light moves.
     c = s.camera; sun = next((o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "SUN"), None); ahead = c.matrix_world.to_quaternion() @ Vector((0, 0, -1))
     ray = sun.matrix_world.to_quaternion() @ Vector((0, 0, -1)) if sun else Vector((0, 0, -1)); r = lambda v: [round(float(x), 4) for x in v]

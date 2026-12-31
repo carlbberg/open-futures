@@ -506,7 +506,9 @@ function frame(now: number): void {
     eye,
     lamp,
     spot: [0, 0, 1, 0],
-    shade: tall ? [shaded * 0.86, 0, free() + 0.02] : [shaded * 0.84, 0.42, 2],
+    shade: tall
+      ? [shaded * 0.86, 0, free() - (dive ? 0.07 : 0.16)]
+      : [shaded * 0.92, 0.46, 2],
     time: calm ? 12 : clock,
     alive: calm ? 0 : 1,
   };

@@ -72,7 +72,7 @@ vec3 finish(vec3 c, vec2 s){
 
 const PLACE = `${COMMON}${FINISH}
 in vec2 at; out vec4 color;
-uniform sampler2D light[${String(LIGHTS)}], far, clear; uniform vec3 weight[${String(LIGHTS)}];
+uniform sampler2D light[${String(LIGHTS)}], far, clear, exact; uniform float net_; uniform vec3 weight[${String(LIGHTS)}];
 uniform vec4 frame; uniform vec3 way; uniform float haze, first, off, alpha, dark, surface; uniform vec2 lamp; uniform vec4 spot;
 uniform vec3 eyeAt, right, up, ahead, ray; uniform vec2 lens; uniform vec3 mouth;
 
@@ -81,14 +81,19 @@ float net(vec2 p){ vec2 w = vec2(noise(p*.6+T*.11),noise(p*.6+9.-T*.09))*1.6;
   float a = noise(p*1.1+w+T*.16), b = noise(p*1.1-w.yx+31.-T*.13), c = noise(p*2.3+w*1.3-T*.2), d = noise(p*2.3-w+17.+T*.17);
   float l = pow(1.-min(1.,abs(a-b)*3.2),5.), m = pow(1.-min(1.,abs(c-d)*3.),6.); return l*1.5+m*.9+l*m*2.2; }
 
+/** Near / distance with twelve bits. It is even along a flat thing, so the space between points is exact too. The second value says if this is the edge of something. */
+vec2 steps(vec2 uv){ ivec2 size = textureSize(exact,0); vec2 p = uv*vec2(size)-.5; ivec2 i = ivec2(floor(p)); vec2 g = fract(p); vec4 v;
+  for (int k = 0; k < 4; k++) { vec2 t = texelFetch(exact,clamp(i+ivec2(k&1,k>>1),ivec2(0),size-1),0).rg*255.; v[k] = (t.x*16.+t.y/17.)/4095.; }
+  float lo = min(min(v.x,v.y),min(v.z,v.w)), hi = max(max(v.x,v.y),max(v.z,v.w)); return vec2(mix(mix(v.x,v.y,g.x),mix(v.z,v.w,g.x),g.y), smoothstep(.04,.10,(hi-lo)/max(hi,.01))); }
+
 /** The sky through the ripples, and past the edge of it, the mirror of the deep. */
 vec3 above(vec3 d, vec2 s){
-  float t = -eyeAt.z/max(d.z,.004); vec2 p = eyeAt.xy+d.xy*t; float fade = 1./(1.+t*.045); vec2 g = vec2(0.); float a = .055, f = 1.1; vec2 q = p;
+  float t = -eyeAt.z/max(d.z,.004); vec2 p = eyeAt.xy+d.xy*t; float fade = 1./(1.+t*.045); vec2 g = vec2(0.); float a = .055, f = 1.1; const float a0 = .16; vec2 q = p;
   for (int i = 0; i < 6; i++) { float r = float(i)*2.4+.5; vec2 k = vec2(cos(r),sin(r)); float ph = dot(k,q)*f+T*(.9+.35*float(i))*.8+2.*noise(p*.35*f+float(i)*7.+T*.12); g += k*cos(ph)*a*f; a *= .56; f *= 1.75; }
   g *= fade; vec3 n = normalize(vec3(-g,1.)); float c = dot(d,n), s2 = 1.7689*(1.-c*c);
   float open = 1.-smoothstep(.86,1.02,s2); vec3 o = normalize(1.33*d+(sqrt(max(0.,1.-s2))-1.33*c)*n);
   vec3 sunny = normalize(-ray); sunny.xy *= 1.33; sunny.z = sqrt(max(.01,1.-dot(sunny.xy,sunny.xy))); float m = max(0.,dot(o,sunny));
-  vec3 sky = mix(vec3(.55,.80,.95),vec3(.20,.46,.72),smoothstep(.2,1.,o.z))*1.15 + mix(vec3(1.,.93,.8),vec3(1.,.78,.5),other)*(pow(m,900.)*60.+pow(m,60.)*2.6+pow(m,8.)*.55);
+  vec3 sky = mix(vec3(.40,.74,.92),vec3(.10,.36,.62),smoothstep(.2,1.,o.z))*(.66+.5*noise(p*.9+g*5.)+.35*g.x/a0)+ mix(vec3(1.,.93,.8),vec3(1.,.78,.5),other)*(pow(m,900.)*50.+pow(m,90.)*2.2+pow(m,10.)*.4);
   vec3 r = reflect(d,n); vec3 deep = mix(waterMid,waterLow,clamp(-r.z*1.3,0.,1.))*(.7+1.2*max(0.,g.x+.02))+waterUp*pow(max(0.,1.+r.z),6.)*.35;
   vec3 look = mix(deep,sky*day,open*open); vec3 lost = exp(-t*haze*thick*soak*.55); return look*lost+openWater(s)*(1.-lost); }
 
@@ -109,11 +114,10 @@ void main(){
   float seen = textureGrad(clear,clamp(uv,0.,1.),dx,dy).r; vec3 c = vec3(0.), l;
   l = textureGrad(light[0],uv,dx,dy).rgb; vec3 soft = l*l*weight[0]; vec3 hard = vec3(0.), lamps = vec3(0.), glow = vec3(0.);
   vec3 d = normalize(ahead+right*(uv.x-.5)*lens.x-up*(uv.y-.5)*lens.y);
-  float dist = -log(max(seen,.004))/haze; { float n = textureLod(far,uv,0.).r; dist = mix(first/max(n,.05),dist,smoothstep(1.6,2.6,dist/first)); }
   if (dark < .5) { l = textureGrad(light[1],uv,dx,dy).rgb; hard = l*l*weight[1];
-    vec3 w = eyeAt+d*(dist/max(.2,dot(d,ahead))); vec2 g = (w.xy-ray.xy*(w.z/ray.z)); float far_ = smoothstep(.10,.55,seen); hard *= sun*mix(1.,.42+1.25*net(g*NET),far_); }
+    if (net_ > .5) { vec2 at_ = steps(uv); vec3 w = eyeAt+d*(first/max(at_.x,.003)/max(.2,dot(d,ahead))); vec2 g = (w.xy-ray.xy*(w.z/ray.z)); float far_ = smoothstep(.10,.55,seen)*(1.-at_.y); hard *= mix(.74,.42+1.25*net(g*NET),far_); } hard *= sun; }
   else { l = textureGrad(light[1],uv,dx,dy).rgb; vec3 a = l*l*weight[1]; l = textureGrad(light[2],uv,dx,dy).rgb; vec3 b = l*l*weight[2]; l = textureGrad(light[3],uv,dx,dy).rgb; vec3 e = l*l*weight[3];
-    float x = lamp.x*2.-1.; lamps = a*max(0.,-x)+b*(1.-abs(x))+e*max(0.,x); vec2 q = (s-lamp)*vec2(page.x/page.y,1.); float r = length(q)/(page.x > page.y ? 1. : .8); lamps *= .16+2.6*exp(-r*r*4.5);
+    float x = lamp.x*2.-1.; lamps = a*max(0.,-x)+b*(1.-abs(x))+e*max(0.,x); vec2 q = (s-lamp)*vec2(page.x/page.y,1.); float r = length(q)/(page.x > page.y ? 1. : .8); lamps *= .2+3.4*exp(-r*r*4.);
     l = textureGrad(light[4],uv,dx,dy).rgb; glow = l*l*weight[4]; }
   c = soft*day+hard*day+lamps+glow;
   vec2 look = (s-spot.xy)*vec2(page.x/page.y,1.); c *= 1.+spot.w*exp(-dot(look,look)/(spot.z*spot.z));
@@ -294,7 +298,12 @@ export class Sea {
   async load(i: number, place: Place): Promise<void> {
     const round = this.round;
     const pictures = await Promise.all(
-      [...place.lights.map((l) => l.url), place.far, place.clear].map(picture),
+      [
+        ...place.lights.map((l) => l.url),
+        place.far,
+        place.clear,
+        ...(place.exact ? [place.exact] : []),
+      ].map(picture),
     );
     // The page turned while the pictures were on their way, so others are wanted now.
     if (round !== this.round) return;
@@ -304,6 +313,7 @@ export class Sea {
       place.beam.map((n) => n.toFixed(3)).join(","),
     );
     const program = new Program(gl, VERTEX, code);
+    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
     const textures = pictures.map((image) => {
       const t = gl.createTexture();
       gl.activeTexture(gl.TEXTURE0);
@@ -434,6 +444,8 @@ export class Sea {
       program.count(`light[${String(k)}]`, Math.min(k, n - 1));
     program.count("far", n);
     program.count("clear", n + 1);
+    program.count("exact", p.exact ? n + 2 : n);
+    program.set("net_", p.exact ? 1 : 0);
     program.set(
       "weight[0]",
       Array.from({ length: LIGHTS }, (_, k) => {

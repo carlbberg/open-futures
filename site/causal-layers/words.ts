@@ -63,6 +63,7 @@ const en = {
   asSea: "Dive",
   method: (by: string, year: number) =>
     `The method is Causal Layered Analysis, by ${by}, ${year}. Other people would find other layers.`,
+  source: "Read the original",
   imagined:
     "Solid line: a prediction from our records. Broken line: imagined by us.",
   noSea: "This browser can't draw the sea, so here is everything as text.",
@@ -102,7 +103,7 @@ const pt: typeof en = {
   up: "Subir",
   swim: "Voltar à tona",
   topics: "Outras manchetes",
-  again: "Mergulhar de novo",
+  again: "Mergulhar",
   change: "Trocar a história",
   changeBack: "A primeira história",
   old: "A primeira história",
@@ -126,6 +127,7 @@ const pt: typeof en = {
   asSea: "Mergulho",
   method: (by, year) =>
     `O método é a Causal Layered Analysis (análise causal em camadas), de ${by}, ${year}. Outras pessoas achariam outras camadas.`,
+  source: "Ler o original (em inglês)",
   imagined:
     "Linha cheia: previsão dos nossos registros. Linha tracejada: imaginado por nós.",
   noSea:

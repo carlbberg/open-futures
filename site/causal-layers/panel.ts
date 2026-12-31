@@ -111,7 +111,12 @@ export function layerPanel(
           ),
         )
       : board(
-          moves(down(w.dive), button(w.topics, acts.home)),
+          moves(
+            down(w.dive),
+            button(w.topics, acts.home),
+            el("small", { class: "hint" }, w.hint),
+            el("small", { class: "hint finger" }, w.hintTouch),
+          ),
           head,
           which,
           kind(w.known, false),
@@ -144,7 +149,14 @@ export function layerPanel(
       kind(s.known ? w.proverb : w.image, true),
       el("h2", { tabindex: "-1", class: "story" }, s.image[lang]),
       el("p", { class: "tells" }, s.says[lang]),
-      other && el("p", { class: "why" }, w.otherHint),
+      other
+        ? el("p", { class: "why" }, w.otherHint)
+        : el(
+            "p",
+            { class: "method" },
+            `${w.method(layers.method.by, layers.method.year)} `,
+            out(w.source, layers.method.url),
+          ),
     );
   }
   if (!thing) return board(moves(down(w.deeper)), head, which);
