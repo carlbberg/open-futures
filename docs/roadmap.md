@@ -134,6 +134,14 @@ Until 2026-12-30, predictions were called claims. Older notes still use that wor
     CSV cells that start with `=`, `+`, `-` or `@`, except numbers.
   - Note: until D19 this is a draft release, marked "not yet checked by a person". The
     playable version uses it.
+- [ ] **L1. First lens: the Futures Wheel.** Check. The plan for all lenses is in [lenses.md](lenses.md).
+  - Note: the first edition and its drawing exist. Nobody has read or tried them yet.
+  - Needs: D3
+  - Done when: Carlos has approved the edition, and five people who don't work with foresight can say
+    which parts are facts and which are imagined.
+- [ ] **L2. An index of lenses, and a copy on carlosrosemberg.com.** Carlos.
+  - Needs: L1
+  - Done when: a new lens shows up in the index without a change to the index.
 - [ ] **D16b. Predictions about the future.** Carlos. Read the first 47 and say which to keep,
       change or drop.
   - Note: Carlos read all 47 on 2026-12-26. He kept 32, changed 10, dropped 5 and added 1.

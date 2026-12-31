@@ -1,0 +1,158 @@
+import { describe, expect, it } from "vitest";
+import {
+  lensPages,
+  lensProblems,
+  lensRelease,
+  lensWarnings,
+  loadLenses,
+  seenNow,
+  type Edition,
+  type Wheel,
+} from "./lens.js";
+import { load } from "./records.js";
+import { release } from "./release.js";
+
+const now = release(load("."));
+/** Every prediction is there, so a withdrawal of the weekly loop can't break these tests. */
+const out = structuredClone(now);
+for (const p of out.predictions) p.status = "draft";
+const [all] = loadLenses(".", now);
+const first = all?.editions[0];
+if (!all || !first) throw new Error("no lens to test with");
+const real: Wheel = { lens: all.lens, editions: [first] };
+const copy = (): Wheel => structuredClone(real);
+const newest = (w: Wheel): Edition => {
+  const e = w.editions.at(-1);
+  if (!e) throw new Error("no edition");
+  return e;
+};
+/** The records with one prediction withdrawn, as the weekly loop could do. */
+const without = (id: string) => {
+  const r = structuredClone(out);
+  for (const p of r.predictions) if (p.id === id) p.status = "withdrawn";
+  return r;
+};
+const ids = (items: { id: string; next: unknown[] }[]): string[] =>
+  items.flatMap((x) => [x.id, ...ids(x.next as typeof items)]);
+
+describe("the futures wheel", () => {
+  it("has no problems", () => {
+    expect(lensProblems(all, now)).toEqual([]);
+  });
+
+  it("refuses what the drawing or the records can't hold", () => {
+    const cases: [string, (e: Edition) => void][] = [
+      [
+        "unknown prediction nobody-said-this",
+        (e) => {
+          if (e.stones[0]) e.stones[0].prediction = "nobody-said-this";
+        },
+      ],
+      [
+        "won't fit",
+        (e) => {
+          if (e.stones[0]) e.stones[0].short.en = "x".repeat(60);
+        },
+      ],
+      ["the drawing takes 4 to 6 stones", (e) => e.stones.splice(3)],
+      ["the drawing takes 3 next to it", (e) => e.stones[0]?.next.pop()],
+      ["needs exactly one text", (e) => e.together.pop()],
+      [
+        "is used twice",
+        (e) => {
+          const [a, b] = e.stones;
+          if (a && b) b.id = a.id;
+        },
+      ],
+      [
+        "an approval needs both",
+        (e) => {
+          e.approved_by = "Somebody";
+          e.approved_on = null;
+        },
+      ],
+    ];
+    for (const [says, spoil] of cases) {
+      const w = copy();
+      spoil(newest(w));
+      expect(lensProblems(w, out).join("\n")).toContain(says);
+    }
+  });
+
+  it("takes the words and the level of a prediction from the records", () => {
+    const r = structuredClone(out);
+    const id = newest(real).stones[0]?.prediction;
+    const p = r.predictions.find((x) => x.id === id);
+    if (!p) throw new Error("no prediction");
+    p.level = "plausible";
+    p.statement.en = "New words.";
+    const [stone] = lensRelease(real, r).stones;
+    expect(stone?.prediction?.level).toBe("plausible");
+    expect(stone?.says.en).toBe("New words.");
+    expect(lensWarnings(real, r).join()).toContain(`read again, ${p.id}`);
+  });
+
+  it("drops a withdrawn prediction with all that follows, and doesn't stop the build", () => {
+    const r = without("few-relatives-to-care");
+    expect(lensProblems(real, r)).toEqual([]);
+    const left = ids(lensRelease(real, r).stones);
+    expect(left).toContain("older-world");
+    for (const gone of [
+      "fewer-relatives",
+      "robot-for-company",
+      "inherit-a-robot",
+    ])
+      expect(left).not.toContain(gone);
+    expect(lensWarnings(real, r).join("\n")).toContain(
+      "older-world: only 2 next to it",
+    );
+  });
+
+  it("drops the meetings of a stone that is gone", () => {
+    const r = without("many-more-older-people");
+    const d = lensRelease(real, r);
+    expect(d.stones).toHaveLength(real.lens.limits.stones[1] - 1);
+    expect(d.together.some((t) => t.stones.includes("older-world"))).toBe(
+      false,
+    );
+  });
+
+  it("shows only what a person or two AIs checked, and counts the rest", () => {
+    const r = structuredClone(out);
+    const p = "fewer-first-jobs";
+    const seen = () =>
+      lensRelease(real, r).stones.find((s) => s.prediction?.id === p)
+        ?.prediction?.evidence;
+    const fact = r.signals.find((s) =>
+      s.predictions.some((l) => l.id === p && l.effect === "supports"),
+    );
+    if (!fact) throw new Error("no fact to test with");
+    for (const s of r.signals) s.checked = "nobody";
+    const before = seen();
+    expect(before?.shown.map((s) => s.id)).not.toContain(fact.id);
+    fact.checked = "two AIs";
+    const after = seen();
+    expect(after?.shown[0]?.id).toBe(fact.id);
+    expect(after?.waiting).toBe((before?.waiting ?? 0) - 1);
+  });
+
+  it("is a draft until a person approves it", () => {
+    const w = copy();
+    newest(w).approved_by = null;
+    expect(lensRelease(w, { ...out, draft: false }).draft).toBe(true);
+  });
+
+  it("notes how each prediction stood", () => {
+    const e = newest(real);
+    expect(Object.keys(seenNow(e, out))).toEqual(Object.keys(e.seen));
+  });
+
+  it("writes a page that no text can turn into a link or HTML", () => {
+    const w = copy();
+    const [s] = newest(w).stones;
+    if (s) s.question.en = "<img src=x> [click](https://example.org)";
+    const page = lensPages([w], out).get("pages/lenses/futures-wheel.md");
+    expect(page).toContain("\\<img src=x\\> \\[click\\](https://example.org)");
+    expect(page).toContain("not evidence");
+  });
+});

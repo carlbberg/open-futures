@@ -2,6 +2,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { lensPages, loadLenses } from "./lens.js";
 import { predicts } from "./level.js";
 import { outdated, pages, titleOf, writePages } from "./pages.js";
 import { checkable, cited, load, predicting, type Records } from "./records.js";
@@ -10,7 +11,9 @@ import { weekPages } from "./week.js";
 
 const all = (from: string): [Records, Map<string, string>] => {
   const r = load(from);
-  return [r, new Map([...pages(release(r)), ...weekPages(r)])];
+  const out = release(r);
+  const lenses = lensPages(loadLenses(from, out), out);
+  return [r, new Map([...pages(out), ...weekPages(r), ...lenses])];
 };
 const [records, made] = all(".");
 const kept = records.predictions.filter((c) => c.status !== "withdrawn");
