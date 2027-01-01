@@ -47,7 +47,8 @@ const en = {
   before: "Towards the future",
   stops: "Stops on the road",
   look: "Which sign would you look out for this year?",
-  lookLead: "Look up the road. Every lamp that burns is a sign we have seen.",
+  lookLead:
+    "Look up the road. Every lamp that burns is a sign that a checked fact shows.",
   chosen: "If you see this, tell somebody. We don't save what you choose.",
   again: "Walk another road",
   how: "How this works",
