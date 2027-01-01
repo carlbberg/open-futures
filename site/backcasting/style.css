@@ -402,6 +402,16 @@ details summary {
   gap: 8px;
 }
 
+/* The next step stays in sight when the words are longer than the page. */
+#panel.long .moves {
+  position: sticky;
+  order: 9;
+  bottom: -20px;
+  margin-inline: -14px;
+  padding: 10px 14px 14px;
+  background: linear-gradient(to right, #12121afa 82%, #12121a00);
+}
+
 #stops {
   position: fixed;
   z-index: 3;
@@ -517,7 +527,7 @@ details summary {
   }
   #shade {
     background:
-      linear-gradient(to bottom, #12121ae6, #12121a99 90px, #12121a00 130px),
+      linear-gradient(to bottom, #12121ad9, #12121a80 50px, #12121a00 84px),
       linear-gradient(to top, #12121a 47%, #12121a00 60%);
   }
   .rest {
@@ -557,7 +567,7 @@ details summary {
     font-size: 18px;
   }
   /* The next step stays under the thumb while the words scroll. */
-  .walking .moves {
+  .walking #panel .moves {
     position: sticky;
     order: 9;
     bottom: 0;
@@ -584,12 +594,16 @@ details summary {
       0 12px 0 12px var(--night);
   }
   #stops {
-    top: 50px;
     right: 0;
-    bottom: auto;
+    bottom: 50%;
     left: 0;
     padding: 0 6px;
-    background: none;
+    border-radius: 0;
+    background: linear-gradient(to top, #12121ae6, #12121a80 70%, #12121a00);
+  }
+  /* The name is right below, and here it would cover the road. */
+  #spots span {
+    display: none;
   }
   #stops button {
     flex: 1;

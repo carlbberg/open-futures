@@ -134,6 +134,7 @@ function show(arrive: boolean): void {
       : stopPanel(way, list, stop, watched, lang, acts)),
   );
   panel.scrollTop = keep;
+  measure();
   document.body.classList.toggle("walking", stop !== null);
   if (arrive) {
     panel.classList.remove("fresh");
@@ -211,6 +212,11 @@ function show(arrive: boolean): void {
   wake();
 }
 
+/** Does the panel hold more than the page shows? */
+function measure(): void {
+  panel.classList.remove("long");
+  panel.classList.toggle("long", panel.scrollHeight > panel.clientHeight + 2);
+}
 function all(): void {
   document.documentElement.lang = lang;
   document.title = data.question[lang];
@@ -286,7 +292,7 @@ function frame(at: number): void {
     ...lights(),
     stops: stops(),
     s,
-    goal: narrow.matches ? [0.5, 0.27] : [0.67, 0.42],
+    goal: narrow.matches ? [0.5, 0.25] : [0.67, 0.42],
     eye,
     dusk,
     time: t,
@@ -436,6 +442,7 @@ addEventListener("resize", () => {
       all();
     });
   }
+  measure();
   wake();
 });
 document.addEventListener("visibilitychange", wake);
