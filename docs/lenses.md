@@ -73,7 +73,7 @@ This is the plan. Nothing runs it yet.
 3. An AI from another company argues against it: which step doesn't follow, and what is missing.
    It also checks every sentence against the records: nothing may sound surer than its prediction, and nothing that we made up
    may read as a record.
-4. `npm run -s lenses -- --seen` notes how the predictions stand, and `npx prettier --write lenses` tidies the file.
+4. `npm run -s lenses -- --seen <method>` notes how the predictions stand, and `npx prettier --write lenses` tidies the file.
 5. Carlos reads the changes and approves them, or not.
 
 ## Looking at it

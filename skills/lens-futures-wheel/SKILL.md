@@ -15,7 +15,8 @@ Read `docs/lenses.md` first. Its rules are above this skill.
 
 1. `git fetch origin`, then start a branch `lens/futures-wheel-<year>-<month>` from `origin/draft`. Run `npm ci`.
 2. `npm run -s lenses -- futures-wheel` lists what to read again.
-3. If it says "up to date", read the predictions added since `written_on`. If none would make a clearly better drop than
+3. If it says "up to date", read the new predictions:
+   `git log --since=<written_on> --diff-filter=A --name-only --format= -- predictions`. If none would make a clearly better drop than
    the weakest one here, stop. Say so, and change nothing.
 
 ## 2. Write the new edition
