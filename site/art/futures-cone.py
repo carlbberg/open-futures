@@ -236,7 +236,7 @@ def shoot_shape(out):
 # x is where it shows in the picture, d is how far from us, and top is how high it stands, for the words above it.
 NEAR = {"buoy": (.262, 60, 6.2), "pinnace": (.375, 118, 21), "pier": (.215, 84, 3.4), "stack": (.318, 96, 9), "barrels": (.305, 45, 1.9), "bell": (.455, 86, 6)}
 EDGE = {"ship": (.505, 172, 23), "chest": (.405, 34, 1.6), "teeth": (.60, 108, 7), "mark": (.572, 58, 5.2), "ring": (.487, 29, 1.2), "wreck": (.64, 74, 3)}
-DARK = {"bed": (.706, 21, 2.2), "whale": (.757, 80, 13.5), "clock": (.815, 28, 3.3), "moon": (.876, 210, 24), "tree": (.952, 60, 9.6)}
+DARK = {"bed": (.706, 21, 2.2), "whale": (.757, 80, 13.5), "clock": (.815, 28, 3.3), "moon": (.876, 210, 24), "tree": (.952, 60, 8.8)}
 
 def build():
     world(); water(); G = {}
