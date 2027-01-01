@@ -15,7 +15,7 @@ Read `docs/lenses.md` first. Its rules are above this skill.
 ## 1. See what moved
 
 1. `git fetch origin`, then start a branch `lens/causal-layers-<year>-<month>` from `origin/draft`. Run `npm ci`.
-2. `npm run -s lenses` lists what to read again for each lens. Look only at `causal-layers`.
+2. `npm run -s lenses -- causal-layers` lists what to read again.
 3. If it says "up to date", read the predictions added since `written_on`. If none would make a clearly better dive than the
    weakest one here, stop.
 
@@ -38,7 +38,7 @@ A new dive needs no new picture. The four places stand for the layers, not for a
 
 ## 3. Rules for a good dive
 
-- **Start at the bottom.** Write the story first, as an image of a few words.
+- **Start at the bottom.** Write the story first, as an image.
 - **Both ways of seeing rest on that one story,** and they don't agree. If one way is clearly the stupid one, write it again.
 - **A system is a cause:** money, laws, technology, numbers of people. A belief isn't one. Look for a prediction first.
 - **The other story is another one, not the right one.** Take it from daily life: a garden, a table, a band. Check it with one
@@ -56,7 +56,7 @@ A new dive needs no new picture. The four places stand for the layers, not for a
 - The first story about doctors was "the body is a machine", and so was the first way of seeing. The story has to lie deeper.
 - "Too few people work in health care" sounded like a fact. Nobody checked it here. An "if" made it ours.
 - The fact next to a headline often belongs to a system below it. So it says "from these waters", and not "this proves it".
-- A grandmother in a headline had a name. It read like real news, so she lost it.
+- A grandmother in a headline had a name. It read like real news.
 
 ## 5. Argue against it
 
