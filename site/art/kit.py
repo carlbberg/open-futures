@@ -46,12 +46,19 @@ def model(name, res="1k", part=None):
     for o in new: near.objects.link(o)
     bpy.context.view_layer.update(); where = {o: o.matrix_world.copy() for o in new}
     names = [o.name for o in new if o.type == "MESH"]
+    rest = []
     for o in new:
         # Smaller copies for games come in the same file. Only the best one is of use here.
         keep = o.type == "MESH" and (part in o.name if part else not any(f"LOD{k}" in o.name for k in "123456789"))
         near.objects.unlink(o)
         if keep: o.parent = None; o.matrix_world = where[o]; o.hide_render = False; box.objects.link(o)
+        else: rest.append(o)
     bpy.data.collections.remove(near)
+    # What a thing is built from stays, as leaves are placed on a branch. Whole spare copies go, as they fill the memory.
+    for o in rest:
+        if o.type == "MESH" and o.users == 0 and any(f"LOD{k}" in o.name for k in "123456789"):
+            m = o.data; bpy.data.objects.remove(o)
+            if m.users == 0: bpy.data.meshes.remove(m)
     if not box.objects: raise ValueError(f"{name} has no part {part}: {names}")
     if part:  # A set stands in a row, so its parts are brought back to the middle.
         x, y = box.objects[0].matrix_world.translation.xy
