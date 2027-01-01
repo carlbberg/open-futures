@@ -34,7 +34,8 @@ Read `docs/lenses.md` first. Its rules are above this skill.
    - **A prediction was withdrawn:** the build left it out. A sign needs another one in its place. So does a road.
 3. **Change only that.**
 4. The drawing holds three or four roads, and five or six signs on each. With five, the farthest lamp stays dark and has no name.
-   `signs` goes from the future to today. They come from different parts of life. People would want at least one. A new edition never needs a new picture.
+   `signs` goes from the future to today. The roads come from
+   different parts of life. People would want at least one. A new edition never needs a new picture.
 
 ## 3. Rules for a good sign
 
@@ -60,11 +61,12 @@ Read `docs/lenses.md` first. Its rules are above this skill.
 ## 4. Argue against it
 
 Read the edition as somebody who wants it to fail. For each burning lamp, put the sign next to the fact's summary, and write
-down the best reason why it shouldn't burn. If the reason wins, take the fact out. Which sign could come later, or never? It still needs a reader from another company. Say in the pull request that this is missing.
+down the best reason why it shouldn't burn. If the reason wins, take the fact out. Which sign could come later, or never? The edition still needs a
+reader from another company. Say in the pull request that this is missing.
 
 ## 5. Send it
 
-1. `npm run -s lenses -- --seen` notes how the predictions stand now. Do this last.
+1. `npm run -s lenses -- --seen backcasting` notes how the predictions stand now. Do this last.
 2. `npx prettier --write lenses`, `npm run build`, `npm run check`, then `npm --prefix site ci` and `npm --prefix site run check`.
 3. `npm --prefix site run dev`, and open `/backcasting/`. Walk each changed road at a phone's size, in both languages.
 4. Commit the edition and `pages/`. Open a pull request into `draft` that gives a reason for each change, and

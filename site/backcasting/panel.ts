@@ -1,0 +1,296 @@
+import type { Lang } from "../shared/lang";
+import { el, out } from "../shared/dom";
+import { known } from "../shared/evidence";
+import { data, type Light, type Sign, type Way } from "./data";
+import type { Stop } from "./walk";
+import { WORDS } from "./words";
+
+type Node_ = Node | string | null | undefined | false;
+export interface Acts {
+  /** Lights the road for another future. */
+  pick: (way: number) => void;
+  start: () => void;
+  go: (step: number) => void;
+  watch: (id: string) => void;
+  home: () => void;
+}
+const button = (label: string, act: () => void, kind = ""): HTMLElement =>
+  el("button", { type: "button", class: kind, click: act }, label);
+
+/** A small street lamp that says the same as the one on the road. */
+export function lamp(light: Light, red = false): HTMLElement {
+  const box = el("span", {
+    class: `lamp ${light}${red ? " red" : ""}`,
+    "aria-hidden": "true",
+  });
+  box.innerHTML = `<svg viewBox="0 0 20 34"><path class="post" d="M10 20v13M6.5 33h7M10 1v2.4"/><path class="glass" d="M6.8 5h6.4l2 8.6-2.4 4.6H7.2l-2.4-4.6z"/></svg>`;
+  return box;
+}
+/** Solid for a prediction from the records, broken for what we imagined. The words say it too. */
+const card = (ours: boolean, ...inside: Node_[]): HTMLElement =>
+  el("div", { class: ours ? "card ours" : "card known-card" }, ...inside);
+const origin = (ours: boolean, lang: Lang): HTMLElement =>
+  el("p", { class: "origin" }, ours ? WORDS[lang].ours : WORDS[lang].known);
+
+/** What the lamp says, and the facts behind it. */
+function light(s: Sign, way: Way, lang: Lang, red: boolean): HTMLElement {
+  const w = WORDS[lang];
+  return el(
+    "div",
+    { class: `state ${s.light}${red ? " red" : ""}` },
+    lamp(s.light, red),
+    el(
+      "div",
+      {},
+      el(
+        "p",
+        {},
+        s.light === "waits" ? w.waiting(s.waiting) : w.lamps[s.light],
+      ),
+      ...s.facts.map((f) =>
+        el(
+          "p",
+          { class: "fact" },
+          el("span", { class: "mark" }, w.shows),
+          out(f.title[lang] ?? f.title.en, f.url),
+          el(
+            "small",
+            {},
+            `${f.publisher}, ${f.published.slice(0, 4)}${f.title[lang] === null ? ` (${w.inEnglish})` : ""}`,
+          ),
+        ),
+      ),
+      s.but && el("p", {}, el("b", {}, w.but), ` ${s.but[lang]}`),
+      s.light === "burns" && s.waiting > 0 && el("p", {}, w.more(s.waiting)),
+      s.light === "waits" && el("p", {}, out(w.records, way.prediction.page)),
+    ),
+  );
+}
+
+function signCard(
+  s: Sign,
+  way: Way,
+  lang: Lang,
+  red: boolean,
+  title: HTMLElement,
+): HTMLElement {
+  const w = WORDS[lang];
+  const ours = s.prediction === null;
+  return card(
+    ours,
+    origin(ours, lang),
+    title,
+    el("p", { class: "says" }, s.says[lang]),
+    s.prediction ? el("p", {}, w.predicted) : light(s, way, lang, red),
+    s.prediction && known(s.prediction, lang, false),
+    el(
+      "p",
+      { class: "why" },
+      el("b", {}, red ? w.whyNo : w.first),
+      ` ${s.because[lang]}`,
+    ),
+  );
+}
+
+export function homePanel(chosen: number, lang: Lang, acts: Acts): Node[] {
+  const w = WORDS[lang];
+  const way = data.roads[chosen];
+  if (!way) return [el("h1", { tabindex: "-1" }, w.empty)];
+  return [
+    el("h1", { tabindex: "-1" }, data.question[lang]),
+    el("p", { class: "lead" }, w.lead),
+    el(
+      "div",
+      { class: "futures", role: "group", "aria-label": w.futures },
+      ...data.roads.map((r, i) =>
+        el(
+          "button",
+          {
+            type: "button",
+            "aria-pressed": String(i === chosen),
+            click: () => acts.pick(i),
+          },
+          r.short[lang],
+        ),
+      ),
+    ),
+    card(
+      false,
+      origin(false, lang),
+      el("p", { class: "says" }, way.says[lang]),
+    ),
+    button(w.start, acts.start, "main"),
+    el(
+      "details",
+      { class: "legend" },
+      el("summary", {}, w.legend),
+      ...(["burns", "waits", "dark"] as const).map((l) =>
+        el("p", { class: "row" }, lamp(l), w.lamps[l]),
+      ),
+      el("p", { class: "row" }, lamp("burns", true), w.red),
+      el("p", {}, w.order),
+    ),
+    how(lang),
+  ];
+}
+
+const how = (lang: Lang): HTMLElement =>
+  el(
+    "details",
+    { class: "legend" },
+    el("summary", {}, WORDS[lang].how),
+    ...method(lang),
+  );
+
+function method(lang: Lang): HTMLElement[] {
+  const w = WORDS[lang];
+  return [
+    el("p", {}, w.about),
+    el(
+      "p",
+      {},
+      `${w.method(data.method.by, data.method.year)} `,
+      out("Energy backcasting", data.method.url),
+      ".",
+    ),
+    el("p", {}, `${w.also}:`),
+    el(
+      "ul",
+      {},
+      ...data.read.map((r) =>
+        el(
+          "li",
+          {},
+          out(r.name, r.url),
+          el("small", {}, `${r.by}, ${r.year}. ${r.for[lang]}.`),
+        ),
+      ),
+    ),
+    ...(data.used_ai ? [el("p", { class: "made" }, w.made)] : []),
+  ];
+}
+
+export function stopPanel(
+  way: Way,
+  stops: Stop[],
+  at: number,
+  watched: string | null,
+  lang: Lang,
+  acts: Acts,
+): Node[] {
+  const w = WORDS[lang];
+  const stop = stops[at] as Stop;
+  const title = (words: string): HTMLElement =>
+    el("h2", { tabindex: "-1" }, words);
+  const moves = (next: string): HTMLElement =>
+    el(
+      "div",
+      { class: "moves" },
+      button(next, () => acts.go(at + 1), "main"),
+      at > 0 && button(w.before, () => acts.go(at - 1)),
+    );
+  if (stop.at === "end")
+    return [
+      el("p", { class: "place" }, w.end),
+      card(
+        false,
+        origin(false, lang),
+        title(way.says[lang]),
+        known(way.prediction, lang, false),
+      ),
+      card(
+        true,
+        origin(true, lang),
+        el("p", {}, el("b", {}, w.scene), ` ${way.scene[lang]}`),
+      ),
+      moves(w.next),
+    ];
+  if (stop.at === "sign") {
+    const s = way.signs[stop.i] as Sign;
+    return [
+      el("p", { class: "place" }, w.sign(stop.i + 1, way.signs.length)),
+      signCard(s, way, lang, false, title(s.short[lang])),
+      moves(w.next),
+    ];
+  }
+  if (stop.at === "against")
+    return [
+      el("p", { class: "place" }, w.against),
+      signCard(way.against, way, lang, true, title(way.against.short[lang])),
+      moves(w.nextToday),
+    ];
+  const open = way.signs.filter((s) => s.light !== "burns");
+  const mine = open.find((s) => s.id === watched);
+  return [
+    el("p", { class: "place" }, w.today),
+    title(w.look),
+    el("p", {}, w.lookLead),
+    el(
+      "div",
+      { class: "futures", role: "group", "aria-label": w.look },
+      ...[...open].reverse().map((s) =>
+        el(
+          "button",
+          {
+            type: "button",
+            "aria-pressed": String(s.id === watched),
+            click: () => acts.watch(s.id),
+          },
+          lamp(s.light),
+          s.short[lang],
+        ),
+      ),
+    ),
+    mine &&
+      card(
+        mine.prediction === null,
+        origin(mine.prediction === null, lang),
+        el("p", { class: "says" }, mine.says[lang]),
+        el("p", {}, w.chosen),
+      ),
+    el("p", { class: "tip" }, way.today[lang]),
+    el(
+      "div",
+      { class: "moves" },
+      button(w.again, acts.home, "main"),
+      button(w.before, () => acts.go(at - 1)),
+    ),
+    how(lang),
+  ].filter((x): x is HTMLElement => Boolean(x));
+}
+
+/** Everything at once, for a screen reader, for paper, or for whoever would rather read. */
+export function asText(lang: Lang): Node[] {
+  const w = WORDS[lang];
+  return [
+    el("h1", { tabindex: "-1" }, data.question[lang]),
+    el("p", {}, `${w.order} ${w.red}`),
+    data.roads.length === 0 && el("p", {}, w.empty),
+    ...data.roads.map((r) =>
+      el(
+        "section",
+        {},
+        card(
+          false,
+          origin(false, lang),
+          el("h2", {}, r.says[lang]),
+          known(r.prediction, lang, false),
+        ),
+        card(
+          true,
+          origin(true, lang),
+          el("p", {}, el("b", {}, w.scene), ` ${r.scene[lang]}`),
+        ),
+        ...r.signs.flatMap((s, i) => [
+          el("p", { class: "place" }, w.sign(i + 1, r.signs.length)),
+          signCard(s, r, lang, false, el("h3", {}, s.short[lang])),
+        ]),
+        el("p", { class: "place" }, w.against),
+        signCard(r.against, r, lang, true, el("h3", {}, r.against.short[lang])),
+        el("p", { class: "place" }, w.today),
+        el("p", { class: "tip" }, r.today[lang]),
+      ),
+    ),
+    el("section", {}, el("h2", {}, w.how), ...method(lang)),
+  ].filter((x): x is HTMLElement => Boolean(x));
+}

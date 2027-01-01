@@ -1,4 +1,5 @@
 import type { Lang, Words } from "../shared/lang";
+import { draft as roadDraft } from "../../dist/data/lenses/backcasting.json";
 import { draft, question } from "../../dist/data/lenses/futures-wheel.json";
 import type { World } from "./worlds";
 
@@ -83,10 +84,14 @@ export const LENSES: [Lens, ...Lens[]] = [
       "pt-BR": "Como saberíamos que está chegando?",
     },
     line: {
-      en: "Start in a future and walk back to today. Each lamp on the road is a sign to look out for.",
+      en: "Start in a future and walk back to today. A lamp burns only for a sign we have seen.",
       "pt-BR":
-        "Comece em um futuro e volte até hoje. Cada luz na estrada é um sinal para ficar de olho.",
+        "Comece em um futuro e volte andando até hoje. Uma luz só acende por um sinal que já vimos.",
     },
+    href: "./backcasting/",
+    ...(roadDraft
+      ? { state: { en: "Open, first draft", "pt-BR": "Aberta, em rascunho" } }
+      : {}),
     fog: ["#33265c", "#8d4a6b"],
     dark: true,
     roam: [1, 0.45, 0.4],

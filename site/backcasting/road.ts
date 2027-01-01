@@ -1,0 +1,177 @@
+import { Plate } from "../shared/plate";
+import notes from "./place/road.json";
+import type { Light } from "./data";
+import {
+  flame,
+  look,
+  seen,
+  STATIONS,
+  STILL,
+  type Aim,
+  type Station,
+  type Stop,
+} from "./walk";
+
+interface Note {
+  lights: string[];
+  aspect: number;
+  white: number;
+  /** Where each lamp is in the picture: x, y, and its value in the depth picture. */
+  spots: Record<string, [number, number, number]>;
+}
+const NOTES = notes as unknown as Record<string, Note>;
+const files = import.meta.glob<string>("./place/*.webp", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const file = (name: string): string => files[`./place/${name}.webp`] ?? "";
+
+/** The mist drifts, and carries a little of the light that is there. */
+const MIST = `vec3 more(vec3 c, vec2 uv, float near){
+  float far = 1.-smoothstep(.02,.45,near), low = smoothstep(.12,.5,uv.y);
+  float m = fbm(vec2(uv.x*5.+T*.035, uv.y*13.-T*.012)+near*3.)-.5;
+  return c*(1.+m*.55*far*low); }`;
+
+/** What the page tells the road each time it is drawn. */
+export interface Scene {
+  stops: Stop[];
+  s: number;
+  /** For lamp 1 to 6, from today to the future. */
+  lamps: Light[];
+  no: Light;
+  /** Where on the page the subject should be, from 0 to 1. */
+  goal: [x: number, y: number];
+  /** Where the pointer is, from -1 to 1. */
+  eye: [number, number];
+  /** The colour of this evening. */
+  dusk: [number, number, number];
+  time: number;
+  still: boolean;
+}
+
+/** The road, seen from three places. Each one is a picture for each light. */
+export class Road {
+  private plates = new Map<Station, Plate>();
+  private canvases = new Map<Station, HTMLCanvasElement>();
+  private power = new Map<string, number>();
+  private kind: "wide" | "tall";
+  private at: Station = "C";
+  private then = 0;
+
+  constructor(private home: HTMLElement) {
+    this.kind = innerWidth / innerHeight < 0.85 ? "tall" : "wide";
+    for (const s of [...STATIONS].reverse()) {
+      const c = document.createElement("canvas");
+      c.hidden = s !== "C";
+      this.canvases.set(s, c);
+    }
+    // Today lies on top, because it covers the others when somebody comes back.
+    home.append(
+      ...STATIONS.map((s) => this.canvases.get(s) as HTMLCanvasElement),
+    );
+  }
+  private name(s: Station): string {
+    return this.kind === "tall" ? s.toLowerCase() : s;
+  }
+  private note(s: Station): Note {
+    return NOTES[this.name(s)] as Note;
+  }
+  /** A phone that is turned gets the other pictures. */
+  turned(): boolean {
+    return (innerWidth / innerHeight < 0.85 ? "tall" : "wide") !== this.kind;
+  }
+  async open(s: Station): Promise<void> {
+    const n = this.note(s);
+    const name = this.name(s);
+    this.plates.set(
+      s,
+      await Plate.open(this.canvases.get(s) as HTMLCanvasElement, {
+        lights: n.lights.map((l) => file(`${name}-${l}`)),
+        depth: file(`${name}-depth`),
+        aspect: n.aspect,
+        white: n.white,
+        glsl: MIST,
+      }),
+    );
+  }
+  has(s: Station): boolean {
+    return this.plates.has(s);
+  }
+
+  draw(v: Scene): void {
+    const dt = Math.min(0.1, Math.max(0, v.time - this.then));
+    this.then = v.time;
+    // Every light goes to its brightness by itself, so another future changes the evening slowly.
+    const want: Record<string, number> = { sky: 1, home: 1 };
+    v.lamps.forEach(
+      (l, i) =>
+        (want[`lamp${i + 1}`] = v.still ? STILL[l] : flame(l, v.time, i + 1)),
+    );
+    want.no = (v.still ? STILL[v.no] : flame(v.no, v.time, 9)) * 1.1;
+    for (const [k, w] of Object.entries(want)) {
+      const p = this.power.get(k) ?? 0;
+      this.power.set(k, v.still ? w : p + (w - p) * (1 - Math.exp(-dt * 3.2)));
+    }
+
+    const layers = look(v.stops, v.s).filter((l) => this.has(l.station));
+    if (layers.length === 0 && this.has(this.at))
+      layers.push({
+        station: this.at,
+        aim: "all",
+        from: "all",
+        part: 1,
+        zoom: 1,
+        opacity: 1,
+      });
+    // Nothing may shine through before the picture behind it is there.
+    if (layers[0]) layers[0].opacity = 1;
+    for (const [s, c] of this.canvases) {
+      const layer = layers.find((l) => l.station === s);
+      const plate = this.plates.get(s);
+      c.hidden = !layer || !plate || layer.opacity < 0.004;
+      if (!layer || !plate || c.hidden) continue;
+      this.at = s;
+      c.style.opacity = layer.opacity.toFixed(3);
+      const n = this.note(s);
+      const page = innerWidth / innerHeight;
+      const [w, h] = seen(page, n.aspect, layer.zoom);
+      const spot = (a: Aim): [number, number] => {
+        const p = n.spots[a];
+        return p
+          ? [p[0] - (v.goal[0] - 0.5) * w, p[1] - (v.goal[1] - 0.5) * h]
+          : [0.5, 0.5];
+      };
+      const [from, to] = [spot(layer.from), spot(layer.aim)];
+      plate.draw(
+        {
+          weights: n.lights.map((l) => this.power.get(l) ?? 0),
+          tints: n.lights.flatMap((l) => (l === "sky" ? v.dusk : [1, 1, 1])),
+          at: [
+            from[0] + (to[0] - from[0]) * layer.part,
+            from[1] + (to[1] - from[1]) * layer.part,
+          ],
+          zoom: layer.zoom,
+          eye: v.eye,
+          depth: 0.014,
+          exposure: 1.32,
+          time: v.time % 600,
+        },
+        Math.min(1.5, devicePixelRatio),
+      );
+    }
+  }
+  /** Where a lamp is on the page now, or null if it isn't in the picture. */
+  where(what: string): { x: number; y: number } | null {
+    const p = this.plates.get(this.at);
+    const spot = this.note(this.at).spots[what];
+    if (!p || !spot) return null;
+    const q = p.where(...spot);
+    return q.x < -20 || q.x > innerWidth + 20 || q.y < 0 || q.y > innerHeight
+      ? null
+      : q;
+  }
+  close(): void {
+    this.home.replaceChildren();
+  }
+}
