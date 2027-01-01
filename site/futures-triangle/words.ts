@@ -13,6 +13,11 @@ const en = {
     Force,
     string
   >,
+  /** On the tabs, where there is little room. */
+  brief: { push: "Present", pull: "Future", weight: "Past" } as Record<
+    Force,
+    string
+  >,
   who: {
     push: "the present",
     pull: "the future",
@@ -60,13 +65,14 @@ const en = {
   empty: "Nothing here has been fully checked yet.",
   asText: "Text",
   asRopes: "Ropes",
-  key: "Solid line: from our records. Broken line: imagined by us.",
+  key: "Solid line: from our records. Double line: someone's view. Broken line: imagined by us.",
   method: (by: string, year: number) =>
     `The method is the Futures Triangle, by ${by}. He first drew it in ${year}:`,
   noRopes: "This browser can't draw the ropes, so here is everything as text.",
 };
 const pt: typeof en = {
   name: { push: "O presente", pull: "O futuro", weight: "O passado" },
+  brief: { push: "Presente", pull: "Futuro", weight: "Passado" },
   does: { push: "empurra", pull: "puxa", weight: "segura" },
   who: { push: "o presente", pull: "o futuro", weight: "o passado" },
   asks: {
@@ -111,7 +117,7 @@ const pt: typeof en = {
   empty: "Nada daqui passou pela checagem completa ainda.",
   asText: "Texto",
   asRopes: "Cordas",
-  key: "Linha cheia: dos nossos registros. Linha tracejada: imaginado por nós.",
+  key: "Linha cheia: dos nossos registros. Linha dupla: opinião de alguém. Linha tracejada: imaginado por nós.",
   method: (by, year) =>
     `O método é o Futures Triangle (triângulo de futuros), de ${by}. Ele o desenhou pela primeira vez em ${year}:`,
   noRopes:

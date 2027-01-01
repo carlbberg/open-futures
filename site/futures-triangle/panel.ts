@@ -28,7 +28,7 @@ function strand(s: Strand, lang: Lang, open: boolean): HTMLElement {
   const mark = r
     ? `${r.kind === "fact" ? w.fact : w.quote}, ${r.here ? (w.effects[r.effect] ?? r.effect) : w.elsewhere}`
     : s.prediction
-      ? `${w.known}: ${w.levels[s.prediction.level] ?? s.prediction.level}`
+      ? `${w.known}: ${w.levels[s.prediction.level] ?? s.prediction.level}${s.prediction.contested ? ` (${w.contested})` : ""}`
       : w.mine;
   return el(
     "li",
@@ -84,7 +84,7 @@ export function panel(q: Question, tab: Tab, lang: Lang, acts: Acts): Node[] {
     { class: "tabs" },
     ...(["prediction", ...FORCES] as const).map((t) =>
       button(
-        t === "prediction" ? w.prediction : w.does[t],
+        t === "prediction" ? w.prediction : w.brief[t],
         () => {
           acts.tab(t);
         },
@@ -116,6 +116,7 @@ export function panel(q: Question, tab: Tab, lang: Lang, acts: Acts): Node[] {
     tabs,
     ...(tab === "prediction"
       ? [
+          el("p", {}, w.lead),
           el(
             "div",
             { class: "record main" },
@@ -123,7 +124,6 @@ export function panel(q: Question, tab: Tab, lang: Lang, acts: Acts): Node[] {
             el("p", { class: "says" }, q.says[lang]),
             known(q.prediction, lang, false),
           ),
-          el("p", {}, w.lead),
           el("p", { class: "quiet" }, w.fair),
           el("h3", { class: "others" }, w.others),
           el(
@@ -181,7 +181,7 @@ export function asText(lang: Lang): Node[] {
           known(q.prediction, lang, false),
         ),
         ...FORCES.flatMap((f) => [
-          el("h3", { class: "rope" }, `${w.does[f]}: ${w.who[f]}`),
+          el("h3", { class: "rope" }, `${w.name[f]} ${w.does[f]}`),
           el("p", {}, w.asks[f]),
           ...list(q[f], lang, true),
           el(

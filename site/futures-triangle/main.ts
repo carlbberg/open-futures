@@ -14,7 +14,9 @@ import {
   type Force,
   type Place,
   type Point,
+  type Rope,
 } from "./rope";
+import { Pace } from "./pace";
 import { HIGH, Scene } from "./scene";
 import { WORDS } from "./words";
 
@@ -37,10 +39,18 @@ const [top, panel, stage, tags, place, text] = [
   HTMLElement,
 ];
 const ring = get<HTMLButtonElement>("ring");
+const live = get("live");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
+/** The two layouts for small screens, as in style.css. There, what the ring says is the first thing in the panel. */
+const small = matchMedia(
+  "(max-width: 820px) and (orientation: portrait), (max-width: 559px), (max-width: 640px) and (min-height: 561px), (max-height: 560px) and (orientation: landscape) and (min-width: 560px)",
+);
+const said = el("div", { id: "said" });
 
 let lang: Lang = firstLang();
 let reading = false;
+/** The browser can't draw, or has taken the drawing away. */
+let failed = false;
 let tab: Tab = "prediction";
 const asked = location.hash.slice(1);
 let question =
@@ -51,8 +61,8 @@ const left = new Map<string, Point>();
 const ropes = new Ropes();
 let scene: Scene | null = null;
 let at: Place = { at: "middle" };
-/** The hand on the ring: which finger, and how far from the middle of the ring it took hold. */
-let hand: { id: number; dx: number; dy: number } | null = null;
+/** The hand on the ring: which finger, how far from the middle of the ring it took hold, and where the ring was. */
+let hand: { id: number; dx: number; dy: number; from: Point } | null = null;
 /** The ring moves by itself to here, and is let go when it arrives. */
 let errand: { to: Point; until: number } | null = null;
 
@@ -78,9 +88,35 @@ function sayPlace(): void {
     },
     w.reset,
   );
-  const why = (ask: string): HTMLElement =>
-    el("p", { class: "ask" }, el("b", {}, ask), ` ${w.yours}`);
   const focus = document.activeElement?.id === "reset";
+  const mark = el(
+    "p",
+    { class: at.at === "corner" ? "mark" : "none" },
+    ...(at.at === "middle"
+      ? [el("b", {}, held ? w.held : w.middle), ` ${w.middleMore}`]
+      : at.at === "between"
+        ? [
+            el("b", {}, w.between(...at.forces)),
+            held ? ` ${w.betweenMore}` : "",
+          ]
+        : [`${w.won(at.force)}. ${w.mine}`]),
+  );
+  const wins =
+    at.at === "corner"
+      ? [el("p", { class: "wins" }, q[at.force].wins[lang])]
+      : [];
+  const why =
+    held || at.at === "middle"
+      ? []
+      : [
+          el(
+            "p",
+            { class: "ask" },
+            el("b", {}, at.at === "corner" ? w.ask(at.force) : w.askBetween),
+            ` ${w.yours}`,
+          ),
+        ];
+  const reset = held || at.at === "middle" ? [] : [back];
   const { x, y } = ropes.ring;
   const side =
     at.at === "middle" || (y > 0.02 && Math.abs(x) < 0.05)
@@ -89,34 +125,21 @@ function sayPlace(): void {
         ? " left"
         : " right";
   place.className = at.at + side;
-  place.replaceChildren(
-    ...(at.at === "middle"
-      ? [
-          el(
-            "p",
-            { class: "none" },
-            el("b", {}, held ? w.held : w.middle),
-            ` ${w.middleMore}`,
-          ),
-        ]
-      : at.at === "between"
-        ? [
-            el(
-              "p",
-              { class: "none" },
-              el("b", {}, w.between(...at.forces)),
-              held ? ` ${w.betweenMore}` : "",
-            ),
-            ...(held ? [] : [why(w.askBetween), back]),
-          ]
-        : [
-            el("p", { class: "mark" }, `${w.won(at.force)}. ${w.mine}`),
-            el("p", { class: "wins" }, q[at.force].wins[lang]),
-            ...(held ? [] : [why(w.ask(at.force)), back]),
-          ]),
-  );
+  if (small.matches) {
+    place.replaceChildren(mark, ...reset);
+    said.replaceChildren(...wins, ...why);
+  } else {
+    place.replaceChildren(mark, ...wins, ...why, ...reset);
+    said.replaceChildren();
+  }
+  said.className = at.at;
   if (focus)
     (document.getElementById("reset") ?? ring).focus({ preventScroll: true });
+  // A screen reader hears it once, and only when it changed.
+  const all = [mark, ...wins, ...why].map((e) => e.textContent).join(" ");
+  if (live.textContent === all) return;
+  live.textContent = all;
+  if (small.matches && at.at !== "middle") panel.scrollTop = 0;
 }
 
 function show(): void {
@@ -139,7 +162,7 @@ function show(): void {
     el(
       "nav",
       {},
-      scene &&
+      !failed &&
         flip("read", reading ? w.asRopes : w.asText, () => {
           reading = !reading;
           show();
@@ -159,7 +182,7 @@ function show(): void {
   text.replaceChildren(
     ...(reading
       ? [
-          ...(scene || !failed ? [] : [el("p", { class: "none" }, w.noRopes)]),
+          ...(!failed ? [] : [el("p", { class: "none" }, w.noRopes)]),
           ...asText(lang),
         ]
       : []),
@@ -167,7 +190,7 @@ function show(): void {
   if (q) {
     const open =
       Boolean(panel.querySelector("details[open]")) && focus === "other";
-    panel.replaceChildren(...panelOf(q, tab, lang, acts));
+    panel.replaceChildren(said, ...panelOf(q, tab, lang, acts));
     if (open) panel.querySelector("details")?.setAttribute("open", "");
     tags.replaceChildren(
       ...FORCES.map((f) =>
@@ -182,8 +205,9 @@ function show(): void {
               acts.tab(f);
             },
           },
-          el("b", {}, w.does[f]),
-          el("span", {}, w.who[f]),
+          el("b", {}, w.name[f]),
+          " ",
+          el("span", {}, w.does[f]),
         ),
       ),
     );
@@ -199,6 +223,11 @@ const acts: Acts = {
     tab = t;
     show();
     panel.scrollTop = 0;
+    // A small screen shows the words of the rope first, and not the question again.
+    const row = panel.querySelector(".tabs");
+    if (small.matches && row)
+      panel.scrollTop =
+        row.getBoundingClientRect().top - panel.getBoundingClientRect().top;
     if (t !== "prediction") tug(t);
   },
   go: (id) => {
@@ -286,7 +315,12 @@ ring.addEventListener("pointerdown", (e) => {
   if (e.button !== 0 || !scene) return;
   if (hand) return;
   const p = under(e);
-  hand = { id: e.pointerId, dx: ropes.ring.x - p.x, dy: ropes.ring.y - p.y };
+  hand = {
+    id: e.pointerId,
+    dx: ropes.ring.x - p.x,
+    dy: ropes.ring.y - p.y,
+    from: { ...ropes.ring },
+  };
   errand = back = wanted = null;
   ring.setPointerCapture(e.pointerId);
   ring.classList.add("held");
@@ -298,7 +332,6 @@ ring.addEventListener("pointermove", (e) => {
   if (!hand || e.pointerId !== hand.id) return;
   const p = under(e);
   ropes.hold({ x: p.x + hand.dx, y: p.y + hand.dy });
-  if (still.matches) ropes.settle(300);
   wake();
 });
 for (const end of ["pointerup", "pointercancel", "lostpointercapture"] as const)
@@ -308,6 +341,9 @@ for (const end of ["pointerup", "pointercancel", "lostpointercapture"] as const)
 // Whoever puts down a second finger, anywhere, wants to zoom.
 addEventListener("pointerdown", (e) => {
   if (hand && e.pointerId !== hand.id) letGo();
+});
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && hand) send(hand.from);
 });
 const KEYS: Record<string, [number, number] | undefined> = {
   ArrowLeft: [-1, 0],
@@ -333,8 +369,7 @@ ring.addEventListener("keydown", (e) => {
 // ---------- One picture after the other ----------
 
 const FINE = Math.min(2, devicePixelRatio || 1);
-let sharp = FINE;
-let slow = 0;
+const pace = new Pace();
 let before = 0;
 let crisp = false;
 
@@ -347,14 +382,8 @@ function frame(): void {
   const gap = t - before;
   const step = Math.min(0.05, gap);
   before = t;
-  // A slower phone gets a coarser picture while things move, never a slower one.
-  if (!crisp && gap > 0) {
-    slow = gap > 0.024 ? slow + 1 : Math.max(0, slow - 0.5);
-    if (slow > 7 && sharp > 0.7) {
-      sharp = Math.max(0.7, sharp * 0.85);
-      slow = 0;
-    }
-  }
+  // The sharp picture at the end of a movement takes longer, and says nothing about the others.
+  if (!crisp) pace.feed(gap);
   crisp = false;
   if (errand && t > errand.until) {
     if (back) {
@@ -374,7 +403,9 @@ function frame(): void {
     ropes.hold(null);
     arrived();
   }
-  ropes.go(step);
+  // Without motion, the ropes jump to where they would be a moment later.
+  if (still.matches && hand) ropes.settle(60);
+  else ropes.go(step);
   if (!still.matches) {
     for (const f of ropes.jerks) scene.jerk(f, ropes, t);
     scene.drift(
@@ -389,6 +420,7 @@ function frame(): void {
     sayPlace();
   }
   const busy =
+    floats(still.matches ? Infinity : step) ||
     hand !== null ||
     errand !== null ||
     !ropes.asleep ||
@@ -398,63 +430,139 @@ function frame(): void {
     crisp = true;
     running = false;
   }
-  scene.draw(ropes, t, busy ? sharp : FINE);
-  floats();
+  const { sharp, hair } = pace.level;
+  scene.draw(ropes, t, busy ? FINE * sharp : FINE, busy ? hair : 1);
   if (busy) requestAnimationFrame(frame);
 }
 
-/** Puts the tags and the handle where the ropes and the ring are. */
-function floats(): void {
-  if (!scene) return;
+/** Where the tags are now. They follow their ropes, and glide when they have to make room. */
+const hangs = new Map<Force, Point>();
+/** Puts the tags and the handle where the ropes and the ring are. Says if a tag is still on its way. */
+function floats(step: number): boolean {
+  if (!scene) return false;
   const { x, y } = scene.where([ropes.ring.x, ropes.ring.y, HIGH]);
   const edge = scene.where([ropes.ring.x + 0.1, ropes.ring.y, HIGH]);
   const r = Math.max(44, edge.x - x);
-  ring.style.width = ring.style.height = `${(r * 2).toFixed(0)}px`;
-  ring.style.transform = `translate(${(x - r).toFixed(1)}px, ${(y - r).toFixed(1)}px)`;
   const s = stage.getBoundingClientRect();
   const over = place.getBoundingClientRect();
-  const put: { x: number; y: number; w: number; h: number }[] = [];
+  /** What a tag may not cover: the ring, the words on the picture, and the tags before it. */
+  const taken = [
+    { x, y, w: r * 1.6, h: r * 1.6 },
+    {
+      x: over.left + over.width / 2,
+      y: over.top + over.height / 2,
+      w: over.width,
+      h: over.height,
+    },
+  ];
+  const on = scene;
+  /** Where the other ropes are, from the eye on. A tag on one of them would name the wrong rope. */
+  const others = (own: Rope): Point[] =>
+    ropes.ropes
+      .filter((o) => o !== own)
+      .flatMap((o) =>
+        Array.from({ length: o.at.length / 2 }, (_, i) =>
+          on.where([num(o.at, i * 2), num(o.at, i * 2 + 1), 0.02]),
+        ),
+      );
+  const puts: [HTMLElement, string][] = [];
+  let moving = false;
   for (const rope of ropes.ropes) {
-    const tag = document.getElementById(`tag-${rope.force}`);
+    const { force } = rope;
+    const tag = document.getElementById(`tag-${force}`);
     if (!tag) continue;
-    // It hangs on its rope, but never on the eye next to the ring.
-    let i = 0;
-    while (
-      i < rope.at.length - 4 &&
-      (Math.hypot(num(rope.at, i), num(rope.at, i + 1)) < TAG[rope.force] ||
-        Math.hypot(
-          num(rope.at, i) - ropes.ring.x,
-          num(rope.at, i + 1) - ropes.ring.y,
-        ) < 0.25)
-    )
-      i += 2;
-    const p = scene.where([num(rope.at, i), num(rope.at, i + 1), 0.03]);
     const [w, h] = [tag.offsetWidth, tag.offsetHeight];
-    let px = Math.min(s.right - w / 2 - 10, Math.max(s.left + w / 2 + 10, p.x));
-    let py = Math.min(s.bottom - h / 2 - 8, Math.max(s.top + h / 2 + 4, p.y));
-    // Not under the words, which lie over the picture on a wide screen.
-    if (
-      Math.abs(over.left + over.width / 2 - px) < (over.width + w) / 2 + 6 &&
-      py + h / 2 > over.top - 8
-    )
-      py = Math.min(py, over.top - h / 2 - 8);
-    // Nor on the ring, which a small screen brings close to the tags.
-    if (
-      Math.abs(x - px) < r * 0.8 + w / 2 &&
-      Math.abs(y - py) < r * 0.8 + h / 2
-    ) {
-      const way = px < x && x - r - w > s.left ? -1 : 1;
-      px = Math.min(s.right - w / 2 - 6, x + way * (r + w / 2));
-    }
-    for (const o of put)
-      if (
-        Math.abs(o.x - px) < (o.w + w) / 2 + 6 &&
-        Math.abs(o.y - py) < (o.h + h) / 2 + 6
-      )
-        py = o.y + (o.h + h) / 2 + 6;
-    put.push({ x: px, y: py, w, h });
-    tag.style.transform = `translate(${(px - w / 2).toFixed(1)}px, ${(py - h / 2).toFixed(1)}px) rotate(${TILT[rope.force]}deg)`;
+    const spot = tagSpot(rope, { w, h }, s, taken, others(rope), scene);
+    taken.push({ ...spot, w, h });
+    const was = hangs.get(force) ?? spot;
+    const k = 1 - Math.exp(-step * 16);
+    const far = Math.hypot(spot.x - was.x, spot.y - was.y);
+    const now =
+      far < 0.4
+        ? spot
+        : { x: was.x + (spot.x - was.x) * k, y: was.y + (spot.y - was.y) * k };
+    if (far >= 0.4) moving = true;
+    hangs.set(force, now);
+    puts.push([
+      tag,
+      `translate(${(now.x - w / 2).toFixed(1)}px, ${(now.y - h / 2).toFixed(1)}px) rotate(${String(TILT[force])}deg)`,
+    ]);
   }
+  ring.style.width = ring.style.height = `${(r * 2).toFixed(0)}px`;
+  ring.style.transform = `translate(${(x - r).toFixed(1)}px, ${(y - r).toFixed(1)}px)`;
+  for (const [tag, to] of puts) tag.style.transform = to;
+  return moving;
+}
+interface Box extends Point {
+  w: number;
+  h: number;
+}
+/** A place for a tag on its rope that covers nothing else. If there is none, one next to the rope. */
+function tagSpot(
+  rope: Rope,
+  { w, h }: { w: number; h: number },
+  s: DOMRect,
+  taken: Box[],
+  others: Point[],
+  on: Scene,
+): Point {
+  const free = (p: Point, gap: number): boolean =>
+    taken.every(
+      (o) =>
+        Math.abs(o.x - p.x) >= (o.w + w) / 2 + gap ||
+        Math.abs(o.y - p.y) >= (o.h + h) / 2 + gap,
+    ) &&
+    others.every(
+      (o) =>
+        Math.abs(o.x - p.x) >= w / 2 + 6 || Math.abs(o.y - p.y) >= h / 2 + 6,
+    );
+  const inside = (p: Point): boolean =>
+    p.x - w / 2 >= s.left + 6 &&
+    p.x + w / 2 <= s.right - 6 &&
+    p.y - h / 2 >= s.top + 2 &&
+    p.y + h / 2 <= s.bottom - 6;
+  const last = rope.at.length / 2 - 3;
+  const point = (i: number): Point => ({
+    x: num(rope.at, i * 2),
+    y: num(rope.at, i * 2 + 1),
+  });
+  const from = (i: number, c: Point): number =>
+    Math.hypot(point(i).x - c.x, point(i).y - c.y);
+  const see = (i: number): Point => on.where([point(i).x, point(i).y, 0.03]);
+  // It hangs on its rope, but never on the eye next to the ring.
+  let first = 0;
+  while (
+    first < last &&
+    (from(first, { x: 0, y: 0 }) < TAG[rope.force] ||
+      from(first, ropes.ring) < 0.25)
+  )
+    first++;
+  const order = [
+    ...Array.from({ length: last - first + 1 }, (_, k) => first + k),
+    ...Array.from({ length: first }, (_, k) => first - 1 - k).filter(
+      (i) => from(i, ropes.ring) > 0.19,
+    ),
+  ];
+  for (const i of order) {
+    const p = see(i);
+    if (inside(p) && free(p, 2)) return p;
+  }
+  const p = see(first);
+  const clamp = (q: Point): Point => ({
+    x: Math.min(s.right - w / 2 - 6, Math.max(s.left + w / 2 + 6, q.x)),
+    y: Math.min(s.bottom - h / 2 - 6, Math.max(s.top + h / 2 + 4, q.y)),
+  });
+  const near = clamp(p);
+  // The nearest free place around it.
+  for (let d = 0; d < 400; d += 8)
+    for (let a = 0; a < 16; a++) {
+      const q = clamp({
+        x: near.x + Math.cos((a * Math.PI) / 8) * d,
+        y: near.y + Math.sin((a * Math.PI) / 8) * d,
+      });
+      if (free(q, 2)) return q;
+    }
+  return near;
 }
 /** How far from the middle each tag hangs on its rope, in metres, and how it lies there. */
 const TAG: Record<Force, number> = { pull: 0.31, push: 0.36, weight: 0.33 };
@@ -469,14 +577,13 @@ function size(): void {
   if (s.width > 0 && c.width > 0) {
     scene.aim({
       x: (s.left + s.width / 2 - c.left) / c.width,
-      y: (s.top + s.height * (s.height > 520 ? 0.46 : 0.5) - c.top) / c.height,
+      y: (s.top + s.height * (s.height > 520 ? 0.46 : 0.54) - c.top) / c.height,
     });
   }
   wake(0.2);
 }
 addEventListener("resize", size);
 
-let failed = false;
 async function open(): Promise<void> {
   try {
     scene = await Scene.open(canvas);
@@ -488,13 +595,27 @@ async function open(): Promise<void> {
   }
   show();
   size();
+  // Somebody may have pulled before the ropes were there.
+  if (wanted) send(wanted);
 }
 // A phone may take the drawing away from a page in the background, and give it back later.
 canvas.addEventListener("webglcontextlost", (e) => {
   e.preventDefault();
   scene = null;
+  was = reading;
+  failed = reading = true;
+  document.body.classList.remove("ready");
+  show();
 });
-canvas.addEventListener("webglcontextrestored", () => void open());
+canvas.addEventListener("webglcontextrestored", () => {
+  reading = was;
+  void open();
+});
+let was = false;
+small.addEventListener("change", () => {
+  sayPlace();
+  size();
+});
 document.fonts.addEventListener("loadingdone", size);
 
 show();

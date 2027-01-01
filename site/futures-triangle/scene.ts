@@ -630,7 +630,8 @@ export class Scene {
     }
   }
 
-  draw(ropes: Ropes, t: number, sharp: number): void {
+  /** `sharp` is how many points for each point of the page, and `hair` how much of the loose fibres. */
+  draw(ropes: Ropes, t: number, sharp: number, hair: number): void {
     const { gl, canvas, programs: P, textures: X } = this;
     this.resize(
       Math.max(1, Math.round(canvas.clientWidth * sharp)),
@@ -638,6 +639,10 @@ export class Scene {
     );
     const [w, h] = this.size;
     const f = this.frame;
+    // On a phone a fibre is as thin as a point of the screen, so fewer of them look the same.
+    const hairs = Math.round(
+      HAIRS * hair * (canvas.clientWidth < 700 ? 0.35 : 1),
+    );
     const view = matrix(f);
     const mid: V3 = [ropes.ring.x, ropes.ring.y, HIGH];
     const paths = ropes.ropes.map((r) => ({
@@ -778,13 +783,18 @@ export class Scene {
     P.hair.use();
     paths.forEach((_, i) => {
       run(P.hair, i);
-      mesh(this.hair, HAIRS);
+      mesh(this.hair, hairs);
     });
     gl.depthMask(true);
     gl.disable(gl.DEPTH_TEST);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.many);
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.one.fb);
     gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    // Nobody needs these any more, so a phone doesn't have to write them to its memory.
+    gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [
+      gl.COLOR_ATTACHMENT0,
+      gl.DEPTH_ATTACHMENT,
+    ]);
 
     // The page: the table, then the ropes over it, then the dust.
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);

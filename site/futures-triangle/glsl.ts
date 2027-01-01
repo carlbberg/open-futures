@@ -165,8 +165,8 @@ void main(){ vec2 p;
   else { q = vec3((at*vec2(2.,1.)-vec2(1.,0.))*.2, 1.); p = mid.xy+q.xy; }
   gl_Position = vec4((p-vec2(${f(SHADE[0])},${f(SHADE[2])}))/vec2(${f(SHADE[1] - SHADE[0])},${f(SHADE[3] - SHADE[2])})*2.-1.,0.,1.); }`;
 export const HIDE_F = `${TOP}in vec3 q; out vec4 color; uniform vec3 mid; uniform float ring;
-void main(){ float r = q.z > .5 ? .0115 : .0176, z = q.z > .5 ? mid.z : max(q.y,.0176), d = q.z > .5 ? length(q.xy)-ring : q.x;
-  float e = q.z > .5 ? .115 : .115, o = r*z/(d*d+z*z); o *= smoothstep(e,e*.45,abs(d)); color = vec4(1.-.92*clamp(o,0.,1.)); }`;
+void main(){ float e = .115, r = q.z > .5 ? .0115 : .0176, z = q.z > .5 ? mid.z : max(q.y,.0176), d = q.z > .5 ? length(q.xy)-ring : q.x;
+  float o = r*z/(d*d+z*z); o *= smoothstep(e,e*.45,abs(d)); color = vec4(1.-.92*clamp(o,0.,1.)); }`;
 
 export const PAGE_V = `${TOP}layout(location=0) in vec2 p; uniform vec3 r00, r10, r01; uniform vec4 frame; out vec2 at, uv; out vec3 ray;
 void main(){ at = p; vec2 q = vec2(p.x,1.-p.y); uv = frame.xy+(q-.5)*frame.zw; ray = r00+(r10-r00)*q.x+(r01-r00)*q.y; gl_Position = vec4(p*2.-1.,0.,1.); }`;
@@ -178,11 +178,11 @@ void main(){
   vec3 p = eye-ray*eye.z/ray.z, a = texture(sky,uv).rgb, b = texture(sun,uv).rgb; vec2 q = (p.xy-SHADE.xy)/SHADE.zw;
   float o = 1., s = 1.;
   if (q.x>0.&&q.y>0.&&q.x<1.&&q.y<1.) {
-    o = texture(hide,q).r; vec2 w = q-sunway.xy/sunway.z*0./SHADE.zw, e = vec2(.0011)/SHADE.zw; s = 0.;
-    for (int i=0;i<6;i++) { float r = float(i)*2.4; s += texture(shade,vec3(w+e*sqrt(float(i)+.5)*.6*vec2(cos(r),sin(r)),1.-.0035/.2)); } s /= 6.;
+    o = texture(hide,q).r; vec2 e = vec2(.0011)/SHADE.zw; s = 0.;
+    for (int i=0;i<6;i++) { float r = float(i)*2.4; s += texture(shade,vec3(q+e*sqrt(float(i)+.5)*.6*vec2(cos(r),sin(r)),1.-.0035/.2)); } s /= 6.;
   }
   vec3 c = a*a*whites.x*o+b*b*whites.y*s*mix(.82,1.,o);
-  vec2 d = at-vec2(.5); color = vec4(agx(c)+(hash(gl_FragCoord.xy)-.5)/110.,1.);
+  color = vec4(agx(c)+(hash(gl_FragCoord.xy)-.5)/110.,1.);
 }`;
 
 /** Lays the ropes over the table, softer where the camera isn't in focus. */
@@ -192,6 +192,10 @@ void main(){
   float y = 1.-at.y, r = .5*soft.x*abs(1.-soft.y*(soft.z+soft.w*y))*size.y;
   if (r < .7) { color = texture(over,at); return; }
   vec4 c = vec4(0.); float w = 0., s = hash(gl_FragCoord.xy)*6.28;
+  // Most of the page has no rope. A few looks at the edge of the circle find that out.
+  for (int i=0;i<5;i++) { float a = float(i)*1.2566+s; c += textureLod(over,at+vec2(cos(a),sin(a))*r*.9/size,0.); }
+  if (c.a+textureLod(over,at,0.).a == 0.) { color = vec4(0.); return; }
+  c = vec4(0.);
   for (int i=0;i<14;i++) { float d = sqrt((float(i)+.5)/14.), a = float(i)*2.39996+s; c += textureLod(over,at+vec2(cos(a),sin(a))*d*r/size,0.); w += 1.; }
   color = c/w;
 }`;

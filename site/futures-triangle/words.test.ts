@@ -23,7 +23,7 @@ describe("the words", () => {
         k,
         ...(v && typeof v === "object" ? keys(v as object) : []),
       ]);
-    expect(keys(WORDS["pt-BR"])).toEqual(keys(WORDS.en));
+    expect(keys(WORDS["pt-BR"]).sort()).toEqual(keys(WORDS.en).sort());
     for (const l of ["en", "pt-BR"] as const)
       for (const t of texts({ ...WORDS[l], inEnglish: "-" }))
         expect(t.trim()).not.toBe("");

@@ -109,7 +109,6 @@ def put(name, x, y, turn=0, scale=1, z=0, part=None, tilt=(0, 0)):
     b = model(name, "2k", part); lo, hi = bounds(b); print(name, (hi - lo).round(3), flush=True)
     return place(b, (x, y, z - lo[2] * scale), turn, scale, tilt)
 put("seadogs_compass", .335, .315, math.radians(200), 1.25)
-put("wooden_lantern_01", -.66, .50, math.radians(25), .8)
 put("dutch_ship_medium", .02, .98, math.radians(20), .02)
 
 # One view for every screen: the ring is at 0.62 of the width, and a phone cuts out the part around it.
