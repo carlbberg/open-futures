@@ -69,8 +69,8 @@ body {
   inset: -34px -64px -26px;
   background: radial-gradient(
     closest-side,
-    rgb(var(--near) / 0.78),
-    rgb(var(--near) / 0.62) 50%,
+    rgb(var(--near) / 0.84),
+    rgb(var(--near) / 0.7) 50%,
     rgb(var(--near) / 0.2) 80%,
     transparent
   );
@@ -683,8 +683,16 @@ button.word:hover {
     font-size: 18px;
   }
   #home small {
+    position: relative;
     align-self: end;
     font-size: 13px;
+  }
+  #home small::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -26px -60px -60px;
+    background: linear-gradient(transparent, rgb(3 30 38 / 0.74) 30px);
   }
   .tag-name.headline {
     font-size: clamp(23px, 6.2vw, 34px);
@@ -756,7 +764,7 @@ button.word:hover {
     font-size: 21px;
   }
   #home {
-    width: 40vw;
+    width: 34vw;
     bottom: 14px;
     gap: 10px;
   }

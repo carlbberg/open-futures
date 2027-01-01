@@ -564,7 +564,11 @@ function frame(now: number): void {
     spot: [0, 0, 1, 0],
     shade: tall
       ? [shaded * 0.9, 0, free() - (dive ? 0.07 : 0.16)]
-      : [shaded * 0.92, innerHeight < 521 ? 0.56 : 0.46, 2],
+      : [
+          shaded * 0.92,
+          innerHeight < 521 ? (goal === 0 ? 0.76 : 0.56) : 0.46,
+          2,
+        ],
     time: calm ? 12 : clock,
     alive: calm ? 0 : 1,
   };
