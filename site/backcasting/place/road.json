@@ -111,12 +111,14 @@
     "metre": 0.009673
   },
   "tall-e": {
-    "lights": ["sky", "home", "lamp5", "lamp6"],
+    "lights": ["sky", "home", "lamp5", "lamp6", "left", "right", "attic"],
     "aspect": 0.5625,
     "white": 1.2,
+    "metre": 0.041837,
     "spots": {
-      "home": [0.49, 0.25, 0.2]
-    },
-    "metre": 0.04185
+      "lamp5": [0.1444, 0.3875, -0.3979],
+      "lamp6": [-1.6618, -0.457, 1],
+      "home": [0.4902, 0.2371, 0.2033]
+    }
   }
 }
