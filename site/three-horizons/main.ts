@@ -69,7 +69,7 @@ const fitting = (): Pictures =>
 /** Every set of pictures gets a canvas of its own, so that the old one and its memory can go. */
 async function show(p: Pictures, small: boolean): Promise<void> {
   const mine = ++loading;
-  const fresh = el("canvas", { "aria-hidden": "true", class: "valley" });
+  const fresh = el("canvas", { "aria-hidden": "true", class: p.name });
   canvas.before(fresh);
   const next = await Plate.open(fresh, {
     lights: files(p.name, small),
@@ -186,6 +186,7 @@ function drawSky(force = false): void {
   const now = intro ? "intro" : h;
   // On a phone, the panel needs the room.
   document.body.classList.toggle("open", open !== null);
+  document.body.classList.toggle("tall", shown.name === "tall");
   document.body.dataset.at = now;
   if (now === sign && !force) return;
   sign = now;
@@ -254,11 +255,11 @@ function place(t: number): void {
     const at = plate?.where(x, y) ?? { x: x * w, y: y * tall };
     // Somebody may hold a window in a shape that cuts off a side. Then the lights wait at the edge.
     const px = Math.min(w - 26, Math.max(26, at.x));
-    const py = Math.min(tall - 150, Math.max(70, at.y));
+    const py = Math.min(tall - 190, Math.max(80, at.y));
     l.button.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`;
     l.button.style.setProperty("--size", share[l.h](t).toFixed(3));
     l.button.classList.toggle("here", l.h === h);
-    l.button.classList.toggle("left", px > w * (w < 700 ? 0.55 : 0.78));
+    l.button.classList.toggle("left", px > w * (w < 700 ? 0.5 : 0.78));
     l.button.classList.toggle(
       "open",
       open !== null && open.h === l.h && open.i === l.i,

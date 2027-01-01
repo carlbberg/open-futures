@@ -4,10 +4,41 @@ The camera and the ground never move. The old tree loses its leaves and falls in
 What will stand there at the end is already in the first picture, small, on the right.
 
     python site/art/three-horizons.py <out> <wide|tall> <moments, such as 0,3,7> [width] [samples]   # a look, as PNG
-    python site/art/three-horizons.py <out> <wide|tall> <moments, such as 0,3,7> 1920 64 final       # light, as EXR, for pack.py
+    python site/art/three-horizons.py <out> <wide|tall> <moments, such as 0,3,7> 1920 64 final       # light, as EXR
+    python site/art/three-horizons.py <out> pack                                                     # those EXR as pictures for the page
 """
 import sys
 from kit import *
+
+GLASS = 6, .16, 0, .78  # For the first page: the moment, the left and top edge of the cut, and its width.
+if sys.argv[2] == "pack":
+    from PIL import Image, ImageFilter
+    HERE = Path(__file__).parents[1] / "three-horizons"; small = lambda a, w, h: np.stack([np.asarray(Image.fromarray(a[..., c].astype(np.float32)).resize((w, h), Image.LANCZOS)) for c in range(3)], -1).clip(0)
+    def glow(a):
+        """The light of the brightest parts runs over a little, as in a lens."""
+        h, w, _ = a.shape; k = w if w > h else h // 2; b = np.minimum(a, 12 * np.percentile(a, 90)); s_ = 0
+        for size, much in ((k // 90, .06), (k // 24, .05)):
+            q = small(b, w // 4, h // 4); q = np.stack([np.asarray(Image.fromarray(q[..., c]).filter(ImageFilter.GaussianBlur(size / 4))) for c in range(3)], -1); s_ = s_ + much * small(q, w, h)
+        return a * .89 + s_
+    def agx(c):
+        """As in plate.ts, for the picture on the first page."""
+        M1 = np.array([[.842479, .0423283, .0423757], [.0784336, .8784686, .0784336], [.0792237, .0791661, .8791430]]); M2 = np.array([[1.196879, -.0528969, -.0529716], [-.0980209, 1.1519031, -.0980435], [-.0990297, -.0989612, 1.1510737]])
+        c = np.clip((np.log2(np.maximum(c @ M1, 1e-10)) + 12.47393) / 16.5, 0, 1); a = c * c; b = a * a
+        c = 15.5 * b * a - 40.14 * b * c + 31.96 * b - 6.868 * a * c + .4298 * a + .1191 * c - .00232; y = (c @ np.array([.2126, .7152, .0722]))[..., None]
+        return np.clip((y + 1.12 * (np.maximum(c, 0) ** 1.18 - y)) @ M2, 0, 1)
+    for view in ("wide", "tall"):
+        whites, airs = [], []
+        for i in range(8):
+            f = Path(sys.argv[1]) / f"{view}-{i}.exr"
+            if not f.exists(): print("not there yet:", f); continue
+            a = glow(linear(f)); h, w, _ = a.shape; white = float(np.percentile(a, 99.8)); pack({str(i): a}, HERE / "place", view, 80, white)
+            sw = 640 if view == "wide" else 400; pack({str(i): small(a, sw, sw * h // w)}, HERE / "place", f"{view}-small", 72, white)
+            whites.append(round(white, 4)); row = a[int(h * (.60 if view == "wide" else .5))]; airs.append([round(float(v), 4) for v in np.median(row, 0)])
+            if view == "wide" and i == GLASS[0]:
+                x, y, k = GLASS[1:]; cut = agx(a)[int(y * h):int(y * h) + round(k * w / 1.4), int(x * w):int(x * w) + round(k * w)]
+                Image.fromarray((cut * 255 + .5).astype(np.uint8)).resize((1400, 1000), Image.LANCZOS).save(HERE / "glass.webp", quality=80, method=6)
+        print(view, "white", whites); print(view, "air", airs)
+    sys.exit()
 
 if "," in sys.argv[3]:  # Several moments in one turn. Each one gets its own process, because Blender keeps the memory of the last.
     import subprocess
@@ -21,7 +52,7 @@ W = int(sys.argv[4]) if len(sys.argv) > 4 else 640
 SAMPLES = int(sys.argv[5]) if len(sys.argv) > 5 else 8
 FINAL = len(sys.argv) > 6
 RES, FAR = ("2k", "4k") if FINAL else ("1k", "2k")
-H = W * 9 // 16 if VIEW == "wide" else W * 2
+H = W * 9 // 16 if VIEW == "wide" else round(W / .42)  # A phone needs sky for words, and grass for the card.
 
 # ---------- The eight moments ----------
 # sky, how bright, its tint, where its light stands (90 is straight ahead, 0 is to the right),
@@ -32,11 +63,11 @@ MOMENTS = [dict(zip(KEYS, m)) for m in [
     ("qwantani_late_afternoon_puresky", .85, (1.42, .98, .56), 116, .95, 0, .40, .10, .05, .0012, .001),
     ("qwantani_sunset_puresky", .62, (1.10, .93, .82), 113, .55, 0, .50, .14, .07, .0013, .002),
     ("qwantani_dusk_2_puresky", .30, (.86, .94, 1.12), 112, .25, 1.5, .70, .20, .10, .0012, .003),
-    ("qwantani_night_puresky", .11, (.62, .84, 1.35), 82, .06, 4, 1.0, .30, .16, .0010, .004),
+    ("qwantani_night_puresky", .12, (.50, .80, 1.45), 82, .06, 4, 1.0, .30, .16, .0010, .004),
     ("qwantani_moonrise_puresky", .16, (.70, .88, 1.15), 60, .0, 80, 1.7, .42, .26, .0016, .010),
-    ("qwantani_dawn_puresky", .50, (1.0, .97, .98), 64, .0, 81, 2.7, .58, .42, .0014, .009),
-    ("qwantani_sunrise_puresky", .85, (1.12, .97, .84), 62, .0, 82, 4.4, .78, .68, .0011, .005),
-    ("kloofendal_48d_partly_cloudy_puresky", 1.55, (1.05, 1.0, .93), 12, .0, 83, 7.2, 1.0, 1.0, .0006, .001),
+    ("qwantani_dawn_puresky", .40, (1.10, .93, .93), 64, .0, 81, 2.7, .58, .42, .0014, .009),
+    ("qwantani_sunrise_puresky", .68, (1.28, .97, .74), 62, .0, 82, 4.4, .78, .68, .0011, .005),
+    ("kloofendal_48d_partly_cloudy_puresky", 1.9, (1.08, 1.0, .90), 28, .0, 83, 7.2, 1.0, 1.0, .0006, .001),
 ]]
 M = MOMENTS[NOW]
 # How bright a sky is, where its light comes from, and which colour it has at the horizon, away from the light and near it.
@@ -134,26 +165,29 @@ def own(box, name):
     """A copy with its own materials, so that one tree can change and the others don't."""
     new = bpy.data.collections.new(name); done = {}
     for o in box.objects:
-        c = o.copy(); c.data = o.data.copy(); new.objects.link(c)
-        for i, m in enumerate(c.data.materials):
+        c = o.copy(); new.objects.link(c)
+        for slot in c.material_slots:
+            m = slot.material; slot.link = "OBJECT"
             if m not in done: done[m] = m.copy()
-            c.data.materials[i] = done[m]
+            slot.material = done[m]
     return new, {m.name: done[m] for m in done}
 
 tell("land")
 # ---------- The old tree ----------
 
-OLD = (-6.9, 18)
+OLD = (-6.9, 18) if VIEW == "wide" else (-5.5, 18)
+autumn = lambda m: thin(m, M["leaves"], (.62, .33, .07), .35 + .5 * min(1, NOW / 3))
 old, mats = own(model("island_tree_02", RES, "island_tree_02_LOD0"), "old")
 for name, m in mats.items():
-    if "leaves" in name: thin(m, M["leaves"], (.62, .33, .07), .35 + .5 * min(1, NOW / 3))
+    if "leaves" in name: autumn(m)
     elif "branches" in name: thin(m, 1 if NOW < 4 else max(.25, 1 - .22 * (NOW - 3)))
     if NOW > 4 and "leaves" not in name: colour(m, (.30, .36, .16), .16 * (NOW - 4))
 at = (OLD[0], OLD[1], z(near, *OLD) - .15 - .1 * max(0, NOW - 4))
 fall = math.radians(M["lean"])
-full, extra = own(old, "full")  # The same leaves once more, turned a little, so that the crown is full.
+full, extra = own(model("island_tree_02", RES, "island_tree_02_LOD1"), "full")  # The same leaves once more, turned a little, so that the crown is full.
 for name, m in extra.items():
     if "leaves" not in name: clear(m)
+    else: autumn(m)
 if NOW < 4: place(old, at, turn=2.5, scale=3.0, tilt=(0, fall)); place(full, (at[0] + .1, at[1], at[2]), turn=2.75, scale=2.95, tilt=(0, fall))
 else:
     e = place(old, (at[0] + .4, at[1] - .5, at[2] + .55 - .12 * (NOW - 4)), turn=2.5, scale=3.0)
@@ -165,13 +199,22 @@ else:
 # ---------- What comes ----------
 
 rnd = np.random.default_rng(5)
+def bloom_of(m):
+    """The leaves turn into flowers, and more light comes through them. Without this, the asset lays a yellow noise over them."""
+    colour(m, (.74, .50, 1.0), .92 * max(0, M["bloom"] - .3) / .7, 5)
+    for x in m.node_tree.nodes:
+        if x.type != "GROUP": continue
+        x.inputs["Translucency"].default_value = .75; t_ = x.node_tree; k = t_.nodes["Mix.001"].inputs["Factor"]
+        if k.links: t_.links.remove(k.links[0])
+        k.default_value = 0
 new, mats = own(model("jacaranda_tree", RES, "jacaranda_tree_LOD0"), "new")
 for name, m in mats.items():
-    if "leaves" in name: colour(m, (.60, .40, 1.0), .8 * max(0, M["bloom"] - .3) / .7, 3.6)
-more, extra = own(new, "more")
+    if "leaves" in name: bloom_of(m)
+more, extra = own(model("jacaranda_tree", RES, "jacaranda_tree_LOD1"), "more")
 for name, m in extra.items():
     if "leaves" not in name: clear(m)
-NEW = [(6.0, 13.0, 1.0, .4), (13.5, 24, .72, 2.1), (3.2, 24, .5, 4.0), (15.5, 17, .8, 5.0)]
+    else: bloom_of(m)
+NEW = [(6.0, 13.0, 1.0, .4) if VIEW == "wide" else (4.6, 14.0, .95, .4), (13.5, 24, .72, 2.1), (3.2, 24, .5, 4.0), (15.5, 17, .8, 5.0)]
 for x, y, k, turn in NEW:
     place(new, (x, y, z(near, x, y) - .03), turn=turn, scale=M["new"] * k / 19.3)
     if NOW > 3: place(more, (x, y, z(near, x, y) - .03), turn=turn + .5, scale=M["new"] * k / 19.3 * .97)
@@ -179,11 +222,12 @@ for x, y, k, turn in NEW:
 # ---------- Grass and flowers ----------
 
 green, bloom = M["green"], M["bloom"]
+EYE = 0 if VIEW == "wide" else -9.5
 def meadow_points(n, x, y, seed, power=1.0):
-    q = np.random.default_rng(seed); ys = y[0] + (y[1] - y[0]) * q.random(n) ** power; half = 4 + ys * (.78 if VIEW == "wide" else .55)
+    q = np.random.default_rng(seed); ys = y[0] + (y[1] - y[0]) * q.random(n) ** power; half = 4 + np.abs(ys - EYE) * (.78 if VIEW == "wide" else .42)
     return [(float(a), float(b)) for a, b in zip(q.uniform(-1, 1, n) * half, ys)]
 G = [model("grass_medium_01", part=p) for p in ("tall_a_LOD0", "tall_b_LOD0", "mid_c_LOD0", "small_a_LOD0")]
-y0 = 2.0 if VIEW == "wide" else -12
+y0 = 2.0 if VIEW == "wide" else -8.6
 pts = [(x, y, z(near, x, y)) for x, y in meadow_points(15000 if VIEW == "wide" else 19000, None, (y0, 46), 21, 1.35)]
 q = np.random.default_rng(3)
 for p in pts: put(G[q.integers(len(G))], p, q.uniform(0, math.tau), q.uniform(1.0, 2.3), q.normal(0, .06, 2))
@@ -211,7 +255,7 @@ for m in bpy.data.materials:
 tell("meadow")
 # ---------- Woods on the ridges ----------
 
-wood = model("tree_small_02", "1k", "tree_small_02_LOD0"); wood2 = model("island_tree_01", "1k", "island_tree_01_LOD0"); fir = model("fir_sapling_medium", "1k", "fir_sapling_medium_a_LOD0")
+wood = model("tree_small_02", "1k", "tree_small_02_LOD1"); wood2 = model("island_tree_01", "1k", "island_tree_01_LOD1"); fir = model("fir_sapling_medium", "1k", "fir_sapling_medium_a_LOD1")
 q = np.random.default_rng(9)
 def woods(f, n, x, y, size, seed, dense):
     q = np.random.default_rng(seed)
@@ -238,7 +282,7 @@ tell("woods")
 
 w = sky(M["sky"], "8k" if FINAL else "2k", M["power"], turn=THERE - math.radians(M["az"]), tint=M["tint"])
 
-if NOW in (3, 4): light("SUN", (0, 0, 30), .10, (.60, .74, 1), look=Vector((0, 0, 30)) - aim(-60, 38), radius=.3)  # The moon, high behind us.
+if NOW in (3, 4): light("SUN", (0, 0, 30), {3: .32, 4: .14}[NOW], (.60, .74, 1), look=Vector((0, 0, 30)) - aim(-60, 38), radius=.3)  # The moon, high behind us.
 
 # ---------- Air: haze with distance, mist where the land is low ----------
 
@@ -290,7 +334,7 @@ tell("air")
 
 eye = z(near, 0, 0) + 1.75
 if VIEW == "wide": camera((0, 0, eye), (0, 20, eye + 1.75), lens=27)
-else: camera((-.6, -9.5, z(near, 0, -9.5) + 1.8), (-.3, 14, 2.2), lens=26)
+else: camera((-.7, EYE, z(near, 0, EYE) + 1.9), (-.7, 20, z(near, 0, EYE) + 1.9), lens=21).data.shift_y = -.02
 
 Path(OUT).mkdir(parents=True, exist_ok=True)
 if FINAL:
