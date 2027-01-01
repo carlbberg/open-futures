@@ -1,5 +1,6 @@
 import { el, out } from "../shared/dom";
 import { describe, known, mark, signals } from "../shared/evidence";
+import { ways } from "../shared/ways";
 import type { Lang } from "../shared/lang";
 import { cone, type Future, type Zone } from "./data";
 import { WORDS } from "./words";
@@ -16,21 +17,11 @@ export interface Acts {
 
 /** Where it stands, and the way back to the sea. */
 const head = (label: string, lang: Lang, acts: Acts): HTMLElement =>
-  el(
-    "div",
-    { class: "head" },
-    el("p", { class: "zone" }, label),
-    el(
-      "button",
-      {
-        type: "button",
-        class: "close",
-        "aria-label": WORDS[lang].back,
-        click: acts.back,
-      },
-      "\u00d7",
-    ),
-  );
+  ways(el("p", { class: "zone" }, label), {
+    icon: "close",
+    name: WORDS[lang].back,
+    act: acts.back,
+  });
 
 /** The mark that says whose words these are: a solid edge or a broken one. */
 const whose = (f: Future, lang: Lang): HTMLElement =>

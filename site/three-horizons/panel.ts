@@ -1,5 +1,6 @@
 import { el, out } from "../shared/dom";
 import { describe, known, mark as line, signals } from "../shared/evidence";
+import { ways } from "../shared/ways";
 import type { Lang } from "../shared/lang";
 import { valley, type Item, type Seed } from "./data";
 import { HORIZONS, type Horizon } from "./time";
@@ -82,7 +83,11 @@ export function itemPanel(
 ): Node[] {
   const w = WORDS[lang];
   return [
-    el("p", { class: "kicker" }, w.horizons[h].name),
+    ways(el("p", { class: "kicker" }, w.horizons[h].name), {
+      icon: "close",
+      name: w.close,
+      act: acts.close,
+    }),
     line(!x.prediction, lang, x.prediction ? undefined : w.ours),
     el("h2", { tabindex: "-1" }, x.short[lang]),
     el(
@@ -104,7 +109,6 @@ export function itemPanel(
       { class: "acts" },
       x.prediction && signals(x.prediction, lang),
       button(w.next, acts.next, "main"),
-      button(w.close, acts.close),
     ),
   ].filter((n): n is HTMLElement => Boolean(n));
 }

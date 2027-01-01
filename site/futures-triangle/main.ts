@@ -1,6 +1,7 @@
 import { num } from "./num";
 import "./style.css";
 import { face, type Icon } from "../shared/options";
+import { arrived as pageArrived } from "../shared/arrive";
 import { el } from "../shared/dom";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { triangle } from "./data";
@@ -648,6 +649,7 @@ async function open(): Promise<void> {
     scene = null;
     failed = reading = true;
   }
+  pageArrived();
   show();
   size();
   // Somebody may have pulled before the ropes were there.

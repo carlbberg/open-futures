@@ -1,6 +1,7 @@
 import "@fontsource-variable/karla/index.css";
 import "./style.css";
 import { face } from "../shared/options";
+import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { Plate } from "../shared/plate";
@@ -87,7 +88,11 @@ const letDown = (c: HTMLCanvasElement): void => {
 /** Every set of pictures gets a canvas of its own, so that the old one and its memory can go. */
 async function show(p: Pictures, small: boolean): Promise<void> {
   const mine = ++loading;
-  const fresh = el("canvas", { "aria-hidden": "true", class: p.name });
+  // Not to be seen before it is drawn: until then it is black.
+  const fresh = el("canvas", {
+    "aria-hidden": "true",
+    class: `${p.name} coming`,
+  });
   canvas.before(fresh);
   const next = await Plate.open(fresh, {
     lights: files(p.name, small),
@@ -102,6 +107,7 @@ async function show(p: Pictures, small: boolean): Promise<void> {
     letDown(fresh);
     return;
   }
+  if (!plate) fresh.classList.add("first");
   const old = canvas;
   canvas = fresh;
   plate = next;
@@ -112,6 +118,8 @@ async function show(p: Pictures, small: boolean): Promise<void> {
     void begin();
   });
   paint();
+  fresh.classList.remove("coming");
+  arrived();
   old.classList.add("gone");
   setTimeout(
     () => {
@@ -140,6 +148,7 @@ async function begin(): Promise<void> {
     wanted = null;
     console.warn(e);
     if (plate) return;
+    arrived();
     document.body.classList.add("blind");
     read(true);
   }

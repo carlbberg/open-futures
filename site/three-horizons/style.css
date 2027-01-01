@@ -70,9 +70,17 @@ canvas {
   height: 100%;
   pointer-events: none;
 }
-/* The light of the evening, so that the question can be read before the picture is there. */
-#valley {
-  background: linear-gradient(#b3ab98, #e9cf9f 52%, #a98f5c 64%, #4a4326);
+canvas.coming {
+  opacity: 0;
+}
+/* The first one rises out of the soft picture. Later ones lie under the old one, which fades. */
+canvas.first {
+  animation: appear 1.4s;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
 }
 /* On a phone the picture is taller than the page. When a card opens, it moves up, so that the trees stay in view. */
 canvas.tall {

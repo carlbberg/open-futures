@@ -4,6 +4,7 @@ import skyUrl from "./place/table-sky.webp";
 import sunUrl from "./place/table-sun.webp";
 import roomUrl from "./place/table-room.webp";
 import whereUrl from "./place/table-where.webp";
+import { coming } from "../shared/arrive";
 import light from "./place/light.json";
 import * as code from "./glsl";
 import { EYE, RING, type Force, type Point, type Ropes } from "./rope";
@@ -134,11 +135,11 @@ export class Scene {
       canvas,
       gl,
       await Promise.all([
-        picture(skinUrl),
-        picture(skyUrl),
-        picture(sunUrl),
-        picture(roomUrl),
-        picture(whereUrl),
+        coming(picture(skinUrl)),
+        coming(picture(skyUrl)),
+        coming(picture(sunUrl)),
+        coming(picture(roomUrl)),
+        coming(picture(whereUrl)),
       ]),
     );
   }
