@@ -52,13 +52,15 @@ describe("backcasting", () => {
     expect(lensProblems(all, now)).toEqual([]);
   });
 
-  it("points only to facts that exist, and that belong to the prediction of their road", () => {
+  it("says so when a fact left the records, or the prediction of its road", () => {
+    const told = lensWarnings(real, out).join("\n");
     for (const r of first.roads)
       for (const s of [...r.signs, r.against])
         for (const f of s.facts ?? []) {
-          const there = out.signals.find((x) => x.id === f.signal);
-          expect(there, `${s.id}: ${f.signal}`).toBeDefined();
-          expect(there?.predictions.map((p) => p.id)).toContain(r.prediction);
+          const there = out.signals
+            .find((x) => x.id === f.signal)
+            ?.predictions.some((p) => p.id === r.prediction);
+          if (!there) expect(told).toContain(f.signal);
         }
   });
 
