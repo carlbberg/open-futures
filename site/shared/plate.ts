@@ -70,7 +70,7 @@ void main(){
       : ""
   }
   vec3 c = vec3(0.), l;
-  ${Array.from({ length: lights }, (_, i) => `l = textureGrad(light[${String(i)}],uv,dx,dy).rgb; c += l*l*weight[${String(i)}]*tint[${String(i)}];`).join("\n  ")}
+  ${Array.from({ length: lights }, (_, i) => `if (weight[${String(i)}] > 0.) { l = textureGrad(light[${String(i)}],uv,dx,dy).rgb; c += l*l*weight[${String(i)}]*tint[${String(i)}]; }`).join("\n  ")}
   c *= white; ${more ? "c = more(c, uv, near);" : ""}
   c = agx(c*exposure); color = vec4(c+(hash(gl_FragCoord.xy+fract(T)*61.)-.5)/200.,1.);
 }`;

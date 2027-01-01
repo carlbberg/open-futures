@@ -4,7 +4,7 @@
     python site/art/backcasting.py /tmp/place 1600 900 64 C pack    # one picture for each light, and what the viewer needs
 
 The letter is where the camera stands: A in the future, B on the way, C today. A small a, b or c is the tall version for
-phones, and C,B,A makes all three. Lamp 6 is the farthest one, and lamp 1 is the last one before today.
+phones, and C,B,A makes all three. Run Prettier on place/road.json when it has changed. Lamp 6 is the farthest one, and lamp 1 is the last one before today.
 """
 import json, sys, time
 from pathlib import Path

@@ -1,0 +1,23 @@
+{
+  "id": "futures-cone",
+  "question": {
+    "en": "What could happen at all?",
+    "pt-BR": "O que poderia acontecer?"
+  },
+  "method": {
+    "name": "Futures Cone",
+    "by": "Trevor Hancock, Clement Bezold",
+    "year": 1994,
+    "url": "https://thevoroscope.com/2017/02/24/the-futures-cone-use-and-history/"
+  },
+  "things": ["bed", "whale", "clock", "moon", "tree"],
+  "limits": {
+    "predictions": [6, 9],
+    "imagined": [4, 5],
+    "places": 6,
+    "short": 30,
+    "says": 110,
+    "because": 130,
+    "facts": 3
+  }
+}

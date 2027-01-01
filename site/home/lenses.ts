@@ -1,6 +1,7 @@
 import type { Lang, Words } from "../shared/lang";
 import { draft as roadDraft } from "../../dist/data/lenses/backcasting.json";
 import { draft, question } from "../../dist/data/lenses/futures-wheel.json";
+import * as triangle from "../../dist/data/lenses/futures-triangle.json";
 import type { World } from "./worlds";
 
 export interface Lens {
@@ -67,10 +68,12 @@ export const LENSES: [Lens, ...Lens[]] = [
       "pt-BR": "O que poderia acontecer?",
     },
     line: {
-      en: "Some futures are likely, and many more are possible. See how far the light reaches, and what it misses.",
+      en: "Move a lighthouse beam over a dark sea. It finds what we have facts for. Then look past it.",
       "pt-BR":
-        "Alguns futuros são prováveis, e muitos outros são possíveis. Veja até onde a luz chega, e o que ela não mostra.",
+        "Leve a luz de um farol pelo mar escuro. Ela mostra para o que temos fatos. Depois, olhe além dela.",
     },
+    href: "./futures-cone/",
+    state: { en: "Open, first draft", "pt-BR": "Aberta, em rascunho" },
     fog: ["#0a1130", "#26306a"],
     dark: true,
     roam: [1.2, 0.5, 0.6],
@@ -100,15 +103,16 @@ export const LENSES: [Lens, ...Lens[]] = [
   {
     id: "futures-triangle",
     method: { en: "Futures triangle", "pt-BR": "Triângulo de futuros" },
-    question: {
-      en: "What pushes, what pulls, what holds on?",
-      "pt-BR": "O que empurra, o que puxa, o que segura?",
-    },
+    question: triangle.question,
     line: {
       en: "Three ropes meet in one ring. Move it, and all three feel it.",
       "pt-BR":
         "Três cordas se encontram em uma argola. Mexa nela, e as três sentem.",
     },
+    href: "./futures-triangle/",
+    ...(triangle.draft
+      ? { state: { en: "Open, first draft", "pt-BR": "Aberta, em rascunho" } }
+      : {}),
     fog: ["#f6ad8a", "#e07f60"],
     roam: [0.9, 0.5, 0.5],
     start: [0, 0],

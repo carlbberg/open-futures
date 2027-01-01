@@ -15,9 +15,9 @@ Read `docs/lenses.md` first. Its rules are above this skill.
 ## 1. See what moved
 
 1. `git fetch origin`, then start a branch `lens/backcasting-<year>-<month>` from `origin/draft`. Run `npm ci`.
-2. `npm run build`, then `npm run -s lenses`. Look only at `backcasting`.
-3. **Read the new facts too,** because no command lists them. In `dist/data/open-futures.json`, take each signal that is linked to a
-   road's prediction and has an `opened_on` after `written_on`. Does one show a dark sign, or the sign against?
+2. `npm run build`, then `npm run -s lenses -- backcasting`.
+3. **Read the new facts too,** because `lenses` doesn't list them:
+   `git log --since=<written_on> --diff-filter=A --name-only --format= -- signals`. Take those of the roads' predictions. Does one show a dark sign, or the sign against?
 4. If nothing moved and no fact fits, stop. Say so.
 
 ## 2. Write the new edition
