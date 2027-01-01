@@ -71,22 +71,18 @@ const idsIn = (x: unknown): string[] =>
 export function lensProblems({ lens, editions }: Kept, r: Release): string[] {
   const bad: string[] = [];
   const known = new Set(r.predictions.map((p) => p.id));
-  const signs = new Set([...r.signals, ...r.quotes].map((s) => s.id));
   const max = lens.limits as unknown as Record<string, unknown>;
   for (const e of editions) {
     const say = (what: string): number =>
       bad.push(`${e.lens} ${e.id}: ${what}`);
     if ((e.approved_by === null) !== (e.approved_on === null))
       say("an approval needs both a person and a date");
-    const { titles, seen, ...own } = e;
-    const ids = idsIn(Object.values(own));
+    const ids = idsIn(Object.values(e));
     for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) !== i)))
       say(`${id} is used twice`);
-    for (const id of new Set([...usedIn(e), ...Object.keys(seen)]))
+    for (const id of new Set([...usedIn(e), ...Object.keys(e.seen)]))
       if (!known.has(id)) say(`unknown prediction ${id}`);
-    for (const id of Object.keys(titles))
-      if (!signs.has(id)) say(`a title for the unknown record ${id}`);
-    for (const [key, words] of wordsIn(own))
+    for (const [key, words] of wordsIn(e))
       for (const l of LANGS) {
         const most = max[key];
         if (typeof most === "number" && words[l].length > most)
@@ -203,8 +199,13 @@ export function lensRelease<
 export function lensWarnings(w: Kept, r: Release): string[] {
   const e = w.editions.at(-1);
   if (!e) return [];
+  const signs = new Set([...r.signals, ...r.quotes].map((s) => s.id));
   return [
     ...toReadAgain(e, r).map((x) => `read again, ${x}`),
+    // A record can be withdrawn after somebody translated its title. That must not stop the build.
+    ...Object.keys(e.titles)
+      .filter((id) => !signs.has(id))
+      .map((id) => `the title of ${id} is no longer needed`),
     ...methodOf(w.lens.id).thin(lensRelease(w, r), w.lens),
   ];
 }
