@@ -8,8 +8,8 @@ export interface Lens {
   method: Words;
   question: Words;
   line: Words;
-  /** Where it opens. Without one, it is still an idea, and the page says so. */
-  href?: string;
+  /** Where it opens. */
+  href: string;
   /** The words for its state, where "open" isn't enough. */
   state?: Words;
   /** The fog around the glass, from top to bottom. */
@@ -86,10 +86,12 @@ export const LENSES: [Lens, ...Lens[]] = [
       "pt-BR": "Como saberíamos que está chegando?",
     },
     line: {
-      en: "Start in a future and walk back to today. Each lamp on the road is a sign to look out for.",
+      en: "Start in a future and walk back to today. A lamp burns only for a sign we have seen.",
       "pt-BR":
-        "Comece em um futuro e volte até hoje. Cada luz na estrada é um sinal para ficar de olho.",
+        "Comece em um futuro e volte andando até hoje. Uma luz só acende por um sinal que já vimos.",
     },
+    href: "./backcasting/",
+    state: { en: "Open, first draft", "pt-BR": "Aberta, em rascunho" },
     fog: ["#33265c", "#8d4a6b"],
     dark: true,
     roam: [1, 0.45, 0.4],
@@ -124,6 +126,8 @@ export const LENSES: [Lens, ...Lens[]] = [
       "pt-BR":
         "Vá para a direita para avançar no tempo. Um jeito de viver some enquanto outro cresce.",
     },
+    href: "./three-horizons/",
+    state: { en: "Open, first draft", "pt-BR": "Aberta, em rascunho" },
     fog: ["#d9ecc0", "#97c583"],
     roam: [1.6, 0.25, 0.35],
     start: [0, 0.05],
@@ -136,10 +140,12 @@ export const LENSES: [Lens, ...Lens[]] = [
       "pt-BR": "O que está por baixo?",
     },
     line: {
-      en: "The news floats on top. Dive to the habits, the beliefs and the old stories below.",
+      en: "A headline floats on top. Dive to the story that holds it up, change it, and swim up again.",
       "pt-BR":
-        "As notícias flutuam em cima. Mergulhe até os hábitos, as crenças e as histórias antigas lá embaixo.",
+        "Uma manchete boia na superfície. Mergulhe até a história que a sustenta, troque a história e volte.",
     },
+    href: "./causal-layers/",
+    state: { en: "Open, first draft", "pt-BR": "Aberta, em rascunho" },
     fog: ["#1a6f7c", "#06283f"],
     dark: true,
     roam: [1, 1.15, 0.5],
@@ -155,11 +161,7 @@ const en = {
   asText: "Text",
   asView: "Picture",
   open: "Open",
-  idea: "Still an idea",
-  glimpse: "This lens isn't built yet. This is a first sketch of its world.",
   enter: "Go in",
-  peek: "Look around",
-  close: "Back",
   tray: "The lenses",
   foot: "These pictures are drawn from imagination. The evidence is inside the lenses.",
   noView:
@@ -177,12 +179,7 @@ export const WORDS: Record<Lang, Texts> = {
     asText: "Texto",
     asView: "Imagem",
     open: "Aberta",
-    idea: "Ainda é uma ideia",
-    glimpse:
-      "Esta lente ainda não foi construída. Este é um primeiro esboço do mundo dela.",
     enter: "Entrar",
-    peek: "Olhar em volta",
-    close: "Voltar",
     tray: "As lentes",
     foot: "Estas imagens são imaginadas. As evidências estão dentro das lentes.",
     noView:

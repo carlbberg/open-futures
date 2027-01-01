@@ -7,7 +7,7 @@ import { isDrop, rosette, sizeAt, type Drop } from "../futures-wheel/marble";
 import { PALETTE, first } from "../futures-wheel/pond";
 import { Glass, type Shot } from "./glass";
 import { LENSES, WORDS, type Lens } from "./lenses";
-import { DROPS } from "./worlds";
+import { DROPS, PHOTOS } from "./worlds";
 
 const get = (id: string): HTMLElement => {
   const e = document.getElementById(id);
@@ -15,16 +15,14 @@ const get = (id: string): HTMLElement => {
   return e;
 };
 const canvas = get("view") as HTMLCanvasElement;
-const [top, intro, words, hole, tray, text, close] = [
+const [top, intro, words, hole, tray, text] = [
   "top",
   "intro",
   "words",
   "hole",
   "tray",
   "text",
-  "close",
 ].map(get) as [
-  HTMLElement,
   HTMLElement,
   HTMLElement,
   HTMLElement,
@@ -71,7 +69,6 @@ let off: At = { x: 0, y: 0 };
 let lean: At = { x: 0, y: 0 };
 /** 0 is a glass, and 1 is a glass as large as the page. */
 let grown = 0;
-let wide = false;
 let held: At | null = null;
 let went = 0;
 let touched = false;
@@ -108,6 +105,12 @@ function start(i: number): void {
   );
   moved = true;
 }
+/** When each picture came, so that it can come out of the fog slowly. */
+const came = new Map<string, number>();
+const thereOf = (l: Lens, t: number): number => {
+  const s = clamp((t - (came.get(l.id) ?? Infinity)) / 0.9, 0, 1);
+  return still.matches && came.has(l.id) ? 1 : s * s * (3 - 2 * s);
+};
 const drops = (t: number): Float32Array =>
   new Float32Array(
     ink
@@ -120,18 +123,18 @@ function shot(t: number): Shot {
   const l = lens();
   const far = Math.hypot(innerWidth, innerHeight);
   const r = home.r + (far - home.r) * grown ** 2.2;
-  const middle = wide ? grown : 0;
   return {
     world: l.id,
-    x: home.x + off.x + lean.x + (innerWidth / 2 - home.x) * middle,
-    y: home.y + off.y + lean.y + (innerHeight / 2 - home.y) * middle,
+    x: home.x + off.x + lean.x,
+    y: home.y + off.y + lean.y,
     r,
     look,
-    zoom: (home.r / 0.8) * (1 + (wide ? 0.12 : 0.9) * grown),
+    zoom: (home.r / 0.8) * (1 + 0.9 * grown),
     // A picture that stands still shows a moment when most lamps are lit.
     time: still.matches ? 7.2 : t - since + 4,
     fog: [rgb(l.fog[0]), rgb(l.fog[1])],
     thick: 1,
+    there: thereOf(l, t),
     reach: Infinity,
     drops: drops(t),
     words: covered,
@@ -182,10 +185,7 @@ addEventListener("pageshow", () => {
 });
 
 const stateOf = (l: Lens): string =>
-  (l.state ??
-    (l.href
-      ? { en: WORDS.en.open, "pt-BR": WORDS["pt-BR"].open }
-      : { en: WORDS.en.idea, "pt-BR": WORDS["pt-BR"].idea }))[lang];
+  (l.state ?? { en: WORDS.en.open, "pt-BR": WORDS["pt-BR"].open })[lang];
 
 function about(l: Lens): HTMLElement[] {
   const w = WORDS[lang];
@@ -195,19 +195,17 @@ function about(l: Lens): HTMLElement[] {
     el(
       "div",
       { class: "go" },
-      l.href
-        ? el(
-            "a",
-            {
-              href: l.href,
-              class: "button",
-              click: (e) => {
-                enter(e as MouseEvent, l.href ?? "");
-              },
-            },
-            w.enter,
-          )
-        : el("button", { type: "button", id: "peek", click: peek }, w.peek),
+      el(
+        "a",
+        {
+          href: l.href,
+          class: "button",
+          click: (e) => {
+            enter(e as MouseEvent, l.href);
+          },
+        },
+        w.enter,
+      ),
       el("small", {}, el("b", {}, l.method[lang]), stateOf(l)),
     ),
   ];
@@ -281,7 +279,6 @@ function draw(): void {
         "button",
         {
           type: "button",
-          class: l.href ? "" : "idea",
           "aria-label": `${l.method[lang]}: ${l.question[lang]} ${stateOf(l)}`,
           click: () => {
             choose(i);
@@ -294,8 +291,6 @@ function draw(): void {
       return b;
     }),
   );
-  close.textContent = w.close;
-  get("sketch").textContent = w.glimpse;
   text.hidden = !reading;
   text.replaceChildren(
     ...(reading
@@ -309,7 +304,7 @@ function draw(): void {
               el("h2", {}, l.question[lang]),
               el("p", {}, l.line[lang]),
               el("p", {}, el("b", {}, l.method[lang]), `. ${stateOf(l)}.`),
-              l.href && el("a", { href: l.href, class: "button" }, w.enter),
+              el("a", { href: l.href, class: "button" }, w.enter),
             ),
           ),
           el("p", {}, el("small", {}, w.foot)),
@@ -318,29 +313,6 @@ function draw(): void {
   );
   say();
 }
-
-// ---------- A closer look at a lens that doesn't exist yet ----------
-
-function peek(): void {
-  wide = true;
-  if (still.matches) grown = 1;
-  get("glimpse").hidden = false;
-  document.body.classList.add("wide");
-  words.inert = tray.inert = top.inert = true;
-  close.focus();
-  moved = true;
-}
-function back(): void {
-  if (!wide) return;
-  wide = false;
-  if (still.matches) grown = 0;
-  get("glimpse").hidden = true;
-  document.body.classList.remove("wide");
-  words.inert = tray.inert = top.inert = false;
-  document.getElementById("peek")?.focus();
-  moved = true;
-}
-close.addEventListener("click", back);
 
 // ---------- The hand ----------
 
@@ -368,7 +340,7 @@ canvas.addEventListener("pointermove", (e) => {
         y: ((e.clientY - home.y) / innerHeight) * 20,
       };
     const over = Math.hypot(e.clientX - home.x, e.clientY - home.y) < home.r;
-    canvas.style.cursor = over && !wide ? "pointer" : "grab";
+    canvas.style.cursor = over ? "pointer" : "grab";
     moved = true;
     return;
   }
@@ -376,14 +348,12 @@ canvas.addEventListener("pointermove", (e) => {
   went += Math.hypot(dx, dy);
   held = { x: e.clientX, y: e.clientY };
   const zoom = home.r / 0.8;
-  // In a glass you look where the glass goes. In the open you pull the picture itself.
-  const way = wide ? -1 : 1;
-  pan((way * dx * 1.15) / zoom, (-way * dy * 1.15) / zoom);
-  if (!wide)
-    off = {
-      x: clamp(off.x + dx * 0.4, -home.r * 0.3, home.r * 0.3),
-      y: clamp(off.y + dy * 0.4, -home.r * 0.22, home.r * 0.22),
-    };
+  // You look where the glass goes.
+  pan((dx * 1.15) / zoom, (-dy * 1.15) / zoom);
+  off = {
+    x: clamp(off.x + dx * 0.4, -home.r * 0.3, home.r * 0.3),
+    y: clamp(off.y + dy * 0.4, -home.r * 0.22, home.r * 0.22),
+  };
 });
 for (const end of ["pointerup", "pointercancel"] as const)
   canvas.addEventListener(end, (e) => {
@@ -391,9 +361,9 @@ for (const end of ["pointerup", "pointercancel"] as const)
     const tap = end === "pointerup" && went < 9;
     held = null;
     moved = true;
-    if (!tap || wide) return;
+    if (!tap) return;
     if (Math.hypot(e.clientX - home.x, e.clientY - home.y) < home.r)
-      words.querySelector<HTMLElement>(".button, #peek")?.click();
+      words.querySelector<HTMLElement>(".button")?.click();
   });
 addEventListener("keydown", (e) => {
   if (reading || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -403,10 +373,9 @@ addEventListener("keydown", (e) => {
     ArrowUp: [0, 1],
     ArrowDown: [0, -1],
   }[e.key] as [number, number] | undefined;
-  if (e.key === "Escape") back();
   if (!way) return;
   e.preventDefault();
-  if (wide || way[1] !== 0) pan(way[0] * 0.18, way[1] * 0.18);
+  if (way[1] !== 0) pan(way[0] * 0.18, way[1] * 0.18);
   else {
     choose(which + way[0]);
     if (tray.contains(document.activeElement))
@@ -467,7 +436,7 @@ function frame(): void {
       const home_ = Math.exp(-step * 5);
       off = { x: off.x * home_, y: off.y * home_ };
     }
-    const to = leaving || wide ? 1 : 0;
+    const to = leaving ? 1 : 0;
     grown += (to - grown) * (1 - Math.exp(-step * (leaving ? 4.2 : 5)));
     if (Math.abs(to - grown) < 0.002) grown = to;
   }
@@ -483,38 +452,54 @@ function frame(): void {
   glass.draw(s, scale);
 }
 
-/** The small pictures come one at a time, when nothing else needs the machine. */
-function fill(i = 0): void {
-  const l = LENSES[i];
+const loaded = new Map<string, HTMLImageElement>();
+/** The picture of the world that is open now comes first, and then the others, one at a time. */
+async function fill(): Promise<void> {
+  const left = LENSES.filter((l) => !pictures.has(l.id));
+  const l = left.find((x) => x.id === lens().id) ?? left[0];
   if (!l || !glass) return;
-  const [x, y] = l.start;
-  const kept = [which, ink] as const;
+  const { id } = l;
   try {
-    glass.make(l.id);
-    const s: Shot = {
-      ...shot(now()),
-      world: l.id,
-      x: SIDE / 2,
-      y: SIDE / 2,
-      r: SIDE / 2,
-      look: { x, y },
-      zoom: SIDE / 1.75,
-      time: 11,
-      fog: [rgb(l.fog[0]), rgb(l.fog[1])],
-      drops: drops(Infinity),
-      words: [0, 0, 0, 0],
-    };
-    pictures.set(l.id, glass.snap(s, SIDE));
-    const b = tray.children[i];
+    if (id !== "futures-wheel") {
+      const image = new Image();
+      image.src = PHOTOS[id];
+      await image.decode();
+      loaded.set(id, image);
+      glass.show(id, image);
+      came.set(id, now());
+    }
+    const [x, y] = l.start;
+    const kept = [which, ink] as const;
+    pictures.set(
+      id,
+      glass.snap(
+        {
+          ...shot(now()),
+          world: id,
+          x: SIDE / 2,
+          y: SIDE / 2,
+          r: SIDE / 2,
+          look: { x, y },
+          zoom: SIDE / 1.75,
+          time: 11,
+          there: 1,
+          fog: [rgb(l.fog[0]), rgb(l.fog[1])],
+          drops: drops(Infinity),
+          words: [0, 0, 0, 0],
+        },
+        SIDE,
+      ),
+    );
+    [which, ink] = kept;
+    const b = tray.children[LENSES.indexOf(l)];
     if (b) paint(b, l);
   } catch (e) {
+    // The glass stays in the fog, and its words still say what it is.
     console.warn(e);
+    pictures.set(id, new ImageData(SIDE, SIDE));
   }
-  [which, ink] = kept;
   moved = true;
-  setTimeout(() => {
-    fill(i + 1);
-  }, 60);
+  setTimeout(() => void fill(), 60);
 }
 
 // A phone may take the drawing away from a page in the background, and give it back later.
@@ -524,6 +509,8 @@ canvas.addEventListener("webglcontextlost", (e) => {
 canvas.addEventListener("webglcontextrestored", () => {
   try {
     glass = new Glass(canvas, PALETTE.slice(0, 60));
+    for (const [id, image] of loaded)
+      if (id in PHOTOS) glass.show(id as keyof typeof PHOTOS, image);
   } catch {
     glass = null;
     reading = true;
@@ -536,4 +523,4 @@ start(which);
 draw();
 size();
 frame();
-setTimeout(fill, 300);
+setTimeout(() => void fill(), still.matches ? 0 : 120);
