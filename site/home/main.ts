@@ -2,6 +2,7 @@ import "@fontsource-variable/karla";
 import "@fontsource/young-serif";
 import "./style.css";
 import { face, type Icon } from "../shared/options";
+import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
 import { firstLang, keepLang } from "../shared/lang";
 import { isDrop, rosette, sizeAt, type Drop } from "../futures-wheel/marble";
@@ -461,6 +462,7 @@ function frame(): void {
       (spread * spread * (3 - 2 * spread));
   } else old = null;
   glass.draw(s, scale);
+  arrived();
 }
 
 const loaded = new Map<string, HTMLImageElement>();

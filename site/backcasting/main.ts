@@ -1,6 +1,7 @@
 import "@fontsource-variable/karla/index.css";
 import "./style.css";
 import { face, type Icon } from "../shared/options";
+import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { data, type Light } from "./data";
@@ -515,6 +516,7 @@ function noRoad(e: unknown): void {
   console.warn(e);
   road = null;
   reading = true;
+  arrived();
   all();
 }
 async function begin(): Promise<void> {
@@ -532,6 +534,7 @@ async function begin(): Promise<void> {
   road = r;
   began = performance.now();
   document.body.classList.add("ready");
+  arrived();
   heading();
   wake();
   setTimeout(loadRest, 600);

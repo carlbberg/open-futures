@@ -5,6 +5,7 @@ import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { Plate } from "../shared/plate";
 import { cone } from "./data";
 import { asText, askPanel, futurePanel, story, type Acts } from "./panel";
+import { arrived } from "../shared/arrive";
 import { PLACE, SCENE, WEIGHTS } from "./place";
 import {
   aim,
@@ -688,12 +689,14 @@ async function light(): Promise<void> {
     setPan(pan);
     now.x = pan;
     document.body.classList.add("ready");
+    arrived();
     intro.querySelector(".wait")?.remove();
     measure = true;
   } catch (e) {
     broken =
       e instanceof Error && /picture/.test(e.message) ? "picture" : "view";
     reading = true;
+    arrived();
     paint();
   }
 }

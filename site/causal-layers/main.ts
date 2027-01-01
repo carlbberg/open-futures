@@ -1,6 +1,7 @@
 import "@fontsource-variable/karla/index.css";
 import "./style.css";
 import { face, type Icon } from "../shared/options";
+import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { layers, type Dive } from "./data";
@@ -75,12 +76,14 @@ async function fetchPlaces(): Promise<void> {
     await sea.load(i, p);
     moved = true;
     document.body.classList.add("wet");
+    arrived();
   }
 }
 function fail(why?: unknown): void {
   if (why instanceof Error) console.warn(why.message);
   sea = null;
   reading = true;
+  arrived();
   draw();
 }
 /** A phone can take the picture away while somebody is somewhere else, and give it back later. */

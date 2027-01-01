@@ -37,6 +37,11 @@ body.dark {
   width: 100%;
   height: 100%;
   touch-action: none;
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+.arrived #view {
+  opacity: 1;
 }
 h1,
 h2 {

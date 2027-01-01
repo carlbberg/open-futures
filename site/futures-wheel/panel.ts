@@ -1,8 +1,9 @@
 import type { Lang } from "../shared/lang";
 import { el, out } from "../shared/dom";
 import { describe, known, mark, signals } from "../shared/evidence";
+import { ways } from "../shared/ways";
 import { wheel, type Item, type Meeting } from "./data";
-import type { Spot } from "./pond";
+import { INKS, type Spot } from "./pond";
 import { WORDS } from "./words";
 
 const button = (label: string, act: () => void, kind = ""): HTMLElement =>
@@ -15,19 +16,70 @@ export interface Acts {
   print: () => void;
 }
 
-export function spotPanel(s: Spot, lang: Lang, acts: Acts): Node[] {
+/** A drop in the ink of its stone. Each step away from the stone it is smaller, as on the water. */
+const drop = (s: Spot, level: number): HTMLElement => {
+  const [dark, , light] = INKS[s.stone % INKS.length] ?? [];
+  return el("i", {
+    class: "drop",
+    "aria-hidden": "true",
+    style: `--size:${String(17 - level * 3)}px;--dark:${dark ?? "currentColor"};--light:${light ?? "transparent"}`,
+  });
+};
+
+/**
+ * Where this drop came from: every drop before it, one below the other, down to the title. Each one is a way back.
+ * `came` is true when somebody came from a meeting, which is no part of that path.
+ */
+export function spotPanel(
+  s: Spot,
+  lang: Lang,
+  came: boolean,
+  acts: Acts,
+): Node[] {
+  const w = WORDS[lang];
   const way: Spot[] = [];
   for (let x = s.parent; x; x = x.parent) way.unshift(x);
   const { item } = s;
+  const level = (n: number): string => `--level:${String(n)}`;
   return [
+    ways(
+      mark(!item.prediction, lang),
+      came && { icon: "back", name: w.back, act: acts.back },
+      { icon: "close", name: w.close, act: acts.home },
+    ),
     way.length > 0 &&
       el(
         "nav",
-        { class: "way" },
-        ...way.map((x) => button(x.item.short[lang], () => acts.go(x.item.id))),
+        { class: "trail", "aria-label": w.trail },
+        el(
+          "ol",
+          {},
+          ...way.map((x, i) =>
+            el(
+              "li",
+              { style: level(i) },
+              el(
+                "button",
+                {
+                  type: "button",
+                  title: x.item.short[lang],
+                  click: () => {
+                    acts.go(x.item.id);
+                  },
+                },
+                drop(x, i),
+                el("span", {}, x.item.short[lang]),
+              ),
+            ),
+          ),
+        ),
       ),
-    mark(!item.prediction, lang),
-    el("h2", { tabindex: "-1" }, item.short[lang]),
+    el(
+      "h2",
+      { tabindex: "-1", class: "here", style: level(way.length) },
+      way.length > 0 && drop(s, way.length),
+      el("span", {}, item.short[lang]),
+    ),
     el(
       "p",
       { class: "why" },
@@ -47,7 +99,6 @@ const actions = (
     "div",
     { class: "acts" },
     link,
-    button(w.back, acts.back),
     button(w.another, acts.home, "main"),
     button(w.keep, acts.print),
   );
@@ -61,7 +112,11 @@ export function meetPanel(
 ): Node[] {
   const w = WORDS[lang];
   return [
-    el("p", { class: "kind" }, `${w.meet}: ${names.join(" + ")}`),
+    ways(el("p", { class: "kind" }, `${w.meet}: ${names.join(" + ")}`), {
+      icon: "close",
+      name: w.close,
+      act: acts.home,
+    }),
     mark(true, lang),
     el("h2", { tabindex: "-1" }, t.short[lang]),
     el("p", { class: "why" }, describe(null, lang, t.says, t.because)),

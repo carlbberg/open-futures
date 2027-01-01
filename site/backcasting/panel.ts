@@ -1,6 +1,7 @@
 import type { Lang } from "../shared/lang";
 import { el, out } from "../shared/dom";
 import { describe, known, mark, signals } from "../shared/evidence";
+import { ways } from "../shared/ways";
 import { data, type Light, type Sign, type Way } from "./data";
 import type { Stop } from "./walk";
 import { WORDS } from "./words";
@@ -215,11 +216,22 @@ export function stopPanel(
       "div",
       { class: "moves" },
       button(next, () => acts.go(at + 1), "main"),
-      at > 0 && button(w.before, () => acts.go(at - 1)),
+    );
+  const head = (words: string): HTMLElement =>
+    ways(
+      el("p", { class: "place" }, words),
+      at > 0 && {
+        icon: "back",
+        name: w.before,
+        act: () => {
+          acts.go(at - 1);
+        },
+      },
+      { icon: "close", name: w.again, act: acts.home },
     );
   if (stop.at === "end")
     return [
-      el("p", { class: "place" }, w.end),
+      head(w.end),
       card(
         false,
         mark(false, lang),
@@ -237,21 +249,21 @@ export function stopPanel(
   if (stop.at === "sign") {
     const s = way.signs[stop.i] as Sign;
     return [
-      el("p", { class: "place" }, w.sign(stop.i + 1, way.signs.length)),
+      head(w.sign(stop.i + 1, way.signs.length)),
       stopCard(s, way, lang, title(s.short[lang])),
       moves(w.next),
     ];
   }
   if (stop.at === "against")
     return [
-      el("p", { class: "place" }, w.against),
+      head(w.against),
       stopCard(way.against, way, lang, title(way.against.short[lang])),
       moves(w.next),
     ];
   const open = way.signs.filter((s) => s.light !== "burns");
   const mine = open.find((s) => s.id === watched);
   return [
-    el("p", { class: "place" }, w.today),
+    head(w.today),
     title(w.look),
     el("p", {}, w.lookLead),
     el(
@@ -278,12 +290,7 @@ export function stopPanel(
         el("p", {}, w.chosen),
       ),
     el("p", { class: "tip" }, way.today[lang]),
-    el(
-      "div",
-      { class: "moves" },
-      button(w.again, acts.home, "main"),
-      button(w.before, () => acts.go(at - 1)),
-    ),
+    el("div", { class: "moves" }, button(w.again, acts.home, "main")),
   ].filter((x): x is HTMLElement => Boolean(x));
 }
 

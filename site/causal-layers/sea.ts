@@ -4,6 +4,7 @@
  * ground, the beams, the dust, the fish and the surface seen from below. So the same place can lie in another sea.
  */
 import { BOTTOM } from "./dive";
+import { coming } from "../shared/arrive";
 import type { Place } from "./places";
 
 /** The bottom with the other story. It lies where the first one does, so the two can change places. */
@@ -304,7 +305,7 @@ export class Sea {
         place.far,
         place.clear,
         ...(place.exact ? [place.exact] : []),
-      ].map(picture),
+      ].map((url) => coming(picture(url))),
     );
     // The page turned while the pictures were on their way, so others are wanted now.
     if (round !== this.round) return;
