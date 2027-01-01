@@ -560,7 +560,7 @@ button.word:hover {
   opacity: 0;
   transition: opacity 0.4s;
 }
-#line .on span,
+/* The words say where somebody is. The names come for whoever looks for another layer. */
 #line:hover span,
 #line:focus-within span {
   opacity: 1;

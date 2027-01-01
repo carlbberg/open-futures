@@ -572,7 +572,14 @@ function frame(now: number): void {
       ? [shaded * 0.9, 0, free() - (dive ? 0.07 : 0.16)]
       : [
           shaded * 0.92,
-          innerHeight < 521 ? (goal === 0 ? 0.76 : 0.56) : 0.46,
+          innerHeight < 521
+            ? goal === 0
+              ? 0.76
+              : 0.56
+            : // The sand is bright, and the largest words stand on it.
+              goal === BOTTOM
+              ? 0.54
+              : 0.46,
           2,
         ],
     time: calm ? 12 : clock,

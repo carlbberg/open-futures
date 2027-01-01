@@ -71,7 +71,9 @@ def slab(name, size, mat, r=.01, at=(0, 0, 0)):
     bmesh.ops.bevel(k, geom=k.edges[:], offset=r, segments=5, profile=.5, affect="EDGES", clamp_overlap=True); m = bpy.data.meshes.new(name); k.to_mesh(m); k.free(); m.materials.append(mat); m.shade_smooth(); o = bpy.data.objects.new(name, m); o.location = at; return o
 def phone():
     """There is no scan of a telephone that fits in a hand, so this one is built: metal, glass, and a light screen."""
-    b = bpy.data.collections.new("phone"); b.objects.link(slab("body", (.74, .07, 1.5), plain("metal", (.55, .57, .6), .25, 1), .03)); glass = plain("screen", (.05, .16, .30), .04, glow=.35); b.objects.link(slab("glass", (.69, .02, 1.45), glass, .009, (0, -.032, 0)))
+    b = bpy.data.collections.new("phone"); b.objects.link(slab("body", (.74, .07, 1.5), plain("metal", (.62, .64, .68), .22, 1), .034)); b.objects.link(slab("glass", (.70, .02, 1.46), plain("black", (.004, .004, .006), .04), .009, (0, -.030, 0)))
+    b.objects.link(slab("screen", (.65, .006, 1.36), plain("screen", (.86, .90, .94), .12, glow=.5), .002, (0, -.040, 0))); mine, yours = plain("screen mine", (.05, .32, .85), .2, glow=.5), plain("screen yours", (.62, .67, .73), .2, glow=.4)
+    for z, wide, side in ((.48, .36, -1), (.34, .44, -1), (.17, .34, 1), (.03, .42, 1), (-.14, .46, -1), (-.28, .28, -1), (-.45, .38, 1)): b.objects.link(slab("words", (wide, .006, .095), yours if side < 0 else mine, .0029, (side * (.60 - wide) / 2, -.045, z)))
     return b
 
 # ---------- Open water: nothing stands on anything ----------
@@ -79,8 +81,8 @@ def phone():
 def open_water():
     look_from((0, 0, 0), 0)
     # On a phone each thing has its name next to it. On a wide page the name stands below it.
-    P = [((.24, .155), (.67, .15)), ((.76, .275), (.32, .285)), ((.24, .405), (.67, .41))] if TALL else [((.50, .27), (.50, .44)), ((.74, .44), (.74, .655)), ((.50, .68), (.50, .86))]
-    Q = [((.27, .20), (.70, .19)), ((.70, .36), (.29, .385))] if TALL else [((.54, .36), (.54, .63)), ((.79, .55), (.79, .83))]
+    P = [((.24, .155), (.67, .105)), ((.76, .275), (.30, .262)), ((.24, .405), (.67, .425))] if TALL else [((.50, .27), (.50, .44)), ((.74, .44), (.74, .655)), ((.50, .68), (.50, .86))]
+    Q = [((.27, .20), (.70, .145)), ((.70, .36), (.27, .385))] if TALL else [((.54, .36), (.54, .63)), ((.79, .55), (.79, .83))]
     far = 7.0; big = lambda k=1.0: k * (1.02 if TALL else 1.52)
     SETS = {
         ("doctor", "systems"): [("medical_box", 1.1, (1.15, -.15, .45), dict(val=1.5)), ("plastic_monobloc_chair_01", 1.25, (.16, -.2, .6), {}), ("alarm_clock_01", 1.05, (.08, .14, -.35), dict(val=1.2))],
