@@ -42,7 +42,7 @@ const SIZE: Record<string, { half: number; low?: number }> = {
   teeth: { half: 0.05 },
   chest: { half: 0.04 },
   bed: { half: 0.062 },
-  whale: { half: 0.06, low: 0.565 },
+  whale: { half: 0.06, low: 0.552 },
   moon: { half: 0.047 },
   tree: { half: 0.05 },
 };

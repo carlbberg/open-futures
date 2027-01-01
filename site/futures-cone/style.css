@@ -302,7 +302,7 @@ body:not(.ready) .turn {
 }
 .label.ring:not(:hover, :focus-visible)::after {
   top: calc(50% - 9px);
-  left: calc(50% - 9px);
+  left: calc(var(--stem, 50%) - 9px);
   width: 18px;
   height: 18px;
   border: 2px dashed var(--pale);
@@ -335,7 +335,7 @@ body:not(.ready) .turn {
 }
 #helm p {
   display: grid;
-  max-width: 46em;
+  max-width: 56em;
   margin: 0;
   color: var(--soft);
   font-size: 13.5px;
@@ -349,6 +349,10 @@ body:not(.ready) .turn {
 }
 #helm .legend {
   color: var(--pale);
+}
+/* The dark has its own words, and these stand in the light. */
+.past #helm :is(.method, .changed) {
+  display: none;
 }
 #found {
   margin-bottom: 4px;
@@ -682,9 +686,11 @@ li small {
   #helm {
     bottom: 10px;
   }
+  .past #intro {
+    width: 34vw;
+  }
   #intro .story,
-  #helm span:not(#found, .legend, .changed, .past .line),
-  .past #helm .changed {
+  #helm span:not(#found, .legend, .changed, .past .line) {
     display: none;
   }
   #helm p {

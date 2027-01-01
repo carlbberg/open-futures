@@ -151,7 +151,7 @@ def alive(box):
             for k, v in (("Metallic", 0), ("Roughness", .34), ("Coat Weight", .8), ("Coat Roughness", .12)):
                 for x in list(p.inputs[k].links): l.remove(x)
                 p.inputs[k].default_value = v
-            for x in [x for x in n if x.type == "NORMAL_MAP"]: x.inputs["Strength"].default_value = .35
+            for x in [x for x in n if x.type == "NORMAL_MAP"]: x.inputs["Strength"].default_value = .7
             g, sp, t, mix = n.new("ShaderNodeNewGeometry"), n.new("ShaderNodeSeparateXYZ"), n.new("ShaderNodeMapRange"), n.new("ShaderNodeMix")
             l.new(g.outputs["Normal"], sp.inputs[0]); l.new(sp.outputs["Z"], t.inputs["Value"]); t.interpolation_type = "SMOOTHSTEP"
             for k, v in (("From Min", -.75), ("From Max", .05), ("To Min", .85), ("To Max", 0)): t.inputs[k].default_value = v

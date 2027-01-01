@@ -79,6 +79,8 @@ const now = {
 /** The middle of the view while nothing is open. */
 let pan = 0.35;
 let dirty = true;
+/** From right to left, because the dark is most crowded on its right. */
+const hung = [...puts].sort((a, b) => b.slot.x - a.slot.x);
 /** When somebody last did something. After a while, the sea saves their battery. */
 let touched = performance.now();
 
@@ -88,7 +90,7 @@ const short = (): boolean => innerHeight < 480;
 const span = (zoom = 1): number =>
   Math.min(1, canvas.clientWidth / canvas.clientHeight / SCENE.aspect) / zoom;
 /** On a phone on its side, the things in the dark need to be larger to carry their names. */
-const near = (): number => (past && short() ? 1.5 : 1);
+const near = (): number => (past && short() ? 1.2 : 1);
 const clamp = (x: number, a: number, b: number): number =>
   Math.min(Math.max(a, b), Math.max(Math.min(a, b), x));
 
@@ -508,7 +510,7 @@ function frame(t: number): void {
   const ty = p
     ? (p.slot.top + p.slot.foot) / 2 - 0.02
     : near() > 1
-      ? 0.66
+      ? 0.54
       : 0.5;
   now.x += (tx - now.x) * ease(2.6);
   now.y += (ty - now.y) * ease(2.6);
@@ -521,7 +523,7 @@ function frame(t: number): void {
       at: [now.x, now.y],
       zoom: now.zoom,
       time: clock,
-      exposure: 1.5,
+      exposure: 1.62,
       more: {
         beam: [now.aim[0], now.aim[1], now.beam],
         night: now.night,
@@ -569,12 +571,13 @@ function hang(): void {
     const half = (s.half ?? HALF) * 0.8;
     const a = plate?.where(s.x - half, s.top) ?? { x: 0, y: 0 };
     const c = plate?.where(s.x + half, s.low ?? s.foot) ?? a;
-    return [a.x, a.y, c.x - a.x, c.y - a.y];
+    // Names keep six pixels from other names, and may come closer to a thing.
+    return [a.x + 6, a.y + 6, c.x - a.x - 12, c.y - a.y - 12];
   };
   const things = past ? dark.map((p) => box(p.slot)) : [];
   /** What is on the page already. Words never cover other words. */
   const taken: Box[] = [...written];
-  for (const { future: f, slot: s } of puts) {
+  for (const { future: f, slot: s } of hung) {
     const b = tag.get(f.id);
     if (!b) continue;
     const there =
@@ -618,13 +621,25 @@ function hang(): void {
         x = inside(at.x - w / 2 + side * w);
         y = low;
         for (let o = over(x, y); o; o = over(x, y)) y = o[1] - h - 8;
-        fits = y >= highest;
+        // A name too far up would seem to belong to something else.
+        fits = y >= highest && (!own || low - y < canvas.clientHeight * 0.17);
         if (fits) break;
       }
       // No room for a name without covering something: a small ring on the thing itself says that it can be opened.
       if (!fits && own) {
         x = inside(at.x - w / 2);
         y = own[1] + (own[3] - h) / 2;
+        const mid = y + h / 2;
+        b.classList.toggle(
+          "off",
+          written.some(
+            ([tx, ty, tw, th]) =>
+              at.x > tx - 12 &&
+              at.x < tx + tw + 12 &&
+              mid > ty - 12 &&
+              mid < ty + th + 12,
+          ),
+        );
       } else if (!fits) {
         x = inside(at.x - w / 2);
         y = Math.max(highest, low);
