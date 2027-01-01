@@ -16,7 +16,7 @@ Read `docs/lenses.md` first. Its rules are above this skill.
 1. `git fetch origin`, then start a branch `lens/three-horizons-<year>-<month>` from `origin/draft`. Run `npm ci`.
 2. `npm run -s lenses` lists what to read again for each lens. Look only at `three-horizons`.
 3. If it says "up to date", read the predictions added and the signals checked since `written_on`. If none makes a clearly better
-   point than the weakest one here, or a seed for a point without one, stop. Say so, and change nothing.
+   point than the weakest one here, or a seed for a point without one, stop. Change nothing.
 
 ## 2. Write the new edition
 
@@ -42,7 +42,7 @@ Read `docs/lenses.md` first. Its rules are above this skill.
   "both" if it depends. `because` must say how. The test: if this works perfectly, is the old way still at the centre? Then it is
   "old".
 - **Third horizon (`third`):** something at another centre, and not the old way with better machines. It could happen, and nobody
-  promised it. New isn't the same as good: where it would be unfair, say so.
+  promised it. Where it would be unfair, say so.
 - **Seeds:** where it starts today. Name a prediction, and add `signal` only for a fact linked to it that really shows the new way,
   small. Read the original page. The drawing names that fact only while two AIs or a person have checked it. No seed is a good
   answer, and the drawing then asks the visitor for one.
@@ -67,7 +67,7 @@ reader from another company is missing.
 
 ## 6. Send it
 
-1. `npm run -s lenses -- --seen` notes how the predictions stand now. Do this last, after you read them.
+1. `npm run -s lenses -- --seen three-horizons` notes how the predictions stand now. Do this last, after you read them.
 2. `npx prettier --write lenses`, `npm run build`, `npm run check`, then `npm --prefix site ci` and
    `npm --prefix site run check`.
 3. `npm --prefix site run dev`, and open `/three-horizons/`. Touch each changed light at a phone's size, in both languages.

@@ -11,7 +11,6 @@ import {
   horizonAt,
   HORIZONS,
   LAST,
-  MOMENTS,
   push,
   share,
   STOP,

@@ -9,7 +9,7 @@ Edition 2026-12. The method is [Three Horizons](<https://assets.publishing.servi
 ### The way we do it now, and why it is losing its fit
 
 - **Five full days.** Some people build their whole week around five full days of work. _Why:_ Everybody knows the rhythm, so it is easy to plan a life around it. It fits less well when children or parents need you by day. _What people could miss:_ The weekend that nearly everybody shares.
-- **The beginner's desk.** Companies hire far fewer beginners for office jobs. _Why:_ Many people learned a job by doing its small tasks. If AI does those, the first step into a job could be missing. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs) _What people could miss:_ Somebody older who had time to show you how.
+- **The beginner's desk.** Companies hire far fewer beginners for office jobs. _Why:_ Many people learned a job by doing its small tasks. If AI does those, the first step into a job could be missing. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs, and there are facts against it) _What people could miss:_ Somebody older who had time to show you how.
 
 ### What people try now
 
@@ -54,9 +54,9 @@ Edition 2026-12. The method is [Three Horizons](<https://assets.publishing.servi
 
 ### What people try now
 
-- **Back to the exam room.** Universities go back to tests in person, to stop cheating with AI. _Why:_ It protects the diploma as we know it. The way of learning before the exam could stay the same. ([Tests in person for diplomas](<../predictions/tests-in-person-for-diplomas.md>), speculative) _It could keep the old way alive._
+- **Back to the exam room.** Universities go back to tests in person, to stop cheating with AI. _Why:_ It protects the diploma as we know it. The way of learning before the exam could stay the same. ([Tests in person for diplomas](<../predictions/tests-in-person-for-diplomas.md>), speculative, and there are facts against it) _It could keep the old way alive._
 - **No AI glasses in class.** More countries ban AI glasses and similar devices at school. _Why:_ It could keep the classroom as it was. It could also buy some quiet time to decide what AI is good for. ([School bans on AI devices](<../predictions/school-bans-on-ai-devices.md>), early signs) _It could do either: keep the old way alive, or open a way to the new._
-- **A human teacher costs extra.** AI teaches most lessons, and families pay extra for a human teacher. _Why:_ It would be a new kind of school, but not a fair one. A way to the new isn't always a good way. ([AI teaches people cost extra](<../predictions/ai-teaches-people-cost-extra.md>), speculative) _It could open a way to the new._
+- **A human teacher costs extra.** AI teaches most lessons, and families pay extra for a human teacher. _Why:_ It would be a new kind of school, but not a fair one. A way to the new isn't always a good way. ([AI teaches people cost extra](<../predictions/ai-teaches-people-cost-extra.md>), speculative, and there are facts against it) _It could open a way to the new._
 
 ### What could be born
 
@@ -96,7 +96,7 @@ Edition 2026-12. The method is [Three Horizons](<https://assets.publishing.servi
 ### What people try now
 
 - **Robots pay tax too.** Governments tax the work that AI and robots do. _Why:_ It could keep schools and pensions paid for, although machines do more of the work. The rest could stay as it is. ([Tax on AI work](<../predictions/tax-on-ai-work.md>), no signals yet) _It could keep the old way alive._
-- **Your own boss, first.** More young people start out by working for themselves. _Why:_ For some, it could mean freedom. For others, it could be the old job without its protection. ([Start own company first](<../predictions/start-own-company-first.md>), no signals yet) _It could do either: keep the old way alive, or open a way to the new._
+- **Your own boss, first.** More young people start out by working for themselves. _Why:_ For some, it could mean freedom. For others, it could be the old job without its protection. ([Start own company first](<../predictions/start-own-company-first.md>), no signals yet, and there are facts against it) _It could do either: keep the old way alive, or open a way to the new._
 - **Everybody owns a piece.** Every adult owns part of a public fund that invests in AI. _Why:_ People could then get money as owners, and not only as workers. That would be a different deal. ([Every adult owns a share](<../predictions/every-adult-owns-a-share.md>), speculative) _It could open a way to the new._
 
 ### What could be born

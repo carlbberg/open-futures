@@ -201,10 +201,10 @@ else:
 rnd = np.random.default_rng(5)
 def bloom_of(m):
     """The leaves turn into flowers, and more light comes through them. Without this, the asset lays a yellow noise over them."""
-    colour(m, (.74, .50, 1.0), .92 * max(0, M["bloom"] - .3) / .7, 5)
+    colour(m, (.80, .60, .98), .86 * max(0, M["bloom"] - .3) / .7, 4.0)
     for x in m.node_tree.nodes:
         if x.type != "GROUP": continue
-        x.inputs["Translucency"].default_value = .75; t_ = x.node_tree; k = t_.nodes["Mix.001"].inputs["Factor"]
+        x.inputs["Translucency"].default_value = .6; t_ = x.node_tree; k = t_.nodes["Mix.001"].inputs["Factor"]
         if k.links: t_.links.remove(k.links[0])
         k.default_value = 0
 new, mats = own(model("jacaranda_tree", RES, "jacaranda_tree_LOD0"), "new")
@@ -250,7 +250,7 @@ rocks = [model("rock_moss_set_01", part=p) for p in parts("rock_moss_set_01")[:5
 for x, y, k in ((-1.9, 9.2, .55), (-1.2, 9.7, .3), (8.8, 10.8, .5), (2.4, 19, .8), (-10, 12.5, .7), (14, 26, 1.2)):
     place(rocks[q.integers(5)], (x, y, z(near, x, y) - .1), q.uniform(0, 6), k)
 for m in bpy.data.materials:
-    if m.name.startswith("grass_medium"): colour(m, (.74, .50, .19), .8 * (1 - green), 3.2) 
+    if m.name.startswith("grass_medium"): colour(m, (.74, .50, .19), .8 * (1 - green), 3.2); colour(m, (.46, .72, .16), .7 * max(0, green - .4) / .6, 3.0)
 
 tell("meadow")
 # ---------- Woods on the ridges ----------
