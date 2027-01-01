@@ -39,7 +39,7 @@ const glow = (n: Note, far: string): string => {
     const metre = (n.metre * near) / house;
     const colour = name === "no" ? "vec3(1.,.10,.03)" : "vec3(1.,.60,.20)";
     return `{ float d = length((uv-vec2(${x.toFixed(4)},${y.toFixed(4)}))*vec2(1.,${(1 / n.aspect).toFixed(4)}))/${metre.toFixed(6)};
-    c += ${colour}*weight[${String(i)}]*(1.9*exp(-d*d*22.)+.42*exp(-d*3.2)+.07*exp(-d*.8)); }`;
+    c += ${colour}*weight[${String(i)}]*(2.6*exp(-d*d*20.)+.60*exp(-d*3.)+.09*exp(-d*.8)); }`;
   });
   return `vec3 more(vec3 c, vec2 uv, float near){
   float far = ${far}, low = smoothstep(.12,.5,uv.y);
