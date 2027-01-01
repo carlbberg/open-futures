@@ -136,10 +136,12 @@ export const LENSES: [Lens, ...Lens[]] = [
       "pt-BR": "O que está por baixo?",
     },
     line: {
-      en: "The news floats on top. Dive to the habits, the beliefs and the old stories below.",
+      en: "A headline floats on top. Dive to the story that holds it up, change it, and swim up again.",
       "pt-BR":
-        "As notícias flutuam em cima. Mergulhe até os hábitos, as crenças e as histórias antigas lá embaixo.",
+        "Uma manchete boia na superfície. Mergulhe até a história que a sustenta, troque a história e volte.",
     },
+    href: "./causal-layers/",
+    state: { en: "Open, first draft", "pt-BR": "Aberta, em rascunho" },
     fog: ["#1a6f7c", "#06283f"],
     dark: true,
     roam: [1, 1.15, 0.5],
