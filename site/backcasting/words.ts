@@ -4,7 +4,8 @@ import type { Light } from "./data";
 
 const en = {
   ...SAYS.en,
-  lead: "Choose a future. We start there, and walk back to today.",
+  lead: "Choose a future and walk back to today. We imagined the signs and their order.",
+  key: "Each lamp is a sign on the way. It burns if a checked fact shows it.",
   futures: "Futures to start from",
   start: "Start in this future",
   legend: "What the lamps say",
@@ -14,7 +15,12 @@ const en = {
     waits: "It flickers: a record may show it, and waits for a full check.",
     dark: "It is dark: we have no fact that shows it yet.",
   } as Record<Light, string>,
-  red: "The red lantern is the sign that it isn't coming.",
+  /** What a screen reader says after the name of a sign. */
+  states: { burns: "burning", waits: "flickering", dark: "dark" } as Record<
+    Light,
+    string
+  >,
+  red: "The barrier with the red lantern is the sign that it isn't coming.",
   order:
     "The signs and their order are ours. Lamps don't have to light up in a row.",
   end: "The far end of the road",
@@ -37,9 +43,8 @@ const en = {
   predicted:
     "This sign is itself a prediction, so no fact can light it. Here is what the records say.",
   records: "See the records",
-  next: "Walk back",
-  nextToday: "On to today",
-  before: "Further ahead",
+  next: "Towards today",
+  before: "Towards the future",
   stops: "Stops on the road",
   look: "Which sign would you look out for this year?",
   lookLead: "Look up the road. Every lamp that burns is a sign we have seen.",
@@ -47,9 +52,10 @@ const en = {
   again: "Walk another road",
   how: "How this works",
   about:
-    "Backcasting starts in a future and works back to today. Signposts are events that show which way things are going. We use both to ask what we would see on the way.",
+    "Backcasting starts in a future and works back to today. It usually starts from a future that people want. We start from predictions, wanted or not. Signposts are events that show which way things are going. We use both to ask what we would see on the way.",
   method: (by: string, year: number) =>
     `${by} gave backcasting its name, in ${year}:`,
+  idea: "Amory Lovins described the idea in the 1970s.",
   also: "We also read",
   asText: "Text",
   asView: "Picture",
@@ -59,7 +65,8 @@ const en = {
 };
 const pt: typeof en = {
   ...SAYS["pt-BR"],
-  lead: "Escolha um futuro. A gente começa lá e volta andando até hoje.",
+  lead: "Escolha um futuro e volte até hoje. Os sinais e a ordem são imaginação nossa.",
+  key: "Cada luz é um sinal no caminho. Ela acende quando um fato checado mostra o sinal.",
   futures: "Futuros para começar",
   start: "Começar neste futuro",
   legend: "O que as luzes dizem",
@@ -68,13 +75,14 @@ const pt: typeof en = {
     waits: "Piscando: um registro talvez mostre, e espera a checagem completa.",
     dark: "Apagada: ainda não temos um fato que mostre isso.",
   },
-  red: "A lanterna vermelha é o sinal de que não está chegando.",
+  states: { burns: "acesa", waits: "piscando", dark: "apagada" },
+  red: "A barreira com a lanterna vermelha é o sinal de que esse futuro não vem.",
   order:
     "Os sinais e a ordem são nossos. As luzes não precisam acender em fila.",
   end: "O fim da estrada",
   scene: "Imagine:",
   sign: (i, n) => `Sinal ${i} de ${n}, a partir do futuro`,
-  against: "O sinal de que não está chegando",
+  against: "O sinal de que esse futuro não vem",
   today: "Hoje",
   shows: "O fato que acende a luz",
   but: "O que ele não mostra:",
@@ -91,9 +99,8 @@ const pt: typeof en = {
   predicted:
     "Este sinal também é uma previsão, então nenhum fato acende a luz. Veja o que dizem os registros.",
   records: "Ver os registros (em inglês)",
-  next: "Voltar um passo",
-  nextToday: "Chegar a hoje",
-  before: "Mais à frente",
+  next: "Rumo a hoje",
+  before: "Rumo ao futuro",
   stops: "Paradas da estrada",
   look: "Em qual sinal você ficaria de olho este ano?",
   lookLead: "Olhe a estrada. Cada luz acesa é um sinal que já vimos.",
@@ -101,8 +108,9 @@ const pt: typeof en = {
   again: "Andar por outra estrada",
   how: "Como funciona",
   about:
-    "O backcasting começa em um futuro e volta até hoje. Os sinais são acontecimentos que mostrariam para onde vamos. Juntamos os dois para perguntar o que veríamos no caminho.",
+    "O backcasting começa em um futuro e volta até hoje. Ele costuma partir de um futuro que as pessoas querem. Nós partimos de previsões, desejadas ou não. Os sinais são acontecimentos que mostrariam para onde vamos. Juntamos os dois para perguntar o que veríamos no caminho.",
   method: (by, year) => `Quem deu nome ao backcasting foi ${by}, em ${year}:`,
+  idea: "Amory Lovins descreveu a ideia nos anos 1970.",
   also: "Também lemos",
   asText: "Texto",
   asView: "Imagem",

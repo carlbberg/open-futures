@@ -5,7 +5,20 @@ import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { data, type Light } from "./data";
 import { asText, homePanel, lamp, stopPanel, type Acts } from "./panel";
 import { Road } from "./road";
-import { LAMPS, stopsOf, type Stop } from "./walk";
+import {
+  LAMPS,
+  look,
+  pace,
+  poseFrom,
+  poseOf,
+  seconds,
+  stopsOf,
+  stroll,
+  type Layer,
+  type Pose,
+  type Stop,
+  type World,
+} from "./walk";
 import { WORDS } from "./words";
 
 const get = (id: string): HTMLElement =>
@@ -26,7 +39,9 @@ const [top, panel, bar, spots, text, said] = [
   HTMLElement,
 ];
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-const narrow = matchMedia("(max-width: 760px), (max-aspect-ratio: 85/100)");
+const narrow = matchMedia(
+  "(max-width: 760px) and (min-height: 481px), (max-aspect-ratio: 85/100)",
+);
 
 let lang: Lang = firstLang();
 /** Which future, and the stop where somebody is. Null is the first page. */
@@ -45,6 +60,10 @@ const stops = (): Stop[] => {
 const goal = (): number => stop ?? stops().length - 1;
 let s = goal();
 let speed = 0;
+/** A walk of more than one step goes its own way, past the lamps. */
+let long: { from: Pose; to: number; seconds: number; gone: number } | null =
+  null;
+let drawn: Layer[] = [];
 
 // ---------- Words ----------
 
@@ -52,6 +71,7 @@ const acts: Acts = {
   pick(i) {
     chosen = i;
     s = goal();
+    long = null;
     show(false);
     panel
       .querySelector<HTMLElement>('.futures [aria-pressed="true"]')
@@ -70,14 +90,23 @@ const acts: Acts = {
     if (watched) said.textContent = WORDS[lang].chosen;
   },
   home() {
+    if (stop !== null && stop < stops().length - 2) move(stops().length - 1);
     stop = null;
     watched = null;
     show(true);
   },
 };
+/** How many steps in one go are still small steps. */
+const NEAR = 1.3;
 function move(to: number): void {
   const last = stops().length - 1;
   stop = Math.min(last, Math.max(0, to));
+  const steps = Math.abs(stop - s);
+  if (road && drawn.length > 0 && !still.matches && (long || steps > NEAR)) {
+    const from = poseFrom(world(road), drawn);
+    long = { from, to: stop, seconds: seconds(long ? 2 : steps), gone: 0 };
+    speed = 0;
+  }
   show(true);
   loadRest();
 }
@@ -144,14 +173,15 @@ function show(arrive: boolean): void {
   }
 
   // One small lamp for each stop, from the future on the left to today on the right.
+  const state = (l: Light = "dark"): string => `, ${w.states[l]}`;
   const label = (x: Stop): string =>
     x.at === "end"
       ? w.end
       : x.at === "today"
         ? w.today
         : x.at === "against"
-          ? w.against
-          : `${w.sign(x.i + 1, way?.signs.length ?? 0)}: ${way?.signs[x.i]?.short[lang] ?? ""}`;
+          ? w.against + state(way?.against.light)
+          : `${w.sign(x.i + 1, way?.signs.length ?? 0)}: ${way?.signs[x.i]?.short[lang] ?? ""}${state(way?.signs[x.i]?.light)}`;
   bar.setAttribute("aria-label", w.stops);
   bar.hidden = !way;
   if (way)
@@ -258,6 +288,8 @@ function lights(): { lamps: Light[]; no: Light } {
   return { lamps, no: way?.against.light ?? "dark" };
 }
 
+const world = (r: Road): World =>
+  r.world(narrow.matches ? [0.5, 0.25] : [0.67, 0.42]);
 const start = performance.now();
 let before = 0;
 let asked = 0;
@@ -272,10 +304,20 @@ function frame(at: number): void {
   const dt = Math.min(0.2, Math.max(0.001, t - before));
   before = t;
   const to = goal();
-  if (still.matches) s = to;
-  else if (!held) {
-    // A step is slow, like a real one. The way to the far end goes faster.
-    const pull = Math.abs(to - s) > 1.6 ? 1.5 : 2.6;
+  const w = world(road);
+  if (still.matches) {
+    s = to;
+    long = null;
+  } else if (long) {
+    // The walk waits until the places on the way are there.
+    if (rest === "here" || t > 12) long.gone += dt;
+    if (long.gone >= long.seconds) {
+      s = long.to;
+      long = null;
+    }
+  } else if (!held) {
+    // A step is slow, like a real one.
+    const pull = 2.6;
     speed += (pull * pull * (to - s) - 2 * pull * speed) * dt;
     s += speed * dt;
     if (Math.abs(to - s) < 0.0008 && Math.abs(speed) < 0.002)
@@ -288,22 +330,43 @@ function frame(at: number): void {
   for (const i of [0, 1, 2] as const)
     dusk[i] +=
       (evening[i] - dusk[i]) * (still.matches ? 1 : 1 - Math.exp(-dt * 1.5));
+  const list = stops();
+  drawn = long
+    ? stroll(
+        w,
+        long.from,
+        poseOf(w, list[long.to] as Stop),
+        pace(long.gone / long.seconds),
+      )
+    : look(w, list, s);
   road.draw({
     ...lights(),
-    stops: stops(),
-    s,
-    goal: narrow.matches ? [0.5, 0.25] : [0.67, 0.42],
+    layers: drawn,
+    way: chosen,
     eye,
     dusk,
     time: t,
     still: still.matches,
   });
-  const calm = held === null && Math.abs(to - s) < 0.25;
+  // How high the whole picture is, in pixels of the page.
+  const tall = Math.max(innerHeight, innerWidth / 1.78);
+  const calm = !long && held === null && Math.abs(to - s) < 0.25;
   for (const b of spots.children as HTMLCollectionOf<HTMLElement>) {
     const p = calm ? road.where(b.dataset.spot ?? "") : null;
     b.hidden = !p;
-    if (p)
-      b.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
+    if (!p) continue;
+    b.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
+    // The name stays above the top of the lamp, however near that is, and inside the page.
+    b.dataset.half ||= String(
+      (b.firstElementChild as HTMLElement).offsetWidth / 2,
+    );
+    const half = Number(b.dataset.half);
+    const side = Math.min(innerWidth - half - 8, Math.max(half + 8, p.x)) - p.x;
+    const size = b.dataset.spot === "no" ? 0.12 : 0.165;
+    const over = p.near * size * (drawn[0]?.zoom ?? 1) * tall - 34;
+    const up = Math.max(0, Math.min(over, p.y - 34 - 28 - 58));
+    b.style.setProperty("--up", `${up.toFixed(1)}px`);
+    b.style.setProperty("--side", `${side.toFixed(1)}px`);
   }
   if (!still.matches) wake();
 }
@@ -336,7 +399,7 @@ addEventListener("pointermove", (e) => {
     (held.y - e.clientY) / (innerHeight * 0.45) +
     (held.x - e.clientX) / (innerWidth * 0.7);
   if (Math.abs(by) > 0.04) dragged = true;
-  if (!dragged || still.matches) return;
+  if (!dragged || still.matches || long) return;
   s = Math.min(stops().length - 1, Math.max(0, held.s + by));
   speed = 0;
   wake();
@@ -360,8 +423,10 @@ const letGo = (e: PointerEvent): void => {
 addEventListener("pointerup", letGo);
 addEventListener("pointercancel", letGo);
 
+/** One flick is one step. It goes on for a while, so the next step needs a moment of silence first. */
 let rolled = 0;
 let rolledAt = 0;
+let stepped = false;
 addEventListener(
   "wheel",
   (e) => {
@@ -371,13 +436,14 @@ addEventListener(
       panel.scrollHeight > panel.clientHeight + 2
     )
       return;
-    const t = performance.now();
-    if (t - rolledAt < 700) return;
-    rolled =
-      (Math.sign(rolled) === Math.sign(e.deltaY) ? rolled : 0) + e.deltaY;
-    if (Math.abs(rolled) < 50) return;
+    const t = e.timeStamp;
+    if (t - rolledAt > 150) [rolled, stepped] = [0, false];
+    rolledAt = t;
+    if (stepped) return;
+    rolled += e.deltaY;
+    if (Math.abs(rolled) < 40) return;
+    stepped = true;
     move(stop + Math.sign(rolled));
-    [rolled, rolledAt] = [0, t];
   },
   { passive: true },
 );
@@ -403,45 +469,62 @@ addEventListener("keydown", (e) => {
 
 // ---------- Begin ----------
 
-let rest: Promise<void> | null = null;
-/** The two pictures farther up the road come when today is on the page. */
+/** The pictures farther up the road come when today is on the page. */
+let rest: "no" | "coming" | "here" = "no";
 function loadRest(): void {
   const r = road;
-  if (!r || rest) return;
-  rest = r
-    .open("A")
-    .then(() => r.open("B"))
-    .then(wake, () => {
-      rest = null;
-    });
+  if (!r || rest !== "no") return;
+  rest = "coming";
+  Promise.all((["B", "A", "E"] as const).map((x) => r.open(x))).then(
+    () => {
+      if (road === r) rest = "here";
+      wake();
+    },
+    () => {
+      if (road === r) rest = "no";
+    },
+  );
+}
+/** Takes the road away and draws it again, for a phone that was turned or that took the memory back. */
+let tries = 0;
+let began = 0;
+function again(): void {
+  road?.close();
+  road = null;
+  rest = "no";
+  long = null;
+  s = goal();
+  begin().then(loadRest, noRoad);
+}
+function noRoad(e: unknown): void {
+  console.warn(e);
+  road = null;
+  reading = true;
+  all();
 }
 async function begin(): Promise<void> {
-  const r = new Road(stage);
+  const r: Road = new Road(stage, () => {
+    // All the pictures of a road are lost at once. The first one speaks for them.
+    if (road !== r) return;
+    r.close();
+    road = null;
+    if (performance.now() - began > 20000) tries = 0;
+    // A device that does this again and again can't draw the road.
+    if (++tries < 4) setTimeout(again, 400);
+    else noRoad("The device keeps taking the road away.");
+  });
   await r.open("C");
   road = r;
+  began = performance.now();
   document.body.classList.add("ready");
   heading();
   wake();
   setTimeout(loadRest, 600);
 }
 all();
-if (data.roads.length > 0)
-  begin().catch((e: unknown) => {
-    console.warn(e);
-    road = null;
-    reading = true;
-    all();
-  });
+if (data.roads.length > 0) begin().catch(noRoad);
 addEventListener("resize", () => {
-  if (road?.turned()) {
-    road.close();
-    road = null;
-    rest = null;
-    begin().catch(() => {
-      reading = true;
-      all();
-    });
-  }
+  if (road?.turned()) again();
   measure();
   wake();
 });

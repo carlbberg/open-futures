@@ -1,6 +1,6 @@
 import type { Lang } from "../shared/lang";
 import { el, out } from "../shared/dom";
-import { known } from "../shared/evidence";
+import { known, type About } from "../shared/evidence";
 import { data, type Light, type Sign, type Way } from "./data";
 import type { Stop } from "./walk";
 import { WORDS } from "./words";
@@ -17,18 +17,29 @@ export interface Acts {
 const button = (label: string, act: () => void, kind = ""): HTMLElement =>
   el("button", { type: "button", class: kind, click: act }, label);
 
+const LAMP = `<path class="post" d="M10 20v13M6.5 33h7M10 1v2.4"/><path class="glass" d="M6.8 5h6.4l2 8.6-2.4 4.6H7.2l-2.4-4.6z"/>`;
+/** The sign that says no has a form of its own, so that nobody needs to see red. */
+const BARRIER = `<path class="post" d="M4.5 17v16M15.5 17v16"/><path class="board" d="M-1.5 17h23v7h-23z"/><path class="stripe" d="M1.5 24l4-7M8 24l4-7M14.5 24l4-7"/><path class="glass" d="M6.6 6h6.8l1.4 5-1.4 5H6.6l-1.4-5z"/><path class="post" d="M8 6a2 2 0 0 1 4 0"/>`;
 /** A small street lamp that says the same as the one on the road. */
 export function lamp(light: Light, red = false): HTMLElement {
   const box = el("span", {
     class: `lamp ${light}${red ? " red" : ""}`,
     "aria-hidden": "true",
   });
-  box.innerHTML = `<svg viewBox="0 0 20 34"><path class="post" d="M10 20v13M6.5 33h7M10 1v2.4"/><path class="glass" d="M6.8 5h6.4l2 8.6-2.4 4.6H7.2l-2.4-4.6z"/></svg>`;
+  box.innerHTML = `<svg viewBox="0 0 20 34">${red ? BARRIER : LAMP}</svg>`;
   return box;
 }
 /** Solid for a prediction from the records, broken for what we imagined. The words say it too. */
 const card = (ours: boolean, ...inside: Node_[]): HTMLElement =>
   el("div", { class: ours ? "card ours" : "card known-card" }, ...inside);
+/** The records of a prediction. On a stop of the walk, what still waits is folded into the list of what is checked. */
+function folded(p: About, lang: Lang): HTMLElement {
+  const box = known(p, lang, false);
+  const list = box.querySelector("details");
+  const waits = list?.nextElementSibling;
+  if (list && waits?.matches("p")) list.append(waits);
+  return box;
+}
 const origin = (ours: boolean, lang: Lang): HTMLElement =>
   el("p", { class: "origin" }, ours ? WORDS[lang].ours : WORDS[lang].known);
 
@@ -82,7 +93,7 @@ function signCard(
     title,
     el("p", { class: "says" }, s.says[lang]),
     s.prediction ? el("p", {}, w.predicted) : light(s, way, lang, red),
-    s.prediction && known(s.prediction, lang, false),
+    s.prediction && folded(s.prediction, lang),
     el(
       "p",
       { class: "why" },
@@ -114,6 +125,7 @@ export function homePanel(chosen: number, lang: Lang, acts: Acts): Node[] {
         ),
       ),
     ),
+    el("p", { class: "key" }, lamp("burns"), w.key),
     card(
       false,
       origin(false, lang),
@@ -151,7 +163,7 @@ function method(lang: Lang): HTMLElement[] {
       {},
       `${w.method(data.method.by, data.method.year)} `,
       out("Energy backcasting", data.method.url),
-      ".",
+      `. ${w.idea}`,
     ),
     el("p", {}, `${w.also}:`),
     el(
@@ -196,7 +208,7 @@ export function stopPanel(
         false,
         origin(false, lang),
         title(way.says[lang]),
-        known(way.prediction, lang, false),
+        folded(way.prediction, lang),
       ),
       card(
         true,
@@ -217,7 +229,7 @@ export function stopPanel(
     return [
       el("p", { class: "place" }, w.against),
       signCard(way.against, way, lang, true, title(way.against.short[lang])),
-      moves(w.nextToday),
+      moves(w.next),
     ];
   const open = way.signs.filter((s) => s.light !== "burns");
   const mine = open.find((s) => s.id === watched);

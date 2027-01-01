@@ -33,7 +33,7 @@ at = lambda x, y: float(land(np.array(float(x)), np.array(float(y))))
 # y of the lamp, and its side of the road.
 LAMPS = [(8.5, 1), (17, -1), (28, 1), (41, -1), (56, 1), (73, -1)]
 STANDS = {  # where the eye is (from the middle of the road, and along it), where it looks, its lens, and how low the horizon lies
-    "E": ((.15, 71), (-5.6, 104), 27, .585), "e": ((.15, 71), (.6, 104), 20, .30),
+    "E": ((.15, 71), (-5.6, 104), 27, .585), "e": ((.15, 71), (.6, 104), 25, .32),
     "C": ((-.75, -1.6), (-2.6, 26), 27, .585), "B": ((-.35, 18.5), (-2.2, 46), 27, .585), "A": ((.0, 44.5), (-2.4, 72), 27, .585),
     "c": ((-.3, -1.6), (.35, 26), 20, .30), "b": ((.0, 18.5), (.4, 46), 20, .30), "a": ((.1, 44.5), (.0, 72), 20, .30),
 }
@@ -83,12 +83,19 @@ LIT, HEADS = zip(*(lamp(i + 1, *k) for i, k in enumerate(LAMPS)))
 # ---------- The house at the end ----------
 def room(k):
     """What a passer-by sees of a room in the evening: a lamp, a warm wall, curtains, and something on the sill."""
-    w, h = 96, 144; g = np.random.default_rng(40 + k); u, v = np.meshgrid((np.arange(w) + .5) / w, (np.arange(h) + .5) / h)  # v goes up.
+    w, h = 192, 288; g = np.random.default_rng(40 + k); u, v = np.meshgrid((np.arange(w) + .5) / w, (np.arange(h) + .5) / h)  # v goes up.
     lx, ly = g.uniform(.35, .65), g.uniform(.5, .62); far = np.hypot((u - lx) * .7, v - ly)
     c = (.20 + .85 * np.exp(-(far / .34) ** 2))[..., None] * np.array([1, .60, .27]); c[(np.abs(u - lx) < .10 + (ly - v) * .25) & (np.abs(v - ly) < .07)] = (1.5, 1.05, .55)
     side = np.minimum(u, 1 - u); edge = .17 + .07 * np.sin(v * 2.2 + k); folds = .62 + .30 * np.sin(u * 95 + k)
     c = np.where((side < edge)[..., None], (folds * (.34 + .25 * np.exp(-(far / .4) ** 2)))[..., None] * np.array([1, .50, .22]), c)
-    for px in g.uniform(.3, .7, 2): c[(np.hypot((u - px) * .8, v - .17) < g.uniform(.05, .09)) | ((np.abs(u - px) < .035) & (v < .14))] = (.05, .035, .02)
+    x, y = (u - (.34 if k % 2 else .64)) * .68, v; dark = np.zeros_like(u, bool)  # Upright, in parts of the height.
+    if k in (0, 3, 9):  # A plant in a pot.
+        dark |= (np.abs(x) < .045 + y * .12) & (y < .10)
+        for a in np.linspace(-1.25, 1.25, 9): t = g.uniform(.13, .23); q = x * math.cos(a) - (y - .09) * math.sin(a); r = x * math.sin(a) + (y - .09) * math.cos(a); dark |= (r > 0) & (r < t) & (np.abs(q - r * r * .5) < .018 * np.sin(np.clip(r / t, 0, 1) * math.pi) + .004)
+    if k == 1:  # A cat that waits for somebody.
+        dark |= (np.hypot(x / .075, (y - .07) / .12) < 1) | (np.hypot(x - .012, y - .215) < .046) | ((np.abs(np.abs(x - .012) - .028) < (.285 - y) * .35) & (y > .225) & (y < .285)) | ((np.abs(y - .018) < .012) & (x > 0) & (x < .16))
+    if k in (2, 10): dark |= (np.abs(x) < .09) & (y < .035) | (np.abs(x + .01) < .075) & (y < .065) & (y > .037)  # Books.
+    c[dark] = (.05, .035, .02)
     i = bpy.data.images.new(f"room{k}", w, h, float_buffer=True); i.pixels.foreach_set(np.concatenate([c, np.ones((h, w, 1))], -1).astype(np.float32).ravel()); i.pack()
     m = plain(f"home{k}", (.02, .02, .025), .12); n = m.node_tree.nodes; t = n.new("ShaderNodeTexImage"); t.image = i; q = n["Principled BSDF"]
     m.node_tree.links.new(t.outputs["Color"], q.inputs["Emission Color"]); q.inputs["Emission Strength"].default_value = .95; HOME.append(m); return m
@@ -282,7 +289,7 @@ def shot(where):
         i.pixels.foreach_set(np.concatenate([a[::-1], np.ones((H, W, 1))], -1).astype(np.float32).ravel()); s = bpy.context.scene; s.render.image_settings.file_format = "PNG"; i.save_render(str(OUT / "glass.png"), scene=s)
         g = Image.open(OUT / "glass.png").convert("RGB"); wide = H * 1.4; left = W * .5 - wide * .5; g.crop((int(left), 0, int(left + wide), H)).resize((1400, 1000), Image.LANCZOS).save(PLACE.parent / "glass.webp", quality=80, method=6)
     notes = PLACE / "road.json"; every = json.loads(notes.read_text()) if notes.exists() else {}
-    every[name] = {"lights": list(lit), "aspect": round(W / H, 4), "white": white, "spots": {**{f"lamp{i + 1}": spot(h) for i, h in enumerate(HEADS) if i + 1 >= seen}, "home": spot((hx + .6, FRONT, at(hx, 104) + 3.4)), **({"no": spot(NO_HEAD)} if seen == 1 else {})}}
+    every[name] = {"lights": list(lit), "aspect": round(W / H, 4), "white": white, "metre": round(1 / 2 / fx / -float((np.linalg.inv(m) @ np.array([hx + .6, FRONT, at(hx, 104) + 3.4, 1]))[2]), 6), "spots": {**{f"lamp{i + 1}": spot(h) for i, h in enumerate(HEADS) if i + 1 >= seen}, "home": spot((hx + .6, FRONT, at(hx, 104) + 3.4)), **({"no": spot(NO_HEAD)} if seen == 1 else {})}}
     notes.write_text(json.dumps(dict(sorted(every.items())), indent=2) + "\n")
 long, short = max(W, H), min(W, H)
 for where in WHERE.split(","):
