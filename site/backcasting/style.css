@@ -58,9 +58,9 @@ body.reading {
     linear-gradient(
       to right,
       #12121af2 0,
-      #12121ae0 min(26vw, 380px),
-      #12121ab3 min(36vw, 500px),
-      #12121a00 min(58vw, 860px)
+      #12121ae0 min(29vw, 390px),
+      #12121aa6 min(38vw, 490px),
+      #12121a00 min(51vw, 720px)
     );
 }
 .reading #road,
