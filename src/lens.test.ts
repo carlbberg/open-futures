@@ -161,6 +161,13 @@ describe("the futures wheel", () => {
     expect(seen?.shown.map((s) => s.effect)).toContain("weakens");
   });
 
+  it("goes on when a record with a translated title is withdrawn", () => {
+    const w = copy();
+    newest(w).titles["sig-19990101-gone"] = "Um registro que saiu";
+    expect(lensProblems(w, out)).toEqual([]);
+    expect(lensWarnings(w, out).join()).toContain("sig-19990101-gone");
+  });
+
   it("is a draft until a person approves it", () => {
     const w = copy();
     newest(w).approved_by = null;
