@@ -5,7 +5,7 @@ import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { Plate } from "../shared/plate";
 import { valley, type Item } from "./data";
 import { asText, itemPanel } from "./panel";
-import { files, PLACES, spots, type Pictures } from "./place";
+import { files, GAIN, PLACES, spots, type Pictures } from "./place";
 import {
   between,
   horizonAt,
@@ -154,7 +154,7 @@ function paint(): void {
     const zoom = shown.name === "wide" ? 1.045 : 1.02;
     plate.draw(
       {
-        weights: w.map((x, i) => x * (shown.white[i] ?? 1)),
+        weights: w.map((x, i) => x * (shown.white[i] ?? 1) * (GAIN[i] ?? 1)),
         at: [0.5 + (t / LAST - 0.5) * 0.04, shown.name === "wide" ? 0.52 : 0.5],
         zoom,
         time: seconds,

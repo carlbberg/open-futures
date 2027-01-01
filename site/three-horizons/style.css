@@ -185,6 +185,25 @@ a {
   width: min(33vw, 480px);
   animation: come 1.2s both;
 }
+/* Bright air behind the words by day, and dark air by night, so that they read over the hills too. */
+.sign::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -60px -70px -50px;
+  background: radial-gradient(
+    closest-side,
+    rgb(245 242 232 / 0.62) 30%,
+    transparent
+  );
+}
+.night .sign::before {
+  background: radial-gradient(
+    closest-side,
+    rgb(20 26 36 / 0.5) 30%,
+    transparent
+  );
+}
 .sign.intro,
 .sign.first {
   right: calc(var(--gap) + 2vw);
@@ -209,9 +228,9 @@ a {
   line-height: 1.4;
 }
 .sign .ask {
-  max-width: 17em;
-  margin-top: 26px;
-  font: 400 clamp(22px, 2.1vw, 31px) / 1.22 var(--display);
+  max-width: 20em;
+  margin-top: 18px;
+  font: 400 clamp(21px, 1.95vw, 30px) / 1.22 var(--display);
 }
 .ask small {
   display: block;

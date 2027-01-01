@@ -90,6 +90,9 @@ export const files = (name: Pictures["name"], small: boolean): string[] =>
     return url;
   });
 
+/** How far the eye opens at each moment. */
+export const GAIN: Track = [1.05, 1, 1, 1.15, 1, 1.05, 1.1, 1.7];
+
 /** Where a light hangs. */
 export function spots(
   p: Pictures,
