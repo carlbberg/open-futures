@@ -59,7 +59,7 @@ describe("the walk", () => {
     >;
     for (const s of stops) {
       const shot = shotOf(s);
-      for (const kind of [shot.station, shot.station.toLowerCase()]) {
+      for (const kind of [shot.station, `tall-${shot.station.toLowerCase()}`]) {
         const place = places[kind];
         expect(place, kind).toBeDefined();
         if (shot.aim !== "all")

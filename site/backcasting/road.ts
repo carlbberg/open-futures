@@ -74,7 +74,7 @@ export class Road {
     );
   }
   private name(s: Station): string {
-    return this.kind === "tall" ? s.toLowerCase() : s;
+    return this.kind === "tall" ? `tall-${s.toLowerCase()}` : s;
   }
   private note(s: Station): Note {
     return NOTES[this.name(s)] as Note;
