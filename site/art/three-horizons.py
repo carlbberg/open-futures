@@ -24,7 +24,7 @@ if sys.argv[2] == "pack":
             for axis in (0, 1): x = np.apply_along_axis(lambda v: np.convolve(np.pad(v, 3 * r, mode="edge"), k_, "valid"), axis, x)
             return small(x, w, h)
         # A lit window far away is a small, dull point: bright ones looked like the lights that one can touch. The sun and the moon are large, and stay as they are.
-        on = (a.max(-1, keepdims=True) > 5 * p90) * np.ones(3) * lit; on = on * (soft(on, k // 60) < .25); b = on * a * np.minimum(1, 2.6 * p90 / np.maximum(a.max(-1, keepdims=True), 1e-9)); a = a * (1 - on) + .45 * b + .7 * soft(b, 4)
+        on = (a.max(-1, keepdims=True) > 5 * p90) * np.ones(3) * lit; on = on * (soft(on, k // 60) < .25); b = on * a * np.minimum(1, 1.4 * p90 / np.maximum(a.max(-1, keepdims=True), 1e-9)); a = a * (1 - on) + .8 * b + .2 * soft(b, 4)
         return a * .89 + soft(np.minimum(a, 40 * p90), k // 90) * .06 + soft(np.minimum(a, 40 * p90), k // 24) * .05
     def agx(c):
         """As in plate.ts, for the picture on the first page."""
