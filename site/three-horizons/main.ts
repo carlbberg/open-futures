@@ -222,7 +222,15 @@ function drawSky(force = false): void {
   sign = now;
   const w = WORDS[lang];
   const parts = intro
-    ? [el("h1", { tabindex: "-1" }, valley.question[lang]), el("p", {}, w.lead)]
+    ? [
+        el("h1", { tabindex: "-1" }, valley.question[lang]),
+        el("p", {}, w.lead),
+        el(
+          "small",
+          { class: "about" },
+          `${w.signal}${valley.used_ai ? ` ${w.made}` : ""}`,
+        ),
+      ]
     : [
         el("h2", {}, w.horizons[h].sky),
         el("p", {}, w.horizons[h].more),

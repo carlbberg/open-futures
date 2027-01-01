@@ -247,7 +247,7 @@ export const causalLayers: Method<LayersEdition, LayersLens, Drawing> = {
       items.map((t) => line(t, label)).join("\n");
     const fact = ({ fact: f, under }: DrawnDive["surface"]): string =>
       f
-        ? `\n\n${under ? `A checked fact about something below, “${text(under.en)}”` : `A checked fact, ${EFFECTS[f.effect] ?? "background only"}`}: ${link(f.title.en, f.url)}, ${text(f.publisher)}.`
+        ? `\n\n${under ? `A checked signal about something below, “${text(under.en)}”` : `A checked signal, ${EFFECTS[f.effect] ?? "background only"}`}: ${link(f.title.en, f.url)}, ${text(f.publisher)}.`
         : "";
     const story = (s: Story): string =>
       `${bold(s.image.en)} ${text(s.says.en)}${s.known ? " _Many people know this saying or tale. What we read into it is ours._" : ""}`;

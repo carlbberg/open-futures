@@ -1,5 +1,5 @@
 import { el, out } from "../shared/dom";
-import { known } from "../shared/evidence";
+import { describe, known, mark, signals } from "../shared/evidence";
 import type { Lang } from "../shared/lang";
 import { cone, type Future, type Zone } from "./data";
 import { WORDS } from "./words";
@@ -78,16 +78,13 @@ export function futurePanel(
   const w = WORDS[lang];
   return [
     head(w.zones[f.zone], lang, acts),
-    el("h2", { tabindex: "-1" }, f.says[lang]),
-    whose(f, lang),
-    reason(f, lang),
-    el("p", { class: "stands" }, w.stands[f.zone]),
-    f.zone === "dark" &&
-      el("details", {}, el("summary", {}, w.storyTitle), story(lang)),
-    f.prediction && known(f.prediction, lang, false),
+    mark(!f.prediction, lang),
+    el("h2", { tabindex: "-1" }, f.short[lang]),
+    el("p", { class: "why" }, describe(f.prediction, lang, f.says, f.because)),
     el(
       "div",
       { class: "acts" },
+      f.prediction && signals(f.prediction, lang),
       wanted && el("p", { class: "wanted", role: "status" }, w.wanted),
       wanted
         ? button(w.after, acts.after, "main")

@@ -59,7 +59,7 @@ const en = {
     both: "Our reading: it could do either, keep the old way alive or open a way to the new",
   },
   seeds: "Seeds: where it starts today",
-  seedFact: "A fact that two AIs or a person have checked",
+  seedFact: "A signal that two AIs or a person have checked",
   seedPrediction: "A prediction that points the same way",
   seedWaits: "We have a sign in mind, and it still waits for its check.",
   seedNone: "We have no seed for this in the records yet. Have you seen one?",
@@ -128,7 +128,7 @@ const pt: typeof en = {
     both: "Nossa leitura: poderia ir para os dois lados, manter vivo o jeito antigo ou abrir caminho para o novo",
   },
   seeds: "Sementes: onde isso começa hoje",
-  seedFact: "Um fato que duas IAs ou uma pessoa já checaram",
+  seedFact: "Um sinal que duas IAs ou uma pessoa já checaram",
   seedPrediction: "Uma previsão que aponta para o mesmo lado",
   seedWaits: "Temos um sinal em mente, mas ele ainda espera a checagem.",
   seedNone:

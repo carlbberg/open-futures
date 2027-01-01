@@ -67,9 +67,9 @@ export const LENSES: [Lens, ...Lens[]] = [
       "pt-BR": "O que poderia acontecer?",
     },
     line: {
-      en: "Move a lighthouse beam over a dark sea. It finds what we have facts for. Then look past it.",
+      en: "Move a lighthouse beam over a dark sea. It finds what we have signals for. Then look past it.",
       "pt-BR":
-        "Leve a luz de um farol pelo mar escuro. Ela mostra para o que temos fatos. Depois, olhe além dela.",
+        "Leve a luz de um farol pelo mar escuro. Ela mostra para o que temos sinais. Depois, olhe além dela.",
     },
     href: "./futures-cone/",
     state: { en: "Open, first draft", "pt-BR": "Aberta, em rascunho" },
@@ -86,9 +86,9 @@ export const LENSES: [Lens, ...Lens[]] = [
       "pt-BR": "Como saberíamos que está chegando?",
     },
     line: {
-      en: "Start in a future and walk back to today. A lamp burns when a checked fact shows its sign.",
+      en: "Start in a future and walk back to today. A lamp burns when a checked signal shows that a step happened.",
       "pt-BR":
-        "Comece em um futuro e volte andando até hoje. Uma luz acende quando um fato checado mostra o sinal dela.",
+        "Comece em um futuro e volte andando até hoje. Uma luz acende quando um sinal checado mostra que o passo aconteceu.",
     },
     href: "./backcasting/",
     state: { en: "Open, first draft", "pt-BR": "Aberta, em rascunho" },

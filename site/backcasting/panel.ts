@@ -1,6 +1,6 @@
 import type { Lang } from "../shared/lang";
 import { el, out } from "../shared/dom";
-import { known, type About } from "../shared/evidence";
+import { describe, known, mark, signals } from "../shared/evidence";
 import { data, type Light, type Sign, type Way } from "./data";
 import type { Stop } from "./walk";
 import { WORDS } from "./words";
@@ -32,14 +32,6 @@ export function lamp(light: Light, red = false): HTMLElement {
 /** Solid for a prediction from the records, broken for what we imagined. The words say it too. */
 const card = (ours: boolean, ...inside: Node_[]): HTMLElement =>
   el("div", { class: ours ? "card ours" : "card known-card" }, ...inside);
-/** The records of a prediction. On a stop of the walk, what still waits is folded into the list of what is checked. */
-function folded(p: About, lang: Lang): HTMLElement {
-  const box = known(p, lang, false);
-  const list = box.querySelector("details");
-  const waits = list?.nextElementSibling;
-  if (list && waits?.matches("p")) list.append(waits);
-  return box;
-}
 const origin = (ours: boolean, lang: Lang): HTMLElement =>
   el("p", { class: "origin" }, ours ? WORDS[lang].ours : WORDS[lang].known);
 
@@ -78,6 +70,33 @@ function light(s: Sign, way: Way, lang: Lang, red: boolean): HTMLElement {
   );
 }
 
+/** A stop on the walk, as a card. The lamp itself shows if a signal lights it, and the text view says why. */
+function stopCard(
+  s: Sign,
+  way: Way,
+  lang: Lang,
+  title: HTMLElement,
+): HTMLElement {
+  const w = WORDS[lang];
+  return card(
+    s.prediction === null,
+    mark(s.prediction === null, lang),
+    title,
+    el(
+      "p",
+      { class: "says" },
+      describe(s.prediction, lang, s.says, s.because),
+      !s.prediction && s.light === "dark" && ` ${w.noSignal}`,
+    ),
+    ...s.facts.map((f) =>
+      el("p", { class: "signals" }, out(f.title[lang] ?? f.title.en, f.url)),
+    ),
+    s.prediction
+      ? signals(s.prediction, lang)
+      : s.light === "waits" && signals(way.prediction, lang),
+  );
+}
+
 function signCard(
   s: Sign,
   way: Way,
@@ -93,7 +112,7 @@ function signCard(
     title,
     el("p", { class: "says" }, s.says[lang]),
     s.prediction ? el("p", {}, w.predicted) : light(s, way, lang, red),
-    s.prediction && folded(s.prediction, lang),
+    s.prediction && known(s.prediction, lang, false),
     el(
       "p",
       { class: "why" },
@@ -126,11 +145,7 @@ export function homePanel(chosen: number, lang: Lang, acts: Acts): Node[] {
       ),
     ),
     el("p", { class: "key" }, lamp("burns"), w.key),
-    card(
-      false,
-      origin(false, lang),
-      el("p", { class: "says" }, way.says[lang]),
-    ),
+    card(false, mark(false, lang), el("p", { class: "says" }, way.says[lang])),
     button(w.start, acts.start, "main"),
     el(
       "details",
@@ -157,6 +172,7 @@ const how = (lang: Lang): HTMLElement =>
 function method(lang: Lang): HTMLElement[] {
   const w = WORDS[lang];
   return [
+    el("p", {}, `${w.lines} ${w.signal}`),
     el("p", {}, w.about),
     el(
       "p",
@@ -206,13 +222,14 @@ export function stopPanel(
       el("p", { class: "place" }, w.end),
       card(
         false,
-        origin(false, lang),
-        title(way.says[lang]),
-        folded(way.prediction, lang),
+        mark(false, lang),
+        title(way.short[lang]),
+        el("p", { class: "says" }, describe(way.prediction, lang, way.says)),
+        signals(way.prediction, lang),
       ),
       card(
         true,
-        origin(true, lang),
+        mark(true, lang),
         el("p", {}, el("b", {}, w.scene), ` ${way.scene[lang]}`),
       ),
       moves(w.next),
@@ -221,14 +238,14 @@ export function stopPanel(
     const s = way.signs[stop.i] as Sign;
     return [
       el("p", { class: "place" }, w.sign(stop.i + 1, way.signs.length)),
-      signCard(s, way, lang, false, title(s.short[lang])),
+      stopCard(s, way, lang, title(s.short[lang])),
       moves(w.next),
     ];
   }
   if (stop.at === "against")
     return [
       el("p", { class: "place" }, w.against),
-      signCard(way.against, way, lang, true, title(way.against.short[lang])),
+      stopCard(way.against, way, lang, title(way.against.short[lang])),
       moves(w.next),
     ];
   const open = way.signs.filter((s) => s.light !== "burns");
@@ -256,7 +273,7 @@ export function stopPanel(
     mine &&
       card(
         mine.prediction === null,
-        origin(mine.prediction === null, lang),
+        mark(mine.prediction === null, lang),
         el("p", { class: "says" }, mine.says[lang]),
         el("p", {}, w.chosen),
       ),
@@ -267,7 +284,6 @@ export function stopPanel(
       button(w.again, acts.home, "main"),
       button(w.before, () => acts.go(at - 1)),
     ),
-    how(lang),
   ].filter((x): x is HTMLElement => Boolean(x));
 }
 

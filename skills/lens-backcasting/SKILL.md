@@ -22,6 +22,10 @@ Read `docs/lenses.md` first. Its rules are above this skill.
    again. Send finds to `search-signals`. It lights a lamp only as a checked record.
 5. If nothing moved and no fact fits, stop. Say so.
 
+**Cards.** Each prediction has one title and one summary for all lenses, in `lenses/cards.json`. When `npm run lenses` says
+"card", read its signals again and rewrite it there, in both languages. Copy a new title to `short` in every lens that uses it.
+Titles are literal. Rule 2 in `docs/lenses.md` says what a card needs.
+
 ## 2. Write the new edition
 
 1. Copy the newest `lenses/backcasting/<year>-<month>.json` to a file for this month. Change `id` and `written_on`, say who you

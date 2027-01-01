@@ -137,7 +137,7 @@ function lit(
 const SAYS: Record<Light, string> = {
   burns: "Seen",
   waits: "Maybe seen, waits for a check",
-  dark: "We have no fact for it yet",
+  dark: "We have no signal for it yet",
 };
 
 /** How would we know that it is coming? */
@@ -228,7 +228,7 @@ export const backcasting: Method<RoadEdition, RoadLens, Drawing> = {
     const line = (s: DrawnSign, why = "Why first"): string =>
       `${bold(s.short.en)} ${text(s.says.en)}${level(s.prediction)} _${why}:_ ${text(s.because.en)} _${s.prediction ? "This is a prediction itself" : SAYS[s.light]}._${s.facts.map((f) => ` ${link(f.title.en, f.url)}, ${text(f.publisher)}.`).join("")}${s.but ? ` _But:_ ${text(s.but.en)}` : ""}`;
     return [
-      "The order is ours. A sign counts as seen only if two AIs or a person have checked a fact that shows it.",
+      "The order is ours. A sign counts as seen only if two AIs or a person have checked a signal that shows it.",
       ...d.roads.flatMap((r) => [
         `## ${text(r.short.en)}`,
         `**${text(r.says.en)}**${level(r.prediction)}`,
