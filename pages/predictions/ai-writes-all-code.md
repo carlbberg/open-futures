@@ -20,6 +20,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[In a survey of 400 companies, AI wrote about half of the code](<https://getdx.com/blog/ai-authored-code-has-nearly-doubled/>)**\
   DX (sells tools that measure the work of programmers), 2026-06-30. DX asked programmers in more than 400 companies how much of their code AI writes. From April to June 2026, the average was 51.9%. It is what people say, and not a count.\
   _In the source:_ "on average, 51.9% of code is now AI-authored"\
+  _Checked by:_ two AIs\
   _Why it's here:_ About half of the code, on average, in hundreds of companies.
 - **[Google says AI writes 75% of its new code](<https://the-decoder.com/google-says-75-percent-of-its-new-code-is-now-written-by-ai/>)**\
   The Decoder (earns money from adverts and subscriptions), 2026-04-23. Google says that AI writes three quarters of its new code and that its engineers review it. It was 25% in October 2024 and 50% in the autumn of 2025.\
@@ -68,6 +69,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 6 source records. Last looked at on 2026-12-26.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/ai-writes-all-code.json)

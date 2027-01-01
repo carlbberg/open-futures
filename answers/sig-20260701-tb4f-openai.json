@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260701-tb4f-openai",
+  "signal": "sig-20260701-tb4f",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2027-01-01",
+  "of": "c80f6d5f54bf",
+  "shows": "Of 9,750 US adults surveyed in May and June 2026, 56% supported a social media ban for under-16s, 21% opposed it and 23% were unsure. This measures opinion only.",
+  "predictions": [{ "id": "no-social-media-under-15", "effect": "context" }],
+  "agrees": true,
+  "why": "Pew surveyed 9,750 adults from May 26 to June 1, 2026. The 56%, 21% and 23% match, including the unsure group. The July 1 report measures opinion and the link counts only as context."
+}

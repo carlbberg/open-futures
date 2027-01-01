@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260616-3ygk-openai",
+  "signal": "sig-20260616-3ygk",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2027-01-01",
+  "of": "d4dbb8439e17",
+  "shows": "The UK announced restrictions on social media for under-16s with spring 2027 proposed for implementation. Detailed proposals still had to go before Parliament.",
+  "predictions": [{ "id": "no-social-media-under-15", "effect": "supports" }],
+  "agrees": true,
+  "why": "The June 16 report confirms a UK announcement for under-16s, a proposed spring 2027 start and pending detailed rules. Exemptions do not change that the government announced a ban. It is not yet in force."
+}

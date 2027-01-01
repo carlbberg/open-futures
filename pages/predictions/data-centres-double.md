@@ -34,10 +34,12 @@ They don't predict it. They ask for it, plan it, imagine it, or speak about some
 - **[Data centres went from 5% to 23% of Ireland's electricity in ten years](<https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/>)**\
   Central Statistics Office Ireland (national statistics office, paid for by the state), 2026-07-07. Their use grew every year from 2015 to 2025, and tripled from 2019 to 2025. In 2025 it grew by 10%, while everyone else used 2% more.\
   _In the source:_ "The percentage share of total metered electricity consumption used by data centres rose to 23% in 2025 from 5% in 2015"\
+  _Checked by:_ two AIs\
   _Why it's here:_ In one country, their use tripled in six years. The prediction needs the same in the whole world.
 - **[Data centres went from 1.0% to 1.5% of the world's electricity in five years](<https://ourworldindata.org/grapher/data-centers-share-electricity-demand.csv>)**\
   Our World in Data (non-profit that uses figures from Ember, which campaigns for clean electricity), 2026-06-30. The share grew from 2020 to 2025. It also grew in the United States, from 2.6% to 4.9%, and in China, from 0.8% to 1.1%. The figures are estimates, and they cover all data centres, not only AI.\
   _No quote:_ the link opens a table of figures.\
+  _Checked by:_ two AIs\
   _Why it's here:_ Since 2020, their use has grown faster than the rest of the world's use of electricity.
 
 ## Adds context, but doesn't count
@@ -84,6 +86,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 7 source records. Last looked at on 2026-12-28.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 3 of 7 source records. Last looked at on 2026-12-28.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/data-centres-double.json)

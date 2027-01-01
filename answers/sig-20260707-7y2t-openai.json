@@ -1,0 +1,14 @@
+{
+  "id": "sig-20260707-7y2t-openai",
+  "signal": "sig-20260707-7y2t",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2027-01-01",
+  "of": "53eb767fc08c",
+  "shows": "KLAS validated 189 purchasing decisions affecting 447 hospitals in 2025, with 35 vendors selected in 33 countries and territories. Purchases do not measure who holds most patient records.",
+  "predictions": [
+    { "id": "three-companies-health-records", "effect": "context" }
+  ],
+  "agrees": false,
+  "why": "The July 7 public summary confirms 189 decisions affecting 447 hospitals, 35 vendors and 33 countries and territories in 2025. It gives no patient shares or trend in concentration. Many vendors can win contracts while three hold most records, so this is context."
+}

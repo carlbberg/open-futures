@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260604-564w-openai",
+  "signal": "sig-20260604-564w",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2027-01-01",
+  "of": "0913ed6eab8e",
+  "shows": "A survey of 415 CEOs found 43% cutting junior roles versus 17% in 2025. Companies leading on AI returns reported higher junior hiring than those struggling, 24% versus 17%.",
+  "predictions": [{ "id": "fewer-first-jobs", "effect": "supports" }],
+  "agrees": true,
+  "why": "The June 4 survey report confirms 415 CEOs, 43% versus 17% and the counterexample of higher junior hiring among AI return leaders. I initially selected hiring alone, but the report explicitly warns that cutting entry routes can dry up talent pipelines. The link correctly stops short of claiming a present shortage."
+}

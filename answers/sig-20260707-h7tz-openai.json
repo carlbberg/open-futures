@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260707-h7tz-openai",
+  "signal": "sig-20260707-h7tz",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2027-01-01",
+  "of": "579532a38f1d",
+  "shows": "Irish data centres used 7,663 GWh in 2025, up 10% from 2024. Their share of metered electricity rose from 5% in 2015 to 23% in 2025.",
+  "predictions": [{ "id": "data-centres-double", "effect": "supports" }],
+  "agrees": true,
+  "why": "The July 7 release confirms 5% to 23% of metered electricity, annual growth and 2,490 to 7,663 GWh from 2019 to 2025. The 10% versus 2% comparison matches. The link acknowledges this is one country and does not isolate AI."
+}

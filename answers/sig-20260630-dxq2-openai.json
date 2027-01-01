@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260630-dxq2-openai",
+  "signal": "sig-20260630-dxq2",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2027-01-01",
+  "of": "d5d8cbe5cf69",
+  "shows": "DX reports preliminary Q2 self-estimates of 51.9% AI-written code without major human rewrites, versus 27.4% in Q1. These estimates may be biased and do not measure quality.",
+  "predictions": [{ "id": "ai-writes-all-code", "effect": "supports" }],
+  "agrees": true,
+  "why": "DX confirms over 400 companies, April through June 2026 and a preliminary 51.9% self-estimate without major rewrites. The record flags self-reporting and makes no claim about code quality. The earlier 27.4% does not reverse the finding."
+}
