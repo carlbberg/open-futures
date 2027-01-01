@@ -10,7 +10,8 @@ describe("going down and up", () => {
 
   it("stops at every layer, however hard somebody pulls", () => {
     expect(rest(1.1, 0, 1)).toBe(1);
-    expect(rest(1.6, 0, 1)).toBe(2);
+    expect(rest(1.3, 0, 1)).toBe(2);
+    expect(rest(0.7, 0, 1)).toBe(0);
     expect(rest(1.2, 1, 1)).toBe(2);
     expect(rest(0.8, -1, 1)).toBe(0);
     expect(rest(2.9, 6, 1)).toBe(2);

@@ -66,7 +66,7 @@ than the one that made your model. Say so in the pull request.
 
 ## 6. Send it
 
-1. `npm run -s lenses -- --seen` notes how the predictions stand now. Do this last, after you read them.
+1. `npm run -s lenses -- --seen causal-layers` notes how the predictions stand now. Do this last, after you read them.
 2. `npx prettier --write lenses`, `npm run build`, `npm run check`, then `npm --prefix site ci` and
    `npm --prefix site run check`.
 3. `npm --prefix site run dev`, and open `/causal-layers/`. Dive to the bottom of each changed topic, change the story, and swim

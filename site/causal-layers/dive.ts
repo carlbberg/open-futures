@@ -13,16 +13,12 @@ export function thingsIn(d: Dive, layer: number, other: boolean): Thing[] {
   return [];
 }
 
-/** Where a finger that let go ends up. A quick flick goes one layer on, and a slow one goes to the closest. */
+/** Where a finger that let go ends up: one layer on after a flick or a clear pull, and back where it was after less. */
 export function rest(deep: number, speed: number, from: number): number {
-  const flick = Math.abs(speed) > 0.45 ? Math.sign(speed) : 0;
-  const goal = flick
-    ? flick > 0
-      ? Math.floor(deep) + 1
-      : Math.ceil(deep) - 1
-    : Math.round(deep);
+  const pull = deep - from;
+  const way = Math.abs(speed) > 0.45 ? speed : Math.abs(pull) > 0.22 ? pull : 0;
   // One movement never jumps over a layer, or somebody would miss it.
-  return layerOf(Math.min(from + 1, Math.max(from - 1, goal)));
+  return layerOf(from + Math.sign(way));
 }
 
 /** Turns a wheel or a trackpad into steps. One long swipe is one step, however long it goes on. */

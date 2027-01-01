@@ -42,13 +42,13 @@ An imagined headline, not news: **Clinic gives out seeds with every check-up.** 
 
 ### What people say
 
-**Fewer adults have a job, and AI is a main reason.** ([Fewer jobs overall](<../predictions/fewer-jobs-overall.md>), no signals yet)
+**Fewer adults have a job, and AI is a main reason.** ([Fewer jobs overall](<../predictions/fewer-jobs-overall.md>), no signals yet, and there are facts against it)
 
 A checked fact: [Most workers in Iceland won shorter hours or the right to them](<https://autonomy.work/wp-content/uploads/2021/06/ICELAND_4DW.pdf>), Autonomy Institute.
 
 ### The systems
 
-- **The first step is missing.** Companies hire far fewer beginners for office jobs. _Why:_ Rent, a pension and respect often come with a job. Fewer first jobs could shut that door. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs)
+- **The first step is missing.** Companies hire far fewer beginners for office jobs. _Why:_ Rent, a pension and respect often come with a job. Fewer first jobs could shut that door. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs, and there are facts against it)
 - **Who gets the free hours?** Full-time workers work fewer days or hours a week. _Why:_ If machines do part of the work, somebody gets the time back. It could be the workers. ([Shorter week](<../predictions/shorter-week.md>), speculative)
 - **Money comes through jobs.** In many places, a wage may be the only door to a share of what everybody makes. _Why:_ So when jobs move, everything that hangs on them could move too.
 
@@ -111,14 +111,14 @@ An imagined headline, not news: **Waiting list to have lunch with older neighbou
 
 ### What people say
 
-**Universities go back to tests in person, to stop cheating with AI.** ([Tests in person for diplomas](<../predictions/tests-in-person-for-diplomas.md>), speculative)
+**Universities go back to tests in person, to stop cheating with AI.** ([Tests in person for diplomas](<../predictions/tests-in-person-for-diplomas.md>), speculative, and there are facts against it)
 
 A checked fact: [People who practised writing with AI wrote better without it](<https://arxiv.org/abs/2502.02880>), arXiv.
 
 ### The systems
 
-- **A good grade, and nothing learned.** Experienced workers lose skills when they lean on AI. _Why:_ If a program does the thinking, a good grade may hide that nobody learned. ([Skills lost to AI](<../predictions/skills-lost-to-ai.md>), speculative)
-- **Few places to start.** Companies hire far fewer beginners for office jobs. _Why:_ When few beginners get in, every grade can seem to decide a life. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs)
+- **A good grade, and nothing learned.** Experienced workers lose skills when they lean on AI. _Why:_ If a program does the thinking, a good grade may hide that nobody learned. ([Skills lost to AI](<../predictions/skills-lost-to-ai.md>), speculative, and there are facts against it)
+- **Few places to start.** Companies hire far fewer beginners for office jobs. _Why:_ When few beginners get in, every grade can seem to decide a life. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs, and there are facts against it)
 - **One exam, one door.** A single exam could decide who gets in, so some people do anything to pass it. _Why:_ The narrower the door, the better a shortcut may look.
 
 ### Ways of seeing
