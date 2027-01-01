@@ -1,4 +1,5 @@
 import "./style.css";
+import { face, type Icon } from "../shared/options";
 import { el } from "../shared/dom";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { Plate } from "../shared/plate";
@@ -212,8 +213,8 @@ function paint(): void {
   document.body.classList.toggle("reading", reading);
   document.body.classList.toggle("past", past);
   document.body.classList.toggle("open", Boolean(open) && !reading);
-  const small = (label: string, act: () => void, long = label): HTMLElement =>
-    el("button", { type: "button", "aria-label": long, click: act }, label);
+  const small = (icon: Icon, label: string, act: () => void): HTMLElement =>
+    el("button", { type: "button", click: act }, ...face(icon, label));
   top.replaceChildren(
     el("a", { href: "../", "aria-label": w.lenses }, "Open Futures"),
     el(
@@ -221,14 +222,14 @@ function paint(): void {
       {},
       cone.draft && el("span", { class: "draft" }, w.draft),
       !broken &&
-        small(reading ? w.asSea : w.asText, () => {
+        small(reading ? "view" : "text", reading ? w.asSea : w.asText, () => {
           reading = !reading;
           open = null;
           paint();
           scrollTo(0, 0);
           (reading ? text.querySelector<HTMLElement>("h2") : canvas)?.focus();
         }),
-      small(w.other, () => {
+      small("language", w.other, () => {
         lang = lang === "en" ? "pt-BR" : "en";
         keepLang(lang);
         makeLabels();

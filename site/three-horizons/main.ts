@@ -1,5 +1,6 @@
 import "@fontsource-variable/karla/index.css";
 import "./style.css";
+import { face } from "../shared/options";
 import { el } from "../shared/dom";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { Plate } from "../shared/plate";
@@ -674,7 +675,7 @@ function drawTop(): void {
               read(!reading);
             },
           },
-          reading ? w.asView : w.asText,
+          ...face(reading ? "view" : "text", reading ? w.asView : w.asText),
         ),
       el(
         "button",
@@ -688,7 +689,7 @@ function drawTop(): void {
             top.querySelector<HTMLElement>("nav button:last-child")?.focus();
           },
         },
-        w.other,
+        ...face("language", w.other),
       ),
     ),
   );

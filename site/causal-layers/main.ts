@@ -1,5 +1,6 @@
 import "@fontsource-variable/karla/index.css";
 import "./style.css";
+import { face, type Icon } from "../shared/options";
 import { el } from "../shared/dom";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { layers, type Dive } from "./data";
@@ -194,8 +195,13 @@ function draw(): void {
   const w = WORDS[lang];
   document.documentElement.lang = lang;
   document.title = layers.question[lang];
-  const flip = (id: string, label: string, act: () => void): HTMLElement =>
-    el("button", { type: "button", id, click: act }, label);
+  const flip = (
+    id: string,
+    icon: Icon,
+    label: string,
+    act: () => void,
+  ): HTMLElement =>
+    el("button", { type: "button", id, click: act }, ...face(icon, label));
   const held = top.contains(document.activeElement)
     ? document.activeElement?.id
     : undefined;
@@ -215,12 +221,17 @@ function draw(): void {
       "nav",
       {},
       sea &&
-        flip("read", reading ? w.asSea : w.asText, () => {
-          reading = !reading;
-          draw();
-          scrollTo(0, 0);
-        }),
-      flip("language", w.language, () => {
+        flip(
+          "read",
+          reading ? "view" : "text",
+          reading ? w.asSea : w.asText,
+          () => {
+            reading = !reading;
+            draw();
+            scrollTo(0, 0);
+          },
+        ),
+      flip("language", "language", w.language, () => {
         lang = lang === "en" ? "pt-BR" : "en";
         keepLang(lang);
         draw();
