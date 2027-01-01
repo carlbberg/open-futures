@@ -26,15 +26,20 @@ const files = import.meta.glob<string>("./place/*.webp", {
 });
 const file = (name: string): string => files[`./place/${name}.webp`] ?? "";
 
-/** The mist drifts, and carries a little of the light that is there. A lit glass is far brighter than a picture can hold. */
-const mist = (
-  far: string,
-  glass = true,
-): string => `vec3 more(vec3 c, vec2 uv, float near){
+/**
+ * The mist drifts, and carries a little of the light that is there. The glass of a lamp is far brighter than a picture can
+ * hold, so it gets that back. The wall of the house, where a small lantern hangs, doesn't.
+ */
+const glow = (n: Note, far: string): string => {
+  const [x, y] = n.spots.home ?? [0, 0];
+  const wide = 4.4 * n.metre;
+  return `vec3 more(vec3 c, vec2 uv, float near){
   float far = ${far}, low = smoothstep(.12,.5,uv.y);
   float m = fbm(vec2(uv.x*5.+T*.035, uv.y*13.-T*.012)+near*3.)-.5;
-  ${glass ? "c += vec3(3.4,2.3,1.1)*smoothstep(.66,.9,(c.r+c.g)*.5);" : ""}
+  float house = length((uv-vec2(${x.toFixed(4)},${y.toFixed(4)}))*vec2(1.,${(1 / n.aspect).toFixed(4)}));
+  c += vec3(3.4,2.3,1.1)*smoothstep(.66,.9,(c.r+c.g)*.5)*smoothstep(${(wide * 0.8).toFixed(4)},${wide.toFixed(4)},house);
   return c*(1.+m*.55*far*low); }`;
+};
 /** A phone has no mouse that moves the eye, so its pictures come without depth. The mist then follows the height. */
 const FAR = {
   wide: "1.-smoothstep(.02,.45,near)",
@@ -113,8 +118,7 @@ export class Road {
         ...(this.kind === "wide" ? { depth: file(`${name}-depth`) } : {}),
         aspect: n.aspect,
         white: n.white,
-        // In front of the house there is no glass so bright, only a wall with light on it.
-        glsl: mist(FAR[this.kind], s !== "E"),
+        glsl: glow(n, FAR[this.kind]),
       }),
     );
   }
