@@ -1,0 +1,26 @@
+{
+  "id": "causal-layers",
+  "question": {
+    "en": "What lies underneath?",
+    "pt-BR": "O que está por baixo?"
+  },
+  "method": {
+    "name": "Causal Layered Analysis",
+    "by": "Sohail Inayatullah",
+    "year": 1998,
+    "url": "https://www.metafuture.org/2023/04/28/causal-layered-analysis-poststructuralism-as-method/"
+  },
+  "limits": {
+    "dives": [4, 5],
+    "systems": [2, 3],
+    "ways": [2, 2],
+    "other_systems": [1, 3],
+    "other_ways": [1, 2],
+    "short": 34,
+    "image": 44,
+    "headline": 56,
+    "says": 115,
+    "because": 115,
+    "facts": 4
+  }
+}

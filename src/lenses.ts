@@ -3,9 +3,18 @@ import { lensWarnings, loadLenses, seenNow } from "./lens.js";
 import { load } from "./records.js";
 import { release } from "./release.js";
 
-/** npm run lenses says what to read again. With --seen, it notes how the predictions stand today. */
+/**
+ * npm run lenses says what to read again, for all lenses or for those that you name. With --seen, it notes how
+ * their predictions stand today.
+ */
+const named = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const out = release(load("."));
-for (const w of loadLenses(".", out)) {
+const all = loadLenses(".", out);
+for (const id of named)
+  if (!all.some((w) => w.lens.id === id))
+    throw new Error(`There is no lens ${id}`);
+for (const w of all) {
+  if (named.length > 0 && !named.includes(w.lens.id)) continue;
   const e = w.editions.at(-1);
   if (!e) continue;
   if (process.argv.includes("--seen")) {

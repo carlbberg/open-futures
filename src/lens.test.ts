@@ -6,9 +6,12 @@ import {
   lensWarnings,
   loadLenses,
   seenNow,
-  type Edition,
-  type Wheel,
 } from "./lens.js";
+import {
+  futuresWheel,
+  type Wheel,
+  type WheelEdition,
+} from "./methods/futures-wheel.js";
 import { load } from "./records.js";
 import { release } from "./release.js";
 
@@ -16,12 +19,13 @@ const now = release(load("."));
 /** Every prediction is there, so a withdrawal of the weekly loop can't break these tests. */
 const out = structuredClone(now);
 for (const p of out.predictions) p.status = "draft";
-const [all] = loadLenses(".", now);
+const all = loadLenses(".", now).find((w) => w.lens.id === "futures-wheel") as
+  Wheel | undefined;
 const first = all?.editions[0];
 if (!all || !first) throw new Error("no lens to test with");
 const real: Wheel = { lens: all.lens, editions: [first] };
 const copy = (): Wheel => structuredClone(real);
-const newest = (w: Wheel): Edition => {
+const newest = (w: Wheel): WheelEdition => {
   const e = w.editions.at(-1);
   if (!e) throw new Error("no edition");
   return e;
@@ -41,7 +45,7 @@ describe("the futures wheel", () => {
   });
 
   it("refuses what the drawing or the records can't hold", () => {
-    const cases: [string, (e: Edition) => void][] = [
+    const cases: [string, (e: WheelEdition) => void][] = [
       [
         "unknown prediction nobody-said-this",
         (e) => {
@@ -86,7 +90,7 @@ describe("the futures wheel", () => {
     if (!p) throw new Error("no prediction");
     p.level = "plausible";
     p.statement.en = "New words.";
-    const [stone] = lensRelease(real, r).stones;
+    const [stone] = lensRelease(real, r, futuresWheel).stones;
     expect(stone?.prediction?.level).toBe("plausible");
     expect(stone?.says.en).toBe("New words.");
     expect(lensWarnings(real, r).join()).toContain(`read again, ${p.id}`);
@@ -95,7 +99,7 @@ describe("the futures wheel", () => {
   it("drops a withdrawn prediction with all that follows, and doesn't stop the build", () => {
     const r = without("few-relatives-to-care");
     expect(lensProblems(real, r)).toEqual([]);
-    const left = ids(lensRelease(real, r).stones);
+    const left = ids(lensRelease(real, r, futuresWheel).stones);
     expect(left).toContain("older-world");
     for (const gone of [
       "fewer-relatives",
@@ -110,7 +114,7 @@ describe("the futures wheel", () => {
 
   it("drops the meetings of a stone that is gone", () => {
     const r = without("many-more-older-people");
-    const d = lensRelease(real, r);
+    const d = lensRelease(real, r, futuresWheel);
     expect(d.stones).toHaveLength(real.lens.limits.stones[1] - 1);
     expect(d.together.some((t) => t.stones.includes("older-world"))).toBe(
       false,
@@ -121,8 +125,9 @@ describe("the futures wheel", () => {
     const r = structuredClone(out);
     const p = "fewer-first-jobs";
     const seen = () =>
-      lensRelease(real, r).stones.find((s) => s.prediction?.id === p)
-        ?.prediction?.evidence;
+      lensRelease(real, r, futuresWheel).stones.find(
+        (s) => s.prediction?.id === p,
+      )?.prediction?.evidence;
     const fact = r.signals.find((s) =>
       s.predictions.some((l) => l.id === p && l.effect === "supports"),
     );
@@ -148,11 +153,19 @@ describe("the futures wheel", () => {
         { id: p, effect: i === 0 ? "weakens" : "supports" },
       ] as typeof s.predictions;
     });
-    const seen = lensRelease(real, r).stones.find((s) => s.prediction?.id === p)
-      ?.prediction?.evidence;
+    const seen = lensRelease(real, r, futuresWheel).stones.find(
+      (s) => s.prediction?.id === p,
+    )?.prediction?.evidence;
     expect(seen?.shown).toHaveLength(real.lens.limits.facts);
     expect(seen?.checked).toBe(facts.length);
     expect(seen?.shown.map((s) => s.effect)).toContain("weakens");
+  });
+
+  it("goes on when a record with a translated title is withdrawn", () => {
+    const w = copy();
+    newest(w).titles["sig-19990101-gone"] = "Um registro que saiu";
+    expect(lensProblems(w, out)).toEqual([]);
+    expect(lensWarnings(w, out).join()).toContain("sig-19990101-gone");
   });
 
   it("is a draft until a person approves it", () => {
