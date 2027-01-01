@@ -5,7 +5,7 @@ What will stand there at the end is already in the first picture, small, on the 
 
     python site/art/three-horizons.py <out> <wide|tall> <moments, such as 0,3,7> [width] [samples]   # a look, as PNG
     python site/art/three-horizons.py <out> <wide|tall> <moments, such as 0,3,7> 1920 64 final       # light, as EXR
-    python site/art/three-horizons.py <out> pack                                                     # those EXR as pictures for the page
+    python site/art/three-horizons.py <out> pack                                                     # those EXR as pictures for the page. Then: npx prettier --write site
 """
 import json, sys
 from kit import *
