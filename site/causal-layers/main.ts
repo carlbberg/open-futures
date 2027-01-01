@@ -437,7 +437,9 @@ function names(v: Look): void {
     if (!dive) {
       const spot = SPOTS[i] ?? [0.5, 0.5];
       x = (tall ? (SIDES[i] ?? 0.5) : spot[0]) * w;
-      y = tall ? from + (high * i) / nodes.length : spot[1] * h;
+      y = tall
+        ? from + (high * i) / nodes.length
+        : (h < 521 ? 0.18 + i * 0.16 : spot[1]) * h;
       const swing = tall ? Math.min(6, high / nodes.length - 44) : 6;
       x += Math.sin(clock * 0.5 + i * 2) * 5 * calm;
       y += Math.sin(clock * 0.8 + i * 1.7) * Math.max(0, swing) * calm;
@@ -451,7 +453,8 @@ function names(v: Look): void {
     }
     const half = node.offsetWidth / 2 + 10;
     // Names keep away from the words and from the line.
-    const left = dive && !tall ? panel.offsetWidth + half : half;
+    const words = dive ? panel : home;
+    const left = tall ? half : words.offsetLeft + words.offsetWidth + half;
     x = Math.min(w - half - (dive ? 44 : 0), Math.max(left, x));
     node.style.transform = `translate(-50%, 0) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     node.classList.toggle("here", !quiet);

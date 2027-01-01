@@ -136,7 +136,7 @@ button.main:hover {
   justify-content: space-between;
   gap: 12px;
   min-height: 60px;
-  padding: 6px var(--gap) 22px;
+  padding: 6px var(--gap) 44px;
   background: linear-gradient(
     rgb(3 24 32 / 0.6),
     rgb(3 24 32 / 0.48) 50%,
@@ -200,15 +200,14 @@ button.main:hover {
   z-index: 2;
   top: 0;
   left: 0;
-  max-width: min(300px, 74vw);
   padding: 10px 12px;
+  white-space: nowrap;
   border: 0;
   border-radius: 2px;
-  background: rgb(3 24 32 / 0.5);
+  background: rgb(3 24 32 / 0.58);
   font: 400 19px/1.2 var(--serif);
   text-align: center;
   text-shadow: 0 0 10px rgb(4 23 31 / 0.6);
-  text-wrap: balance;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.7s;
@@ -235,12 +234,8 @@ button.main:hover {
   font-size: clamp(24px, 2.2vw, 34px);
   font-weight: 380;
   letter-spacing: -0.015em;
-  background: radial-gradient(
-    closest-side,
-    rgb(3 24 32 / 0.6),
-    rgb(3 24 32 / 0.5) 65%,
-    transparent
-  );
+  background: rgb(3 24 32 / 0.5);
+  box-shadow: 0 0 16px 8px rgb(3 24 32 / 0.5);
   text-shadow:
     0 0 3px rgb(4 23 31 / 0.55),
     0 0 18px rgb(4 23 31 / 0.85);
@@ -601,6 +596,13 @@ button.word:hover {
     gap: 10px;
     width: auto;
   }
+  #top {
+    background: linear-gradient(
+      rgb(3 24 32 / 0.78),
+      rgb(3 24 32 / 0.68) 60%,
+      transparent
+    );
+  }
   #home::before {
     content: "";
     position: absolute;
@@ -629,9 +631,7 @@ button.word:hover {
     font-size: clamp(23px, 6.2vw, 34px);
   }
   .tag-name:not(.headline) {
-    max-width: none;
     font-size: 16px;
-    white-space: nowrap;
   }
   #panel {
     width: 100%;
@@ -693,8 +693,11 @@ button.word:hover {
   #home p {
     font-size: 16px;
   }
+  .tag-name.headline {
+    font-size: 21px;
+  }
   #home {
-    width: 44vw;
+    width: 40vw;
     bottom: 14px;
     gap: 10px;
   }
