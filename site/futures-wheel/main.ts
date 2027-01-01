@@ -2,13 +2,16 @@ import "@fontsource/young-serif/400.css";
 import "@fontsource-variable/karla/index.css";
 import "./style.css";
 import { face, type Icon } from "../shared/options";
+import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
+import { describe } from "../shared/evidence";
+import { ways } from "../shared/ways";
 import { wheel, type Meeting, type Stone } from "./data";
 import type { Point } from "./marble";
 import { asText, meetPanel, spotPanel, type Acts } from "./panel";
 import { PALETTE, Pond, pairOf, type Spot } from "./pond";
-import { makePrint } from "./print";
+import { makePrint, type Said } from "./print";
 import { plop } from "./sound";
 import { Water, type Camera, type Ripple } from "./water";
 import { WORDS } from "./words";
@@ -472,26 +475,50 @@ const acts: Acts = {
   print: () => void print(),
 };
 
+/** The words of the card that is open, for the print. */
+function saying(): Said | null {
+  if (view.at === "meet") {
+    const { what, pair } = view;
+    return {
+      from: [
+        pair
+          .map((id) => pond.spots.get(id)?.item.short[lang] ?? "")
+          .join(" + "),
+      ],
+      title: what.short[lang],
+      text: describe(null, lang, what.says, what.because),
+      imagined: true,
+    };
+  }
+  const s = view.at === "spot" ? pond.spots.get(view.id) : undefined;
+  if (!s) return null;
+  const from: string[] = [];
+  for (let x = s.parent; x; x = x.parent) from.unshift(x.item.short[lang]);
+  return {
+    from,
+    title: s.item.short[lang],
+    text: describe(s.item.prediction, lang, s.item.says, s.item.because),
+    imagined: !s.item.prediction,
+  };
+}
+// A touch next to the print closes it too.
+dialog.addEventListener("click", (e) => {
+  if (e.target === dialog) dialog.close();
+});
 async function print(): Promise<void> {
   const w = WORDS[lang];
-  const close = (): HTMLElement =>
-    el(
-      "button",
-      {
-        type: "button",
-        click: () => {
-          dialog.close();
-        },
+  const head = (): HTMLElement =>
+    ways(el("h2", { id: "print-title" }, w.print), {
+      icon: "close",
+      name: w.close,
+      act: () => {
+        dialog.close();
       },
-      w.close,
-    );
-  const page = await makePrint(pond, lang).catch(() => null);
-  if (!page) {
-    dialog.replaceChildren(
-      el("h2", { id: "print-title" }, w.print),
-      el("p", {}, w.noPrint),
-      close(),
-    );
+    });
+  const said = saying();
+  const page = said && (await makePrint(pond, lang, said).catch(() => null));
+  if (!page || !said) {
+    dialog.replaceChildren(head(), el("p", {}, w.noPrint));
     dialog.showModal();
     return;
   }
@@ -503,23 +530,20 @@ async function print(): Promise<void> {
   // A preview inside another page can't save files, so it only shows the picture.
   const framed = window.self !== window.top;
   dialog.replaceChildren(
-    el("h2", { id: "print-title" }, w.print),
+    head(),
     el("p", {}, w.printHint),
     el("img", {
       src: url,
-      alt: pond.opened
-        .map((id) => pond.spots.get(id)?.item.short[lang])
-        .join(", "),
+      alt: `${said.title}. ${said.text}`,
     }),
     ...(framed ? [el("p", {}, w.hold)] : []),
     el(
       "div",
       { class: "acts" },
-      close(),
       !framed &&
         el(
           "a",
-          { class: "button", href: url, download: "open-futures.jpg" },
+          { class: "button main", href: url, download: "open-futures.jpg" },
           w.save,
         ),
       !framed && canShare && file
@@ -527,7 +551,6 @@ async function print(): Promise<void> {
             "button",
             {
               type: "button",
-              class: "main",
               click: () => {
                 navigator
                   .share({ files: [file], text: wheel.question[lang] })
@@ -656,7 +679,10 @@ function draw(): void {
         acts,
       ),
     );
-  else panel.replaceChildren(...(s ? spotPanel(s, lang, acts) : []));
+  else
+    panel.replaceChildren(
+      ...(s ? spotPanel(s, lang, !s.parent && cameFrom !== null, acts) : []),
+    );
   if (held === "other" && unfolded)
     panel.querySelector("details")?.setAttribute("open", "");
   labels.hidden = reading;
@@ -857,6 +883,7 @@ function frame(): void {
     nextRipple = t + 2.5 + Math.random() * 2;
   }
   water.drawSurface(ripples, cam, t, still.matches);
+  arrived();
   float(t);
 }
 

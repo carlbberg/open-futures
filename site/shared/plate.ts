@@ -1,3 +1,5 @@
+import { coming } from "./arrive";
+
 /**
  * Shows a rendered place. The light comes in pieces, one picture for each lamp or sky, and is added up here. So
  * each one can be turned up and down, and it still falls where it should. With a depth picture, the place moves a
@@ -157,7 +159,7 @@ export class Plate {
       canvas,
       gl,
       place,
-      await Promise.all(urls.map((u) => picture(u))),
+      await Promise.all(urls.map((u) => coming(picture(u)))),
     );
   }
 

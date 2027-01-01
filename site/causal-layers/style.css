@@ -792,7 +792,7 @@ button.word:hover {
   #panel .words > * {
     order: 5;
   }
-  #panel .words > .layer {
+  #panel .words > .ways {
     order: 1;
   }
   #panel .words > .tag {

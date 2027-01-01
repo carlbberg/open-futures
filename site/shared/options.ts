@@ -15,15 +15,24 @@ const ICONS = {
   soundOff: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5",
   /** An arrow that goes round: start again. */
   again: "M5 12a7 7 0 1 0 2.3-5.2M5 4.5v4h4",
+  close: "M6 6l12 12M18 6L6 18",
+  back: "M19 12H5M11 6l-6 6 6 6",
+  up: "M12 19V5M6 11l6-6 6 6",
 };
 export type Icon = keyof typeof ICONS;
+
+/** Only the drawing. A screen reader needs a name next to it. */
+export function icon(name: Icon): HTMLElement {
+  const box = el("span", { class: "icon", "aria-hidden": "true" });
+  box.innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICONS[name]}"/></svg>`;
+  return box;
+}
 
 /**
  * What stands on an option at the top: an icon and its name. A small screen shows only the icon, and a screen reader
  * hears the name on every screen.
  */
-export function face(icon: Icon, name: string): Node[] {
-  const box = el("span", { class: "icon", "aria-hidden": "true" });
-  box.innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICONS[icon]}"/></svg>`;
-  return [box, el("span", { class: "name" }, name)];
-}
+export const face = (drawing: Icon, name: string): Node[] => [
+  icon(drawing),
+  el("span", { class: "name" }, name),
+];

@@ -69,6 +69,8 @@ skills/lens-<method>/          how an AI brings this lens up to date
      `npm run lenses` says when a signal is gone, or when a number isn't in any of them.
    - We say **signal** and not "fact". The opening screen explains the word once.
    - A lamp, a seed or a strand that shows one signal by itself still needs a checked one.
+   - **The ways out stand in the corner of the card,** as icons: close, back, up. The buttons below the words are only for what
+     somebody can do next. `site/shared/ways.ts` makes the top of every card.
 3. **No percentages and no scores of our own.** A level is about evidence. It isn't a chance. A card may give a percentage that
    a signal reports.
 4. **No year as if a source had said it.**
@@ -78,6 +80,9 @@ skills/lens-<method>/          how an AI brings this lens up to date
 6. **English and Portuguese from the start,** written for a 17-year-old.
 7. **Everybody can get in.** Each drawing works with a keyboard and on a phone, stays still for people who ask for less
    motion, and has all of its content as text.
+8. **No page opens empty.** A soft, very small picture of the place stands in the page itself, with a line that shows how much has
+   come. A drawing calls `arrived()` from `site/shared/arrive.ts` when it is on the page. If the place looks different or has
+   other pictures, build the site and run `node site/art/first.mjs <lens>`.
 
 ## Once a month
 
@@ -112,5 +117,5 @@ npm run site                 # the finished pages, in site/dist
 2. Five people who don't work with foresight try the lenses, without help. Afterwards, each one says what they remember, and
    which parts were facts. If they mix up the two, the drawing changes.
 3. Somebody decides who runs the skills, and how often.
-4. `carlosrosemberg.com/open-futures/` always shows the newest copy of `site/dist`. Today a person pulls it. It should follow by
-   itself.
+4. `carlosrosemberg.com/open-futures/` follows by itself. Once a day, the portfolio repository builds the lenses from `draft` and
+   opens a pull request if something changed. Carlos merges it.
