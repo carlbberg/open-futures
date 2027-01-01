@@ -262,7 +262,8 @@ function frame(at: number): void {
   asked = 0;
   if (!road || reading || document.hidden) return;
   const t = (at - start) / 1000;
-  const dt = Math.min(0.05, Math.max(0.001, t - before));
+  // A slow computer shows fewer steps, but the walk takes as long.
+  const dt = Math.min(0.2, Math.max(0.001, t - before));
   before = t;
   const to = goal();
   if (still.matches) s = to;

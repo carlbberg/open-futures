@@ -223,6 +223,11 @@ def shot(where):
         if time.time() - BEGAN > 200: sys.exit("more to do")  # Somebody else may want the machine. Start it again to go on.
         shoot_lights(keep, {k: g})
     white = 1.2; pack({k: air(linear(keep / f"{k}.exr"), k, d, r, tau) for k in groups}, PLACE, where, quality=76, white=white); pack_depth(d, PLACE, where, near=near)
+    if where == "C":  # What the glass on the home page shows: the same road, without the page around it.
+        from PIL import Image
+        a = sum(air(linear(keep / f"{k}.exr"), k, d, r, tau) * (.16 if k == "lamp1" else 1) for k in groups if k not in ("no", "lamp4")); i = bpy.data.images.new("glass", W, H, float_buffer=True)
+        i.pixels.foreach_set(np.concatenate([a[::-1], np.ones((H, W, 1))], -1).astype(np.float32).ravel()); s = bpy.context.scene; s.render.image_settings.file_format = "PNG"; i.save_render(str(OUT / "glass.png"), scene=s)
+        g = Image.open(OUT / "glass.png").convert("RGB"); wide = H * 1.4; left = W * .5 - wide * .5; g.crop((int(left), 0, int(left + wide), H)).resize((1400, 1000), Image.LANCZOS).save(PLACE.parent / "glass.webp", quality=80, method=6)
     notes = PLACE / "road.json"; every = json.loads(notes.read_text()) if notes.exists() else {}
     every[where] = {"lights": list(groups), "aspect": round(W / H, 4), "white": white, "spots": {**{f"lamp{i + 1}": spot(h) for i, h in enumerate(HEADS) if i + 1 >= seen}, "home": spot((hx + .6, 104, at(hx, 104) + 3.4)), **({"no": spot(NO_HEAD)} if seen == 1 else {})}}
     notes.write_text(json.dumps(dict(sorted(every.items())), indent=2) + "\n")

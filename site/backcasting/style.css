@@ -391,7 +391,7 @@ details summary {
   border-left: 2px solid #8fd6a8;
 }
 .state .fact a {
-  padding-block: 2px;
+  padding-block: 4px;
 }
 .why {
   color: var(--ink);
