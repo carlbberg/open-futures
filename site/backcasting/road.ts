@@ -3,6 +3,7 @@ import notes from "./place/road.json";
 import type { Light } from "./data";
 import {
   flame,
+  inside,
   look,
   seen,
   STATIONS,
@@ -139,7 +140,10 @@ export class Road {
       const spot = (a: Aim): [number, number] => {
         const p = n.spots[a];
         return p
-          ? [p[0] - (v.goal[0] - 0.5) * w, p[1] - (v.goal[1] - 0.5) * h]
+          ? [
+              inside(p[0] - (v.goal[0] - 0.5) * w, w),
+              inside(p[1] - (v.goal[1] - 0.5) * h, h),
+            ]
           : [0.5, 0.5];
       };
       const [from, to] = [spot(layer.from), spot(layer.aim)];

@@ -103,6 +103,12 @@ export function seen(
   return [Math.min(1, page / aspect) / zoom, Math.min(1, aspect / page) / zoom];
 }
 
+/** The middle of the look, moved so that the page never goes past the edge of the picture. A little is kept for the eye. */
+export function inside(middle: number, size: number): number {
+  const half = size / 2 + 0.012;
+  return half >= 0.5 ? 0.5 : Math.min(1 - half, Math.max(half, middle));
+}
+
 /** How bright a lamp is now. A steady flame breathes a little. One that waits for a check catches and fades. */
 export function flame(light: Light, t: number, seed: number): number {
   if (light === "dark") return 0;

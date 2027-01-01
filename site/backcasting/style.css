@@ -563,7 +563,8 @@ details summary {
     bottom: 0;
     margin: auto calc(-1 * var(--gap)) 0;
     padding: 8px var(--gap) max(10px, env(safe-area-inset-bottom));
-    background: var(--night);
+    /* Not quite solid: Chrome leaves out a strip of the road behind a solid bar that sticks. */
+    background: #12121afa;
   }
   .moves button {
     flex: 1;

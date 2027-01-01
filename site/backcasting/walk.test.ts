@@ -2,7 +2,16 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { data } from "./data";
 import notes from "./place/road.json";
-import { flame, LAMPS, look, seen, shotOf, stopsOf, STILL } from "./walk";
+import {
+  flame,
+  inside,
+  LAMPS,
+  look,
+  seen,
+  shotOf,
+  stopsOf,
+  STILL,
+} from "./walk";
 import { WORDS } from "./words";
 
 const way = data.roads[0];
@@ -68,6 +77,15 @@ describe("the walk", () => {
       for (const n of seen(page, 1.78, 1)) {
         expect(n).toBeGreaterThan(0);
         expect(n).toBeLessThanOrEqual(1);
+      }
+  });
+
+  it("never looks past the edge of the picture", () => {
+    for (const size of [1, 0.96, 0.6, 0.3])
+      for (const to of [-0.4, 0, 0.2, 0.5, 0.97, 1.3]) {
+        const m = inside(to, size);
+        expect(m - size / 2).toBeGreaterThanOrEqual(0);
+        expect(m + size / 2).toBeLessThanOrEqual(1);
       }
   });
 
