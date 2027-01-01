@@ -3,8 +3,13 @@ import type { Lang } from "../shared/lang";
 import type { Force } from "./rope";
 
 const en = {
-  /** On the tag of each rope, and at the top of what it holds. */
-  does: { push: "Pushes", pull: "Pulls", weight: "Holds on" } as Record<
+  /** On the tag of each rope: who it is, and what it does. */
+  name: {
+    push: "The present",
+    pull: "The future",
+    weight: "The past",
+  } as Record<Force, string>,
+  does: { push: "pushes", pull: "pulls", weight: "holds on" } as Record<
     Force,
     string
   >,
@@ -19,7 +24,7 @@ const en = {
     weight: "What holds it back, and what does that protect?",
   } as Record<Force, string>,
   about: {
-    push: "This rope is the present. It pushes with what is happening now.",
+    push: "This rope is the present: what happens now, and changes that may have begun already.",
     pull: "This rope is the future. It pulls with a picture that somebody expects or wishes for.",
     weight:
       "This rope is the past. Some of its weight is only habit, and some protects what we love.",
@@ -33,7 +38,7 @@ const en = {
   others: "The other questions",
   ring: "The ring. Move it with the arrow keys. Home puts it back in the middle.",
   middle: "Nobody has won yet.",
-  middleMore: "Pull the ring.",
+  middleMore: "Which force will win? Pull the ring there.",
   held: "You hold it in the middle.",
   between: (a: Force, b: Force) => `Between ${en.who[a]} and ${en.who[b]}.`,
   betweenMore: "Pull further, or let go here.",
@@ -61,7 +66,8 @@ const en = {
   noRopes: "This browser can't draw the ropes, so here is everything as text.",
 };
 const pt: typeof en = {
-  does: { push: "Empurra", pull: "Puxa", weight: "Segura" },
+  name: { push: "O presente", pull: "O futuro", weight: "O passado" },
+  does: { push: "empurra", pull: "puxa", weight: "segura" },
   who: { push: "o presente", pull: "o futuro", weight: "o passado" },
   asks: {
     push: "O que já está acontecendo?",
@@ -69,7 +75,7 @@ const pt: typeof en = {
     weight: "O que segura, e o que isso protege?",
   },
   about: {
-    push: "Esta corda é o presente. Ela empurra com o que acontece agora.",
+    push: "Esta corda é o presente: o que acontece agora, e mudanças que talvez já tenham começado.",
     pull: "Esta corda é o futuro. Ela puxa com uma imagem que alguém espera ou deseja.",
     weight:
       "Esta corda é o passado. Parte do peso é só costume, e parte protege o que a gente ama.",
@@ -83,7 +89,7 @@ const pt: typeof en = {
   others: "As outras perguntas",
   ring: "A argola. Mova com as setas do teclado. A tecla Home leva de volta ao meio.",
   middle: "Ninguém ganhou ainda.",
-  middleMore: "Puxe a argola.",
+  middleMore: "Qual força vai ganhar? Puxe a argola até lá.",
   held: "Você segura a argola no meio.",
   between: (a, b) => `Entre ${pt.who[a]} e ${pt.who[b]}.`,
   betweenMore: "Puxe mais, ou solte aqui.",
