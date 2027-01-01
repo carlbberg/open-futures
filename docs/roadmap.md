@@ -142,6 +142,8 @@ Until 2026-12-30, predictions were called claims. Older notes still use that wor
 - [ ] **L2. An index of lenses, and a copy on carlosrosemberg.com.** Carlos.
   - Needs: L1
   - Done when: a new lens shows up in the index without a change to the index.
+- [ ] **L3. The other five lenses, each with a skill that updates it.** Carlos.
+  - Done when: Carlos approved the first edition of each.
 - [ ] **D16b. Predictions about the future.** Carlos. Read the first 47 and say which to keep,
       change or drop.
   - Note: Carlos read all 47 on 2026-12-26. He kept 32, changed 10, dropped 5 and added 1.

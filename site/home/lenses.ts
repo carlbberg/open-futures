@@ -1,5 +1,4 @@
 import type { Lang, Words } from "../shared/lang";
-import { draft as roadDraft } from "../../dist/data/lenses/backcasting.json";
 import { draft, question } from "../../dist/data/lenses/futures-wheel.json";
 import * as triangle from "../../dist/data/lenses/futures-triangle.json";
 import type { World } from "./worlds";
@@ -9,8 +8,8 @@ export interface Lens {
   method: Words;
   question: Words;
   line: Words;
-  /** Where it opens. Without one, it is still an idea, and the page says so. */
-  href?: string;
+  /** Where it opens. */
+  href: string;
   /** The words for its state, where "open" isn't enough. */
   state?: Words;
   /** The fog around the glass, from top to bottom. */
@@ -87,14 +86,12 @@ export const LENSES: [Lens, ...Lens[]] = [
       "pt-BR": "Como saberíamos que está chegando?",
     },
     line: {
-      en: "Start in a future and walk back to today. A lamp burns only for a sign we have seen.",
+      en: "Start in a future and walk back to today. A lamp burns when a checked fact shows its sign.",
       "pt-BR":
-        "Comece em um futuro e volte andando até hoje. Uma luz só acende por um sinal que já vimos.",
+        "Comece em um futuro e volte andando até hoje. Uma luz acende quando um fato checado mostra o sinal dela.",
     },
     href: "./backcasting/",
-    ...(roadDraft
-      ? { state: { en: "Open, first draft", "pt-BR": "Aberta, em rascunho" } }
-      : {}),
+    state: { en: "Open, first draft", "pt-BR": "Aberta, em rascunho" },
     fog: ["#33265c", "#8d4a6b"],
     dark: true,
     roam: [1, 0.45, 0.4],
@@ -164,11 +161,7 @@ const en = {
   asText: "Text",
   asView: "Picture",
   open: "Open",
-  idea: "Still an idea",
-  glimpse: "This lens isn't built yet. This is a first sketch of its world.",
   enter: "Go in",
-  peek: "Look around",
-  close: "Back",
   tray: "The lenses",
   foot: "These pictures are drawn from imagination. The evidence is inside the lenses.",
   noView:
@@ -186,12 +179,7 @@ export const WORDS: Record<Lang, Texts> = {
     asText: "Texto",
     asView: "Imagem",
     open: "Aberta",
-    idea: "Ainda é uma ideia",
-    glimpse:
-      "Esta lente ainda não foi construída. Este é um primeiro esboço do mundo dela.",
     enter: "Entrar",
-    peek: "Olhar em volta",
-    close: "Voltar",
     tray: "As lentes",
     foot: "Estas imagens são imaginadas. As evidências estão dentro das lentes.",
     noView:

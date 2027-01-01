@@ -103,7 +103,8 @@ const pt: typeof en = {
   before: "Rumo ao futuro",
   stops: "Paradas da estrada",
   look: "Em qual sinal você ficaria de olho este ano?",
-  lookLead: "Olhe a estrada. Cada luz acesa é um sinal que já vimos.",
+  lookLead:
+    "Olhe a estrada. Cada luz acesa é um sinal que um fato checado mostra.",
   chosen: "Se você vir isso, conte para alguém. Não guardamos sua escolha.",
   again: "Andar por outra estrada",
   how: "Como funciona",
