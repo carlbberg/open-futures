@@ -10,6 +10,6 @@ python -m venv ~/blender && ~/blender/bin/pip install bpy numpy pillow   # Blend
 
 - `kit.py` has what all of them share: things, surfaces and skies from [Poly Haven](https://polyhaven.com/license) (CC0), a
   camera, one picture for each light, and how far away everything is. Downloads stay in `~/.cache/open-futures-art`.
-- One script for each lens. It ends with what it writes to `site/<lens>/place/`.
+- One script for each lens. `causal-layers` has two: one for the surface, and `causal-dives.py` for the things of each dive. It ends with what it writes to `site/<lens>/place/`.
 - `site/shared/plate.ts` shows the pictures. Its first comment says how.
 - Only our renders are in this repository. **Nothing in a picture is evidence.**

@@ -10,6 +10,7 @@ import {
   thingsIn,
   waterAt,
 } from "./dive";
+import { placesFor } from "./places";
 import { WORDS } from "./words";
 
 describe("going down and up", () => {
@@ -137,5 +138,32 @@ describe("the words", () => {
         expect(s.split(/\s+/).length, s).toBeLessThanOrEqual(18);
         expect(s).not.toContain("—");
       }
+  });
+});
+
+describe("the scenes", () => {
+  it("has its own things for every dive, and a name next to each of them", () => {
+    for (const d of layers.dives)
+      for (const tall of [true, false]) {
+        const [top, systems, ways, story, other] = placesFor(tall, d.id);
+        expect(top?.open).toBe(false);
+        for (const other of [true, false]) {
+          expect(systems?.tags.length).toBeGreaterThanOrEqual(
+            thingsIn(d, 1, other).length,
+          );
+          expect(ways?.tags.length).toBeGreaterThanOrEqual(
+            thingsIn(d, 2, other).length,
+          );
+        }
+        // There is only one sea floor, and it is at the bottom.
+        expect([systems?.exact, ways?.exact]).toEqual([null, null]);
+        expect(story?.exact).toBeTruthy();
+        expect(other?.exact).toBeTruthy();
+      }
+  });
+
+  it("shows only the surface for a topic that has no scenes yet", () => {
+    expect(placesFor(true, "nobody-made-this")).toHaveLength(1);
+    expect(placesFor(false, null)).toHaveLength(1);
   });
 });
