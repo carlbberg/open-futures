@@ -20,18 +20,18 @@
       },
       "signs": [
         {
-          "id": "ads-silent",
+          "id": "ads-standard",
           "short": {
-            "en": "Job ads stop mentioning it",
-            "pt-BR": "O anúncio nem menciona"
+            "en": "Job ads offer it",
+            "pt-BR": "As vagas já oferecem"
           },
           "says": {
-            "en": "Some job ads could stop mentioning the short week, because everybody expects one.",
-            "pt-BR": "Alguns anúncios de emprego poderiam nem citar a semana curta, de tão comum."
+            "en": "Some job ads could offer shorter hours as the standard, and not as an extra.",
+            "pt-BR": "Alguns anúncios de emprego poderiam oferecer a jornada menor como padrão, e não como vantagem."
           },
           "because": {
-            "en": "Once nobody boasts about it, the short week may count as normal full-time work.",
-            "pt-BR": "Quando ninguém mais se gabar dela, a semana curta pode ser o normal."
+            "en": "If new jobs start this way, shorter hours may spread one hire at a time.",
+            "pt-BR": "Se as vagas novas já vêm assim, a jornada menor pode se espalhar a cada contratação."
           }
         },
         {
@@ -45,8 +45,8 @@
             "pt-BR": "Algumas escolas, bancos e repartições poderiam mudar de horário por causa da semana curta."
           },
           "because": {
-            "en": "It is hard to expect a short week while the rest of life keeps the old hours.",
-            "pt-BR": "É difícil contar com ela enquanto o resto da vida segue o horário antigo."
+            "en": "An employer may only promise it once the rest of life fits those hours.",
+            "pt-BR": "Uma empresa talvez só prometa isso quando o resto da vida couber nesse horário."
           }
         },
         {
@@ -107,8 +107,8 @@
             }
           ],
           "but": {
-            "en": "It is a small country, and the authors of the study support a shorter week.",
-            "pt-BR": "É um país pequeno, e os autores do estudo defendem a semana mais curta."
+            "en": "For many, the cut was about an hour or less. The authors support a shorter week.",
+            "pt-BR": "Para muitos, foi cerca de uma hora ou menos. Os autores defendem a semana mais curta."
           }
         },
         {
@@ -211,7 +211,7 @@
           },
           "because": {
             "en": "An agency would want to see that it works in many patients.",
-            "pt-BR": "A agência vai querer ver que funciona em muita gente."
+            "pt-BR": "A agência deve querer ver que funciona em muita gente."
           }
         },
         {
@@ -226,7 +226,7 @@
           },
           "because": {
             "en": "A large test would only start after a small one looked safe.",
-            "pt-BR": "Um teste grande só começaria depois de um pequeno dar certo."
+            "pt-BR": "Um teste grande só começaria depois que um pequeno se mostrasse seguro."
           }
         },
         {
@@ -241,7 +241,7 @@
           },
           "because": {
             "en": "Researchers would want to see it work in animals before people take it.",
-            "pt-BR": "Os pesquisadores vão querer ver isso em animais antes de testar em pessoas."
+            "pt-BR": "Os pesquisadores devem querer ver isso em animais antes de testar em pessoas."
           },
           "facts": [
             {
@@ -255,14 +255,14 @@
           }
         },
         {
-          "id": "ai-designs",
+          "id": "ai-candidates",
           "short": {
-            "en": "AI draws new ones",
-            "pt-BR": "A IA desenha novos"
+            "en": "AI finds new candidates",
+            "pt-BR": "A IA acha candidatos"
           },
           "says": {
-            "en": "AI could design compounds by itself, and some of them could beat resistant bacteria.",
-            "pt-BR": "A IA poderia desenhar compostos, e alguns deles poderiam vencer bactérias resistentes."
+            "en": "AI could help to find or design compounds, and some could beat resistant bacteria.",
+            "pt-BR": "A IA poderia ajudar a achar ou criar compostos, e alguns poderiam vencer bactérias resistentes."
           },
           "because": {
             "en": "Without new candidates, there would be little to test in animals.",
@@ -281,28 +281,18 @@
         }
       ],
       "against": {
-        "id": "fewer-tested",
+        "id": "fails-in-people",
         "short": {
-          "en": "Fewer are tested in people",
-          "pt-BR": "Menos testes com pessoas"
+          "en": "It fails in people",
+          "pt-BR": "Falha em pessoas"
         },
         "says": {
-          "en": "Fewer new antibiotics could be in tests with people than a few years before.",
-          "pt-BR": "Poderia haver menos antibióticos novos em testes com pessoas do que alguns anos antes."
+          "en": "An antibiotic that AI found could fail its first tests in people.",
+          "pt-BR": "Um antibiótico achado pela IA poderia falhar nos primeiros testes com pessoas."
         },
         "because": {
-          "en": "If fewer are tested, fewer can be approved, however many ideas AI has.",
-          "pt-BR": "Com menos testes, menos podem ser aprovados, por mais ideias que a IA tenha."
-        },
-        "facts": [
-          {
-            "signal": "sig-20251002-gzx3",
-            "read_as": "WHO reports fewer antibacterials in clinical trials and few new chemical classes"
-          }
-        ],
-        "but": {
-          "en": "It counts all new antibiotics, and not only those from AI.",
-          "pt-BR": "Conta todos os antibióticos novos, e não só os que vieram da IA."
+          "en": "A drug that fails in people doesn't reach the doctor, however well it worked in mice.",
+          "pt-BR": "Um remédio que falha em pessoas não chega ao médico, por melhor que tenha ido em camundongos."
         }
       },
       "today": {
@@ -323,18 +313,18 @@
       },
       "signs": [
         {
-          "id": "doctor-writes",
+          "id": "more-countries",
           "short": {
-            "en": "Doctors prescribe one",
-            "pt-BR": "Vai para a receita"
+            "en": "More countries pay",
+            "pt-BR": "Mais países pagam"
           },
           "says": {
-            "en": "Some doctors could prescribe a robot for company, as they prescribe a medicine.",
-            "pt-BR": "Alguns médicos poderiam receitar um robô de companhia, como receitam um remédio."
+            "en": "Health services in several countries could pay for a robot, and not only test one.",
+            "pt-BR": "Serviços de saúde de vários países poderiam pagar por um robô, e não só testar."
           },
           "because": {
-            "en": "A health service may pay more easily for something that a doctor asks for.",
-            "pt-BR": "O serviço de saúde pode pagar com mais facilidade o que um médico pede."
+            "en": "One programme is an exception. Several could make it normal for others to follow.",
+            "pt-BR": "Um programa só é exceção. Vários podem abrir caminho para os outros."
           }
         },
         {
@@ -348,8 +338,8 @@
             "pt-BR": "Um estudo cuidadoso poderia mostrar que quem tem um robô se sente menos só."
           },
           "because": {
-            "en": "Doctors may want this proof before they give somebody a robot for company.",
-            "pt-BR": "Médicos podem querer essa prova antes de dar um robô a alguém."
+            "en": "Other countries may ask for this proof before they pay for company.",
+            "pt-BR": "Outros países podem pedir essa prova antes de pagar por companhia."
           }
         },
         {
@@ -380,8 +370,8 @@
         {
           "id": "city-rent",
           "short": {
-            "en": "A city helps with the rent",
-            "pt-BR": "Uma cidade ajuda no aluguel"
+            "en": "A city helps to rent one",
+            "pt-BR": "Uma cidade ajuda a alugar"
           },
           "says": {
             "en": "A city could help older people to rent a companion robot.",
@@ -414,7 +404,7 @@
           },
           "because": {
             "en": "A city would want to see one at work before it helps to pay.",
-            "pt-BR": "Uma cidade vai querer ver um funcionando antes de ajudar a pagar."
+            "pt-BR": "Uma cidade deve querer ver um funcionando antes de ajudar a pagar."
           },
           "facts": [
             {
@@ -441,10 +431,10 @@
         }
       ],
       "against": {
-        "id": "still-lonely",
+        "id": "no-clear-help",
         "short": {
-          "en": "The loneliness stays",
-          "pt-BR": "A solidão continua"
+          "en": "No clear help for loneliness",
+          "pt-BR": "Sem efeito claro na solidão"
         },
         "says": {
           "en": "Studies could find no clear effect of robots on loneliness.",
@@ -461,8 +451,8 @@
           }
         ],
         "but": {
-          "en": "The same studies found a better mood, so it isn't only bad news.",
-          "pt-BR": "Os mesmos estudos viram melhora no humor, então nem tudo é má notícia."
+          "en": "The studies disagree and are few, and some tested chatbots. So this isn't settled.",
+          "pt-BR": "São poucos estudos, eles divergem, e alguns testaram chatbots. Nada está decidido."
         }
       },
       "today": {
@@ -548,18 +538,18 @@
           }
         },
         {
-          "id": "exam-cancelled",
+          "id": "schools-report",
           "short": {
-            "en": "An exam goes wrong",
-            "pt-BR": "Uma prova é anulada"
+            "en": "Schools report trouble",
+            "pt-BR": "As escolas dão o alerta"
           },
           "says": {
-            "en": "An important exam could be cancelled because somebody wore AI glasses.",
-            "pt-BR": "Uma prova importante poderia ser anulada porque alguém usou óculos com IA."
+            "en": "Some schools could report that students used AI glasses to cheat, or to film in secret.",
+            "pt-BR": "Algumas escolas poderiam relatar que alunos usaram óculos com IA para colar ou filmar escondido."
           },
           "because": {
-            "en": "A ban may need one story that everybody has heard.",
-            "pt-BR": "Uma proibição às vezes precisa de uma história que todo mundo ouviu."
+            "en": "A ban may follow once parents and teachers worry about cheating or secret filming.",
+            "pt-BR": "Uma proibição pode vir quando pais e professores se preocuparem com cola ou gravação escondida."
           }
         },
         {
@@ -573,8 +563,8 @@
             "pt-BR": "Alguns alunos poderiam usar óculos com IA na aula, sem o professor perceber."
           },
           "because": {
-            "en": "Nobody cheats with something that nobody owns.",
-            "pt-BR": "Ninguém cola com uma coisa que ninguém tem."
+            "en": "Nobody cheats or films with something that nobody owns.",
+            "pt-BR": "Ninguém cola nem filma com uma coisa que ninguém tem."
           }
         },
         {
@@ -630,7 +620,6 @@
     "sig-20261014-d7rh": "O Senado brasileiro aprovou a semana de 40 horas",
     "sig-20240508-dqrf": "Halicina, antibiótico descoberto com IA, trata infecção intestinal em camundongos, mas é pouco absorvida",
     "sig-20250814-mta9": "Antibióticos desenhados com IA funcionaram em camundongos",
-    "sig-20251002-gzx3": "OMS vê menos antibacterianos em testes clínicos e poucas classes químicas novas",
     "sig-20261229-4krs": "Em 2027, a IA vai projetar avanços da biologia mais rápido do que os laboratórios conseguem testar",
     "sig-20251203-5u6x": "Xangai inclui um robô de companhia na lista de aluguel subsidiado para idosos",
     "sig-20261101-wdsh": "O estado de Washington paga por um robô com IA na casa de quem precisa de cuidados",

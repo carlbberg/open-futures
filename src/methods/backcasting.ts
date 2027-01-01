@@ -137,7 +137,7 @@ function lit(
 const SAYS: Record<Light, string> = {
   burns: "Seen",
   waits: "Maybe seen, waits for a check",
-  dark: "Not seen",
+  dark: "We have no fact for it yet",
 };
 
 /** How would we know that it is coming? */
@@ -222,11 +222,11 @@ export const backcasting: Method<RoadEdition, RoadLens, Drawing> = {
     return out;
   },
 
-  note: "It starts in a future and walks back to today. Each sign is something that we would see on the way, if that future were coming.",
+  note: "It starts in a future and walks back to today. Backcasting usually starts from a future that people want. We start from predictions, wanted or not. Each sign is something that we would see on the way, if that future were coming.",
 
   page(d) {
     const line = (s: DrawnSign, why = "Why first"): string =>
-      `${bold(s.short.en)} ${text(s.says.en)}${level(s.prediction)} _${why}:_ ${text(s.because.en)} _${SAYS[s.light]}._${s.facts.map((f) => ` ${link(f.title.en, f.url)}, ${text(f.publisher)}.`).join("")}${s.but ? ` _But:_ ${text(s.but.en)}` : ""}`;
+      `${bold(s.short.en)} ${text(s.says.en)}${level(s.prediction)} _${why}:_ ${text(s.because.en)} _${s.prediction ? "This is a prediction itself" : SAYS[s.light]}._${s.facts.map((f) => ` ${link(f.title.en, f.url)}, ${text(f.publisher)}.`).join("")}${s.but ? ` _But:_ ${text(s.but.en)}` : ""}`;
     return [
       "The order is ours. A sign counts as seen only if two AIs or a person have checked a fact that shows it.",
       ...d.roads.flatMap((r) => [
