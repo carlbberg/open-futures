@@ -1,4 +1,4 @@
-import { DROPS, WORLDS, type World } from "./worlds";
+import { DROPS, PHOTO, TALL, WHEEL, type Photo, type World } from "./worlds";
 
 export interface Shot {
   world: World;
@@ -11,6 +11,8 @@ export interface Shot {
   /** Pixels of the page for one unit of that world. */
   zoom: number;
   time: number;
+  /** How much of the picture has come out of the fog, from 0 to 1. */
+  there: number;
   fog: [number[], number[]];
   /** How much fog lies around the glass. None makes a picture that is only the world. */
   thick: number;
@@ -75,7 +77,8 @@ const need = <T>(x: T | null): T => {
 
 export class Glass {
   private gl: WebGL2RenderingContext;
-  private made = new Map<World, WebGLProgram>();
+  private made = new Map<string, WebGLProgram>();
+  private photos = new Map<Photo, { texture: WebGLTexture; aspect: number }>();
   constructor(
     private canvas: HTMLCanvasElement,
     private palette: number[],
@@ -96,15 +99,16 @@ export class Glass {
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
 
-  /** Each world is made when it is first needed, as a phone takes a moment for each one. */
+  /** Made when it is first needed, as a phone takes a moment for it. */
   make(world: World): WebGLProgram {
-    const old = this.made.get(world);
+    const kind = world === "futures-wheel" ? "ink" : "photo";
+    const old = this.made.get(kind);
     if (old) return old;
     const gl = this.gl;
     const program = need(gl.createProgram());
     for (const [type, code] of [
       [gl.VERTEX_SHADER, VERTEX],
-      [gl.FRAGMENT_SHADER, HEAD + WORLDS[world] + MAIN],
+      [gl.FRAGMENT_SHADER, HEAD + (kind === "ink" ? WHEEL : PHOTO) + MAIN],
     ] as const) {
       const shader = need(gl.createShader(type));
       gl.shaderSource(shader, code);
@@ -118,8 +122,28 @@ export class Glass {
     }
     gl.bindAttribLocation(program, 0, "p");
     gl.linkProgram(program);
-    this.made.set(world, program);
+    this.made.set(kind, program);
     return program;
+  }
+
+  /** A picture has come. Until then, its world is only fog. */
+  show(world: Photo, image: HTMLImageElement): void {
+    const gl = this.gl;
+    const texture = need(gl.createTexture());
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, image);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    const set = (what: number, to: number): void => {
+      gl.texParameteri(gl.TEXTURE_2D, what, to);
+    };
+    set(gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    // Behind the fog, the picture goes on as in a mirror.
+    set(gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT);
+    set(gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT);
+    this.photos.set(world, {
+      texture,
+      aspect: image.naturalWidth / image.naturalHeight,
+    });
   }
 
   /** A small square picture, for the tray. */
@@ -192,6 +216,12 @@ export class Glass {
       gl.uniform4fv(at("drops"), s.drops);
       gl.uniform1i(at("count"), Math.min(DROPS, s.drops.length / 4));
       gl.uniform3fv(at("palette"), this.palette);
+    } else {
+      const photo = this.photos.get(s.world);
+      gl.bindTexture(gl.TEXTURE_2D, photo?.texture ?? null);
+      gl.uniform1i(at("photo"), 0);
+      gl.uniform2f(at("shape"), TALL * (photo?.aspect ?? 1), TALL);
+      gl.uniform1f(at("there"), photo ? s.there : 0);
     }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }

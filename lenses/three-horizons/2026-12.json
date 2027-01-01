@@ -1,0 +1,725 @@
+{
+  "id": "2026-12",
+  "lens": "three-horizons",
+  "written_on": "2026-12-31",
+  "added_by": "Claude, for Carlos Rosemberg",
+  "used_ai": true,
+  "approved_by": null,
+  "approved_on": null,
+  "parts": [
+    {
+      "id": "work",
+      "name": {
+        "en": "Work",
+        "pt-BR": "Trabalho"
+      },
+      "question": {
+        "en": "What would you keep from the working week, and what could the rest make room for?",
+        "pt-BR": "O que você guardaria da semana de trabalho, e para o que o resto poderia abrir espaço?"
+      },
+      "first": [
+        {
+          "id": "five-full-days",
+          "short": {
+            "en": "Five full days",
+            "pt-BR": "Cinco dias cheios"
+          },
+          "says": {
+            "en": "Some people build their whole week around five full days of work.",
+            "pt-BR": "Algumas pessoas montam a semana inteira em volta de cinco dias cheios de trabalho."
+          },
+          "because": {
+            "en": "Everybody knows the rhythm, so it is easy to plan a life around it. It fits less well when children or parents need you by day.",
+            "pt-BR": "Todo mundo conhece o ritmo, e dá para planejar a vida em volta dele. Só que ele aperta quando filhos ou pais precisam de você de dia."
+          },
+          "miss": {
+            "en": "The weekend that nearly everybody shares.",
+            "pt-BR": "O fim de semana que quase todo mundo tem junto."
+          }
+        },
+        {
+          "id": "first-desk",
+          "prediction": "fewer-first-jobs",
+          "short": {
+            "en": "The beginner's desk",
+            "pt-BR": "A vaga de iniciante"
+          },
+          "because": {
+            "en": "Many people learned a job by doing its small tasks. If AI does those, the first step into a job could be missing.",
+            "pt-BR": "Muita gente aprendeu a profissão fazendo as tarefas pequenas. Se a IA faz essas, pode faltar o primeiro degrau."
+          },
+          "miss": {
+            "en": "Somebody older who had time to show you how.",
+            "pt-BR": "Alguém mais velho com tempo para mostrar como se faz."
+          }
+        }
+      ],
+      "second": [
+        {
+          "id": "four-days",
+          "prediction": "four-day-week",
+          "short": {
+            "en": "Four days, full pay",
+            "pt-BR": "Quatro dias, salário inteiro"
+          },
+          "because": {
+            "en": "It could be the same job in a shorter week. It could also show people that a life needn't be built around work.",
+            "pt-BR": "Pode ser o mesmo emprego em uma semana mais curta. Também pode mostrar que a vida não precisa girar em torno do trabalho."
+          },
+          "leads": "both"
+        },
+        {
+          "id": "shared-hours",
+          "prediction": "work-shared-by-law",
+          "short": {
+            "en": "Fewer hours, by law",
+            "pt-BR": "Menos horas, por lei"
+          },
+          "because": {
+            "en": "It could share the same work among more people, and a job would stay at the centre. It could also give everybody more time for the rest of life.",
+            "pt-BR": "Poderia dividir o mesmo trabalho entre mais gente, e o emprego continuaria no centro. Também poderia dar a todos mais tempo para o resto da vida."
+          },
+          "leads": "both"
+        },
+        {
+          "id": "orders-from-ai",
+          "prediction": "daily-orders-from-ai",
+          "short": {
+            "en": "AI hands out the tasks",
+            "pt-BR": "A IA distribui as tarefas"
+          },
+          "because": {
+            "en": "The boss could change while the job stays as it was: somebody else still decides your day.",
+            "pt-BR": "O chefe pode mudar e o emprego continuar igual: outro ainda decide o seu dia."
+          },
+          "leads": "old"
+        }
+      ],
+      "third": [
+        {
+          "id": "work-in-seasons",
+          "short": {
+            "en": "Work in seasons",
+            "pt-BR": "Trabalhar por temporadas"
+          },
+          "says": {
+            "en": "Some people could work hard for a season, and then learn, rest or care for someone.",
+            "pt-BR": "Algumas pessoas poderiam trabalhar muito por uma temporada e depois estudar, descansar ou cuidar de alguém."
+          },
+          "because": {
+            "en": "When a week can have another shape, a year or a life could have one too.",
+            "pt-BR": "Se a semana pode ter outro formato, um ano ou uma vida também poderiam ter."
+          },
+          "seeds": []
+        },
+        {
+          "id": "more-than-a-job",
+          "prediction": "group-matters-more-than-job",
+          "short": {
+            "en": "More than a job title",
+            "pt-BR": "Mais que uma profissão"
+          },
+          "because": {
+            "en": "At a party, people could ask what you love, and not what you do.",
+            "pt-BR": "Em uma festa, poderiam perguntar do que você gosta, e não o que você faz."
+          },
+          "seeds": []
+        },
+        {
+          "id": "made-by-hand",
+          "prediction": "made-by-people-label",
+          "short": {
+            "en": "Made by a person",
+            "pt-BR": "Feito por uma pessoa"
+          },
+          "because": {
+            "en": "When a machine can make almost anything, somebody's time could be what makes a thing special.",
+            "pt-BR": "Se uma máquina faz quase tudo, o tempo de alguém poderia ser o que torna algo especial."
+          },
+          "seeds": []
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "name": {
+        "en": "Health",
+        "pt-BR": "Saúde"
+      },
+      "question": {
+        "en": "What should a person always do for you, even if a machine could do it too?",
+        "pt-BR": "O que uma pessoa sempre deveria fazer por você, mesmo que uma máquina também pudesse?"
+      },
+      "first": [
+        {
+          "id": "same-doctor",
+          "prediction": "same-doctor-costs-extra",
+          "short": {
+            "en": "The doctor who knows you",
+            "pt-BR": "O médico que te conhece"
+          },
+          "because": {
+            "en": "If something that came with it now costs extra, the old way may be under strain.",
+            "pt-BR": "Se é preciso pagar à parte pelo que antes vinha junto, o jeito antigo pode estar no limite."
+          },
+          "miss": {
+            "en": "Somebody who knows your story without opening a file.",
+            "pt-BR": "Alguém que sabe a sua história sem abrir uma ficha."
+          }
+        },
+        {
+          "id": "hospital-nearby",
+          "prediction": "small-hospitals-close",
+          "short": {
+            "en": "The small hospital nearby",
+            "pt-BR": "O hospital pequeno, ali perto"
+          },
+          "because": {
+            "en": "One roof for everything is hard to keep up in a small town. Large hospitals could do the difficult things more often, and better.",
+            "pt-BR": "Ter tudo sob o mesmo teto é difícil em uma cidade pequena. Hospitais grandes poderiam fazer o que é difícil com mais frequência, e melhor."
+          },
+          "miss": {
+            "en": "To be born, or to say goodbye, close to home.",
+            "pt-BR": "Nascer, ou se despedir, perto de casa."
+          }
+        }
+      ],
+      "second": [
+        {
+          "id": "ai-answers-first",
+          "prediction": "visits-without-doctor",
+          "short": {
+            "en": "AI answers first",
+            "pt-BR": "A IA responde primeiro"
+          },
+          "because": {
+            "en": "It could be the old waiting room with a machine at the door. It could also let people look after more of their health at home.",
+            "pt-BR": "Pode ser a mesma sala de espera, só que com uma máquina na porta. Também pode deixar as pessoas cuidarem mais da saúde em casa."
+          },
+          "leads": "both"
+        },
+        {
+          "id": "robot-at-the-clinic",
+          "prediction": "ai-clinics-for-rural-areas",
+          "short": {
+            "en": "A robot at the village clinic",
+            "pt-BR": "Um robô no posto do interior"
+          },
+          "because": {
+            "en": "Good care could depend less on where you live. It could also be the same clinic, with a machine before the doctor.",
+            "pt-BR": "Um bom cuidado poderia depender menos de onde você mora. Também pode ser o mesmo posto, com uma máquina antes do médico."
+          },
+          "leads": "both"
+        }
+      ],
+      "third": [
+        {
+          "id": "walk-on-prescription",
+          "prediction": "doctors-prescribe-company",
+          "short": {
+            "en": "A walk, on prescription",
+            "pt-BR": "Uma caminhada na receita"
+          },
+          "because": {
+            "en": "Being well could then mean having people around you, and not only having a treatment.",
+            "pt-BR": "Estar bem poderia então significar ter gente por perto, e não só ter um tratamento."
+          },
+          "seeds": []
+        },
+        {
+          "id": "medicine-for-one",
+          "prediction": "medicine-made-for-one-person",
+          "short": {
+            "en": "A medicine only for you",
+            "pt-BR": "Um remédio só para você"
+          },
+          "because": {
+            "en": "Someone with a very rare illness could stop hearing that nobody makes a medicine for it.",
+            "pt-BR": "Quem tem uma doença muito rara poderia parar de ouvir que ninguém faz remédio para ela."
+          },
+          "seeds": []
+        },
+        {
+          "id": "health-like-a-garden",
+          "short": {
+            "en": "Health like a garden",
+            "pt-BR": "Saúde como um jardim"
+          },
+          "says": {
+            "en": "A street could look after its health together, a little every day, as one looks after a garden.",
+            "pt-BR": "Uma rua poderia cuidar da saúde em conjunto, um pouco por dia, como se cuida de um jardim."
+          },
+          "because": {
+            "en": "Much of what keeps people well happens between two visits, in kitchens, parks and friendships.",
+            "pt-BR": "Muito do que faz bem acontece entre uma consulta e outra: na cozinha, no parque, com os amigos."
+          },
+          "seeds": [
+            {
+              "prediction": "doctors-prescribe-company"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "name": {
+        "en": "School",
+        "pt-BR": "Escola"
+      },
+      "question": {
+        "en": "What did a teacher give you that you would never want to lose?",
+        "pt-BR": "O que um professor te deu que você nunca gostaria de perder?"
+      },
+      "first": [
+        {
+          "id": "same-pace",
+          "short": {
+            "en": "Everybody at one pace",
+            "pt-BR": "Todo mundo no mesmo ritmo"
+          },
+          "says": {
+            "en": "Some classes still move through the same page at the same moment.",
+            "pt-BR": "Algumas turmas ainda passam pela mesma página no mesmo momento."
+          },
+          "because": {
+            "en": "One teacher can reach a whole room this way. It could fit less well once everybody can ask an AI in between.",
+            "pt-BR": "Assim, um professor alcança a sala inteira. Isso pode funcionar menos bem quando cada um pergunta para uma IA no próprio ritmo."
+          },
+          "miss": {
+            "en": "Being in it together, even when it was boring.",
+            "pt-BR": "Estar todo mundo junto, até quando era chato."
+          }
+        },
+        {
+          "id": "essay-at-home",
+          "short": {
+            "en": "The essay as proof",
+            "pt-BR": "A redação como prova"
+          },
+          "says": {
+            "en": "An essay written at home may stop showing what somebody can do.",
+            "pt-BR": "Uma redação feita em casa pode deixar de mostrar o que alguém sabe."
+          },
+          "because": {
+            "en": "AI can write one too. So the page alone may no longer tell whose thoughts are on it.",
+            "pt-BR": "A IA também escreve uma. Então, só pela página, talvez não dê mais para saber de quem são as ideias."
+          },
+          "miss": {
+            "en": "The slow evening when your own thoughts became clear.",
+            "pt-BR": "A noite sem pressa em que as suas ideias ficavam claras."
+          }
+        }
+      ],
+      "second": [
+        {
+          "id": "exam-in-the-room",
+          "prediction": "tests-in-person-for-diplomas",
+          "short": {
+            "en": "Back to the exam room",
+            "pt-BR": "De volta à sala de prova"
+          },
+          "because": {
+            "en": "It protects the diploma as we know it. The way of learning before the exam could stay the same.",
+            "pt-BR": "Protege o diploma como a gente conhece. O jeito de aprender antes da prova poderia continuar igual."
+          },
+          "leads": "old"
+        },
+        {
+          "id": "no-ai-glasses",
+          "prediction": "school-bans-on-ai-devices",
+          "short": {
+            "en": "No AI glasses in class",
+            "pt-BR": "Sem óculos de IA na aula"
+          },
+          "because": {
+            "en": "It could buy some quiet time to decide what AI is good for. The classroom itself could stay as it was.",
+            "pt-BR": "Poderia dar um tempo de calma para decidir para que a IA serve. A sala de aula em si poderia continuar como era."
+          },
+          "leads": "old"
+        },
+        {
+          "id": "teacher-costs-extra",
+          "prediction": "ai-teaches-people-cost-extra",
+          "short": {
+            "en": "A human teacher costs extra",
+            "pt-BR": "Professor humano custa à parte"
+          },
+          "because": {
+            "en": "It would be a new kind of school, but not a fair one. A way to the new isn't always a good way.",
+            "pt-BR": "Seria outro tipo de escola, mas não uma escola justa. Nem todo caminho para o novo é um bom caminho."
+          },
+          "leads": "new"
+        }
+      ],
+      "third": [
+        {
+          "id": "time-for-each-one",
+          "short": {
+            "en": "A teacher with time",
+            "pt-BR": "Um professor com tempo"
+          },
+          "says": {
+            "en": "Some teachers could spend a whole morning with one person, while the others learn by themselves.",
+            "pt-BR": "Alguns professores poderiam passar uma manhã inteira com um aluno, enquanto os outros estudam sozinhos."
+          },
+          "because": {
+            "en": "If AI explains the lesson, a teacher could have time for the person who sits there.",
+            "pt-BR": "Se a IA explica a matéria, o professor poderia ter tempo para a pessoa que está ali."
+          },
+          "seeds": [
+            {
+              "prediction": "teachers-stay-with-ai"
+            }
+          ]
+        },
+        {
+          "id": "someone-to-practise-with",
+          "short": {
+            "en": "Someone to practise with",
+            "pt-BR": "Alguém para treinar junto"
+          },
+          "says": {
+            "en": "AI could show you how, so that you can do it later without AI.",
+            "pt-BR": "A IA poderia mostrar como se faz, para você depois fazer sem ela."
+          },
+          "because": {
+            "en": "What you learn stays with you when the machine is off.",
+            "pt-BR": "O que você aprende fica com você quando a máquina desliga."
+          },
+          "seeds": [
+            {
+              "prediction": "skills-lost-to-ai",
+              "signal": "sig-20250205-n3nr"
+            }
+          ]
+        },
+        {
+          "id": "back-to-school",
+          "short": {
+            "en": "School at any age",
+            "pt-BR": "Escola em qualquer idade"
+          },
+          "says": {
+            "en": "People could go back to learn for a while at any age, next to teenagers.",
+            "pt-BR": "As pessoas poderiam voltar a estudar por um tempo em qualquer idade, ao lado de adolescentes."
+          },
+          "because": {
+            "en": "If work keeps changing, learning only once, when you are young, could be too little.",
+            "pt-BR": "Se o trabalho não para de mudar, estudar só uma vez, quando se é jovem, pode ser pouco."
+          },
+          "seeds": []
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "name": {
+        "en": "Growing old",
+        "pt-BR": "Envelhecer"
+      },
+      "question": {
+        "en": "Who would you like to have near you when you are old, and what could you start now?",
+        "pt-BR": "Quem você gostaria de ter por perto na velhice, e o que poderia começar agora?"
+      },
+      "first": [
+        {
+          "id": "family-does-it",
+          "prediction": "few-relatives-to-care",
+          "short": {
+            "en": "The family does it",
+            "pt-BR": "A família cuida"
+          },
+          "because": {
+            "en": "Much care rests on daughters, sons and partners. With fewer of them, each one could have more to carry.",
+            "pt-BR": "Muito do cuidado fica com filhas, filhos e companheiros. Com menos gente, cada um pode ter mais peso para carregar."
+          },
+          "miss": {
+            "en": "Hands that already know how you like your coffee.",
+            "pt-BR": "Mãos que já sabem como você gosta do café."
+          }
+        },
+        {
+          "id": "place-for-the-old",
+          "short": {
+            "en": "A home only for the old",
+            "pt-BR": "Uma casa só de idosos"
+          },
+          "says": {
+            "en": "Some people spend their last years in a home where everybody is old.",
+            "pt-BR": "Algumas pessoas passam os últimos anos em uma casa onde todo mundo é idoso."
+          },
+          "because": {
+            "en": "Help is near at any hour. It could fit less well for somebody who wants to stay part of a street.",
+            "pt-BR": "A ajuda está por perto a qualquer hora. Talvez não sirva tão bem para quem quer continuar fazendo parte da rua."
+          },
+          "miss": {
+            "en": "To know that somebody is awake at night.",
+            "pt-BR": "Saber que tem alguém acordado de madrugada."
+          }
+        }
+      ],
+      "second": [
+        {
+          "id": "robot-says-good-morning",
+          "prediction": "companion-robots",
+          "short": {
+            "en": "A robot says good morning",
+            "pt-BR": "Um robô dá bom-dia"
+          },
+          "because": {
+            "en": "It could hide that nobody comes to visit. It could also give a tired family some rest, and time for real visits.",
+            "pt-BR": "Pode esconder que ninguém vem visitar. Também pode dar descanso a uma família cansada, e tempo para visitas de verdade."
+          },
+          "leads": "both"
+        },
+        {
+          "id": "paid-family-care",
+          "short": {
+            "en": "Paid to care at home",
+            "pt-BR": "Receber para cuidar em casa"
+          },
+          "says": {
+            "en": "More families could get money for the care that they give at home.",
+            "pt-BR": "Mais famílias poderiam receber dinheiro pelo cuidado que dão em casa."
+          },
+          "because": {
+            "en": "Care would stay where it was, with the family. It would only be easier to carry.",
+            "pt-BR": "O cuidado ficaria onde sempre esteve, com a família. Só ficaria mais leve."
+          },
+          "leads": "old"
+        },
+        {
+          "id": "student-in-the-spare-room",
+          "short": {
+            "en": "A student in the spare room",
+            "pt-BR": "Um estudante no quarto vazio"
+          },
+          "says": {
+            "en": "Some older people could share their home with a student, who helps instead of paying rent.",
+            "pt-BR": "Alguns idosos poderiam dividir a casa com um estudante, que ajuda em vez de pagar aluguel."
+          },
+          "because": {
+            "en": "It could show that people can look after each other without being a family.",
+            "pt-BR": "Isso poderia mostrar que dá para cuidar um do outro sem ser da mesma família."
+          },
+          "leads": "new"
+        }
+      ],
+      "third": [
+        {
+          "id": "care-with-time",
+          "short": {
+            "en": "Hands with more time",
+            "pt-BR": "Mãos com mais tempo"
+          },
+          "says": {
+            "en": "Someone could come to help an older person, and never have to look at the clock.",
+            "pt-BR": "Alguém poderia vir ajudar um idoso sem nunca precisar olhar o relógio."
+          },
+          "because": {
+            "en": "If a machine did the lifting, somebody could stay for a second coffee.",
+            "pt-BR": "Se uma máquina fizesse a parte pesada, alguém poderia ficar para mais um café."
+          },
+          "seeds": [
+            {
+              "prediction": "people-still-do-the-caring"
+            }
+          ]
+        },
+        {
+          "id": "street-that-cares",
+          "short": {
+            "en": "A street that cares",
+            "pt-BR": "Uma rua que cuida"
+          },
+          "says": {
+            "en": "Neighbours could share the care of older people, a little each.",
+            "pt-BR": "Os vizinhos poderiam dividir o cuidado com os idosos, um pouco cada um."
+          },
+          "because": {
+            "en": "Help could come from next door, and older people could give some of it back.",
+            "pt-BR": "A ajuda poderia vir da casa ao lado, e os idosos também poderiam ajudar."
+          },
+          "seeds": []
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "name": {
+        "en": "Money",
+        "pt-BR": "Dinheiro"
+      },
+      "question": {
+        "en": "If the basics were paid for, what would you still get up for in the morning?",
+        "pt-BR": "Se o básico já estivesse pago, por que você ainda se levantaria de manhã?"
+      },
+      "first": [
+        {
+          "id": "living-from-a-wage",
+          "prediction": "wages-smaller-share",
+          "short": {
+            "en": "Living from a wage",
+            "pt-BR": "Viver do salário"
+          },
+          "because": {
+            "en": "For many people, a wage pays for everything else. If it weighs less, that could stop being enough for more of them.",
+            "pt-BR": "Para muita gente, é o salário que paga todo o resto. Se ele pesar menos, pode deixar de bastar para mais pessoas."
+          },
+          "miss": {
+            "en": "The pride of having earned it yourself.",
+            "pt-BR": "O orgulho de ter ganhado com o próprio trabalho."
+          }
+        },
+        {
+          "id": "work-then-rest",
+          "prediction": "pension-age-70",
+          "short": {
+            "en": "First work, then rest",
+            "pt-BR": "Trabalhar, depois descansar"
+          },
+          "because": {
+            "en": "The old deal was simple: work for a long time, then stop. Longer lives could stretch it until it no longer fits.",
+            "pt-BR": "O velho trato era simples: trabalhar muito tempo e depois parar. Vidas mais longas podem esticar isso até não caber mais."
+          },
+          "miss": {
+            "en": "The day when you are finally done.",
+            "pt-BR": "O dia em que você enfim pode parar."
+          }
+        }
+      ],
+      "second": [
+        {
+          "id": "robots-pay-tax",
+          "prediction": "tax-on-ai-work",
+          "short": {
+            "en": "Robots pay tax too",
+            "pt-BR": "Robôs também pagam imposto"
+          },
+          "because": {
+            "en": "It could keep schools and pensions paid for, although machines do more of the work. The rest could stay as it is.",
+            "pt-BR": "Poderia continuar pagando escolas e aposentadorias, mesmo com as máquinas fazendo mais. O resto poderia ficar como está."
+          },
+          "leads": "old"
+        },
+        {
+          "id": "own-boss-first",
+          "prediction": "start-own-company-first",
+          "short": {
+            "en": "Your own boss, first",
+            "pt-BR": "Primeiro, ser o próprio chefe"
+          },
+          "because": {
+            "en": "For some, it could mean freedom. For others, it could be the old job without its protection.",
+            "pt-BR": "Para uns, pode ser liberdade. Para outros, pode ser o velho emprego, só que sem proteção."
+          },
+          "leads": "both"
+        },
+        {
+          "id": "everybody-owns-some",
+          "prediction": "every-adult-owns-a-share",
+          "short": {
+            "en": "Everybody owns a piece",
+            "pt-BR": "Todo mundo é dono de um pedaço"
+          },
+          "because": {
+            "en": "People could then get money as owners, and not only as workers. That would be a different deal.",
+            "pt-BR": "As pessoas poderiam então receber como donas, e não só como trabalhadoras. Seria outro trato."
+          },
+          "leads": "new"
+        }
+      ],
+      "third": [
+        {
+          "id": "a-floor-for-everybody",
+          "prediction": "basic-income",
+          "short": {
+            "en": "A floor for everybody",
+            "pt-BR": "Um chão para todo mundo"
+          },
+          "because": {
+            "en": "Nobody would have to earn the right to eat. What you do could then start from there.",
+            "pt-BR": "Ninguém teria que merecer o direito de comer. O que você faz poderia começar daí."
+          },
+          "seeds": []
+        },
+        {
+          "id": "work-because-you-want-to",
+          "prediction": "work-without-needing-money",
+          "short": {
+            "en": "Work because you want to",
+            "pt-BR": "Trabalhar porque quer"
+          },
+          "because": {
+            "en": "Then a job would have to be worth it. The dull ones could have to pay better, or go away.",
+            "pt-BR": "Aí o trabalho teria que valer a pena. Os empregos chatos talvez tivessem que pagar melhor, ou sumir."
+          },
+          "seeds": []
+        },
+        {
+          "id": "other-things-count",
+          "short": {
+            "en": "Counting other things",
+            "pt-BR": "Contar outras coisas"
+          },
+          "says": {
+            "en": "A country could count rest, care and clean rivers as part of its wealth.",
+            "pt-BR": "Um país poderia contar descanso, cuidado e rios limpos como parte da riqueza."
+          },
+          "because": {
+            "en": "What a country counts is what it looks after. Rest, care and clean water hardly show up in wages.",
+            "pt-BR": "Um país cuida daquilo que conta. Descanso, cuidado e água limpa quase não aparecem nos salários."
+          },
+          "seeds": []
+        }
+      ]
+    }
+  ],
+  "titles": {
+    "sig-20121212-t6yk": "Dividir o trabalho salvou empregos na crise, mas não por muito tempo",
+    "sig-20160413-b9fm": "Pilotos de avião que voam menos no manual se saem pior nisso",
+    "sig-20241121-3kfs": "A Forward começou a fechar suas clínicas depois de instalar 5 cabines CarePod. Planejava 3.200 por ano",
+    "sig-20250123-t945": "Quarenta por cento dos sistemas de ensino proíbem celular na escola",
+    "sig-20250205-n3nr": "Quem treinou a escrita com IA escreveu melhor depois, mesmo sem ela",
+    "sig-20250812-k7pd": "Depois de trabalhar com IA, médicos acharam menos lesões sem ela",
+    "sig-20250901-ayyb": "Hospitais rurais dos EUA usam mais IA para fazer previsões, mas ainda menos que os das cidades",
+    "sig-20251203-5u6x": "Xangai inclui um robô de companhia na lista de aluguel subsidiado para idosos",
+    "sig-20260527-9rhp": "68% dos canadenses preferem esperar duas semanas por um médico a receber na hora um diagnóstico de IA",
+    "sig-20261101-wdsh": "O estado de Washington paga um robô com IA na casa de quem precisa de cuidados",
+    "sig-20261217-9d8u": "Iniciantes podem ter mais dificuldade para conseguir emprego de escritório em 2027",
+    "sig-20261217-fvwh": "Lojas podem usar \"feito por pessoas\" para vender mais em 2027",
+    "sig-20261229-4krs": "A IA vai projetar avanços na biologia mais rápido do que os laboratórios conseguem testar em 2027",
+    "sig-20261229-7wr3": "Um imposto sobre tokens de IA vai gerar polêmica em 2027 e estar mais resolvido até 2028",
+    "sig-20261229-rh98": "O diagnóstico por IA vai superar os melhores médicos, via APIs, no mundo todo em 2027"
+  },
+  "seen": {
+    "ai-clinics-for-rural-areas": "speculative | In rural areas, AI and robots do the first exam at the clinic.",
+    "ai-teaches-people-cost-extra": "speculative, contested | AI teaches most lessons, and families pay extra for a human teacher.",
+    "basic-income": "speculative | Countries pay every adult a monthly income, with no conditions.",
+    "companion-robots": "early signs | Public health services pay for robots that keep older people company at home.",
+    "daily-orders-from-ai": "speculative | Many workers get their daily orders from AI, not from a person.",
+    "doctors-prescribe-company": "speculative | Doctors prescribe a club, a walk or a visit, and the health service pays.",
+    "every-adult-owns-a-share": "speculative | Every adult owns part of a public fund that invests in AI.",
+    "few-relatives-to-care": "speculative | There are fewer relatives to care for each older person in Europe.",
+    "fewer-first-jobs": "early signs, contested | Companies hire far fewer beginners for office jobs.",
+    "four-day-week": "speculative | A four-day week with full pay becomes common.",
+    "group-matters-more-than-job": "no signals yet | A group or a hobby says more about people than their job does.",
+    "made-by-people-label": "speculative | The law protects a \"made by people\" label, as it does for organic food.",
+    "medicine-made-for-one-person": "speculative | Public health services pay for medicines made for one person.",
+    "pension-age-70": "speculative | More countries raise the pension age to seventy or more.",
+    "people-still-do-the-caring": "no signals yet | People, not robots, still give most of the care that older people get.",
+    "same-doctor-costs-extra": "speculative | More people pay a yearly fee to keep the same family doctor.",
+    "school-bans-on-ai-devices": "early signs | More countries ban AI glasses and similar devices at school.",
+    "skills-lost-to-ai": "speculative, contested | Experienced workers lose skills when they lean on AI.",
+    "small-hospitals-close": "no signals yet | Many small hospitals close in Europe.",
+    "start-own-company-first": "no signals yet, contested | More young people start out by working for themselves.",
+    "tax-on-ai-work": "no signals yet | Governments tax the work that AI and robots do.",
+    "teachers-stay-with-ai": "speculative | Schools use AI but keep their teachers.",
+    "tests-in-person-for-diplomas": "speculative, contested | Universities go back to tests in person, to stop cheating with AI.",
+    "visits-without-doctor": "early signs | For common illnesses, people see AI first and not a doctor.",
+    "wages-smaller-share": "speculative | Wages become a smaller part of what the economy earns.",
+    "work-shared-by-law": "early signs | The law cuts everyone's working hours so that more people can have a job.",
+    "work-without-needing-money": "speculative | With a basic income, most people still choose to work."
+  }
+}
