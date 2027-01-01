@@ -8,22 +8,24 @@ A visitor should leave a little more fascinated by what may lie ahead, and still
 
 ## One question for each lens
 
-| Order | Method                        | Question                                | The world you enter                     | State     |
-| ----- | ----------------------------- | --------------------------------------- | --------------------------------------- | --------- |
-| 1     | **Futures Wheel**             | If this happens, what comes next?       | Drops of ink on water                   | First try |
-| 2     | **Four futures** (the game)   | Which kinds of future are there?        | Four doors                              | Exists    |
-| 3     | **Futures Cone**              | What could happen at all?               | A light in the dark, and what it misses | Idea      |
-| 4     | **Backcasting and signposts** | How would we know that it is coming?    | Lamps on a road, lit from 2040 back     | Idea      |
-| 5     | **Futures Triangle**          | What pushes, what pulls, what holds on? | A rope with three ends                  | Idea      |
-| 6     | **Three Horizons**            | What is ending, and what is being born? | A landscape that you drag through time  | Idea      |
-| 7     | **Causal Layered Analysis**   | What lies underneath?                   | A dive                                  | Idea      |
+| Order | Method                      | Question                                | The world you enter                               | State |
+| ----- | --------------------------- | --------------------------------------- | ------------------------------------------------- | ----- |
+| 1     | **Futures Wheel**           | If this happens, what comes next?       | Drops of ink on water                             | Draft |
+| 2     | **Four futures** (the game) | Which kinds of future are there?        | Four doors                                        | Open  |
+| 3     | **Futures Cone**            | What could happen at all?               | A lighthouse at night, and the sea past its light | Draft |
+| 4     | **Backcasting**             | How would we know that it is coming?    | Lamps on a road, from a future back to today      | Draft |
+| 5     | **Futures Triangle**        | What pushes, what pulls, what holds on? | Three ropes that meet in one ring                 | Draft |
+| 6     | **Three Horizons**          | What is ending, and what is being born? | A valley that changes with the years              | Draft |
+| 7     | **Causal Layered Analysis** | What lies underneath?                   | A dive, from the headlines down to a wreck        | Draft |
+
+A draft works and was reviewed by AIs that didn't build it. Carlos hasn't approved its texts yet.
 
 - **Each lens is a world of its own.** They don't share a style. They share the evidence, the words for it and these rules.
 - **The question comes first.** If two lenses answer the same question, one of them goes.
 - **Left out:** a radar of topics, because it sorts and answers nothing. A chart of impact and uncertainty, because we have no
   measure of impact. Two axes with four scenarios, because the four futures already do that.
-- Before a lens is built, someone opens the source for who made the method, and `lens.json` gets that link. So far only the
-  Futures Wheel has it.
+- Before a lens is built, someone opens the source for who made the method, and `lens.json` gets that link. Where we changed
+  the method, the lens says so.
 
 ## Two layers that don't know each other
 
@@ -35,6 +37,10 @@ pages/lenses/<method>.md       the same edition as a page to read. The build wri
 dist/data/lenses/<method>.json the edition joined with today's evidence. The build writes it
 site/<method>/                 the drawing. It reads only the file above
 site/index.html, site/home/    the index: all lenses, each one a glass in the fog
+site/shared/                   what the drawings share: the words for evidence, and a viewer for pictures with depth
+site/art/<method>.py           how the pictures of this world were made. See site/art/README.md
+src/methods/<method>.ts        what this method adds to the rules, and how its page reads
+skills/lens-<method>/          how an AI brings this lens up to date
 ```
 
 - **The analysis** holds our words, and the ids of the predictions they start from. It never copies a level or a count.
@@ -42,9 +48,9 @@ site/index.html, site/home/    the index: all lenses, each one a glass in the fo
   drawing without anybody touching either one.
 - **The drawing** takes any number of steps that the limits in `lens.json` allow. It changes only when the format changes, and
   then `LENS_FORMAT` in `src/lens.ts` goes up.
-- **The index** takes the word lens as it is. The future is fog, and each glass shows a world in it. A lens that isn't built
-  says so, and shows a first sketch. When a lens opens, it gets an `href` in `site/home/lenses.ts`. A test fails if one is
-  missing. The pictures in the index are drawn and hold no evidence.
+- **The index** takes the word lens as it is. The future is fog, and each glass shows a world in it. A new lens
+  gets its entry in `site/home/lenses.ts` and its picture in `site/<method>/glass.webp`. A test fails if one is missing. The
+  pictures in the index hold no evidence.
 - A withdrawn prediction leaves the drawing in the next build, with the steps that rested on it.
 
 ## Rules
@@ -64,7 +70,8 @@ site/index.html, site/home/    the index: all lenses, each one a glass in the fo
 
 ## Once a month
 
-This is the plan. Nothing runs it yet.
+This is the plan. Nothing runs it yet: who runs it, and how often, isn't decided. Each lens has a skill with the exact steps,
+`skills/lens-<method>/SKILL.md`. The skills name no AI, so any of them can do it.
 
 1. `npm run lenses` lists what moved since the edition was written: a level that changed, a prediction that was reworded or
    withdrawn.
@@ -90,9 +97,9 @@ npm run site                 # the finished pages, in site/dist
 
 ## What comes next
 
-1. Five people who don't work with foresight try the Futures Wheel, without help. Afterwards, each one says what they remember,
-   and which parts were facts. If they mix up the two, the drawing changes before anything else is built.
-2. Carlos reads and approves the first edition.
-3. A copy of `site/dist` goes to `carlosrosemberg.com/open-futures/`, through a pull request there each time an edition is
-   approved.
-4. The other lenses, one at a time, in the order above.
+1. Carlos reads the six drafts and approves them, or not.
+2. Five people who don't work with foresight try the lenses, without help. Afterwards, each one says what they remember, and
+   which parts were facts. If they mix up the two, the drawing changes.
+3. Somebody decides who runs the skills, and how often.
+4. `carlosrosemberg.com/open-futures/` always shows the newest copy of `site/dist`. Today a person pulls it. It should follow by
+   itself.
