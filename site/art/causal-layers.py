@@ -296,7 +296,7 @@ def two():
     for x, y, s in near:
         if TALL and y < 10: x *= .55
         place(rocks[rnd.integers(3)], (x, y, bed(x, y) - .12 * s), rnd.uniform(0, 6), s, tuple(rnd.normal(0, .1, 2)))
-    tyre = model("old_tyre"); old([tyre], much=.8, dust=.9, fine=4); x, y = (-.35, 4.7) if not TALL else (-.5, 5.0); place(tyre, (x, y, bed(x, y) + .1), .4, 1.25, (1.35, .1))
+    tyre = model("old_tyre"); old([tyre], much=.8, dust=.9, fine=4); x, y = (-.35, 4.7) if not TALL else (-.5, 5.0); place(tyre, (x, y, bed(x, y) + .16), .55, 1.25, (-.42, .08))  # leaning back, half in the sand, so that its hole shows
     chain((3.0, 3.0, bed(3, 3) + .05), (-2.0, 9.5, bed(-2, 9.5) + .06), .2, rust())
     green = [weed(f"weed{i}", 34, .85, seed=i) for i in range(4)]
     spots = [(rnd.normal(cx, 1.1), rnd.normal(cy, 1.3)) for cx, cy, n in ((4.9, 6.2, 34), (-3.6, 5.4, 26), (7.5, 11, 40), (-6, 10, 40), (1.0, 13, 26), (11, 18, 50), (-9, 19, 50)) for _ in range(n)]
