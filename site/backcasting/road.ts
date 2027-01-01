@@ -28,10 +28,11 @@ const files = import.meta.glob<string>("./place/*.webp", {
 });
 const file = (name: string): string => files[`./place/${name}.webp`] ?? "";
 
-/** The mist drifts, and carries a little of the light that is there. */
+/** The mist drifts, and carries a little of the light that is there. A lit glass is far brighter than a picture can hold. */
 const MIST = `vec3 more(vec3 c, vec2 uv, float near){
   float far = 1.-smoothstep(.02,.45,near), low = smoothstep(.12,.5,uv.y);
   float m = fbm(vec2(uv.x*5.+T*.035, uv.y*13.-T*.012)+near*3.)-.5;
+  c += vec3(3.4,2.3,1.1)*smoothstep(.66,.9,(c.r+c.g)*.5);
   return c*(1.+m*.55*far*low); }`;
 
 /** What the page tells the road each time it is drawn. */
@@ -158,7 +159,7 @@ export class Road {
           zoom: layer.zoom,
           eye: v.eye,
           depth: 0.014,
-          exposure: 1.32,
+          exposure: 1.7,
           time: v.time % 600,
         },
         Math.min(1.5, devicePixelRatio),

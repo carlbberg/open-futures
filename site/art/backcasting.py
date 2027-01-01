@@ -193,7 +193,15 @@ def halo(head, d, r, power, colour):
     return (power * THICK * 1.5e-1 / (4 * math.pi) / h * (np.arctan((far - t) / h) + np.arctan(t / h)) * np.exp(-THICK * .8 * np.linalg.norm(to)))[..., None] * np.array(colour)
 
 LIGHTS = {"sky": ["sky"], "home": [HOME, DOOR], **{f"lamp{i + 1}": list(k) for i, k in enumerate(LIT)}, "no": list(NO)}
+def fringe(a, d, tau):
+    """Between small leaves a pixel can hold the sky, with the distance of a leaf. It gets the mist of the sky, so it doesn't shine."""
+    light = a.sum(-1); sky = np.where(d > 1e9, light, 0); far = np.where(d > 1e9, tau, 0)
+    for _ in range(2):
+        for axis in (0, 1):
+            for by in (-1, 1): q = np.roll(sky, by, axis); w = np.roll(far, by, axis); far = np.where(q > sky, w, far); sky = np.maximum(sky, q)
+    return tau + np.clip(far - tau, 0, None) * np.where(d > 1e9, 0, np.clip(light / np.maximum(sky, 1e-6), 0, 1)) * (sky > 0)
 def air(a, name, d, r, tau):
+    if name == "sky": tau = fringe(a, d, tau)
     clear = np.exp(-tau)[..., None]; a = a * clear
     if name == "sky":
         haze = np.array([.15, .19, .33]) * .16 + np.array([1.0, .52, .34]) * .16 * .30 * np.exp(-((r[..., 0] / np.linalg.norm(r, axis=-1)) ** 2) / .10)[..., None]
@@ -222,7 +230,8 @@ def shot(where):
         if (keep / f"{k}.exr").exists(): continue
         if time.time() - BEGAN > 200: sys.exit("more to do")  # Somebody else may want the machine. Start it again to go on.
         shoot_lights(keep, {k: g})
-    white = 1.2; pack({k: air(linear(keep / f"{k}.exr"), k, d, r, tau) for k in groups}, PLACE, where, quality=76, white=white); pack_depth(d, PLACE, where, near=near)
+    white = 1.2; dim = lambda a: a * np.minimum(1, white / np.maximum(a.max(-1), 1e-6))[..., None]  # What is too bright for a picture keeps its colour.
+    pack({k: dim(air(linear(keep / f"{k}.exr"), k, d, r, tau)) for k in groups}, PLACE, where, quality=84, white=white); pack_depth(d, PLACE, where, near=near)
     if where == "C":  # What the glass on the home page shows: the same road, without the page around it.
         from PIL import Image
         a = sum(air(linear(keep / f"{k}.exr"), k, d, r, tau) * (.16 if k == "lamp1" else 1) for k in groups if k not in ("no", "lamp4")); i = bpy.data.images.new("glass", W, H, float_buffer=True)
