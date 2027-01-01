@@ -119,16 +119,16 @@ void main(){
   vec2 rim = smoothstep(vec2(-.004),vec2(.05),uv)*smoothstep(vec2(-.004),vec2(.05,.05+.6*max(0.,off)),1.-uv); float inside = rim.x*rim.y; if (frame.z > .9) inside = rim.y;
   float seen = textureGrad(clear,clamp(uv,0.,1.),dx,dy).r, cover = 1.;
   // At the surface, nothing stands behind the things. There this picture says how much of a point they cover.
-  if (surface > .5) { cover = close > 0. ? seen : 0.; seen = exp(-first/max(nearest(uv),.003)*haze); }
+  float ink = 1.; if (surface > .5) { cover = close > 0. ? clamp((seen-.08)/.86,0.,1.) : 0.; ink = min(1.,cover/max(seen,.02)); seen = exp(-first/max(nearest(uv),.003)*haze); }
   vec3 c = vec3(0.), l;
   l = textureGrad(light[0],uv,dx,dy).rgb; vec3 soft = l*l*weight[0]; vec3 hard = vec3(0.), lamps = vec3(0.), glow = vec3(0.);
   vec3 d = normalize(ahead+right*(uv.x-.5)*lens.x-up*(uv.y-.5)*lens.y);
   if (dark < .5) { l = textureGrad(light[1],uv,dx,dy).rgb; hard = l*l*weight[1];
-    if (net_ > .5) { vec2 at_ = steps(uv); vec3 w = eyeAt+d*(first/max(at_.x,.003)/max(.2,dot(d,ahead))); vec2 g = (w.xy-ray.xy*(w.z/ray.z)); float far_ = smoothstep(.10,.55,seen)*(1.-at_.y); hard *= mix(.74,.42+1.25*net(g*NET),far_); } hard *= sun; }
+    if (net_ > .5) { vec2 at_ = steps(uv); vec3 w = eyeAt+d*(first/max(at_.x,.003)/max(.2,dot(d,ahead))); vec2 g = (w.xy-ray.xy*(w.z/ray.z)); float far_ = smoothstep(.10,.55,seen)*(1.-at_.y); hard *= mix(.74,.42+1.25*net(g*NET),far_); } hard *= sun; if (surface > .5) hard *= vec3(1.9,1.65,1.3); }
   else { l = textureGrad(light[1],uv,dx,dy).rgb; vec3 a = l*l*weight[1]; l = textureGrad(light[2],uv,dx,dy).rgb; vec3 b = l*l*weight[2]; l = textureGrad(light[3],uv,dx,dy).rgb; vec3 e = l*l*weight[3];
     float x = lamp.x*2.-1.; lamps = a*max(0.,-x)+b*(1.-abs(x))+e*max(0.,x); vec2 q = (s-lamp)*vec2(page.x/page.y,1.); float r = length(q)/(page.x > page.y ? 1. : .8); lamps *= .2+3.4*exp(-r*r*4.);
     l = textureGrad(light[4],uv,dx,dy).rgb; glow = l*l*weight[4]; }
-  c = soft*day+hard*day+lamps+glow;
+  c = (soft*day+hard*day+lamps+glow)*ink;
   vec2 look = (s-spot.xy)*vec2(page.x/page.y,1.); c *= 1.+spot.w*exp(-dot(look,look)/(spot.z*spot.z));
   float more = 1.+7.*off*off; vec3 left = pow(vec3(max(seen,1e-4)),soak*thick*more)*inside; vec3 water = openWater(s);
   float front = 1.-pow(max(seen,1e-4)*inside,thick*.8)*cover;
@@ -137,7 +137,7 @@ void main(){
   if (dark > .5) { vec2 q = (s-lamp)*vec2(page.x/page.y,1.); water += vec3(.030,.055,.062)*exp(-dot(q,q)*5.)*(1.-other*.6);
     vec2 m = vec2((mouth.x-frame.x)/frame.z+.5,(mouth.y-off*.5-frame.y)/frame.w+.5); vec2 h = (s-m)*vec2(page.x/page.y,1.); float r = length(h);
     water += story*vec3(1.,.50,.15)*(.10/(.16+r*r*9.)*.55); c += story*vec3(1.,.55,.18)*.05/(.03+r*r*6.)*front*.5; }
-  if (surface > .5) { vec3 open = water; if (cover < .999 && d.z > 0.) open = mix(water,above(d,s,uv0)+(water-openWater(s))*.5,inside*(1.-smoothstep(.0,.5,abs(off)))); c = c*left+water*(1.-left)*cover+open*(1.-cover); }
+  if (surface > .5) { vec3 open = water; vec3 d0 = normalize(ahead+right*(uv0.x-.5)*lens.x-up*(uv0.y-.5)*lens.y); if (cover < .999 && d0.z > 0.) open = mix(water,above(d0,s,uv0)+(water-openWater(s))*.5,inside*(1.-smoothstep(.0,.5,abs(off)))); c = c*left+water*(1.-left)*cover+open*(1.-cover); }
   else c = c*left+water*(1.-left);
   float dust = speck(s,9.,1.,.012)*step(close,.8)+speck(s,17.,2.,.009)*.7*step(close,.45)+speck(s,31.,3.,.006)*.5*step(close,.2);
   vec3 lit = dark > .5 ? (vec3(.10,.15,.16)*exp(-dot((s-lamp)*vec2(page.x/page.y,1.),(s-lamp)*vec2(page.x/page.y,1.))*6.)+other*vec3(.9,.48,.15)*.28+vec3(.002,.004,.006)) : waterUp*.9+day*.05;

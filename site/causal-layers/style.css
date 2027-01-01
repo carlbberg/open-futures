@@ -16,6 +16,8 @@
   color-scheme: dark;
   --light: #f3f8f6;
   --soft: #d3e2e0;
+  /* The water right in front of the eye, for the shade behind the header. */
+  --near: 6 54 66;
   --deep: #04171f;
   /* What is lit by a lamp: whatever somebody touches. */
   --lamp: #ffd9a0;
@@ -23,6 +25,15 @@
   --gap: clamp(18px, 4vw, 60px);
   --serif: Newsreader, Georgia, serif;
   --swim: cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+[data-layer="1"] {
+  --near: 5 44 38;
+}
+[data-layer="2"] {
+  --near: 5 34 66;
+}
+[data-layer="3"] {
+  --near: 3 6 11;
 }
 * {
   box-sizing: border-box;
@@ -47,8 +58,29 @@ body {
     system-ui,
     sans-serif;
 }
+/* A shade behind the words only, so that the sun stays whole. */
+#top > * {
+  position: relative;
+}
+#top > *::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -34px -64px -26px;
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--near) / 0.78),
+    rgb(var(--near) / 0.62) 50%,
+    rgb(var(--near) / 0.2) 80%,
+    transparent
+  );
+  pointer-events: none;
+}
 .reading #top {
   background: #0b3a44;
+}
+.reading #top > *::before {
+  display: none;
 }
 body.reading {
   background-attachment: fixed;
@@ -146,12 +178,6 @@ button.main:hover {
   gap: 12px;
   min-height: 60px;
   padding: 6px var(--gap) 10px;
-  background: linear-gradient(
-    rgb(6 56 66 / 0.72),
-    rgb(6 56 66 / 0.56) 45%,
-    rgb(6 56 66 / 0.24) 75%,
-    transparent
-  );
   font-size: 15px;
   font-weight: 600;
   text-shadow: 0 0 14px rgb(4 23 31 / 0.75);
@@ -635,13 +661,6 @@ button.word:hover {
     grid-template-rows: auto auto 1fr;
     gap: 10px;
     width: auto;
-  }
-  #top {
-    background: linear-gradient(
-      rgb(3 24 32 / 0.78),
-      rgb(3 24 32 / 0.68) 60%,
-      transparent
-    );
   }
   #home::before {
     content: "";

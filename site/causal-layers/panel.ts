@@ -155,7 +155,8 @@ export function layerPanel(
       kind(s.known ? w.proverb : w.image, true),
       el("h2", { tabindex: "-1", class: "story" }, s.image[lang]),
       el("p", { class: "tells" }, s.says[lang]),
-      other && el("p", { class: "why" }, `${w.otherHint} ${here?.who ?? ""}`),
+      other && el("p", { class: "why" }, w.otherHint),
+      other && el("p", { class: "method" }, here?.who ?? ""),
       !other &&
         el(
           "p",

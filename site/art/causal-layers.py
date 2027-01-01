@@ -87,7 +87,7 @@ def spar(points, profile, material, name="spar", worn=.02, seed=0, step=.12):
     for poly in m.polygons:
         q = list(poly.vertices); side_ = len(q) == 4 and poly.index < (len(p) - 1) * n
         for j, (loop, x) in enumerate(zip(poly.loop_indices, q)):
-            i, k = divmod(x, n); u.data[loop].uv = (t[i] + seed * .37, ring[k + 1 if side_ and j in (1, 2) and k == 0 and poly.index % n == n - 1 else k] + seed * .61) if side_ else (profile[k][0], profile[k][1])
+            i, k = divmod(x, n); u.data[loop].uv = (t[i] + seed * .37, ring[n if k == 0 and poly.index % n == n - 1 else k] + seed * .61) if side_ else (profile[k][0], profile[k][1])
     return o
 
 def smooth(points, n=70):
@@ -178,21 +178,25 @@ def boat(long=6.4, wide=2.1, deep=.95, strakes=9):
         """k is 0 at the keel and 1 at the edge."""
         t = k * math.pi / 2; return half(u) * math.sin(t) ** .85, keel(u) + (deep * (.38 + .16 * u * u) - keel(u)) * (1 - math.cos(t)) ** .92
     us = np.linspace(-.97, .995, 90)
+    lining = []
     for side in (-1, 1):
         for i in range(strakes):
             v, f = [], []; lo, hi = i / strakes, (i + 1) / strakes + .012
             for u in us:
-                for k, out in ((lo, .024), (lo + .002, .030), ((lo + hi) / 2, .018), (hi, .002)):
+                for k, out in ((lo, -.02), (lo, .024), (lo + .002, .030), ((lo + hi) / 2, .018), (hi, .002)):
                     y, z = skin(u, max(k, .004)); y2, z2 = skin(u, max(k, .004) + .02); n = np.array((z2 - z, -(y2 - y))) ; n = n / (np.linalg.norm(n) + 1e-6) * (1 if n[1] < 0 else -1)
                     v.append((u * long / 2, side * max(0, y + n[0] * out * (half(u) > .05)), z + n[1] * out))
-            f = [(a * 4 + b, a * 4 + b + 1, a * 4 + b + 5, a * 4 + b + 4) for a in range(len(us) - 1) for b in range(3)]
+            f = [(a * 5 + b, a * 5 + b + 1, a * 5 + b + 6, a * 5 + b + 5) for a in range(len(us) - 1) for b in range(4)]
             m = bpy.data.meshes.new("strake"); m.from_pydata(v, [], f); m.materials.append(paint[0 if i < strakes - 4 else 1 if i == strakes - 4 else 2])
             map_ = m.uv_layers.new()
-            for l in m.loops: a, b = divmod(l.vertex_index, 4); map_.data[l.index].uv = (us[a] * long / 2 + i * .83 + side, 2.6 * (.055 + .109 * ((i * 4 + (side > 0)) % 9) + (b / 3 - .5) * .07))
+            for l in m.loops: a, b = divmod(l.vertex_index, 5); map_.data[l.index].uv = (us[a] * long / 2 + i * .83 + side, 2.6 * (.055 + .109 * ((i * 4 + (side > 0)) % 9) + (max(0, b - 1) / 3 - .5) * .07))
             o = bpy.data.objects.new("strake", m); bpy.context.scene.collection.objects.link(o); o.location.z = 0; m.shade_smooth(); m.set_sharp_from_angle(angle=.5); made.append(o)
+        # No light comes in between the planks.
+        v = [(u * long / 2, side * max(0, y - .012), z + .012) for u in us for y, z in [skin(u, k) for k in np.linspace(0, 1, 14)]]; f = [(a * 14 + b, a * 14 + b + 1, a * 14 + b + 15, a * 14 + b + 14) for a in range(len(us) - 1) for b in range(13)]
+        m = bpy.data.meshes.new("lining"); m.from_pydata(v, [], f); m.materials.append(plain("lining", (.05, .03, .02), .8)); o = bpy.data.objects.new("lining", m); bpy.context.scene.collection.objects.link(o); lining.append(o)
     made.append(spar([(u * long / 2, 0, keel(u) - .05) for u in np.linspace(-.97, .9, 30)], square(.07, .15), paint[0], "keel", .006)); made.append(spar([(u * long / 2, 0, keel(u) - .02) for u in np.linspace(.88, 1.0, 12)] + [(long / 2 * 1.02, 0, .5)], square(.07, .12), paint[0], "stem", .006))
     made.append(spar([(-long * .5 - .13, 0, z) for z in np.linspace(.4, -.56, 9)], square(.04, .30), paint[1], "rudder", .006))
-    grain(made); old(made, coat=(.20, .24, .12), much=.22, dust=0, fine=2.2); return made
+    grain(made); old(made, coat=(.20, .24, .12), much=.22, dust=0, fine=2.2); return made + lining
 
 def newspaper(seed):
     """Columns, a large line and a picture, and not one letter: nobody should be able to read a headline that we made up."""
@@ -224,7 +228,7 @@ def sheet(seed, size=.5, curl=.12, spread=True):
     f = [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)]
     m = bpy.data.meshes.new("sheet"); m.from_pydata(v, [], f); u = m.uv_layers.new(); [setattr(u.data[l.index], "uv", uv[l.vertex_index]) for l in m.loops]; m.shade_smooth()
     k = bpy.data.materials.new("paper"); k.use_nodes = True; n, l = k.node_tree.nodes, k.node_tree.links; n.clear(); t = n.new("ShaderNodeTexImage"); t.image = newspaper(seed)
-    d, tr, mix, out = n.new("ShaderNodeBsdfDiffuse"), n.new("ShaderNodeBsdfTranslucent"), n.new("ShaderNodeMixShader"), n.new("ShaderNodeOutputMaterial"); mix.inputs[0].default_value = .62
+    d, tr, mix, out = n.new("ShaderNodeBsdfDiffuse"), n.new("ShaderNodeBsdfTranslucent"), n.new("ShaderNodeMixShader"), n.new("ShaderNodeOutputMaterial"); mix.inputs[0].default_value = .74
     l.new(t.outputs[0], d.inputs[0]); l.new(t.outputs[0], tr.inputs[0]); l.new(d.outputs[0], mix.inputs[1]); l.new(tr.outputs[0], mix.inputs[2]); l.new(mix.outputs[0], out.inputs[0]); m.materials.append(k)
     o = bpy.data.objects.new("sheet", m); b = bpy.data.collections.new("sheet"); b.objects.link(o); return b
 
@@ -245,15 +249,15 @@ def one():
     hold.location = (*through(*((.235, .31) if not TALL else (.20, .33))).xy, 0); hold.rotation_euler = (.07, -.02, -.42 if not TALL else -.75); hold.scale = (1,) * 3 if not TALL else (.9,) * 3; cutting = list(made)
     buoy = model("ocean_buoy"); old([buoy], coat=(.10, .12, .05), much=.3, dust=0, fine=3); at = through(*((.885, .30) if not TALL else (.88, .40)))
     cutting.append(place(buoy, (at.x, at.y, -.02), turn=.6, scale=1.0, tilt=(.10, -.12))); chain((at.x - .1, at.y, -.8), (at.x + .8, at.y + 1.2, -9.5), .16, rust(), 0)
-    at = through(*((.655, .29) if not TALL else (.56, .20))); cutting.append(place(model("lifebuoy"), (at.x, at.y, -.05), turn=.5, tilt=(math.pi / 2 - .16, .1), scale=1.0))
+    at = through(*((.665, .275) if not TALL else (.72, .215))); cutting.append(place(model("lifebuoy"), (at.x, at.y, -.05), turn=.5, tilt=(math.pi / 2 - .16, .1), scale=1.0))
     # Where each sheet is on the picture, how far away, how it turns, and how large it is.
-    far = [(.47, .17, 5.6, (.5, .3, .6), .62), (.80, .13, 5.2, (-.4, .5, 2.4), .56), (.475, .385, 4.6, (.9, -.35, 1.2), .50), (.955, .60, 4.3, (1.1, .2, .4), .48), (.70, .58, 6.4, (.8, .7, 2.9), .50), (.37, .55, 7.5, (.4, -.8, .2), .5), (.89, .86, 6.5, (1.2, .4, 1.9), .5), (.48, .93, 5.6, (.7, -.5, 4.0), .46)]
-    if TALL: far = [(.30, .13, 5.4, (.5, .3, .6), .52), (.80, .11, 5.4, (-.4, .5, 2.4), .46), (.80, .30, 4.6, (.9, -.35, 1.2), .42), (.36, .34, 4.9, (1.0, .2, .4), .40), (.62, .52, 6.4, (.8, .7, 2.9), .5), (.2, .6, 6.4, (.4, -.8, .2), .46), (.85, .74, 6.5, (1.2, .4, 1.9), .5), (.4, .86, 5.6, (.7, -.5, 4.0), .46)]
+    far = [(.485, .12, 5.4, (.5, .3, .6), .60), (.795, .125, 5.2, (-.4, .5, 2.4), .56), (.455, .36, 4.7, (.9, -.35, 1.2), .46), (.965, .655, 4.4, (1.1, .2, .4), .46), (.625, .752, 6.6, (.8, .7, 2.9), .40), (.40, .55, 8.0, (.4, -.8, .2), .5), (.90, .90, 6.3, (1.2, .4, 1.9), .46), (.445, .80, 5.8, (.7, -.5, 4.0), .42), (.73, .86, 9, (.3, -.7, 1.0), .5)]
+    if TALL: far = [(.27, .105, 5.4, (.5, .3, .6), .46), (.82, .10, 5.4, (-.4, .5, 2.4), .44), (.84, .385, 4.8, (.9, -.35, 1.2), .36), (.45, .315, 5.2, (1.0, .2, .4), .36), (.90, .57, 6.4, (.8, .7, 2.9), .44), (.06, .60, 6.6, (.4, -.8, .2), .42), (.93, .80, 6.5, (1.2, .4, 1.9), .46), (.10, .86, 7.6, (.7, -.5, 4.0), .46)]
     for i, (u, v, d, (x, y, z), size) in enumerate(far): place(sheet(i + 3, size * 1.25, .16, i % 3 != 2), through(u, v, d), z, 1, (x, y))
     # A few lie flat on top, further out.
-    for i, (u, v) in enumerate(((.57, .33), (.76, .385), (.43, .29), (.68, .42), (.53, .425)) if not TALL else ((.45, .27), (.70, .33), (.9, .25))):
+    for i, (u, v) in enumerate(((.57, .33), (.76, .385), (.43, .29), (.68, .42)) if not TALL else ((.45, .27), (.70, .33), (.9, .25))):
         at = through(u, v); cutting.append(place(sheet(i + 20, .62, .05, i % 2 == 0), (at.x, at.y, -.07), rnd.uniform(0, 6), 1, (rnd.normal(0, .05), rnd.normal(0, .05))))
-    waterline(cutting); dome(1.0, .46, .20); sun = light("SUN", (0, 0, 9), 4.2, look=(-1.6, -2.2, 0), radius=.03)
+    waterline(cutting); dome(1.0, .56, .42); sun = light("SUN", (0, 0, 9), 7.5, look=(-1.6, -2.2, 0), radius=.03)
     sun.rotation_euler = Vector((-.30, -.60, -1)).to_track_quat("-Z", "Y").to_euler()
     s = bpy.context.scene; s.render.film_transparent = True; s.render.image_settings.color_mode = "RGBA"
     return {"sky": ["sky"], "sun": [sun]}, 2.2
@@ -308,9 +312,9 @@ def three():
     bed = seabed(lambda x, y: .8 * waves(x * .5, y * .5) + ripples(x, y) * 1.5, (-110, 110), (-4, 160), (640, 620), surface("coast_sand_03", "2k", 5, tint=(.9, .9, .86)))
     head, king, tusker = model("marble_bust_01", "2k"), model("gothic_statue", "2k"), model("carved_wooden_elephant", "2k")
     old([head], coat=(.17, .19, .12), much=.5, dust=.75, metal=0, fine=.55); old([king], coat=(.14, .24, .20), much=.95, dust=.6, metal=.15, fine=.6); old([tusker], coat=(.15, .22, .17), much=.5, dust=.7, metal=0, fine=.45)
-    x, y = (6.2, 15) if not TALL else (2.2, 15.5); place(head, (x, y, bed(x, y) - 3.4), turn=-.80, scale=27, tilt=(.05, .10))
+    x, y = (6.6, 15) if not TALL else (2.9, 15.5); place(head, (x, y, bed(x, y) - 3.4), turn=-.80, scale=27, tilt=(.05, .10))
     # Carved by hand, far from where the head comes from, and just as large. It stands, and it lifts its trunk.
-    x, y = (-.9, 26) if not TALL else (-4.2, 27); lo, hi = bounds(tusker); place(tusker, (x, y, bed(x, y) - .7), turn=-.55, scale=9.6 / (hi - lo)[2], tilt=(0, .02))
+    x, y = (-1.3, 27) if not TALL else (-7.9, 24); lo, hi = bounds(tusker); place(tusker, (x, y, bed(x, y) - .7), turn=2.0, scale=(11 if not TALL else 12.5) / (hi - lo)[2], tilt=(0, .02))
     x, y = (-17, 42) if not TALL else (13, 52); place(king, (x, y, bed(x, y) - 1.4), turn=.7, scale=9.4, tilt=(-.02, -.05))
     whale = cut("bronze_whale_statue", lambda x, y, z: z > .47); old([whale], coat=(.05, .055, .06), much=1.2, dust=0, metal=0, fine=.3); lo, hi = bounds(whale); print("whale", lo, hi)
     place(whale, (6.5, 44, 17.5) if not TALL else (1.5, 40, 20), turn=1.9, scale=9, tilt=(-.25, .12))
@@ -329,7 +333,7 @@ def three():
 
 def four():
     bed = seabed(lambda x, y: .22 * waves(x * .8, y * .8) + .6 * ripples(x, y) + .05 * np.clip(np.abs(x) - 2, 0, 9), (-26, 26), (-3, 46), (620, 640), surface("coast_sand_05", "2k", 2.4, tint=(.8, .76, .7)))
-    wood = surface("dark_wooden_planks", "2k", 1.5, tint=(.72, .62, .5)); wide, high = (3.7, 4.3) if not TALL else (2.5, 5.0)
+    wood = surface("dark_wooden_planks", "2k", 1.3, bump=1.5, tint=(1.0, .84, .66)); wide, high = (3.7, 4.3) if not TALL else (2.5, 5.0)
     # The ribs of a ship, like the inside of a church.
     for i in range(11):
         y = 4.4 + i * 1.75; k = 1 - .055 * i
@@ -339,11 +343,11 @@ def four():
             k2 = rnd.uniform(.88, 1.12); spar(pts, square(.27 * k2, .22 * k2), wood, "rib", .010, i * 5 + side)
     spar(smooth([(.05, y, bed(0, y) + .02 - .3 * max(0, 9.5 - y) ** .5) for y in np.linspace(7.6, 26, 9)]), square(.38, .3), wood, "keel", .014)
     for z, s in ((1.2, 1), (2.6, 1), (1.7, -1), (.8, -1)): spar(smooth([(s * wide * (1 - .032 * (y - 4)) * math.sin(math.acos(max(-1, 1 - (z + .35) / (high * 1.18)))) , y, z - .02 * y) for y in np.linspace(6.2 + z, 22, 8)]), square(.07, .3), wood, "plank", .008, z * 9)
-    timbers = [o for o in bpy.data.objects if o.name.startswith(("rib", "keel", "plank"))]; grain(timbers); old(timbers, coat=(.17, .16, .11), much=.45, dust=.8, fine=2)
+    timbers = [o for o in bpy.data.objects if o.name.startswith(("rib", "keel", "plank"))]; grain(timbers); old(timbers, coat=(.17, .16, .11), much=.22, dust=.5, fine=2)
     urn, jug, brass, pot = model("antique_ceramic_vase_01", "2k"), model("jug_01"), model("brass_vase_01"), model("ceramic_vase_01")
     old([urn], coat=(.17, .16, .11), much=.1, dust=.9, fine=3); old([brass], coat=(.12, .20, .16), much=.85, dust=.7, metal=.5, fine=8); old([pot, jug], coat=(.22, .19, .13), much=1.1, dust=.9, fine=6)
-    big = (.12, 6.3) if not TALL else (.0, 6.6); place(urn, (*big, bed(*big) - .22), turn=.5, scale=3.0, tilt=(.10, .20))
-    for b, x, y, s, t in ((pot, -.55, 5.2, 1.5, (1.35, .2)), (urn, 1.25, 7.5, 1.7, (.1, -.35)), (brass, -.72, 6.7, 1.5, (1.42, .25)), (pot, .95, 5.35, 1.15, (.1, .25)), (urn, -1.75, 8.2, 2.1, (1.2, .5)), (pot, 1.9, 9.4, 2.0, (.1, .2)), (brass, 1.0, 4.75, .85, (1.4, .3))):
+    big = (.12, 6.3) if not TALL else (.0, 6.6); place(urn, (*big, bed(*big) - .07), turn=.5, scale=3.0, tilt=(.03, .06))
+    for b, x, y, s, t in ((pot, -.55, 5.2, 1.5, (1.35, .2)), (urn, 1.3, 7.5, 1.7, (.04, -.10)), (brass, -.72, 6.7, 1.5, (1.42, .25)), (pot, .95, 5.35, 1.15, (.1, .25)), (urn, -1.75, 8.2, 2.1, (1.2, .5)), (pot, 1.9, 9.4, 2.0, (.1, .2)), (brass, 1.0, 4.75, .85, (1.4, .3))):
         if TALL: x *= .72
         place(b, (x, y, bed(x, y) - .06 * s), rnd.uniform(0, 6), s, t)
     face = model("marble_bust_01", "2k"); old([face], coat=(.2, .18, .13), much=.8, dust=.95, metal=0, fine=2.5); x, y = (-1.75, 5.6) if not TALL else (-1.15, 6.0); place(face, (x, y, bed(x, y) - .55), turn=.75, scale=2.7, tilt=(-.22, -.42))

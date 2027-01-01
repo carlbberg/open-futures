@@ -351,7 +351,7 @@ addEventListener(
     e.preventDefault();
     const way = steps.take(
       e.deltaY * (e.deltaMode === 1 ? 24 : 1),
-      performance.now(),
+      e.timeStamp,
     );
     if (way) step(way, false);
   },

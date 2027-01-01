@@ -25,7 +25,7 @@ const en = {
     {
       name: "The ways of seeing",
       asks: "Why does that look normal?",
-      who: "Here, people could change something, and what they start together.",
+      who: "Here, people could change something, and so could the groups they start.",
     },
     {
       name: "The story",
@@ -94,7 +94,7 @@ const pt: typeof en = {
     {
       name: "Os jeitos de ver",
       asks: "Por que isso parece normal?",
-      who: "Aqui, quem poderia mudar algo são as pessoas e o que elas começam juntas.",
+      who: "Aqui, quem poderia mudar algo são as pessoas e os grupos que elas criam.",
     },
     {
       name: "A história",
