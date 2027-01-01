@@ -46,14 +46,18 @@ export const story = (lang: Lang): HTMLElement =>
     "p",
     { class: "story" },
     `${WORDS[lang].story} `,
-    out(
-      WORDS[lang].drawing,
-      "https://archive.org/details/DTIC_ADA231618/page/n19/mode/1up",
-    ),
-    " ",
-    out(
-      WORDS[lang].ended,
-      "https://history.state.gov/milestones/1989-1992/collapse-soviet-union",
+    el(
+      "span",
+      {},
+      out(
+        WORDS[lang].drawing,
+        "https://archive.org/details/DTIC_ADA231618/page/n19/mode/1up",
+      ),
+      " ",
+      out(
+        WORDS[lang].ended,
+        "https://history.state.gov/milestones/1989-1992/collapse-soviet-union",
+      ),
     ),
   );
 

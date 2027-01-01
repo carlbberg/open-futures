@@ -202,10 +202,13 @@ button.main:hover {
   text-shadow: 0 0 12px var(--night);
   animation: come 3s 3.4s both;
 }
+.story span {
+  display: block;
+}
 .story a {
   display: inline-block;
   margin-right: 12px;
-  padding-block: 4px;
+  padding-block: 10px;
   color: var(--pale);
   pointer-events: auto;
 }
