@@ -31,6 +31,7 @@ A draft works and was reviewed by AIs that didn't build it. Carlos hasn't approv
 
 ```
 lenses/<method>/lens.json      the question, who made the method, and its limits
+lenses/cards.json              for each prediction, one title and one summary that every lens uses, with its signals
 lenses/<method>/2026-12.json   one edition: what we read into the predictions, in two languages
 schema/lenses/<method>.json    the rules that every edition must meet
 pages/lenses/<method>.md       the same edition as a page to read. The build writes it
@@ -55,14 +56,24 @@ skills/lens-<method>/          how an AI brings this lens up to date
 
 ## Rules
 
-1. **Our words are marked as ours,** every time. A solid edge is a prediction from the records. A broken edge is our own
-   words, or something that we imagined.
-2. **Only checked facts are shown:** those that two AIs from different companies or a person have checked. The rest is counted
-   as waiting, with a link. The level of a prediction counts them all, and the drawing says so.
-3. **No percentages and no scores.** A level is about evidence. It isn't a chance.
+1. **Our words are marked as ours,** every time. A solid line is a prediction from the records. A broken line is our own
+   words, or something that we imagined. The opening screen says what the lines mean. A card shows only the line, and a screen
+   reader says it in words.
+2. **A card has a title, one description and one link to the signals,** and nothing else. The level, the counts and what waits
+   for a check stand in the text view and on the page behind the link.
+   - **The title is literal.** Somebody who reads only the title knows what would happen. No metaphors, no riddles and no "it".
+   - **The description explains:** what would change, who expects it, and what the signals show so far, also against it. It
+     has three to five sentences, for somebody who doesn't know the project.
+   - A prediction has the same title and description in every lens. They stand in `lenses/cards.json`, with the signals that
+     they rest on. They may use a signal that still waits for its check, because the link shows what was checked.
+     `npm run lenses` says when a signal is gone, or when a number isn't in any of them.
+   - We say **signal** and not "fact". The opening screen explains the word once.
+   - A lamp, a seed or a strand that shows one signal by itself still needs a checked one.
+3. **No percentages and no scores of our own.** A level is about evidence. It isn't a chance. A card may give a percentage that
+   a signal reports.
 4. **No year as if a source had said it.**
 5. **It says "draft"** until Carlos has read the edition and `approved_by` holds his name. Nobody else fills that in. The word stands
-   in the header and on the picture that people keep. That AI helped is a footnote, next to the rounds of review: neither
+   in the header and on the picture that people keep. That AI helped is said once, on the opening screen: neither
    "an AI wrote it" nor silence would be fair.
 6. **English and Portuguese from the start,** written for a 17-year-old.
 7. **Everybody can get in.** Each drawing works with a keyboard and on a phone, stays still for people who ask for less

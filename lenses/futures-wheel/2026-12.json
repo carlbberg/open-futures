@@ -11,8 +11,8 @@
       "id": "ai-first",
       "prediction": "visits-without-doctor",
       "short": {
-        "en": "AI before the doctor",
-        "pt-BR": "IA antes do médico"
+        "en": "People ask AI before they see a doctor",
+        "pt-BR": "As pessoas consultam a IA antes do médico"
       },
       "question": {
         "en": "What if AI, not a doctor, saw you for a flu?",
@@ -23,8 +23,8 @@
           "id": "own-doctor",
           "prediction": "same-doctor-costs-extra",
           "short": {
-            "en": "Pay to keep your doctor",
-            "pt-BR": "Pagar para ter o mesmo médico"
+            "en": "Paying extra to keep the same doctor",
+            "pt-BR": "Pagar a mais para ter sempre o mesmo médico"
           },
           "because": {
             "en": "When AI comes first, time with a human doctor can become something you pay for.",
@@ -34,8 +34,8 @@
             {
               "id": "doctors-leave",
               "short": {
-                "en": "Doctors leave the busy clinic",
-                "pt-BR": "Médicos deixam a clínica cheia"
+                "en": "Doctors move to patients who pay more",
+                "pt-BR": "Médicos migram para quem paga mais"
               },
               "says": {
                 "en": "Some doctors leave crowded clinics to look after the few who pay.",
@@ -49,8 +49,8 @@
             {
               "id": "doctors-sell-time",
               "short": {
-                "en": "Doctors sell time",
-                "pt-BR": "Médicos vendem tempo"
+                "en": "Patients pay for a doctor who listens",
+                "pt-BR": "Pacientes pagam por médico que escuta"
               },
               "says": {
                 "en": "The most wanted doctors are the ones who listen longest.",
@@ -67,8 +67,8 @@
           "id": "care-for-everyone",
           "prediction": "ai-ends-health-worker-shortage",
           "short": {
-            "en": "Enough health workers",
-            "pt-BR": "Não falta gente na saúde"
+            "en": "AI ends the shortage of health workers",
+            "pt-BR": "A IA resolve a falta de gente na saúde"
           },
           "because": {
             "en": "If AI takes the first visits, the same doctors can see more people.",
@@ -79,8 +79,8 @@
               "id": "village-clinic",
               "prediction": "ai-clinics-for-rural-areas",
               "short": {
-                "en": "AI at the village clinic",
-                "pt-BR": "IA na clínica do interior"
+                "en": "AI and robots do first exams in rural clinics",
+                "pt-BR": "IA e robôs fazem o primeiro exame no interior"
               },
               "because": {
                 "en": "If a clinic needs fewer people to run, even a small place can have one.",
@@ -90,8 +90,8 @@
                 {
                   "id": "nurses-lead",
                   "short": {
-                    "en": "Nurses lead",
-                    "pt-BR": "Enfermagem no comando"
+                    "en": "Nurses run rural clinics",
+                    "pt-BR": "Enfermeiros comandam clínicas do interior"
                   },
                   "says": {
                     "en": "Nurses run the clinic, and call a doctor when they need one.",
@@ -107,8 +107,8 @@
             {
               "id": "health-every-day",
               "short": {
-                "en": "Health questions every day",
-                "pt-BR": "Saúde vira papo diário"
+                "en": "People ask health questions every day",
+                "pt-BR": "As pessoas perguntam sobre saúde todo dia"
               },
               "says": {
                 "en": "People ask about small health worries every day, not once a year.",
@@ -122,8 +122,8 @@
                 {
                   "id": "worry-never-sleeps",
                   "short": {
-                    "en": "Worry never sleeps",
-                    "pt-BR": "A preocupação não dorme"
+                    "en": "Constant health checks make people anxious",
+                    "pt-BR": "Checar a saúde toda hora gera ansiedade"
                   },
                   "says": {
                     "en": "Some people check themselves so often that checking makes them ill.",
@@ -142,8 +142,8 @@
           "id": "fewer-family-doctors",
           "prediction": "ai-replaces-doctors",
           "short": {
-            "en": "Fewer family doctors",
-            "pt-BR": "Menos médicos de família"
+            "en": "Fewer family doctors because of AI",
+            "pt-BR": "Menos médicos de família por causa da IA"
           },
           "because": {
             "en": "A country can also use the saved time to pay fewer doctors, not to see more people.",
@@ -153,8 +153,8 @@
             {
               "id": "who-answers",
               "short": {
-                "en": "Who is to blame?",
-                "pt-BR": "De quem é a culpa?"
+                "en": "No one knows who answers for AI mistakes",
+                "pt-BR": "Ninguém sabe quem responde pelos erros da IA"
               },
               "says": {
                 "en": "When the AI is wrong, nobody agrees on who should answer for it.",
@@ -168,8 +168,8 @@
             {
               "id": "lost-memory",
               "short": {
-                "en": "The family memory is gone",
-                "pt-BR": "A memória da família some"
+                "en": "Clinics no longer know your family history",
+                "pt-BR": "A clínica já não conhece sua família"
               },
               "says": {
                 "en": "Nobody at the clinic remembers your parents, or you as a child.",
@@ -188,8 +188,8 @@
       "id": "no-first-job",
       "prediction": "fewer-first-jobs",
       "short": {
-        "en": "Far fewer first jobs",
-        "pt-BR": "Bem menos primeiros empregos"
+        "en": "Fewer office jobs for beginners",
+        "pt-BR": "Menos vagas de escritório para iniciantes"
       },
       "question": {
         "en": "What if offices hired far fewer beginners?",
@@ -200,8 +200,8 @@
           "id": "experts-run-out",
           "prediction": "experts-run-short",
           "short": {
-            "en": "Experts run out",
-            "pt-BR": "Faltam especialistas"
+            "en": "Companies run short of experienced experts",
+            "pt-BR": "Faltam especialistas experientes nas empresas"
           },
           "because": {
             "en": "People who never start can't become experts.",
@@ -211,8 +211,8 @@
             {
               "id": "called-back",
               "short": {
-                "en": "Retired people are called back",
-                "pt-BR": "Aposentados de volta"
+                "en": "Retired experts are paid to teach",
+                "pt-BR": "Aposentados são pagos para ensinar"
               },
               "says": {
                 "en": "Companies pay retired workers to teach what nobody else knows.",
@@ -226,8 +226,8 @@
                 {
                   "id": "last-lesson",
                   "short": {
-                    "en": "The last lesson goes to the AI",
-                    "pt-BR": "A última aula é para a IA"
+                    "en": "Retired experts train AI, not beginners",
+                    "pt-BR": "Aposentados treinam a IA, e não iniciantes"
                   },
                   "says": {
                     "en": "Some retired experts are paid to teach a machine, and not a beginner.",
@@ -243,8 +243,8 @@
             {
               "id": "practice-for-sale",
               "short": {
-                "en": "Paying to practise",
-                "pt-BR": "Pagar para praticar"
+                "en": "People pay to practise a job",
+                "pt-BR": "As pessoas pagam para praticar a profissão"
               },
               "says": {
                 "en": "People pay to practise on made-up clients, patients and court cases.",
@@ -261,8 +261,8 @@
           "id": "start-alone",
           "prediction": "start-own-company-first",
           "short": {
-            "en": "More young people start alone",
-            "pt-BR": "Mais jovens começam sozinhos"
+            "en": "More young people work for themselves",
+            "pt-BR": "Mais jovens trabalham por conta própria"
           },
           "because": {
             "en": "If companies hire fewer beginners, some start on their own.",
@@ -272,8 +272,8 @@
             {
               "id": "failure-on-cv",
               "short": {
-                "en": "Failure goes on the CV",
-                "pt-BR": "O fracasso entra no currículo"
+                "en": "Failed companies count as experience",
+                "pt-BR": "Empresas que falharam contam como experiência"
               },
               "says": {
                 "en": "Employers ask which of your companies failed, and what you learned.",
@@ -287,8 +287,8 @@
             {
               "id": "teen-boss",
               "short": {
-                "en": "The boss is seventeen",
-                "pt-BR": "O chefe tem dezessete anos"
+                "en": "Teenagers run companies with AI as staff",
+                "pt-BR": "Adolescentes têm empresas tocadas por IA"
               },
               "says": {
                 "en": "A teenager runs a small company, with AI as the whole staff.",
@@ -304,8 +304,8 @@
         {
           "id": "paid-to-teach",
           "short": {
-            "en": "Paid to take beginners",
-            "pt-BR": "Pagos para ensinar"
+            "en": "Governments pay companies to hire beginners",
+            "pt-BR": "Governos pagam empresas por vaga de iniciante"
           },
           "says": {
             "en": "Governments pay companies to take on beginners.",
@@ -319,8 +319,8 @@
             {
               "id": "later-adults",
               "short": {
-                "en": "Adult life starts later",
-                "pt-BR": "A vida adulta começa mais tarde"
+                "en": "People leave home and have children later",
+                "pt-BR": "Sair de casa e ter filhos fica para depois"
               },
               "says": {
                 "en": "People leave home, rent a place and have children later.",
@@ -334,8 +334,8 @@
                 {
                   "id": "three-generations",
                   "short": {
-                    "en": "Three generations, one kitchen",
-                    "pt-BR": "Três gerações, uma cozinha"
+                    "en": "Three generations share one home",
+                    "pt-BR": "Três gerações moram na mesma casa"
                   },
                   "says": {
                     "en": "Grandparents, parents and children share one home and one budget.",
@@ -351,8 +351,8 @@
             {
               "id": "workers-train",
               "short": {
-                "en": "Workers train the beginners",
-                "pt-BR": "Colegas formam os iniciantes"
+                "en": "Workers train beginners together",
+                "pt-BR": "Trabalhadores formam iniciantes juntos"
               },
               "says": {
                 "en": "People who do the same job train beginners together, and decide who is ready.",
@@ -371,8 +371,8 @@
       "id": "three-days-off",
       "prediction": "four-day-week",
       "short": {
-        "en": "Three days off",
-        "pt-BR": "Três dias livres"
+        "en": "A four-day week with full pay",
+        "pt-BR": "Semana de quatro dias com salário integral"
       },
       "question": {
         "en": "What if three days off, with the same pay, became common?",
@@ -383,8 +383,8 @@
           "id": "shorter-is-normal",
           "prediction": "shorter-week",
           "short": {
-            "en": "Shorter weeks",
-            "pt-BR": "Semanas mais curtas"
+            "en": "Full-time workers work fewer hours",
+            "pt-BR": "Menos horas no trabalho em tempo integral"
           },
           "because": {
             "en": "If some companies give a free day, the others have to offer something to keep their people.",
@@ -394,8 +394,8 @@
             {
               "id": "not-for-everyone",
               "short": {
-                "en": "Some still work on Fridays",
-                "pt-BR": "Tem quem trabalhe na sexta"
+                "en": "Some people still work on Fridays",
+                "pt-BR": "Algumas pessoas ainda trabalham na sexta"
               },
               "says": {
                 "en": "Offices close on Fridays. Nurses, drivers and street sellers still work.",
@@ -409,8 +409,8 @@
                 {
                   "id": "friday-costs-more",
                   "short": {
-                    "en": "Fridays cost more",
-                    "pt-BR": "A sexta custa mais"
+                    "en": "Friday work pays more for some workers",
+                    "pt-BR": "Trabalhar na sexta paga mais para alguns"
                   },
                   "says": {
                     "en": "People with a contract earn extra for a Friday. The others just work it.",
@@ -426,8 +426,8 @@
             {
               "id": "dense-days",
               "short": {
-                "en": "Four very full days",
-                "pt-BR": "Quatro dias lotados"
+                "en": "Four busier work days with less small talk",
+                "pt-BR": "Quatro dias mais cheios e com menos conversa"
               },
               "says": {
                 "en": "Meetings vanish, and so do the chats in the corridor.",
@@ -443,8 +443,8 @@
         {
           "id": "full-squares",
           "short": {
-            "en": "The town square fills up again",
-            "pt-BR": "A praça enche de novo"
+            "en": "More people join clubs and sports",
+            "pt-BR": "Mais gente entra em clubes e esportes"
           },
           "says": {
             "en": "Choirs, clubs and football pitches have waiting lists.",
@@ -459,8 +459,8 @@
               "id": "who-you-are",
               "prediction": "group-matters-more-than-job",
               "short": {
-                "en": "Your group says who you are",
-                "pt-BR": "Seu grupo diz quem você é"
+                "en": "Hobbies define people more than jobs do",
+                "pt-BR": "Hobbies definem as pessoas mais que o emprego"
               },
               "because": {
                 "en": "With more time outside work, what you do there can say more about you.",
@@ -470,8 +470,8 @@
             {
               "id": "lonely-friday",
               "short": {
-                "en": "The lonely Friday",
-                "pt-BR": "A sexta solitária"
+                "en": "The day off is lonely for some people",
+                "pt-BR": "O dia livre é solitário para alguns"
               },
               "says": {
                 "en": "For people without a group, the third day is the hardest.",
@@ -487,8 +487,8 @@
         {
           "id": "city-rhythm",
           "short": {
-            "en": "The city changes its beat",
-            "pt-BR": "A cidade muda de ritmo"
+            "en": "Rush hour and street markets change days",
+            "pt-BR": "Trânsito e feiras mudam de dia"
           },
           "says": {
             "en": "Rush hour ends on Thursday, and the street market moves to Friday.",
@@ -502,8 +502,8 @@
             {
               "id": "school-drops-a-day",
               "short": {
-                "en": "School drops a day too",
-                "pt-BR": "A escola corta um dia"
+                "en": "Schools close on Fridays too",
+                "pt-BR": "As escolas também fecham na sexta"
               },
               "says": {
                 "en": "Schools close on Fridays too, because families and teachers ask for it.",
@@ -517,8 +517,8 @@
                 {
                   "id": "neighbour-school",
                   "short": {
-                    "en": "The neighbour is a teacher",
-                    "pt-BR": "O vizinho é professor"
+                    "en": "Neighbours teach children on Fridays",
+                    "pt-BR": "Vizinhos ensinam as crianças na sexta"
                   },
                   "says": {
                     "en": "On Fridays, neighbours teach children what they know, from cooking to engines.",
@@ -534,8 +534,8 @@
             {
               "id": "small-towns-wake",
               "short": {
-                "en": "Small towns wake up",
-                "pt-BR": "Cidades pequenas acordam"
+                "en": "Families move to small towns",
+                "pt-BR": "Famílias se mudam para cidades pequenas"
               },
               "says": {
                 "en": "Families move to small towns, and the shops there open again.",
@@ -554,8 +554,8 @@
       "id": "older-world",
       "prediction": "many-more-older-people",
       "short": {
-        "en": "A much older world",
-        "pt-BR": "Um mundo bem mais velho"
+        "en": "Many more older people in the world",
+        "pt-BR": "Muito mais idosos no mundo"
       },
       "question": {
         "en": "What if the world had many more older people?",
@@ -566,8 +566,8 @@
           "id": "fewer-relatives",
           "prediction": "few-relatives-to-care",
           "short": {
-            "en": "Fewer relatives to help",
-            "pt-BR": "Menos parentes para ajudar"
+            "en": "Fewer relatives to care for older Europeans",
+            "pt-BR": "Menos parentes para cuidar dos idosos europeus"
           },
           "because": {
             "en": "More people reach eighty, while families are smaller.",
@@ -578,8 +578,8 @@
               "id": "robot-for-company",
               "prediction": "companion-robots",
               "short": {
-                "en": "A robot for company",
-                "pt-BR": "Um robô de companhia"
+                "en": "Health services pay for robot companions",
+                "pt-BR": "Saúde pública paga por robôs de companhia"
               },
               "because": {
                 "en": "With few relatives to visit, a robot may cost the health service less than a paid helper.",
@@ -589,8 +589,8 @@
                 {
                   "id": "inherit-a-robot",
                   "short": {
-                    "en": "You inherit a robot",
-                    "pt-BR": "Você herda um robô"
+                    "en": "Families inherit a relative's robot",
+                    "pt-BR": "Famílias herdam o robô de um parente"
                   },
                   "says": {
                     "en": "When someone dies, the family gets the robot that knew them best.",
@@ -606,8 +606,8 @@
             {
               "id": "chosen-families",
               "short": {
-                "en": "Chosen families",
-                "pt-BR": "Famílias escolhidas"
+                "en": "Friends agree to care for each other",
+                "pt-BR": "Amigos combinam cuidar uns dos outros"
               },
               "says": {
                 "en": "Friends sign papers to look after each other in old age.",
@@ -624,8 +624,8 @@
           "id": "work-until-seventy",
           "prediction": "pension-age-70",
           "short": {
-            "en": "Work until seventy",
-            "pt-BR": "Trabalhar até os setenta"
+            "en": "Pension age rises to seventy or more",
+            "pt-BR": "Aposentadoria só aos setenta anos ou mais"
           },
           "because": {
             "en": "More pensions to pay give governments a reason to raise the age.",
@@ -635,8 +635,8 @@
             {
               "id": "no-babysitter",
               "short": {
-                "en": "Grandma has no time to babysit",
-                "pt-BR": "Vovó não pode ficar com os netos"
+                "en": "Working grandparents can't babysit",
+                "pt-BR": "Avós que trabalham não cuidam dos netos"
               },
               "says": {
                 "en": "Grandparents are at work, and parents have to pay someone or stay at home.",
@@ -650,8 +650,8 @@
                 {
                   "id": "care-crosses",
                   "short": {
-                    "en": "Care crosses the border",
-                    "pt-BR": "O cuidado cruza a fronteira"
+                    "en": "More carers move to richer countries",
+                    "pt-BR": "Mais cuidadores vão para países ricos"
                   },
                   "says": {
                     "en": "More carers leave poorer countries to look after families far from their own.",
@@ -667,8 +667,8 @@
             {
               "id": "heavy-work",
               "short": {
-                "en": "Some need to stop sooner",
-                "pt-BR": "Alguns precisam parar antes"
+                "en": "Manual workers ask to retire earlier",
+                "pt-BR": "Trabalho pesado pede aposentadoria mais cedo"
               },
               "says": {
                 "en": "Builders, cleaners and carers ask to stop earlier than office workers.",
@@ -684,8 +684,8 @@
         {
           "id": "grey-votes",
           "short": {
-            "en": "Grey hair decides",
-            "pt-BR": "O cabelo branco decide"
+            "en": "Older voters shape politics",
+            "pt-BR": "Eleitores idosos pesam mais na política"
           },
           "says": {
             "en": "Parties talk about pensions and pavements first, and about schools later.",
@@ -699,8 +699,8 @@
             {
               "id": "slow-city",
               "short": {
-                "en": "The city slows down",
-                "pt-BR": "A cidade desacelera"
+                "en": "Cities make streets easier for older people",
+                "pt-BR": "Cidades adaptam as ruas para os idosos"
               },
               "says": {
                 "en": "You get more time to cross the street, and there is a bench on every corner.",
@@ -714,8 +714,8 @@
                 {
                   "id": "the-bench",
                   "short": {
-                    "en": "Everyone takes the bench",
-                    "pt-BR": "O banco da praça é de todos"
+                    "en": "Changes for older people help everyone",
+                    "pt-BR": "O que ajuda os idosos ajuda todo mundo"
                   },
                   "says": {
                     "en": "Parents with babies, delivery riders and tired teenagers use it too.",
@@ -731,8 +731,8 @@
             {
               "id": "children-vote",
               "short": {
-                "en": "A vote for every child",
-                "pt-BR": "Um voto para cada criança"
+                "en": "Parents get extra votes for their children",
+                "pt-BR": "Pais ganham votos extras pelos filhos"
               },
               "says": {
                 "en": "Some countries give parents an extra vote for each child.",
@@ -751,8 +751,8 @@
       "id": "hungry-machines",
       "prediction": "data-centres-double",
       "short": {
-        "en": "Power-hungry machines",
-        "pt-BR": "Máquinas famintas por energia"
+        "en": "Data centres use much more electricity",
+        "pt-BR": "Data centers usam muito mais eletricidade"
       },
       "question": {
         "en": "What if computers got hungry for power?",
@@ -763,8 +763,8 @@
           "id": "your-bill",
           "prediction": "data-centres-raise-bills",
           "short": {
-            "en": "Your power bill pays for it",
-            "pt-BR": "Vai para a sua conta de luz"
+            "en": "Data centres raise US electricity bills",
+            "pt-BR": "Data centers encarecem a conta de luz nos EUA"
           },
           "because": {
             "en": "Buildings full of computers need new power stations, and customers may have to pay a part.",
@@ -774,8 +774,8 @@
             {
               "id": "town-asks-back",
               "short": {
-                "en": "The machines owe the town",
-                "pt-BR": "As máquinas devem à cidade"
+                "en": "Towns ask data centres to pay for services",
+                "pt-BR": "Cidades cobram serviços dos data centers"
               },
               "says": {
                 "en": "Towns ask data centres to pay for schools and buses before they build.",
@@ -789,8 +789,8 @@
             {
               "id": "own-power",
               "short": {
-                "en": "The street makes its own power",
-                "pt-BR": "A rua faz a própria luz"
+                "en": "Neighbours share solar power",
+                "pt-BR": "Vizinhos dividem energia solar"
               },
               "says": {
                 "en": "Neighbours share solar panels and batteries, and need the power grid less.",
@@ -804,8 +804,8 @@
                 {
                   "id": "left-on-the-grid",
                   "short": {
-                    "en": "Who is left on the power grid?",
-                    "pt-BR": "Quem sobra na rede elétrica?"
+                    "en": "People without solar panels pay more",
+                    "pt-BR": "Quem não tem painel solar paga mais"
                   },
                   "says": {
                     "en": "Those who can't afford solar panels pay more for the grid.",
@@ -824,8 +824,8 @@
           "id": "someone-says-no",
           "prediction": "data-centre-limits",
           "short": {
-            "en": "Governments set a limit",
-            "pt-BR": "Governos põem um limite"
+            "en": "Governments limit power for data centres",
+            "pt-BR": "Governos limitam a energia dos data centers"
           },
           "because": {
             "en": "When the power grid is full, governments start to choose who gets connected.",
@@ -835,8 +835,8 @@
             {
               "id": "machines-move",
               "short": {
-                "en": "The machines go elsewhere",
-                "pt-BR": "As máquinas vão para outro lugar"
+                "en": "Data centres move to poorer countries",
+                "pt-BR": "Data centers vão para países mais pobres"
               },
               "says": {
                 "en": "Data centres move to poorer countries, where some homes still have no electricity.",
@@ -850,8 +850,8 @@
             {
               "id": "budget-for-thinking",
               "short": {
-                "en": "A budget for thinking",
-                "pt-BR": "Uma cota para pensar"
+                "en": "Countries decide what AI may be used for",
+                "pt-BR": "Países decidem para que a IA será usada"
               },
               "says": {
                 "en": "Each year, a country decides what its AI is for: medicine, adverts or war.",
@@ -865,8 +865,8 @@
                 {
                   "id": "ask-before-asking",
                   "short": {
-                    "en": "Is it worth asking?",
-                    "pt-BR": "Vale a pena perguntar?"
+                    "en": "People stop asking AI small questions",
+                    "pt-BR": "As pessoas param de perguntar bobagens à IA"
                   },
                   "says": {
                     "en": "People think twice before they ask AI something silly.",
@@ -885,8 +885,8 @@
           "id": "big-share",
           "prediction": "ai-tenth-of-electricity",
           "short": {
-            "en": "AI takes a big slice",
-            "pt-BR": "A IA pega uma fatia grande"
+            "en": "AI uses much of the world's electricity",
+            "pt-BR": "A IA usa boa parte da eletricidade do mundo"
           },
           "because": {
             "en": "If nobody sets a limit, there is room to put AI into more and more things.",
@@ -897,8 +897,8 @@
               "id": "home-waits",
               "prediction": "home-electricity-limits",
               "short": {
-                "en": "Your home waits its turn",
-                "pt-BR": "A sua casa espera a vez"
+                "en": "Limits on home electricity at busy hours",
+                "pt-BR": "Limite de luz em casa nos horários de pico"
               },
               "because": {
                 "en": "If there isn't enough power, homes may have to use less at busy hours.",
@@ -908,8 +908,8 @@
             {
               "id": "heat-comes-back",
               "short": {
-                "en": "Computers heat the pool",
-                "pt-BR": "Computadores aquecem a piscina"
+                "en": "Data centres heat pools and greenhouses",
+                "pt-BR": "Data centers aquecem piscinas e estufas"
               },
               "says": {
                 "en": "More swimming pools, greenhouses and streets are heated by data centres.",
@@ -928,8 +928,8 @@
       "id": "no-feed",
       "prediction": "no-social-media-under-15",
       "short": {
-        "en": "Social media, closed to children",
-        "pt-BR": "Rede social proibida a crianças"
+        "en": "More countries ban social media for children",
+        "pt-BR": "Mais países proíbem redes sociais a menores"
       },
       "question": {
         "en": "What if more countries banned social media for children?",
@@ -939,8 +939,8 @@
         {
           "id": "boredom-returns",
           "short": {
-            "en": "Boredom comes back",
-            "pt-BR": "O tédio volta"
+            "en": "Children have more empty afternoons",
+            "pt-BR": "Crianças têm mais tardes sem nada para fazer"
           },
           "says": {
             "en": "Children have empty afternoons again, and have to fill them.",
@@ -954,8 +954,8 @@
             {
               "id": "loud-streets",
               "short": {
-                "en": "The street gets loud",
-                "pt-BR": "A rua fica barulhenta"
+                "en": "More children play outside",
+                "pt-BR": "Mais crianças brincam na rua"
               },
               "says": {
                 "en": "Children play outside, and some neighbours complain.",
@@ -969,8 +969,8 @@
                 {
                   "id": "cars-give-way",
                   "short": {
-                    "en": "Streets without cars",
-                    "pt-BR": "Ruas fechadas para carros"
+                    "en": "Streets close to cars in the afternoon",
+                    "pt-BR": "Ruas fecham para carros à tarde"
                   },
                   "says": {
                     "en": "Some streets close to cars every afternoon.",
@@ -986,8 +986,8 @@
             {
               "id": "secret-networks",
               "short": {
-                "en": "Secret networks",
-                "pt-BR": "Redes secretas"
+                "en": "Children build secret social networks",
+                "pt-BR": "Crianças criam redes sociais secretas"
               },
               "says": {
                 "en": "Children build networks of their own, where no adult can see or help.",
@@ -1003,8 +1003,8 @@
         {
           "id": "one-card",
           "short": {
-            "en": "One card for every door",
-            "pt-BR": "Um cartão para toda porta"
+            "en": "One digital ID opens every website",
+            "pt-BR": "Uma identidade digital abre todos os sites"
           },
           "says": {
             "en": "One digital card opens every site, from news to games.",
@@ -1018,8 +1018,8 @@
             {
               "id": "no-more-anonymous",
               "short": {
-                "en": "Nobody is anonymous",
-                "pt-BR": "Ninguém é anônimo"
+                "en": "No one can be anonymous online",
+                "pt-BR": "Ninguém consegue ser anônimo na internet"
               },
               "says": {
                 "en": "Fewer people dare to say what they think.",
@@ -1034,8 +1034,8 @@
               "id": "small-groups-win",
               "prediction": "small-social-networks",
               "short": {
-                "en": "Small groups win",
-                "pt-BR": "Grupos pequenos ganham"
+                "en": "More time in small groups than on big networks",
+                "pt-BR": "Mais tempo em grupos que nas grandes redes"
               },
               "because": {
                 "en": "If the large networks ask for an ID, a group of friends is easier.",
@@ -1045,8 +1045,8 @@
                 {
                   "id": "nothing-in-common",
                   "short": {
-                    "en": "No joke that everyone knows",
-                    "pt-BR": "Nenhuma piada em comum"
+                    "en": "No song or joke that everyone knows",
+                    "pt-BR": "Nenhuma música ou piada que todos conhecem"
                   },
                   "says": {
                     "en": "There is no song, joke or scandal that everyone has heard of.",
@@ -1064,8 +1064,8 @@
         {
           "id": "the-birthday",
           "short": {
-            "en": "The birthday that matters",
-            "pt-BR": "O aniversário que importa"
+            "en": "Joining social media becomes a celebration",
+            "pt-BR": "Entrar nas redes sociais vira festa"
           },
           "says": {
             "en": "The day you can join social media is a party, like getting your first driving licence.",
@@ -1079,8 +1079,8 @@
             {
               "id": "long-wait",
               "short": {
-                "en": "The long wait",
-                "pt-BR": "A longa espera"
+                "en": "Some children feel lonely without social media",
+                "pt-BR": "Sem redes sociais, algumas crianças ficam sós"
               },
               "says": {
                 "en": "For some, the wait is lonely. The only friends like them were online.",
@@ -1095,8 +1095,8 @@
               "id": "then-the-glasses",
               "prediction": "school-bans-on-ai-devices",
               "short": {
-                "en": "Next, the glasses",
-                "pt-BR": "Depois, os óculos"
+                "en": "More countries ban AI glasses at school",
+                "pt-BR": "Mais países proíbem óculos de IA na escola"
               },
               "because": {
                 "en": "Once one screen has a right age, people ask the same about the next one.",
@@ -1112,8 +1112,8 @@
     {
       "stones": ["ai-first", "no-first-job"],
       "short": {
-        "en": "Your guide is nineteen",
-        "pt-BR": "Seu guia tem dezenove anos"
+        "en": "Young people explain AI answers to patients",
+        "pt-BR": "Jovens explicam respostas da IA a pacientes"
       },
       "says": {
         "en": "Young people get their first job explaining AI answers to patients.",
@@ -1127,8 +1127,8 @@
     {
       "stones": ["ai-first", "three-days-off"],
       "short": {
-        "en": "On Fridays, only the AI is in",
-        "pt-BR": "Sexta, só a IA atende"
+        "en": "Only AI sees patients on Fridays",
+        "pt-BR": "Na sexta, só a IA atende pacientes"
       },
       "says": {
         "en": "Family doctors take Fridays off. That day, the AI sees you alone.",
@@ -1142,8 +1142,8 @@
     {
       "stones": ["ai-first", "older-world"],
       "short": {
-        "en": "The house is the hospital",
-        "pt-BR": "A casa é o hospital"
+        "en": "Older people get hospital care at home",
+        "pt-BR": "Idosos recebem cuidado de hospital em casa"
       },
       "says": {
         "en": "Older people are treated at home, by machines that watch and neighbours who visit.",
@@ -1157,8 +1157,8 @@
     {
       "stones": ["ai-first", "hungry-machines"],
       "short": {
-        "en": "No power, no doctor",
-        "pt-BR": "Sem luz, sem consulta"
+        "en": "Power cuts stop AI health visits",
+        "pt-BR": "Falta de luz interrompe consultas com IA"
       },
       "says": {
         "en": "When the power fails, the first visit stops too.",
@@ -1172,8 +1172,8 @@
     {
       "stones": ["ai-first", "no-feed"],
       "short": {
-        "en": "The secret patient",
-        "pt-BR": "O paciente secreto"
+        "en": "Teenagers tell AI their health secrets",
+        "pt-BR": "Adolescentes contam segredos de saúde à IA"
       },
       "says": {
         "en": "Teenagers tell a health AI what they used to post, and nobody at home knows.",
@@ -1187,8 +1187,8 @@
     {
       "stones": ["no-first-job", "three-days-off"],
       "short": {
-        "en": "The Friday team",
-        "pt-BR": "A turma da sexta"
+        "en": "Beginners run offices on Fridays",
+        "pt-BR": "Iniciantes cuidam do escritório na sexta"
       },
       "says": {
         "en": "Some offices open on Fridays too, with beginners in charge.",
@@ -1202,8 +1202,8 @@
     {
       "stones": ["no-first-job", "older-world"],
       "short": {
-        "en": "Grandma is your business partner",
-        "pt-BR": "Sua sócia é sua avó"
+        "en": "Young and old start companies together",
+        "pt-BR": "Jovens e idosos abrem empresas juntos"
       },
       "says": {
         "en": "Younger and older people start companies together.",
@@ -1217,8 +1217,8 @@
     {
       "stones": ["no-first-job", "hungry-machines"],
       "short": {
-        "en": "Boots, not laptops",
-        "pt-BR": "Botas, não notebooks"
+        "en": "First jobs are building power lines",
+        "pt-BR": "O primeiro emprego é construir redes elétricas"
       },
       "says": {
         "en": "The first job of a generation is building power lines.",
@@ -1232,8 +1232,8 @@
     {
       "stones": ["no-first-job", "no-feed"],
       "short": {
-        "en": "First account, first client",
-        "pt-BR": "Primeira conta, primeiro cliente"
+        "en": "Young people start selling on social media",
+        "pt-BR": "Jovens começam a vender nas redes sociais"
       },
       "says": {
         "en": "On the same birthday, some open a social media account and start to sell.",
@@ -1247,8 +1247,8 @@
     {
       "stones": ["three-days-off", "older-world"],
       "short": {
-        "en": "A day for your parents",
-        "pt-BR": "Um dia para os pais"
+        "en": "The day off goes to caring for parents",
+        "pt-BR": "O dia livre vai para cuidar dos pais"
       },
       "says": {
         "en": "The free day becomes the day to look after an older parent.",
@@ -1262,8 +1262,8 @@
     {
       "stones": ["three-days-off", "hungry-machines"],
       "short": {
-        "en": "The dark office",
-        "pt-BR": "O escritório apagado"
+        "en": "Empty offices leave power for data centres",
+        "pt-BR": "Escritório vazio deixa energia a data centers"
       },
       "says": {
         "en": "One day a week, offices go dark and the machines take the power.",
@@ -1277,8 +1277,8 @@
     {
       "stones": ["three-days-off", "no-feed"],
       "short": {
-        "en": "Bored together",
-        "pt-BR": "Tédio em família"
+        "en": "Families learn to be bored together",
+        "pt-BR": "Famílias aprendem a ficar sem fazer nada"
       },
       "says": {
         "en": "Parents and children have to learn how to be bored together.",
@@ -1292,8 +1292,8 @@
     {
       "stones": ["older-world", "hungry-machines"],
       "short": {
-        "en": "The cool room",
-        "pt-BR": "A sala fresca"
+        "en": "Cities open cool rooms for older people",
+        "pt-BR": "Cidades abrem salas frescas para idosos"
       },
       "says": {
         "en": "In hot weeks, cities open cool rooms for older people, and data centres slow down.",
@@ -1307,8 +1307,8 @@
     {
       "stones": ["older-world", "no-feed"],
       "short": {
-        "en": "Best friends, 80 and 12",
-        "pt-BR": "Melhores amigos, 80 e 12"
+        "en": "Children and older people become friends",
+        "pt-BR": "Crianças e idosos ficam amigos"
       },
       "says": {
         "en": "Children and older people keep each other company in the afternoon.",
@@ -1322,8 +1322,8 @@
     {
       "stones": ["hungry-machines", "no-feed"],
       "short": {
-        "en": "Social media closes for dinner",
-        "pt-BR": "As redes fecham para o jantar"
+        "en": "Social media switches off at dinner time",
+        "pt-BR": "As redes sociais desligam na hora do jantar"
       },
       "says": {
         "en": "Every evening, social media switches off for an hour, for all ages.",

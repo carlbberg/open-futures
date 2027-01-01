@@ -549,7 +549,11 @@ function introduce(): void {
   intro.replaceChildren(
     el("h1", { tabindex: "-1" }, wheel.question[lang]),
     el("p", {}, last ? w.second : w.lead(wheel.stones.length)),
-    el("small", {}, wheel.used_ai ? `${w.about} ${w.made}` : w.about),
+    el(
+      "small",
+      {},
+      `${w.lines} ${w.signal}${wheel.used_ai ? ` ${w.made}` : ""}`,
+    ),
   );
 }
 const cleaner = (): HTMLElement =>

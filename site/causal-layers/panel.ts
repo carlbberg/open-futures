@@ -1,5 +1,5 @@
 import { el, out } from "../shared/dom";
-import { known } from "../shared/evidence";
+import { describe, known, mark, signals } from "../shared/evidence";
 import type { Lang } from "../shared/lang";
 import { layers, type Dive, type Story, type Thing } from "./data";
 import { BOTTOM, thingsIn } from "./dive";
@@ -22,13 +22,6 @@ const board = (acts: HTMLElement, ...all: Kid[]): Node[] => [
 const button = (label: string, act: () => void, kind = ""): HTMLElement =>
   el("button", { type: "button", class: kind, click: act }, label);
 
-/** A solid line for the records, and a broken one for us. */
-const kind = (words: string, ours: boolean): HTMLElement =>
-  el("p", { class: ours ? "tag ours" : "tag" }, words);
-const why = (words: string | undefined, label: string): Kid =>
-  words
-    ? el("p", { class: "why" }, label && el("b", {}, `${label} `), words)
-    : null;
 const self = (ours: boolean, lang: Lang): Kid =>
   ours && el("p", { class: "self" }, WORDS[lang].self);
 const headline = (d: Dive, lang: Lang): string =>
@@ -105,18 +98,13 @@ export function layerPanel(
           moves(button(w.topics, acts.home, "main"), down(w.again)),
           head,
           which,
-          kind(w.headline, true),
+          mark(true, lang, w.headline),
           el("h2", { tabindex: "-1" }, headline(d, lang)),
           el("p", { class: "why" }, d.other.surface.because[lang]),
-          el(
-            "p",
-            { class: "was" },
-            el("b", {}, w.headlineWas),
-            ` ${d.surface.says[lang]}`,
-          ),
         )
       : board(
           moves(
+            signals(d.surface.prediction, lang),
             down(w.dive),
             button(w.topics, acts.home),
             el("small", { class: "hint" }, w.hint),
@@ -124,11 +112,13 @@ export function layerPanel(
           ),
           head,
           which,
-          kind(w.known, false),
-          el("h2", { tabindex: "-1" }, d.surface.says[lang]),
-          self(d.surface.ours, lang),
-          known(d.surface.prediction, lang, false),
-          d.surface.fact ? nearby(d, lang) : null,
+          mark(false, lang),
+          el("h2", { tabindex: "-1" }, d.short[lang]),
+          el(
+            "p",
+            { class: "why" },
+            describe(d.surface.prediction, lang, d.surface.says),
+          ),
         );
   if (layer === BOTTOM) {
     const s = other ? d.other.story : d.story;
@@ -152,27 +142,19 @@ export function layerPanel(
       ),
       head,
       which,
-      kind(s.known ? w.proverb : w.image, true),
+      mark(true, lang, s.known ? w.proverb : w.image),
       el("h2", { tabindex: "-1", class: "story" }, s.image[lang]),
       el("p", { class: "tells" }, s.says[lang]),
-      other && el("p", { class: "why" }, w.otherHint),
-      other && el("p", { class: "method" }, here?.who ?? ""),
-      !other &&
-        el(
-          "p",
-          { class: "method" },
-          `${w.method(layers.method.by, layers.method.year)} `,
-          out(w.source, layers.method.url),
-        ),
     );
   }
   if (!thing) return board(moves(down(w.deeper)), head, which);
-  const before = thingsIn(d, layer, false);
+  const link = thing.prediction && signals(thing.prediction, lang);
   return board(
     other
       ? el(
           "div",
           { class: "acts" },
+          link,
           button(
             w.up,
             () => {
@@ -182,12 +164,16 @@ export function layerPanel(
           ),
           down(w.deeper),
         )
-      : moves(down(w.deeper)),
+      : moves(link, down(w.deeper)),
     head,
     which,
-    thing.prediction ? kind(w.known, false) : kind(w.ours, true),
-    el("h2", { tabindex: "-1" }, thing.says[lang]),
-    why(thing.because?.[lang], layer === 1 && !other ? w.holds : ""),
+    mark(!thing.prediction, lang),
+    el("h2", { tabindex: "-1" }, thing.short[lang]),
+    el(
+      "p",
+      { class: "why" },
+      describe(thing.prediction, lang, thing.says, thing.because),
+    ),
     things.length > 1 &&
       el(
         "p",
@@ -207,18 +193,6 @@ export function layerPanel(
               ],
         ),
       ),
-    layer === 2 && !other && things.length > 1
-      ? el("p", { class: "note" }, w.disagree)
-      : null,
-    other &&
-      el(
-        "p",
-        { class: "was" },
-        el("b", {}, w.before),
-        ` ${before.map((t) => t.short[lang]).join(". ")}.`,
-      ),
-    self(thing.ours, lang),
-    thing.prediction && known(thing.prediction, lang, false),
   );
 }
 

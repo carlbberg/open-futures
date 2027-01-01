@@ -21,8 +21,8 @@
         {
           "id": "five-full-days",
           "short": {
-            "en": "Five full days",
-            "pt-BR": "Cinco dias cheios"
+            "en": "Working five full days a week",
+            "pt-BR": "Trabalhar cinco dias inteiros por semana"
           },
           "says": {
             "en": "Some people build their whole week around five full days of work.",
@@ -41,8 +41,8 @@
           "id": "first-desk",
           "prediction": "fewer-first-jobs",
           "short": {
-            "en": "The beginner's desk",
-            "pt-BR": "A vaga de iniciante"
+            "en": "Fewer office jobs for beginners",
+            "pt-BR": "Menos vagas de escritório para iniciantes"
           },
           "because": {
             "en": "Many people learned a job by doing its small tasks. If AI does those, the first step into a job could be missing.",
@@ -59,8 +59,8 @@
           "id": "four-days",
           "prediction": "four-day-week",
           "short": {
-            "en": "Four days, full pay",
-            "pt-BR": "Quatro dias, salário inteiro"
+            "en": "A four-day week with full pay",
+            "pt-BR": "Semana de quatro dias com salário integral"
           },
           "because": {
             "en": "It could be the same job in a shorter week. It could also show people that a life needn't be built around work.",
@@ -72,8 +72,8 @@
           "id": "shared-hours",
           "prediction": "work-shared-by-law",
           "short": {
-            "en": "Fewer hours, by law",
-            "pt-BR": "Menos horas, por lei"
+            "en": "Shorter hours by law, to share out jobs",
+            "pt-BR": "Menos horas por lei, para dividir os empregos"
           },
           "because": {
             "en": "It could share the same work among more people, and a job would stay at the centre. It could also give everybody more time for the rest of life.",
@@ -85,8 +85,8 @@
           "id": "orders-from-ai",
           "prediction": "daily-orders-from-ai",
           "short": {
-            "en": "AI hands out the tasks",
-            "pt-BR": "A IA distribui as tarefas"
+            "en": "AI tells workers what to do each day",
+            "pt-BR": "A IA diz o que cada um faz no trabalho"
           },
           "because": {
             "en": "The boss could change while the job stays as it was: somebody else still decides your day.",
@@ -99,8 +99,8 @@
         {
           "id": "work-in-seasons",
           "short": {
-            "en": "Work in seasons",
-            "pt-BR": "Trabalhar por temporadas"
+            "en": "Working hard for months, then taking a break",
+            "pt-BR": "Trabalhar por meses e depois fazer uma pausa"
           },
           "says": {
             "en": "Some people could work hard for a season, and then learn, rest or care for someone.",
@@ -116,8 +116,8 @@
           "id": "more-than-a-job",
           "prediction": "group-matters-more-than-job",
           "short": {
-            "en": "More than a job title",
-            "pt-BR": "Mais que uma profissão"
+            "en": "Hobbies define people more than jobs do",
+            "pt-BR": "Hobbies definem as pessoas mais que o emprego"
           },
           "because": {
             "en": "At a party, people could ask what you love, and not what you do.",
@@ -129,8 +129,8 @@
           "id": "made-by-hand",
           "prediction": "made-by-people-label",
           "short": {
-            "en": "Made by a person",
-            "pt-BR": "Feito por uma pessoa"
+            "en": "A legal label for things made by people",
+            "pt-BR": "Um selo legal para o que é feito por gente"
           },
           "because": {
             "en": "When a machine can make almost anything, somebody's time could be what makes a thing special.",
@@ -155,8 +155,8 @@
           "id": "same-doctor",
           "prediction": "same-doctor-costs-extra",
           "short": {
-            "en": "The doctor who knows you",
-            "pt-BR": "O médico que te conhece"
+            "en": "Paying extra to keep the same doctor",
+            "pt-BR": "Pagar a mais para ter sempre o mesmo médico"
           },
           "because": {
             "en": "If something that came with it now costs extra, the old way may be under strain.",
@@ -171,8 +171,8 @@
           "id": "hospital-nearby",
           "prediction": "small-hospitals-close",
           "short": {
-            "en": "The small hospital nearby",
-            "pt-BR": "O hospital pequeno, ali perto"
+            "en": "Many small hospitals close in Europe",
+            "pt-BR": "Muitos hospitais pequenos fecham na Europa"
           },
           "because": {
             "en": "One roof for everything is hard to keep up in a small town. Large hospitals could do the difficult things more often, and better.",
@@ -189,8 +189,8 @@
           "id": "ai-answers-first",
           "prediction": "visits-without-doctor",
           "short": {
-            "en": "AI answers first",
-            "pt-BR": "A IA responde primeiro"
+            "en": "People ask AI before they see a doctor",
+            "pt-BR": "As pessoas consultam a IA antes do médico"
           },
           "because": {
             "en": "It could be the old waiting room with a machine at the door. It could also let people look after more of their health at home.",
@@ -202,8 +202,8 @@
           "id": "robot-at-the-clinic",
           "prediction": "ai-clinics-for-rural-areas",
           "short": {
-            "en": "A robot at the village clinic",
-            "pt-BR": "Um robô no posto do interior"
+            "en": "AI and robots do first exams in rural clinics",
+            "pt-BR": "IA e robôs fazem o primeiro exame no interior"
           },
           "because": {
             "en": "Good care could depend less on where you live. It could also be the same clinic, with a machine before the doctor.",
@@ -217,8 +217,8 @@
           "id": "walk-on-prescription",
           "prediction": "doctors-prescribe-company",
           "short": {
-            "en": "A walk, on prescription",
-            "pt-BR": "Uma caminhada na receita"
+            "en": "Doctors prescribe walks, clubs and visits",
+            "pt-BR": "Médicos receitam caminhadas, clubes e visitas"
           },
           "because": {
             "en": "Being well could then mean having people around you, and not only having a treatment.",
@@ -230,8 +230,8 @@
           "id": "medicine-for-one",
           "prediction": "medicine-made-for-one-person",
           "short": {
-            "en": "A medicine only for you",
-            "pt-BR": "Um remédio só para você"
+            "en": "Public health pays for one person's medicine",
+            "pt-BR": "Saúde pública paga remédio para uma só pessoa"
           },
           "because": {
             "en": "Someone with a very rare illness could stop hearing that nobody makes a medicine for it.",
@@ -242,8 +242,8 @@
         {
           "id": "health-like-a-garden",
           "short": {
-            "en": "Health like a garden",
-            "pt-BR": "Saúde como um jardim"
+            "en": "Neighbours look after their health together",
+            "pt-BR": "Vizinhos cuidam da saúde juntos"
           },
           "says": {
             "en": "A street could look after its health together, a little every day, as one looks after a garden.",
@@ -275,8 +275,8 @@
         {
           "id": "same-pace",
           "short": {
-            "en": "Everybody at one pace",
-            "pt-BR": "Todo mundo no mesmo ritmo"
+            "en": "The whole class learns at the same speed",
+            "pt-BR": "A turma toda aprende no mesmo ritmo"
           },
           "says": {
             "en": "Some classes still move through the same page at the same moment.",
@@ -294,8 +294,8 @@
         {
           "id": "essay-at-home",
           "short": {
-            "en": "The essay as proof",
-            "pt-BR": "A redação como prova"
+            "en": "Essays written at home prove less",
+            "pt-BR": "A redação feita em casa prova menos"
           },
           "says": {
             "en": "An essay written at home may stop showing what somebody can do.",
@@ -316,8 +316,8 @@
           "id": "exam-in-the-room",
           "prediction": "tests-in-person-for-diplomas",
           "short": {
-            "en": "Back to the exam room",
-            "pt-BR": "De volta à sala de prova"
+            "en": "Universities return to exams in person",
+            "pt-BR": "Universidades voltam às provas presenciais"
           },
           "because": {
             "en": "It protects the diploma as we know it. The way of learning before the exam could stay the same.",
@@ -329,8 +329,8 @@
           "id": "no-ai-glasses",
           "prediction": "school-bans-on-ai-devices",
           "short": {
-            "en": "No AI glasses in class",
-            "pt-BR": "Sem óculos de IA na aula"
+            "en": "More countries ban AI glasses at school",
+            "pt-BR": "Mais países proíbem óculos de IA na escola"
           },
           "because": {
             "en": "It could buy some quiet time to decide what AI is good for. The classroom itself could stay as it was.",
@@ -342,8 +342,8 @@
           "id": "teacher-costs-extra",
           "prediction": "ai-teaches-people-cost-extra",
           "short": {
-            "en": "A human teacher costs extra",
-            "pt-BR": "Professor humano custa à parte"
+            "en": "AI teaches, and human teachers cost extra",
+            "pt-BR": "A IA ensina, e professor humano custa mais"
           },
           "because": {
             "en": "It would be a new kind of school, but not a fair one. A way to the new isn't always a good way.",
@@ -356,8 +356,8 @@
         {
           "id": "time-for-each-one",
           "short": {
-            "en": "A teacher with time",
-            "pt-BR": "Um professor com tempo"
+            "en": "Teachers have more time for each student",
+            "pt-BR": "Professores têm mais tempo para cada aluno"
           },
           "says": {
             "en": "Some teachers could spend a whole morning with one person, while the others learn by themselves.",
@@ -376,8 +376,8 @@
         {
           "id": "someone-to-practise-with",
           "short": {
-            "en": "Someone to practise with",
-            "pt-BR": "Alguém para treinar junto"
+            "en": "AI helps people to practise a skill",
+            "pt-BR": "A IA ajuda a praticar uma habilidade"
           },
           "says": {
             "en": "AI could show you how, so that you can do it later without AI.",
@@ -397,8 +397,8 @@
         {
           "id": "back-to-school",
           "short": {
-            "en": "School at any age",
-            "pt-BR": "Escola em qualquer idade"
+            "en": "People go back to school at any age",
+            "pt-BR": "As pessoas voltam à escola em qualquer idade"
           },
           "says": {
             "en": "People could go back to learn for a while at any age, next to teenagers.",
@@ -427,8 +427,8 @@
           "id": "family-does-it",
           "prediction": "few-relatives-to-care",
           "short": {
-            "en": "The family does it",
-            "pt-BR": "A família cuida"
+            "en": "Fewer relatives to care for older Europeans",
+            "pt-BR": "Menos parentes para cuidar dos idosos europeus"
           },
           "because": {
             "en": "Much care rests on daughters, sons and partners. With fewer of them, each one could have more to carry.",
@@ -442,8 +442,8 @@
         {
           "id": "place-for-the-old",
           "short": {
-            "en": "A home only for the old",
-            "pt-BR": "Uma casa só de idosos"
+            "en": "Care homes only for older people",
+            "pt-BR": "Lares só para idosos"
           },
           "says": {
             "en": "Some people spend their last years in a home where everybody is old.",
@@ -464,8 +464,8 @@
           "id": "robot-says-good-morning",
           "prediction": "companion-robots",
           "short": {
-            "en": "A robot says good morning",
-            "pt-BR": "Um robô dá bom-dia"
+            "en": "Health services pay for robot companions",
+            "pt-BR": "Saúde pública paga por robôs de companhia"
           },
           "because": {
             "en": "It could hide that nobody comes to visit. It could also give a tired family some rest, and time for real visits.",
@@ -476,8 +476,8 @@
         {
           "id": "paid-family-care",
           "short": {
-            "en": "Paid to care at home",
-            "pt-BR": "Receber para cuidar em casa"
+            "en": "Families are paid to care at home",
+            "pt-BR": "Famílias recebem para cuidar em casa"
           },
           "says": {
             "en": "More families could get money for the care that they give at home.",
@@ -492,8 +492,8 @@
         {
           "id": "student-in-the-spare-room",
           "short": {
-            "en": "A student in the spare room",
-            "pt-BR": "Um estudante no quarto vazio"
+            "en": "Students live with older people and help",
+            "pt-BR": "Estudantes moram com idosos e ajudam"
           },
           "says": {
             "en": "Some older people could share their home with a student, who helps instead of paying rent.",
@@ -510,8 +510,8 @@
         {
           "id": "care-with-time",
           "short": {
-            "en": "Hands with more time",
-            "pt-BR": "Mãos com mais tempo"
+            "en": "Carers have more time for each person",
+            "pt-BR": "Cuidadores têm mais tempo para cada pessoa"
           },
           "says": {
             "en": "Someone could come to help an older person, and never have to look at the clock.",
@@ -530,8 +530,8 @@
         {
           "id": "street-that-cares",
           "short": {
-            "en": "A street that cares",
-            "pt-BR": "Uma rua que cuida"
+            "en": "Neighbours share the care of older people",
+            "pt-BR": "Vizinhos dividem o cuidado dos idosos"
           },
           "says": {
             "en": "Neighbours could share the care of older people, a little each.",
@@ -560,8 +560,8 @@
           "id": "living-from-a-wage",
           "prediction": "wages-smaller-share",
           "short": {
-            "en": "Living from a wage",
-            "pt-BR": "Viver do salário"
+            "en": "Workers get a smaller share of income",
+            "pt-BR": "Trabalhadores ficam com menos da renda total"
           },
           "because": {
             "en": "For many people, a wage pays for everything else. If it weighs less, that could stop being enough for more of them.",
@@ -576,8 +576,8 @@
           "id": "work-then-rest",
           "prediction": "pension-age-70",
           "short": {
-            "en": "First work, then rest",
-            "pt-BR": "Trabalhar, depois descansar"
+            "en": "Pension age rises to seventy or more",
+            "pt-BR": "Aposentadoria só aos setenta anos ou mais"
           },
           "because": {
             "en": "The old deal was simple: work for a long time, then stop. Longer lives could stretch it until it no longer fits.",
@@ -594,8 +594,8 @@
           "id": "robots-pay-tax",
           "prediction": "tax-on-ai-work",
           "short": {
-            "en": "Robots pay tax too",
-            "pt-BR": "Robôs também pagam imposto"
+            "en": "Governments tax work done by AI and robots",
+            "pt-BR": "Governos cobram imposto de IA e robôs"
           },
           "because": {
             "en": "It could keep schools and pensions paid for, although machines do more of the work. The rest could stay as it is.",
@@ -607,8 +607,8 @@
           "id": "own-boss-first",
           "prediction": "start-own-company-first",
           "short": {
-            "en": "Your own boss, first",
-            "pt-BR": "Primeiro, ser o próprio chefe"
+            "en": "More young people work for themselves",
+            "pt-BR": "Mais jovens trabalham por conta própria"
           },
           "because": {
             "en": "For some, it could mean freedom. For others, it could be the old job without its protection.",
@@ -620,8 +620,8 @@
           "id": "everybody-owns-some",
           "prediction": "every-adult-owns-a-share",
           "short": {
-            "en": "Everybody owns a piece",
-            "pt-BR": "Todo mundo é dono de um pedaço"
+            "en": "Everyone owns part of a public AI fund",
+            "pt-BR": "Todos são donos de um fundo público de IA"
           },
           "because": {
             "en": "People could then get money as owners, and not only as workers. That would be a different deal.",
@@ -635,8 +635,8 @@
           "id": "a-floor-for-everybody",
           "prediction": "basic-income",
           "short": {
-            "en": "A floor for everybody",
-            "pt-BR": "Um chão para todo mundo"
+            "en": "A monthly income for every adult",
+            "pt-BR": "Uma renda mensal para todo adulto"
           },
           "because": {
             "en": "Nobody would have to earn the right to eat. What you do could then start from there.",
@@ -648,8 +648,8 @@
           "id": "work-because-you-want-to",
           "prediction": "work-without-needing-money",
           "short": {
-            "en": "Work because you want to",
-            "pt-BR": "Trabalhar porque quer"
+            "en": "Most people work even with a basic income",
+            "pt-BR": "Com renda básica, a maioria ainda trabalha"
           },
           "because": {
             "en": "Then a job would have to be worth it. The dull ones could have to pay better, or go away.",
@@ -660,8 +660,8 @@
         {
           "id": "other-things-count",
           "short": {
-            "en": "Counting other things",
-            "pt-BR": "Contar outras coisas"
+            "en": "Countries count more than money as wealth",
+            "pt-BR": "Países contam mais que dinheiro como riqueza"
           },
           "says": {
             "en": "A country could count rest, care and clean rivers as part of its wealth.",

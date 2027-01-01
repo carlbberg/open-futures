@@ -6,6 +6,7 @@ import {
   LANGS,
   type About,
   type AnyMethod,
+  type Card,
   type Edition,
   type Kept,
   type Lens,
@@ -67,8 +68,94 @@ const idsIn = (x: unknown): string[] =>
         ]
       : [];
 
+/** Every title we gave to a prediction. A prediction at the surface of a dive gives its title to the whole dive. */
+function* titled(x: unknown): Generator<[string, Words]> {
+  if (Array.isArray(x)) for (const y of x) yield* titled(y);
+  else if (x && typeof x === "object") {
+    const o = x as {
+      short?: Words;
+      prediction?: string;
+      surface?: { prediction?: string };
+    };
+    const id = o.prediction ?? o.surface?.prediction;
+    if (id && o.short) yield [id, o.short];
+    for (const y of Object.values(x)) yield* titled(y);
+  }
+}
+const sentences = (s: string): string[] => s.split(/(?<=[.?!])\s+/);
+const tooLong = (s: string): boolean => s.split(/\s+/).length > 18;
+
+/** What is wrong with the cards as somebody wrote them. */
+function cardProblems(cards: Record<string, Card>, r: Release): string[] {
+  const known = new Set(r.predictions.map((p) => p.id));
+  return Object.entries(cards).flatMap(([id, c]) => [
+    ...(known.has(id) ? [] : [`cards: unknown prediction ${id}`]),
+    ...LANGS.flatMap((l) =>
+      sentences(c.summary[l])
+        .filter(tooLong)
+        .map((s) => `cards ${id}: "${s}" is over 18 words`),
+    ),
+  ]);
+}
+
+/** Every number in a text, written the same way in both languages. */
+const numbers = (s: string, lang: (typeof LANGS)[number]): string[] =>
+  (s.match(/\d+(?:[.,]\d+)*/g) ?? []).map((n) =>
+    lang === "en"
+      ? n.replaceAll(",", "")
+      : n.replaceAll(".", "").replace(",", "."),
+  );
+
+/**
+ * What to read again in a card, because its signals changed or left. The weekly loop can do that at any time, so it
+ * never stops the build.
+ */
+export function cardWarnings(
+  id: string,
+  card: Card | undefined,
+  r: Release,
+): string[] {
+  if (!card) return [];
+  const records = [...r.signals, ...r.quotes];
+  const mine = card.signals.map(
+    (s) =>
+      [
+        s,
+        records.find(
+          (x) => x.id === s && x.predictions.some((l) => l.id === id),
+        ),
+      ] as const,
+  );
+  const said = new Set(
+    mine.flatMap(([, s]) =>
+      s
+        ? numbers(
+            [s.title, s.summary, s.quote, s.published.slice(0, 4)].join(" | "),
+            "en",
+          )
+        : [],
+    ),
+  );
+  const en = numbers(card.summary.en, "en");
+  return [
+    ...mine.flatMap(([s, found]) =>
+      found ? [] : [`card ${id}: ${s} is gone, or no longer linked to it`],
+    ),
+    ...en
+      .filter((n) => !said.has(n))
+      .map((n) => `card ${id}: none of its signals says ${n}`),
+    ...(en.sort().join() ===
+    numbers(card.summary["pt-BR"], "pt-BR").sort().join()
+      ? []
+      : [`card ${id}: the two languages have different numbers`]),
+  ];
+}
+
 /** What is wrong with the text as somebody wrote it. A prediction that moved later is no mistake. */
-export function lensProblems({ lens, editions }: Kept, r: Release): string[] {
+export function lensProblems(
+  { lens, editions, cards }: Kept,
+  r: Release,
+): string[] {
   const bad: string[] = [];
   const known = new Set(r.predictions.map((p) => p.id));
   const max = lens.limits as unknown as Record<string, unknown>;
@@ -82,6 +169,15 @@ export function lensProblems({ lens, editions }: Kept, r: Release): string[] {
       say(`${id} is used twice`);
     for (const id of new Set([...usedIn(e), ...Object.keys(e.seen)]))
       if (!known.has(id)) say(`unknown prediction ${id}`);
+    // The same prediction has the same name in every lens. Only the newest edition has to follow.
+    if (cards && e === editions.at(-1)) {
+      for (const id of usedIn(e))
+        if (!cards[id]) say(`${id} has no card in lenses/cards.json`);
+      for (const [id, short] of titled(e))
+        for (const l of LANGS)
+          if (cards[id] && cards[id].title[l] !== short[l])
+            say(`"${short[l]}" isn't the title of ${id} in lenses/cards.json`);
+    }
     for (const [key, words] of wordsIn(e))
       for (const l of LANGS) {
         const most = max[key];
@@ -89,9 +185,8 @@ export function lensProblems({ lens, editions }: Kept, r: Release): string[] {
           say(
             `"${words[l]}" is over ${String(most)} characters, so it won't fit`,
           );
-        for (const s of words[l].split(/(?<=[.?!])\s+/))
-          if (s.split(/\s+/).length > 18)
-            say(`"${s}" is over 18 words, so it is hard to read`);
+        for (const s of sentences(words[l]).filter(tooLong))
+          say(`"${s}" is over 18 words, so it is hard to read`);
         if (words[l].includes("%")) say(`"${words[l]}" has a percentage`);
       }
     for (const x of methodOf(e.lens).problems(e, lens, r)) say(x);
@@ -168,6 +263,8 @@ export function lensRelease<
     return p
       ? {
           id: p.id,
+          title: w.cards?.[p.id]?.title ?? null,
+          summary: w.cards?.[p.id]?.summary ?? null,
           level: p.level,
           contested: p.contested,
           signals_for: p.signals_for,
@@ -202,6 +299,7 @@ export function lensWarnings(w: Kept, r: Release): string[] {
   const signs = new Set([...r.signals, ...r.quotes].map((s) => s.id));
   return [
     ...toReadAgain(e, r).map((x) => `read again, ${x}`),
+    ...usedIn(e).flatMap((id) => cardWarnings(id, w.cards?.[id], r)),
     // A record can be withdrawn after somebody translated its title. That must not stop the build.
     ...Object.keys(e.titles)
       .filter((id) => !signs.has(id))
@@ -215,6 +313,17 @@ export function loadLenses(root: string, r: Release): Kept[] {
   const home = join(root, "lenses");
   if (!existsSync(home)) return [];
   const bad: string[] = [];
+  const cards = read(join(home, "cards.json")) as Record<string, Card>;
+  const right = new Ajv2020({ allErrors: true }).compile(
+    read(join(root, "schema", "cards.json")) as object,
+  );
+  if (!right(cards))
+    throw new Error(
+      (right.errors ?? [])
+        .map((x) => `lenses/cards.json: ${x.instancePath} ${x.message ?? ""}`)
+        .join("\n"),
+    );
+  bad.push(...cardProblems(cards, r));
   const all = readdirSync(home, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .map((d) => d.name)
@@ -237,7 +346,11 @@ export function loadLenses(root: string, r: Release): Kept[] {
           return data;
         });
       if (editions.length === 0) bad.push(`lenses/${name}: no edition`);
-      return { lens: read(join(home, name, "lens.json")) as Lens, editions };
+      return {
+        lens: read(join(home, name, "lens.json")) as Lens,
+        editions,
+        cards,
+      };
     });
   if (bad.length === 0) for (const w of all) bad.push(...lensProblems(w, r));
   if (bad.length > 0) throw new Error(bad.join("\n"));

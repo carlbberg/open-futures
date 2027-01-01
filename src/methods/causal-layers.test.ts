@@ -155,7 +155,7 @@ describe("the dive", () => {
 
   it("says what a fact belongs to, and which predictions are ours", () => {
     expect(drawn(out, "phone")?.surface.under?.en).toBe(
-      "School makes the rule",
+      "More countries ban AI glasses at school",
     );
     expect(drawn(out, "company")?.surface.under).toBeNull();
     expect(drawn(out, "company")?.surface.ours).toBe(true);
@@ -164,7 +164,7 @@ describe("the dive", () => {
     expect(drawn(out, "work")?.surface).not.toHaveProperty("fact");
     const page = lensPages([real], out).get("pages/lenses/causal-layers.md");
     expect(page).toContain(
-      "A checked fact about something below, “School makes the rule”",
+      "A checked signal about something below, “More countries ban AI glasses at school”",
     );
     expect(page).toContain("_We predict this ourselves._");
   });

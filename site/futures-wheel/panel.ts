@@ -1,6 +1,6 @@
 import type { Lang } from "../shared/lang";
 import { el, out } from "../shared/dom";
-import { known } from "../shared/evidence";
+import { describe, known, mark, signals } from "../shared/evidence";
 import { wheel, type Item, type Meeting } from "./data";
 import type { Spot } from "./pond";
 import { WORDS } from "./words";
@@ -16,7 +16,6 @@ export interface Acts {
 }
 
 export function spotPanel(s: Spot, lang: Lang, acts: Acts): Node[] {
-  const w = WORDS[lang];
   const way: Spot[] = [];
   for (let x = s.parent; x; x = x.parent) way.unshift(x);
   const { item } = s;
@@ -27,25 +26,27 @@ export function spotPanel(s: Spot, lang: Lang, acts: Acts): Node[] {
         { class: "way" },
         ...way.map((x) => button(x.item.short[lang], () => acts.go(x.item.id))),
       ),
+    mark(!item.prediction, lang),
+    el("h2", { tabindex: "-1" }, item.short[lang]),
     el(
       "p",
-      { class: item.prediction ? "tag known" : "tag" },
-      item.prediction ? w.known : w.ours,
+      { class: "why" },
+      describe(item.prediction, lang, item.says, item.because),
     ),
-    el("h2", { tabindex: "-1" }, item.says[lang]),
-    item.because &&
-      el("p", { class: "why" }, el("b", {}, w.why), ` ${item.because[lang]}`),
-    el("p", { class: "hint" }, item.next.length > 0 ? w.touch : w.end),
-    item.prediction && known(item.prediction, lang, false),
-    actions(lang, acts),
+    actions(lang, acts, item.prediction && signals(item.prediction, lang)),
   ].filter((x): x is HTMLElement => Boolean(x));
 }
 
-const actions = (lang: Lang, acts: Acts): HTMLElement => {
+const actions = (
+  lang: Lang,
+  acts: Acts,
+  link: HTMLElement | null = null,
+): HTMLElement => {
   const w = WORDS[lang];
   return el(
     "div",
     { class: "acts" },
+    link,
     button(w.back, acts.back),
     button(w.another, acts.home, "main"),
     button(w.keep, acts.print),
@@ -61,9 +62,9 @@ export function meetPanel(
   const w = WORDS[lang];
   return [
     el("p", { class: "kind" }, `${w.meet}: ${names.join(" + ")}`),
-    el("p", { class: "tag" }, w.ours),
-    el("h2", { tabindex: "-1" }, t.says[lang]),
-    el("p", { class: "why" }, el("b", {}, w.why), ` ${t.because[lang]}`),
+    mark(true, lang),
+    el("h2", { tabindex: "-1" }, t.short[lang]),
+    el("p", { class: "why" }, describe(null, lang, t.says, t.because)),
     actions(lang, acts),
   ];
 }

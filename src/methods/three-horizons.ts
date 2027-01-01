@@ -232,7 +232,7 @@ export const threeHorizons: Method<HorizonsEdition, HorizonsLens, Drawing> = {
         : list
             .map((s) =>
               s.fact
-                ? ` _Seed:_ a fact, ${link(s.fact.title.en, s.fact.url)}.`
+                ? ` _Seed:_ a signal, ${link(s.fact.title.en, s.fact.url)}.`
                 : s.waiting
                   ? " _Seed:_ a sign that still waits for its check."
                   : ` _Seed:_ a prediction, ${text(s.says.en)}${level(s.prediction)}`,

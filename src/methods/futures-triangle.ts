@@ -259,7 +259,7 @@ export const futuresTriangle: Method<TriangleEdition, TriangleLens, Drawing> = {
         [
           ...q[f].strands.map((s) => {
             const what = s.record
-              ? `${link(s.record.title.en, s.record.url)} (${s.record.kind === "fact" ? "a fact" : "someone's view"}, ${s.record.here ? (EFFECT[s.record.effect] ?? s.record.effect) : "from another prediction"})`
+              ? `${link(s.record.title.en, s.record.url)} (${s.record.kind === "fact" ? "a signal" : "someone's view"}, ${s.record.here ? (EFFECT[s.record.effect] ?? s.record.effect) : "from another prediction"})`
               : `${text(s.says?.en ?? "")}${level(s.prediction)}`;
             return `- ${bold(s.short.en)} ${what} _Why:_ ${text(s.because.en)}`;
           }),
