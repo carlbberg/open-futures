@@ -1,5 +1,6 @@
 import { num } from "./num";
 import "./style.css";
+import { face, type Icon } from "../shared/options";
 import { el } from "../shared/dom";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { triangle } from "./data";
@@ -148,8 +149,13 @@ function show(): void {
   document.documentElement.lang = lang;
   document.title = triangle.question[lang];
   document.body.classList.toggle("reading", reading);
-  const flip = (id: string, label: string, act: () => void): HTMLElement =>
-    el("button", { type: "button", id, click: act }, label);
+  const flip = (
+    id: string,
+    icon: Icon,
+    label: string,
+    act: () => void,
+  ): HTMLElement =>
+    el("button", { type: "button", id, click: act }, ...face(icon, label));
   const focus = document.activeElement?.id;
   top.replaceChildren(
     el(
@@ -163,13 +169,18 @@ function show(): void {
       "nav",
       {},
       !failed &&
-        flip("read", reading ? w.asRopes : w.asText, () => {
-          reading = !reading;
-          show();
-          scrollTo(0, 0);
-          wake();
-        }),
-      flip("other", w.other, () => {
+        flip(
+          "read",
+          reading ? "view" : "text",
+          reading ? w.asRopes : w.asText,
+          () => {
+            reading = !reading;
+            show();
+            scrollTo(0, 0);
+            wake();
+          },
+        ),
+      flip("other", "language", w.other, () => {
         lang = lang === "en" ? "pt-BR" : "en";
         keepLang(lang);
         show();

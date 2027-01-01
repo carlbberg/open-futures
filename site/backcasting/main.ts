@@ -1,5 +1,6 @@
 import "@fontsource-variable/karla/index.css";
 import "./style.css";
+import { face, type Icon } from "../shared/options";
 import { el } from "../shared/dom";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { data, type Light } from "./data";
@@ -113,8 +114,17 @@ function move(to: number): void {
 
 function heading(): void {
   const w = WORDS[lang];
-  const swap = (label: string, act: () => void, props = {}): HTMLElement =>
-    el("button", { type: "button", click: act, ...props }, label);
+  const swap = (
+    icon: Icon,
+    label: string,
+    act: () => void,
+    props = {},
+  ): HTMLElement =>
+    el(
+      "button",
+      { type: "button", click: act, ...props },
+      ...face(icon, label),
+    );
   top.replaceChildren(
     el(
       "a",
@@ -128,16 +138,21 @@ function heading(): void {
       ...(data.draft ? [el("span", { class: "draft" }, w.draft)] : []),
       ...(road
         ? [
-            swap(reading ? w.asView : w.asText, () => {
-              reading = !reading;
-              all();
-              (reading ? text : panel)
-                .querySelector<HTMLElement>("h1, h2")
-                ?.focus();
-            }),
+            swap(
+              reading ? "view" : "text",
+              reading ? w.asView : w.asText,
+              () => {
+                reading = !reading;
+                all();
+                (reading ? text : panel)
+                  .querySelector<HTMLElement>("h1, h2")
+                  ?.focus();
+              },
+            ),
           ]
         : []),
       swap(
+        "language",
         w.other,
         () => {
           lang = lang === "en" ? "pt-BR" : "en";

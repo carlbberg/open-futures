@@ -1,6 +1,7 @@
 import "@fontsource-variable/karla";
 import "@fontsource/young-serif";
 import "./style.css";
+import { face, type Icon } from "../shared/options";
 import { el } from "../shared/dom";
 import { firstLang, keepLang } from "../shared/lang";
 import { isDrop, rosette, sizeAt, type Drop } from "../futures-wheel/marble";
@@ -249,20 +250,30 @@ function draw(): void {
   const heldId = top.contains(document.activeElement)
     ? document.activeElement?.id
     : undefined;
-  const flip = (id: string, label: string, act: () => void): HTMLElement =>
-    el("button", { type: "button", id, click: act }, label);
+  const flip = (
+    id: string,
+    icon: Icon,
+    label: string,
+    act: () => void,
+  ): HTMLElement =>
+    el("button", { type: "button", id, click: act }, ...face(icon, label));
   top.replaceChildren(
     el("span", {}, "Open Futures"),
     el(
       "nav",
       {},
       glass &&
-        flip("read", reading ? w.asView : w.asText, () => {
-          reading = !reading;
-          draw();
-          scrollTo(0, 0);
-        }),
-      flip("other", w.other, () => {
+        flip(
+          "read",
+          reading ? "view" : "text",
+          reading ? w.asView : w.asText,
+          () => {
+            reading = !reading;
+            draw();
+            scrollTo(0, 0);
+          },
+        ),
+      flip("other", "language", w.other, () => {
         lang = lang === "en" ? "pt-BR" : "en";
         keepLang(lang);
         draw();

@@ -1,6 +1,7 @@
 import "@fontsource/young-serif/400.css";
 import "@fontsource-variable/karla/index.css";
 import "./style.css";
+import { face, type Icon } from "../shared/options";
 import { el } from "../shared/dom";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { wheel, type Meeting, type Stone } from "./data";
@@ -566,14 +567,19 @@ const cleaner = (): HTMLElement =>
       "aria-label": WORDS[lang].cleanLong,
       click: wash,
     },
-    WORDS[lang].clean,
+    ...face("again", WORDS[lang].clean),
   );
 function draw(): void {
   const w = WORDS[lang];
   document.documentElement.lang = lang;
   document.title = wheel.question[lang];
-  const flip = (id: string, label: string, act: () => void): HTMLElement =>
-    el("button", { type: "button", id, click: act }, label);
+  const flip = (
+    id: string,
+    icon: Icon,
+    label: string,
+    act: () => void,
+  ): HTMLElement =>
+    el("button", { type: "button", id, click: act }, ...face(icon, label));
   const held = top.contains(document.activeElement)
     ? document.activeElement?.id
     : undefined;
@@ -607,15 +613,20 @@ function draw(): void {
               draw();
             },
           },
-          w.sound,
+          ...face(sound ? "soundOn" : "soundOff", w.sound),
         ),
       water &&
-        flip("read", reading ? w.asWater : w.asText, () => {
-          reading = !reading;
-          draw();
-          scrollTo(0, 0);
-        }),
-      flip("other", w.other, () => {
+        flip(
+          "read",
+          reading ? "view" : "text",
+          reading ? w.asWater : w.asText,
+          () => {
+            reading = !reading;
+            draw();
+            scrollTo(0, 0);
+          },
+        ),
+      flip("other", "language", w.other, () => {
         lang = lang === "en" ? "pt-BR" : "en";
         keepLang(lang);
         draw();
