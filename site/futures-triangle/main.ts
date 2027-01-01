@@ -466,14 +466,28 @@ function floats(step: number): boolean {
         ),
       );
   const puts: [HTMLElement, string][] = [];
+  const spots = new Map<Force, Point>();
+  const hung = ropes.ropes.flatMap((rope) => {
+    const tag = document.getElementById(`tag-${rope.force}`);
+    return tag
+      ? [{ rope, tag, box: { w: tag.offsetWidth, h: tag.offsetHeight } }]
+      : [];
+  });
+  // First whoever has room on the own rope, then the others next to theirs.
+  for (const find of [onRope, nextTo])
+    for (const { rope, box } of hung) {
+      if (spots.has(rope.force)) continue;
+      const spot = find(rope, box, s, taken, others(rope), on);
+      if (!spot) continue;
+      spots.set(rope.force, spot);
+      taken.push({ ...spot, ...box });
+    }
   let moving = false;
-  for (const rope of ropes.ropes) {
+  for (const { rope, tag, box } of hung) {
     const { force } = rope;
-    const tag = document.getElementById(`tag-${force}`);
-    if (!tag) continue;
-    const [w, h] = [tag.offsetWidth, tag.offsetHeight];
-    const spot = tagSpot(rope, { w, h }, s, taken, others(rope), scene);
-    taken.push({ ...spot, w, h });
+    const { w, h } = box;
+    const spot = spots.get(force);
+    if (!spot) continue;
     const was = hangs.get(force) ?? spot;
     const k = 1 - Math.exp(-step * 16);
     const far = Math.hypot(spot.x - was.x, spot.y - was.y);
@@ -497,30 +511,35 @@ interface Box extends Point {
   w: number;
   h: number;
 }
-/** A place for a tag on its rope that covers nothing else. If there is none, one next to the rope. */
-function tagSpot(
+type Find = (
   rope: Rope,
-  { w, h }: { w: number; h: number },
+  size: { w: number; h: number },
   s: DOMRect,
   taken: Box[],
   others: Point[],
   on: Scene,
-): Point {
-  const free = (p: Point, gap: number): boolean =>
-    taken.every(
-      (o) =>
-        Math.abs(o.x - p.x) >= (o.w + w) / 2 + gap ||
-        Math.abs(o.y - p.y) >= (o.h + h) / 2 + gap,
-    ) &&
-    others.every(
-      (o) =>
-        Math.abs(o.x - p.x) >= w / 2 + 6 || Math.abs(o.y - p.y) >= h / 2 + 6,
-    );
-  const inside = (p: Point): boolean =>
-    p.x - w / 2 >= s.left + 6 &&
-    p.x + w / 2 <= s.right - 6 &&
-    p.y - h / 2 >= s.top + 2 &&
-    p.y + h / 2 <= s.bottom - 6;
+) => Point | null;
+const inside = (p: Point, { w, h }: { w: number; h: number }, s: DOMRect) =>
+  p.x - w / 2 >= s.left + 6 &&
+  p.x + w / 2 <= s.right - 6 &&
+  p.y - h / 2 >= s.top + 2 &&
+  p.y + h / 2 <= s.bottom - 6;
+const free = (
+  p: Point,
+  { w, h }: { w: number; h: number },
+  taken: Box[],
+  others: Point[],
+): boolean =>
+  taken.every(
+    (o) =>
+      Math.abs(o.x - p.x) >= (o.w + w) / 2 + 2 ||
+      Math.abs(o.y - p.y) >= (o.h + h) / 2 + 2,
+  ) &&
+  others.every(
+    (o) => Math.abs(o.x - p.x) >= w / 2 + 6 || Math.abs(o.y - p.y) >= h / 2 + 6,
+  );
+/** A place for a tag on its rope that covers nothing else. */
+const onRope: Find = (rope, size, s, taken, others, on) => {
   const last = rope.at.length / 2 - 3;
   const point = (i: number): Point => ({
     x: num(rope.at, i * 2),
@@ -528,7 +547,6 @@ function tagSpot(
   });
   const from = (i: number, c: Point): number =>
     Math.hypot(point(i).x - c.x, point(i).y - c.y);
-  const see = (i: number): Point => on.where([point(i).x, point(i).y, 0.03]);
   // It hangs on its rope, but never on the eye next to the ring.
   let first = 0;
   while (
@@ -544,26 +562,52 @@ function tagSpot(
     ),
   ];
   for (const i of order) {
-    const p = see(i);
-    if (inside(p) && free(p, 2)) return p;
+    const p = on.where([point(i).x, point(i).y, 0.03]);
+    if (inside(p, size, s) && free(p, size, taken, others)) return p;
   }
-  const p = see(first);
-  const clamp = (q: Point): Point => ({
-    x: Math.min(s.right - w / 2 - 6, Math.max(s.left + w / 2 + 6, q.x)),
-    y: Math.min(s.bottom - h / 2 - 6, Math.max(s.top + h / 2 + 4, q.y)),
-  });
-  const near = clamp(p);
-  // The nearest free place around it.
-  for (let d = 0; d < 400; d += 8)
-    for (let a = 0; a < 16; a++) {
-      const q = clamp({
-        x: near.x + Math.cos((a * Math.PI) / 8) * d,
-        y: near.y + Math.sin((a * Math.PI) / 8) * d,
-      });
-      if (free(q, 2)) return q;
+  return null;
+};
+/** On a small screen there may be none. Then the nearest place next to what can be seen of the rope, and of its eye. */
+const nextTo: Find = (rope, size, s, taken, others, on) => {
+  const eye = [0.45, 0.7, 1].map((k) => ({
+    x: ropes.ring.x + (num(rope.at, 0) - ropes.ring.x) * k,
+    y: ropes.ring.y + (num(rope.at, 1) - ropes.ring.y) * k,
+  }));
+  const rest = Array.from({ length: rope.at.length / 2 }, (_, i) => ({
+    x: num(rope.at, i * 2),
+    y: num(rope.at, i * 2 + 1),
+  }));
+  const seen = [...eye, ...rest]
+    .map((p) => on.where([p.x, p.y, 0.03]))
+    .filter(
+      (p, i) =>
+        i === 0 ||
+        (p.x > s.left && p.x < s.right && p.y > s.top && p.y < s.bottom),
+    );
+  let best: Point | null = null;
+  let least = Infinity;
+  for (let x = s.left + size.w / 2 + 6; x <= s.right - size.w / 2 - 6; x += 10)
+    for (
+      let y = s.top + size.h / 2 + 2;
+      y <= s.bottom - size.h / 2 - 6;
+      y += 8
+    ) {
+      if (!free({ x, y }, size, taken, others)) continue;
+      const far = Math.min(
+        ...seen.map((p) =>
+          Math.hypot(
+            Math.max(0, Math.abs(p.x - x) - size.w / 2),
+            Math.max(0, Math.abs(p.y - y) - size.h / 2),
+          ),
+        ),
+      );
+      if (far < least) {
+        least = far;
+        best = { x, y };
+      }
     }
-  return near;
-}
+  return best;
+};
 /** How far from the middle each tag hangs on its rope, in metres, and how it lies there. */
 const TAG: Record<Force, number> = { pull: 0.31, push: 0.36, weight: 0.33 };
 const TILT: Record<Force, number> = { pull: -2.5, push: 2, weight: -3 };
