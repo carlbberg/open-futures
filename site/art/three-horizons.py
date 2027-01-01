@@ -14,7 +14,7 @@ GLASS = 6, .16, 0, .78  # For the first page: the moment, the left and top edge 
 if sys.argv[2] == "pack":
     from PIL import Image
     HERE = Path(__file__).parents[1] / "three-horizons"; small = lambda a, w, h: np.stack([np.asarray(Image.fromarray(a[..., c].astype(np.float32)).resize((w, h), Image.LANCZOS)) for c in range(3)], -1).clip(0)
-    def glow(a):
+    def glow(a, lit):
         """The light of the brightest parts runs over a little, as in a lens."""
         h, w, _ = a.shape; k = w if w > h else h // 2; p90 = np.percentile(a, 90)
         def soft(x, size):
@@ -22,7 +22,7 @@ if sys.argv[2] == "pack":
             for axis in (0, 1): x = np.apply_along_axis(lambda v: np.convolve(np.pad(v, 3 * r, mode="edge"), k_, "valid"), axis, x)
             return small(x, w, h)
         # A lit window far away is a soft point, and not a box. The sun and the moon are large, and stay as they are.
-        on = (a.max(-1, keepdims=True) > 12 * p90) * np.ones(3); on = on * (soft(on, k // 60) < .25); b = a * on * np.minimum(1, 34 * p90 / np.maximum(a.max(-1, keepdims=True), 1e-9))
+        on = (a.max(-1, keepdims=True) > 5 * p90) * np.ones(3) * lit; on = on * (soft(on, k // 60) < .25); b = a * on * np.minimum(1, 16 * p90 / np.maximum(a.max(-1, keepdims=True), 1e-9))
         return a * (.89 - .55 * on) + soft(np.minimum(a, 40 * p90), k // 90) * .06 + soft(np.minimum(a, 40 * p90), k // 24) * .05 + .6 * soft(b, 4)
     def agx(c):
         """As in plate.ts, for the picture on the first page."""
@@ -36,7 +36,7 @@ if sys.argv[2] == "pack":
         for i in range(8):
             f = Path(sys.argv[1]) / f"{view}-{i}.exr"
             if not f.exists(): print("not there yet:", f); whites.append(1); airs.append([.3, .32, .38]); continue
-            a = glow(linear(f)); h, w, _ = a.shape; white = float(np.clip(np.percentile(a, 99.8) * 1.3, .3, 4.5))
+            a = glow(linear(f), 1 <= i <= 5); h, w, _ = a.shape; white = float(np.clip(np.percentile(a, 99.8) * 1.3, .3, 4.5))
             top = a.max(-1, keepdims=True); a = .65 * a * np.minimum(1, white / np.maximum(top, 1e-9)) + .35 * np.minimum(a, white)  # A lit window stays warm, and doesn't turn white.
             much = 95 if np.median(a) < .05 * white else 87; pack({str(i): a}, HERE / "place", view, much, white)  # Blocks show in a dark sky first.
             sw = 640 if view == "wide" else 400; pack({str(i): small(a, sw, sw * h // w)}, HERE / "place", f"{view}-small", 72, white)
@@ -160,6 +160,11 @@ def thin(m, keep, turn=None, how=0.0):
     c.name = "keep"; s_ = surface_of(m); x = n.new("ShaderNodeMixShader"); t_ = n.new("ShaderNodeBsdfTransparent")
     l.new(c.outputs[0], x.inputs[0]); l.new(t_.outputs[0], x.inputs[1]); l.new(s_.links[0].from_socket, x.inputs[2]); l.new(x.outputs[0], s_)
     if turn: colour(m, turn, how)
+def shorten(m, far):
+    """Twigs break from their ends. To take whole ones away by chance would leave pieces in the air."""
+    n, l = nodes(m); p = n.new("ShaderNodeTexCoord"); d = n.new("ShaderNodeVectorMath"); d.operation = "LENGTH"; l.new(p.outputs["Object"], d.inputs[0])
+    c = n.new("ShaderNodeMath"); c.operation = "LESS_THAN"; c.name = "keep"; l.new(d.outputs["Value"], c.inputs[0]); c.inputs[1].default_value = far
+    s_ = surface_of(m); x = n.new("ShaderNodeMixShader"); l.new(c.outputs[0], x.inputs[0]); l.new(n.new("ShaderNodeBsdfTransparent").outputs[0], x.inputs[1]); l.new(s_.links[0].from_socket, x.inputs[2]); l.new(x.outputs[0], s_)
 def colour(m, to, how, bright=2.4):
     """Moves the colour of a surface, but keeps its light and dark."""
     n, l = nodes(m)
@@ -188,7 +193,7 @@ autumn = lambda m: thin(m, M["leaves"], (.62, .33, .07), .35 + .5 * min(1, NOW /
 old, mats = own(model("island_tree_02", RES, "island_tree_02_LOD0"), "old")
 for name, m in mats.items():
     if "leaves" in name: autumn(m)
-    elif "branches" in name: thin(m, 1 if NOW < 4 else max(.25, 1 - .22 * (NOW - 3)))
+    elif "branches" in name and NOW > 4: shorten(m, {5: 3.5, 6: 3.2, 7: 2.95}[NOW])
     if NOW > 4 and "leaves" not in name: colour(m, (.30, .36, .16), .16 * (NOW - 4))
 at = (OLD[0], OLD[1], z(near, *OLD) - .15 - .1 * max(0, NOW - 4))
 fall = math.radians(M["lean"])

@@ -193,7 +193,7 @@ a {
   inset: -60px -70px -50px;
   background: radial-gradient(
     closest-side,
-    rgb(245 242 232 / 0.62) 30%,
+    rgb(245 242 232 / 0.46) 30%,
     transparent
   );
 }

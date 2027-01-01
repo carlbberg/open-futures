@@ -275,7 +275,7 @@ function place(t: number): void {
   drawSky();
 }
 /** Between these moments, light words read better in the sky than dark ones. */
-const NIGHT = [1.45, 5.6] as const;
+const NIGHT = [2.5, 4.5] as const;
 
 function choose(h: Horizon, i: number, quiet = false): void {
   const item = part?.[h][i];
