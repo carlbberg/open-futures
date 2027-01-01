@@ -105,7 +105,7 @@ export class Road {
     const dt = Math.min(0.1, Math.max(0, v.time - this.then));
     this.then = v.time;
     // Every light goes to its brightness by itself, so another future changes the evening slowly.
-    const want: Record<string, number> = { sky: 1, home: 1 };
+    const want: Record<string, number> = { sky: 1.1, home: 1.35 };
     v.lamps.forEach(
       (l, i) =>
         (want[`lamp${i + 1}`] = v.still ? STILL[l] : flame(l, v.time, i + 1)),

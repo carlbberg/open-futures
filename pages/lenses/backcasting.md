@@ -46,7 +46,7 @@ This year, look for news of a first test in people. It may be one line in a long
 
 From the future back to today:
 
-1. **Doctors write it down.** Some doctors could prescribe a robot for company, as they prescribe a medicine. _Why first:_ A health service may pay more easily for something that a doctor asks for. _Not seen._
+1. **Doctors prescribe one.** Some doctors could prescribe a robot for company, as they prescribe a medicine. _Why first:_ A health service may pay more easily for something that a doctor asks for. _Not seen._
 2. **A study finds less loneliness.** A careful study could find that people with a robot feel less lonely. _Why first:_ Doctors may want this proof before they give somebody a robot for company. _Not seen._
 3. **Health money pays for one.** A public health programme could pay for an AI robot in somebody's home. _Why first:_ Then researchers could follow more people, and learn what a robot changes. _Seen._ [Washington State pays for an AI robot in the homes of people who need care](<https://dshs.wa.gov/media/15241/download?inline=>), State of Washington. _But:_ It pays for reminders, for adults of any age. It doesn't mention loneliness.
 4. **A city helps with the rent.** A city could help older people to rent a companion robot. _Why first:_ Health officials may copy what a city has already dared to pay for. _Seen._ [Shanghai adds a companion robot to its subsidised rental list for older residents](<https://english.shanghai.gov.cn/en-Public-Scitechcenter/20251203/862832b6dbd64530933663c380c4fa7f.html>), Shanghai Municipal People's Government. _But:_ The page doesn't say how much help there is for the robot.

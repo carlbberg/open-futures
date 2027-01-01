@@ -238,7 +238,7 @@ const eyeTo: [number, number] = [0, 0];
 const DUSKS: [number, number, number][] = [
   [1, 1, 1],
   [0.84, 0.97, 1.16],
-  [1.08, 0.94, 1.12],
+  [1.05, 0.97, 1.05],
   [0.92, 1.03, 1.02],
 ];
 const dusk: [number, number, number] = [1, 1, 1];

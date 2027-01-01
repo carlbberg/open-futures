@@ -325,7 +325,7 @@
         {
           "id": "doctor-writes",
           "short": {
-            "en": "Doctors write it down",
+            "en": "Doctors prescribe one",
             "pt-BR": "Vai para a receita"
           },
           "says": {
