@@ -599,6 +599,9 @@ details summary {
     /* Not quite solid: Chrome leaves out a strip of the road behind a solid bar that sticks. */
     background: #12121afa;
   }
+  .moves {
+    flex-wrap: nowrap;
+  }
   .moves button {
     flex: 1 1 auto;
     padding-inline: 12px;
