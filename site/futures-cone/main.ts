@@ -3,9 +3,19 @@ import { el } from "../shared/dom";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { Plate } from "../shared/plate";
 import { cone } from "./data";
-import { asText, askPanel, futurePanel, type Acts } from "./panel";
+import { asText, askPanel, futurePanel, story, type Acts } from "./panel";
 import { PLACE, SCENE, WEIGHTS } from "./place";
-import { aim, aimAt, LIMIT, put, reach, type Aim, type Put } from "./sea";
+import {
+  aim,
+  aimAt,
+  HALF,
+  LIMIT,
+  put,
+  reach,
+  strength,
+  type Aim,
+  type Put,
+} from "./sea";
 import { WORDS } from "./words";
 
 const get = <T extends HTMLElement>(id: string): T =>
@@ -37,7 +47,8 @@ const by = (id: string | null): Put | undefined =>
 let lang: Lang = firstLang();
 let reading = false;
 let plate: Plate | null = null;
-let broken = false;
+/** What was missing, when the sea couldn't be drawn. */
+let broken: "" | "view" | "picture" = "";
 /** The lamp is off, and the eyes get used to the dark. */
 let past = false;
 let open: string | null = null;
@@ -57,6 +68,7 @@ const now = {
   aim: aimAt(SCENE, SCENE.light.pinnace?.at ?? [0, 90]) as Aim,
   beam: 0,
   night: 0,
+  dim: 1,
   x: 0.3,
   y: 0.5,
   zoom: 1,
@@ -67,17 +79,21 @@ const now = {
 /** The middle of the view while nothing is open. */
 let pan = 0.35;
 let dirty = true;
+/** When somebody last did something. After a while, the sea saves their battery. */
+let touched = performance.now();
 
 const phone = (): boolean => innerWidth < 760 && innerHeight > innerWidth;
 const short = (): boolean => innerHeight < 480;
 /** How much of the picture's width fits on the page. */
 const span = (zoom = 1): number =>
   Math.min(1, canvas.clientWidth / canvas.clientHeight / SCENE.aspect) / zoom;
+/** On a phone on its side, the things in the dark need to be larger to carry their names. */
+const near = (): number => (past && short() ? 1.5 : 1);
 const clamp = (x: number, a: number, b: number): number =>
   Math.min(Math.max(a, b), Math.max(Math.min(a, b), x));
 
 function bounds(): [number, number] {
-  const half = span() / 2;
+  const half = span(near()) / 2;
   return past
     ? [Math.min(0.62 + half, 1 - half), 1 - half]
     : [half, Math.max(half, LIMIT + 0.045 - half)];
@@ -145,6 +161,10 @@ const acts: Acts = {
 // ---------- Words on the page ----------
 
 const tag = new Map<string, HTMLElement>();
+type Box = readonly [x: number, y: number, w: number, h: number];
+/** Where the words of the page stand. Names on the water keep clear of them. */
+let written: Box[] = [];
+let measure = true;
 function makeLabels(): void {
   tag.clear();
   labels.replaceChildren(
@@ -224,6 +244,7 @@ function paint(): void {
       ? [
           el("p", { class: "adapt" }, w.adapt),
           el("p", { class: "lead", role: "status" }, w.dark),
+          story(lang),
         ]
       : [
           el("h1", {}, cone.question[lang]),
@@ -244,6 +265,7 @@ function paint(): void {
   }
 
   helm.hidden = reading || Boolean(open);
+  const roams = past && Math.abs(bounds()[1] - bounds()[0]) > 0.02;
   helm.replaceChildren(
     ...(past ? [] : [el("p", { class: "lead" }, w.lead)]),
     el(
@@ -262,19 +284,26 @@ function paint(): void {
     el(
       "p",
       {},
-      el("span", { id: "found" }, past ? "" : w.found(found.size, lit.length)),
+      el(
+        "span",
+        { id: "found" },
+        past ? (roams ? w.drag : "") : w.found(found.size, lit.length),
+      ),
       past
         ? el("span", { class: "deep" }, w.dark)
-        : el("span", { class: "legend" }, w.legend),
-      el("span", {}, w.line),
+        : el("span", { class: "legend" }, `${w.legend} ${w.chance}`),
+      el("span", { class: "line" }, w.line),
       el(
         "span",
         { class: "method" },
         w.method(cone.method.by, cone.method.year),
       ),
+      el("span", { class: "changed" }, w.changed),
       cone.used_ai && el("span", {}, w.made),
     ),
   );
+  if (!plate) intro.append(el("p", { class: "wait", role: "status" }, w.wait));
+  measure = true;
   for (const [id, b] of tag) {
     b.tabIndex = (by(id)?.future.zone === "dark") === past ? 0 : -1;
     b.classList.toggle("wish", id === wish);
@@ -325,7 +354,8 @@ const point = (e: PointerEvent): void => {
   if (past) {
     if (finger)
       setPan(
-        finger.pan - ((e.clientX - finger.x) / canvas.clientWidth) * span(),
+        finger.pan -
+          ((e.clientX - finger.x) / canvas.clientWidth) * span(near()),
       );
     return;
   }
@@ -358,7 +388,9 @@ for (const kind of ["pointerup", "pointercancel"] as const)
     const [x, y] = under(e.clientX, e.clientY);
     const hit = (past ? dark : lit).find(
       ({ slot: s }) =>
-        Math.abs(s.x - x) < 0.03 && y > s.top - 0.03 && y < s.foot + 0.03,
+        Math.abs(s.x - x) < (s.half ?? HALF) &&
+        y > s.top - 0.03 &&
+        y < (s.low ?? s.foot) + 0.03,
     );
     if (hit) show(hit.future.id);
   });
@@ -370,6 +402,7 @@ addEventListener("keydown", (e) => {
     else if (past) {
       turn(false);
       paint();
+      helm.querySelector("button")?.focus();
     }
     return;
   }
@@ -395,7 +428,16 @@ addEventListener("keydown", (e) => {
 });
 addEventListener("resize", () => {
   setPan(pan);
+  paint();
 });
+for (const kind of ["pointerdown", "pointermove", "keydown"] as const)
+  addEventListener(
+    kind,
+    () => {
+      touched = performance.now();
+    },
+    { passive: true },
+  );
 
 // ---------- The picture, again and again ----------
 
@@ -403,14 +445,18 @@ const slots = lit.map((p) => p.slot);
 let then = performance.now();
 let clock = 40;
 let slow = 0;
-let sharp = Math.min(phone() ? 1.6 : 1.5, devicePixelRatio);
+let sharp = Math.min(phone() || short() ? 1.3 : 1.5, devicePixelRatio);
 const start = then;
 let foundBefore = 0;
 
 function frame(t: number): void {
   requestAnimationFrame(frame);
   if (!plate || reading || document.hidden) return;
-  const dt = Math.min(0.1, (t - then) / 1000);
+  const took = (t - then) / 1000;
+  // The waves don't need every picture that a screen can show.
+  const calm = t - touched > 5000;
+  if (calm && took < 0.03) return;
+  const dt = Math.min(0.1, took);
   then = t;
   const still = less.matches;
   if (still && !dirty) return;
@@ -444,20 +490,26 @@ function frame(t: number): void {
     now.aim[1] + (goal[1] - now.aim[1]) * go,
   ];
   now.beam += ((past ? 0 : 1) - now.beam) * ease(past ? 7 : 1.6);
+  const dim = strength(p && !past ? goal : now.aim, SCENE, puts);
+  now.dim += (dim - now.dim) * ease(5);
   now.night += ((past ? 1 : 0) - now.night) * ease(past ? 0.75 : 3.5);
   now.wish += ((wish ? 1 : 0) - now.wish) * ease(1.5);
   now.focus += ((p ? 1 : 0) - now.focus) * ease(3);
   if (p) now.look = p.slot.x;
 
   // Room for the panel: the thing goes to the middle of what is left of the sea.
-  const zoom = p && !short() ? 1.5 : 1;
+  const zoom = p && !short() ? 1.5 : near();
   now.zoom += (zoom - now.zoom) * ease(2.6);
   const side =
     p && !phone()
       ? (past ? -1 : 1) * Math.min(0.17, 210 / canvas.clientWidth)
       : 0;
   const tx = p ? p.slot.x + side * span(now.zoom) : pan;
-  const ty = p ? (p.slot.top + p.slot.foot) / 2 - 0.02 : 0.5;
+  const ty = p
+    ? (p.slot.top + p.slot.foot) / 2 - 0.02
+    : near() > 1
+      ? 0.66
+      : 0.5;
   now.x += (tx - now.x) * ease(2.6);
   now.y += (ty - now.y) * ease(2.6);
 
@@ -473,6 +525,7 @@ function frame(t: number): void {
       more: {
         beam: [now.aim[0], now.aim[1], now.beam],
         night: now.night,
+        dim: now.dim,
         calm: still ? 0 : 1,
         fogs: 1.7,
         focus: [now.look, now.focus],
@@ -486,10 +539,12 @@ function frame(t: number): void {
   );
   hang();
   if (still && Math.abs(now.beam - (past ? 0 : 1)) > 0.01) dirty = true;
-  // A slow device gets fewer points, and keeps its rhythm.
-  if (dt > 0.045 && dt < 0.1) slow++;
-  else slow = Math.max(0, slow - 0.5);
-  if (slow > 40 && sharp > 0.75) {
+  // A slow device gets fewer points, and keeps its rhythm. After a pause the first picture is always late.
+  if (took < 1) {
+    if (took > (calm ? 0.05 : 0.03)) slow += took > 0.15 ? 5 : 1;
+    else slow = Math.max(0, slow - 0.5);
+  }
+  if (slow > 40 && sharp > 0.6) {
     sharp *= 0.8;
     slow = 0;
   }
@@ -499,9 +554,26 @@ function frame(t: number): void {
 function hang(): void {
   if (!plate) return;
   const narrow = phone();
+  if (measure) {
+    measure = false;
+    written = [
+      ...intro.querySelectorAll("h1, .adapt, .story, .lead"),
+      ...helm.querySelectorAll(".turn, p"),
+    ]
+      .filter((e) => !e.matches(".moved:not(.past) .lead"))
+      .map((e) => e.getBoundingClientRect())
+      .filter((r) => r.width > 0)
+      .map((r) => [r.x, r.y, r.width, r.height]);
+  }
+  const box = (s: Put["slot"]): Box => {
+    const half = (s.half ?? HALF) * 0.8;
+    const a = plate?.where(s.x - half, s.top) ?? { x: 0, y: 0 };
+    const c = plate?.where(s.x + half, s.low ?? s.foot) ?? a;
+    return [a.x, a.y, c.x - a.x, c.y - a.y];
+  };
+  const things = past ? dark.map((p) => box(p.slot)) : [];
   /** What is on the page already. Words never cover other words. */
-  const taken: [x: number, y: number, w: number, h: number][] = [];
-  const floor = narrow ? helm.offsetTop : canvas.clientHeight;
+  const taken: Box[] = [...written];
   for (const { future: f, slot: s } of puts) {
     const b = tag.get(f.id);
     if (!b) continue;
@@ -522,33 +594,46 @@ function hang(): void {
     // Words of a thing that left the page would stick to its edge.
     const off = at.x < -20 || at.x > canvas.clientWidth + 20;
     b.classList.toggle("off", off);
-    const highest = narrow ? 60 : short() ? 46 : 70;
-    const over = (x: number, y: number) =>
-      taken.find(
+    const highest = narrow ? 50 : short() ? 46 : 60;
+    // In the dark a name covers no other thing either. In the light only one or two names show at a time.
+    const own = past ? box(s) : null;
+    const full = own
+      ? [...taken, ...things.filter((t) => t[0] !== own[0])]
+      : taken;
+    const over = (x: number, y: number): Box | undefined =>
+      full.find(
         ([tx, ty, tw, th]) =>
           x < tx + tw + 6 &&
           tx < x + w + 6 &&
           y < ty + th + 6 &&
           ty < y + h + 6,
       );
-    const low = clamp(at.y - h - (narrow ? 10 : 14), highest, floor - h);
+    const low = at.y - h - (narrow || short() ? 8 : 14);
     let y = low;
+    let fits = true;
     if (there && !off) {
-      // Up first, for as long as there is sky. Then a little to the side, and only then down.
-      const ways = [0, -0.5, 0.5, -1, 1];
-      for (const [up, side] of [
-        ...ways.map((s) => [true, s] as const),
-        ...ways.map((s) => [false, s] as const),
-      ]) {
+      // Above its thing, for as long as there is sky. Then a little to the side.
+      fits = false;
+      for (const side of [0, -0.35, 0.35, -0.7, 0.7]) {
         x = inside(at.x - w / 2 + side * w);
         y = low;
-        for (let o = over(x, y); o; o = over(x, y))
-          y = up ? o[1] - h - 8 : o[1] + o[3] + 8;
-        if (y >= highest && y + h <= floor) break;
+        for (let o = over(x, y); o; o = over(x, y)) y = o[1] - h - 8;
+        fits = y >= highest;
+        if (fits) break;
       }
-      y = Math.max(highest, y);
-      taken.push([x, y, w, h]);
+      // No room for a name without covering something: a small ring on the thing itself says that it can be opened.
+      if (!fits && own) {
+        x = inside(at.x - w / 2);
+        y = own[1] + (own[3] - h) / 2;
+      } else if (!fits) {
+        x = inside(at.x - w / 2);
+        y = Math.max(highest, low);
+        for (let o = over(x, y); o; o = over(x, y)) y = o[1] + o[3] + 8;
+        fits = true;
+      }
+      if (fits) taken.push([x, y, w, h]);
     }
+    b.classList.toggle("ring", !fits);
     b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
     b.style.setProperty("--stem", `${clamp(at.x - x, 6, w - 6).toFixed(1)}px`);
     // The line down to the thing stops where other words begin.
@@ -564,7 +649,10 @@ function hang(): void {
   }
   if (found.size !== foundBefore) {
     foundBefore = found.size;
-    if (!alone) document.body.classList.add("moved");
+    if (!alone && !document.body.classList.contains("moved")) {
+      document.body.classList.add("moved");
+      measure = true;
+    }
     const n = document.getElementById("found");
     if (n && !past) n.textContent = WORDS[lang].found(found.size, lit.length);
     if (found.size >= Math.ceil(lit.length * 0.75))
@@ -584,8 +672,12 @@ async function light(): Promise<void> {
     setPan(pan);
     now.x = pan;
     document.body.classList.add("ready");
-  } catch {
-    broken = reading = true;
+    intro.querySelector(".wait")?.remove();
+    measure = true;
+  } catch (e) {
+    broken =
+      e instanceof Error && /picture/.test(e.message) ? "picture" : "view";
+    reading = true;
     paint();
   }
 }

@@ -143,6 +143,21 @@ def repaint(box, name, hue=.5, bright=1.0, sat=1.0, rough=None):
                     src = i.links[0].from_socket; l.new(src, h.inputs["Color"]); l.new(h.outputs[0], i)
     return new
 
+def alive(box):
+    """A statue as an animal: no metal, a pale belly, softer grooves, and a wet skin."""
+    for m in {m for o in box.objects for m in o.data.materials if m}:
+        n, l = m.node_tree.nodes, m.node_tree.links
+        for p in [x for x in n if x.type == "BSDF_PRINCIPLED"]:
+            for k, v in (("Metallic", 0), ("Roughness", .34), ("Coat Weight", .8), ("Coat Roughness", .12)):
+                for x in list(p.inputs[k].links): l.remove(x)
+                p.inputs[k].default_value = v
+            for x in [x for x in n if x.type == "NORMAL_MAP"]: x.inputs["Strength"].default_value = .35
+            g, sp, t, mix = n.new("ShaderNodeNewGeometry"), n.new("ShaderNodeSeparateXYZ"), n.new("ShaderNodeMapRange"), n.new("ShaderNodeMix")
+            l.new(g.outputs["Normal"], sp.inputs[0]); l.new(sp.outputs["Z"], t.inputs["Value"]); t.interpolation_type = "SMOOTHSTEP"
+            for k, v in (("From Min", -.75), ("From Max", .05), ("To Min", .85), ("To Max", 0)): t.inputs[k].default_value = v
+            mix.data_type = "RGBA"; i = p.inputs["Base Color"]; src = i.links[0].from_socket; l.new(src, mix.inputs["A"]); mix.inputs["B"].default_value = (.46, .52, .55, 1); l.new(t.outputs[0], mix.inputs["Factor"]); l.new(mix.outputs["Result"], i)
+    return box
+
 def afloat(box, x, d, turn=0.0, scale=1.0, sink=0.0, tilt=(0, 0)):
     X, Y = spot(x, d); return place(box, (X, Y, float(sea(X, Y)) - sink), turn, scale, tilt)
 
@@ -151,6 +166,11 @@ def lantern(x, y, z, power, scale=1.0, colour=(1, .58, .24)):
     place(model("wooden_lantern_01"), (x, y, z), 2.2, scale); at = (x, y, z + .2 * scale)
     bpy.ops.mesh.primitive_uv_sphere_add(radius=.055 * scale, location=at); o = bpy.context.object; o.scale = (1, 1, 1.7); o.data.materials.append(bpy.data.materials.get("flame") or plain("flame", (1, .60, .26), .5)); o.visible_shadow = False
     return light("POINT", at, power, colour, radius=.05 * scale)
+
+def ground(x, y, r):
+    """The lowest point of the rock under a trunk of this size, so that no side of it hangs in the air."""
+    bpy.context.view_layer.update(); see = bpy.context.evaluated_depsgraph_get(); hits = [bpy.context.scene.ray_cast(see, (x + r * math.cos(a), y + r * math.sin(a), 20), (0, 0, -1)) for a in np.linspace(0, math.tau, 8, endpoint=False)]
+    low = min(h[1].z for h in hits if h[0]); print("ground", round(low, 2), flush=True); return low
 
 def raft(x, d, w, l, turn):
     """Old planks on two barrels."""
@@ -246,17 +266,17 @@ def build():
     # Where the lamp never shines.
     x, y, z = raft(*at(DARK["bed"]), 3.5, 2.4, -.25); place(model("vintage_day_bed", "2k"), (x - .25, y + .3, z), -.25, 1.42)
     G["bed"] = [lantern(x + 1.05, y - .95, z, 60, 1.2), light("POINT", (x - 1.6, y - 3.2, 1.7), 26, (1, .66, .36), radius=.5)]
-    x, y = spot(*at(DARK["whale"])); whale = biggest(model("bronze_whale_statue", "2k"), "whale"); place(repaint(whale, "wet whale", .5, 1.5, .3, .32), (x, y, 1.5), -1.15, 11.5, (.06, -.1))
-    # What the sea throws back at its belly.
-    G["whale"] = [light("AREA", (x - 9, y - 26, 2), 5200, (.55, .74, 1), look=(x, y, 9), radius=8)]
+    x, y = spot(*at(DARK["whale"])); whale = biggest(model("bronze_whale_statue", "2k"), "whale"); wet = alive(repaint(whale, "wet whale", .5, 1.5, .3)); place(wet, (x, y, 1.5), -1.15, 11.5, (.06, -.1))
+    # What the sea throws back at its belly, and a long soft light along its back, so that it looks wet.
+    G["whale"] = [light("AREA", (x - 9, y - 26, 2), 5200, (.55, .74, 1), look=(x, y, 9), radius=8), light("AREA", (x - 4, y + 6, 26), 5200, (.70, .84, 1), look=(x, y, 9), radius=12)]
     x, y = spot(*at(DARK["clock"])); place(boulder, (x + .5, y + .1, -.95), 1.2, (2.0, 1.7, 1.75)); place(clean(model("vintage_grandfather_clock_01", "2k")), (x - .1, y + .1, .46), .12, 1.22, (0, .05))
-    G["clock"] = [lantern(x + .92, y - .30, .42, 26, .95), light("POINT", (x + .5, y - 2.6, 1.9), 26, (1, .66, .36), radius=.4)]
+    G["clock"] = [lantern(x + .92, y - .30, .42, 26, .95), light("POINT", (x + .5, y - 2.6, 1.9), 44, (1, .66, .36), radius=.4)]
     x, y = spot(*at(DARK["moon"])); G["moon"], G["moonlight"] = moon((x, y), 13.5)
     # It is moored, like everything that shouldn't drift away.
-    rope = plain("rope", (.05, .045, .04), .8); a, b = np.array([x - 11.6, y - 7, 11.5]), np.array([x - 20.5, y - 24, 3.6]); line = [a + (b - a) * t - np.array([0, 0, 4.4 * t * (1 - t) * 1.6]) for t in np.linspace(0, 1, 12)]
+    rope = plain("rope", (.05, .045, .04), .8); a, b = np.array([x - 9.6, y - 7, 11.5]), np.array([x - 20.5, y - 24, 3.6]); line = [a + (b - a) * t - np.array([0, 0, 4.4 * t * (1 - t) * 1.6]) for t in np.linspace(0, 1, 12)]
     for p, q in zip(line, line[1:]): rod(p, q, .13, rope)
     place(buoy, (b[0], b[1], 1.0), .3, 2.0, (.05, .16))
-    x, y = spot(*at(DARK["tree"])); place(boulder, (x, y, -1.5), .2, (2.6, 2.2, 2.6)); place(model("tree_small_02", "2k", "tree_small_02_LOD0"), (x, y, .8), .6, 1.9)
+    x, y = spot(*at(DARK["tree"])); place(boulder, (x, y, -1.5), .2, (2.6, 2.2, 2.6)); place(model("tree_small_02", "2k", "tree_small_02_LOD0"), (x, y, ground(x, y, .35) - .15), .6, 1.9)
     G["tree"] = []
     for dx, dy, z in ((-2.6, -1, 5.0), (-.9, -1.8, 5.9), (1.3, -1.4, 5.2), (2.9, -.4, 6.0), (.3, .6, 6.8)): G["tree"].append(lantern(x + dx, y + dy, z, 30, 1.25))
     for k in (*G["bed"], *G["clock"], *G["tree"], *G["whale"]): k.visible_glossy = False
@@ -266,6 +286,8 @@ def build():
 def moon(at, r):
     """The Moon, at its mooring. What it looks like and how much it lights are two things, or it would only be white."""
     bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=(*at, r * .70), segments=192, ring_count=96); o = bpy.context.object; bpy.ops.object.shade_smooth(); o.rotation_euler = (.3, .2, 1.0); o.visible_shadow = False
+    # So far to the side, a wide lens draws a ball as an egg. This egg comes out as a ball.
+    bpy.ops.object.transform_apply(location=False, rotation=True, scale=False); o.scale.x = math.sqrt(1 - (at[0] / at[1]) ** 2)
     m = bpy.data.materials.new("moon"); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; p = n["Principled BSDF"]; p.inputs["Base Color"].default_value = (.2, .2, .2, 1)
     co = n.new("ShaderNodeTexCoord"); last = None
     def ramp(node, socket, a, b, lo, hi):

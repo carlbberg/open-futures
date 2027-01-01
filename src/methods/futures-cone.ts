@@ -49,7 +49,7 @@ export type Cone = Kept<ConeEdition, ConeLens>;
 
 /** The light is what we found facts for. It says nothing about what is likely. */
 export type Zone = "light" | "edge" | "dark";
-/** At least one fact for it: in the light. A reason to expect it, and no fact yet: at the edge. */
+/** At least one fact for it: in the light. Somebody expects it, and there is no fact for it yet: at the edge. */
 export const zoneOf = (p: Pick<About, "level">): Zone =>
   p.level === "no signals yet" ? "edge" : "light";
 
@@ -78,17 +78,17 @@ const HEADS: [Zone, string, string][] = [
   [
     "light",
     "In the light",
-    "Predictions with at least one fact for them. The higher the level, the nearer to the lamp.",
+    "Predictions with at least one fact for them, checked or not. The higher the level, the nearer to the lamp.",
   ],
   [
     "edge",
     "At the edge of the light",
-    "Predictions that somebody has a reason for, and that we have no fact for yet.",
+    "Predictions that somebody expects, and that we have no fact for yet.",
   ],
   [
     "dark",
     "In the dark",
-    "Futures that we imagined, and that sound absurd today. Something could be true out here too. The dark says something about us, and nothing about the future.",
+    "Futures that we imagined, and that sound absurd today. Something out here could happen too. The dark says something about us, and nothing about the future.",
   ],
 ];
 
@@ -182,7 +182,7 @@ export const futuresCone: Method<ConeEdition, ConeLens, Drawing> = {
     ];
   },
 
-  note: "It asks what could happen at all. The light is what we have found facts for, and not what is likely.",
+  note: "It asks what could happen at all. The classic cone asks how possible or likely a future looks. We changed that: here the light is what we have found facts for, and it doesn't mean likely.",
 
   page: ({ futures }) =>
     HEADS.flatMap(([zone, title, says]) => [
@@ -192,7 +192,7 @@ export const futuresCone: Method<ConeEdition, ConeLens, Drawing> = {
         .filter((f) => f.zone === zone)
         .map(
           (f) =>
-            `- ${bold(f.short.en)} ${text(f.says.en)} _${f.prediction ? "Why" : "What would have to change"}:_ ${text(f.because.en)}${level(f.prediction)}`,
+            `- ${bold(f.short.en)} ${text(f.says.en)} _${f.prediction ? "Why it could happen" : "What would have to change"}:_ ${text(f.because.en)}${level(f.prediction)}`,
         )
         .join("\n"),
     ]),

@@ -2,7 +2,17 @@ import { describe, expect, it } from "vitest";
 import { SAYS } from "../shared/evidence";
 import type { Future, Zone } from "./data";
 import scene from "./place/place.json";
-import { aim, aimAt, LIMIT, put, reach, water, type Scene } from "./sea";
+import {
+  aim,
+  aimAt,
+  DIM,
+  LIMIT,
+  put,
+  reach,
+  strength,
+  water,
+  type Scene,
+} from "./sea";
 import { WORDS } from "./words";
 
 const s: Scene = scene;
@@ -45,7 +55,8 @@ describe("the sea", () => {
       [...make("dark", 1, "moon"), ...make("dark", 1, "duck")],
       s,
     );
-    expect(got.map((p) => p.slot)).toEqual([s.dark.moon]);
+    expect(got).toHaveLength(1);
+    expect(got[0]?.slot).toMatchObject(s.dark.moon ?? {});
   });
 
   it("lights every thing in reach when somebody points at it, and few others", () => {
@@ -57,6 +68,15 @@ describe("the sea", () => {
       );
       const lit = slots.filter((o) => reach(beam, aimAt(s, o.at)) > 0.42);
       expect(lit.length).toBeLessThanOrEqual(3);
+    }
+  });
+
+  it("is weaker on a future without a fact than on one with a fact", () => {
+    const all = put([...make("light", 4), ...make("edge", 4)], s);
+    for (const p of all) {
+      const much = strength(aimAt(s, p.slot.at), s, all);
+      if (p.future.zone === "light") expect(much).toBe(1);
+      else expect(much).toBeCloseTo(DIM, 5);
     }
   });
 
@@ -96,10 +116,16 @@ describe("its words", () => {
     expect(WORDS.en.ours).toBe(SAYS.en.ours);
     expect(WORDS["pt-BR"].ours).toBe(SAYS["pt-BR"].ours);
   });
-  it("never call the light likely", () => {
+  it("never call the light likely, and say that they don't", () => {
     for (const z of ["light", "edge", "dark"] as const) {
-      expect(WORDS.en.stands[z]).not.toMatch(/likely|probab/i);
-      expect(WORDS["pt-BR"].stands[z]).not.toMatch(/prov[áa]ve/i);
+      const [en, pt] = [WORDS.en.stands[z], WORDS["pt-BR"].stands[z]];
+      expect(en.replace(/doesn't make it (un)?likely/, "")).not.toMatch(
+        /likely|probab/i,
+      );
+      expect(
+        pt.replace(/não quer dizer que seja (im)?provável/, ""),
+      ).not.toMatch(/prov[áa]ve/i);
     }
+    expect(WORDS.en.chance).toMatch(/doesn't mean likely/);
   });
 });

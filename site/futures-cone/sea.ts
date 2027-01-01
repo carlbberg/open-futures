@@ -8,6 +8,9 @@ export interface Slot {
   foot: number;
   /** Where it stands on the water, in metres. We are at 0, 0 and look along y. */
   at: number[];
+  /** How far it reaches to each side, and how low it hangs if it doesn't touch the water. */
+  half?: number;
+  low?: number;
 }
 export interface Scene {
   aspect: number;
@@ -28,9 +31,39 @@ export type Aim = readonly [way: number, far: number];
 
 /** The things that a future takes first, so that a few of them spread over the whole sea. */
 const FIRST: Record<Exclude<Zone, "dark">, string[]> = {
-  light: ["pinnace", "buoy", "barrels", "bell", "stack", "pier"],
+  light: ["pinnace", "buoy", "bell", "stack", "pier", "barrels"],
   edge: ["ship", "chest", "mark", "wreck", "ring", "teeth"],
 };
+/** How far the wide things reach to each side of their middle, as they show in the picture. */
+const SIZE: Record<string, { half: number; low?: number }> = {
+  pinnace: { half: 0.045 },
+  stack: { half: 0.045 },
+  ship: { half: 0.055 },
+  teeth: { half: 0.05 },
+  chest: { half: 0.04 },
+  bed: { half: 0.062 },
+  whale: { half: 0.06, low: 0.565 },
+  moon: { half: 0.047 },
+  tree: { half: 0.05 },
+};
+/** Everywhere else a finger needs at least this much. */
+export const HALF = 0.03;
+
+/** How much weaker the light is on a future that we have no fact for. */
+export const DIM = 0.42;
+/** The light gets weaker when it comes to a future at its edge. So what people see is what the legend says. */
+export function strength(now: Aim, s: Scene, all: Put[]): number {
+  const most = (z: Zone): number =>
+    Math.max(
+      0,
+      ...all
+        .filter((p) => p.future.zone === z)
+        .map((p) => reach(now, aimAt(s, p.slot.at))),
+    );
+  const [facts, none] = [most("light"), most("edge")];
+  return none > facts ? 1 - (1 - DIM) * none : 1;
+}
+
 /** The light never gets past here. Farther right lies the dark. */
 export const LIMIT = 0.665;
 
@@ -47,7 +80,10 @@ export const aimAt = (s: Scene, at: readonly number[]): Aim => {
 export function put(futures: Future[], s: Scene): Put[] {
   const zone = (z: "light" | "edge"): Put[] => {
     const all = futures.filter((f) => f.zone === z);
-    const free = FIRST[z].flatMap((n) => s[z][n] ?? []);
+    const free = FIRST[z].flatMap((n) => {
+      const slot = s[z][n];
+      return slot ? [{ ...slot, ...SIZE[n] }] : [];
+    });
     const used = free.slice(0, all.length);
     // Futures come with the highest level first, and that one gets the place nearest to the lamp.
     used.sort((a, b) => aimAt(s, a.at)[1] - aimAt(s, b.at)[1]);
@@ -59,7 +95,9 @@ export function put(futures: Future[], s: Scene): Put[] {
   const dark = futures.flatMap((future) => {
     const slot =
       future.zone === "dark" ? s.dark[future.thing ?? ""] : undefined;
-    return slot ? [{ future, slot }] : [];
+    return slot
+      ? [{ future, slot: { ...slot, ...SIZE[future.thing ?? ""] } }]
+      : [];
   });
   return [...zone("light"), ...zone("edge"), ...dark];
 }

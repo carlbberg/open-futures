@@ -35,8 +35,8 @@
       "id": "no-feed",
       "prediction": "no-social-media-under-15",
       "short": {
-        "en": "Childhood without a feed",
-        "pt-BR": "Infância sem feed"
+        "en": "Feeds banned for children",
+        "pt-BR": "Feed proibido para crianças"
       },
       "because": {
         "en": "When one country says no, it may get easier for the next one.",
@@ -51,8 +51,8 @@
         "pt-BR": "Caminhada com receita médica"
       },
       "because": {
-        "en": "Loneliness can make people ill, and no pill keeps you company.",
-        "pt-BR": "A solidão pode adoecer, e nenhum comprimido faz companhia."
+        "en": "Loneliness and illness often go together, and no pill keeps you company.",
+        "pt-BR": "Solidão e doença costumam andar juntas, e nenhum comprimido faz companhia."
       }
     },
     {
@@ -63,8 +63,8 @@
         "pt-BR": "A camisa que espera por você"
       },
       "because": {
-        "en": "Nobody likes to make a shirt that nobody buys.",
-        "pt-BR": "Ninguém gosta de costurar uma camisa que vai ficar na loja."
+        "en": "If one shirt costs no more to make than one of a thousand, nobody has to guess.",
+        "pt-BR": "Se fazer uma camisa só custar o mesmo que fazer uma entre mil, ninguém precisa adivinhar."
       }
     },
     {
@@ -145,8 +145,8 @@
         "pt-BR": "O que era um emprego?"
       },
       "says": {
-        "en": "Children could ask what a job was, the way they ask about the telegraph today.",
-        "pt-BR": "As crianças poderiam perguntar o que era um emprego, como hoje perguntam do telégrafo."
+        "en": "Children could ask what a job was, and adults might struggle to explain it.",
+        "pt-BR": "As crianças poderiam perguntar o que era um emprego, e os adultos se enrolariam para explicar."
       },
       "because": {
         "en": "Everybody would need enough to live on without one, and other ways to feel useful.",
@@ -165,8 +165,8 @@
         "pt-BR": "Algumas pessoas poderiam chamar a Lua de casa e achar a Terra pesada demais."
       },
       "because": {
-        "en": "It would have to be a good place to grow up, and not only to visit.",
-        "pt-BR": "Lá teria que ser um bom lugar para crescer, e não só para visitar."
+        "en": "A child would have to grow up strong where everything weighs so little.",
+        "pt-BR": "Uma criança teria que crescer forte num lugar onde tudo pesa tão pouco."
       }
     },
     {

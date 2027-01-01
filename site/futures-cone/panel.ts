@@ -40,6 +40,23 @@ const whose = (f: Future, lang: Lang): HTMLElement =>
     f.prediction ? WORDS[lang].known : WORDS[lang].ours,
   );
 
+/** What Taylor left outside his cone, with the drawing itself and a source for what came after. */
+export const story = (lang: Lang): HTMLElement =>
+  el(
+    "p",
+    { class: "story" },
+    `${WORDS[lang].story} `,
+    out(
+      WORDS[lang].drawing,
+      "https://archive.org/details/DTIC_ADA231618/page/n19/mode/1up",
+    ),
+    " ",
+    out(
+      WORDS[lang].ended,
+      "https://history.state.gov/milestones/1989-1992/collapse-soviet-union",
+    ),
+  );
+
 const reason = (f: Future, lang: Lang): HTMLElement =>
   el(
     "p",
@@ -61,6 +78,8 @@ export function futurePanel(
     whose(f, lang),
     reason(f, lang),
     el("p", { class: "stands" }, w.stands[f.zone]),
+    f.zone === "dark" &&
+      el("details", {}, el("summary", {}, w.storyTitle), story(lang)),
     f.prediction && known(f.prediction, lang, false),
     el(
       "div",
@@ -92,7 +111,7 @@ export function askPanel(f: Future, lang: Lang, acts: Acts): Node[] {
 }
 
 /** Everything at once, for a screen reader, for paper, or for whoever would rather read. */
-export function asText(lang: Lang, noView: boolean): Node[] {
+export function asText(lang: Lang, lost: "" | "view" | "picture"): Node[] {
   const w = WORDS[lang];
   const part = (zone: Zone, ...about: string[]): HTMLElement =>
     el(
@@ -114,12 +133,15 @@ export function asText(lang: Lang, noView: boolean): Node[] {
         ),
     );
   return [
-    ...(noView ? [el("p", { class: "note" }, w.noView)] : []),
+    ...(lost
+      ? [el("p", { class: "note" }, lost === "view" ? w.noView : w.noPicture)]
+      : []),
     el("h2", {}, cone.question[lang]),
-    el("p", {}, `${w.legend} ${w.about}`),
+    el("p", {}, `${w.legend} ${w.chance} ${w.about}`),
     part("light", w.nearer),
     part("edge", w.edgeAbout),
     part("dark", w.darkAbout, w.dark),
+    el("section", {}, el("h3", {}, w.storyTitle), story(lang)),
     el(
       "section",
       {},
@@ -137,7 +159,7 @@ export function asText(lang: Lang, noView: boolean): Node[] {
     el(
       "p",
       { class: "method" },
-      `${w.method(cone.method.by, cone.method.year)} ${w.history} `,
+      `${w.method(cone.method.by, cone.method.year)} ${w.changed} ${w.history} `,
       out(cone.method.name, cone.method.url),
     ),
     ...(cone.used_ai ? [el("p", {}, el("small", {}, w.made))] : []),
