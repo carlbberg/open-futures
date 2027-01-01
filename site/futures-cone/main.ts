@@ -123,7 +123,7 @@ const acts: Acts = {
     wish = open;
     now.wish = 0;
     paint();
-    panel.querySelector<HTMLElement>(".wanted button")?.focus();
+    panel.querySelector<HTMLElement>(".acts .main")?.focus();
   },
   after: () => {
     asking = true;
@@ -245,6 +245,7 @@ function paint(): void {
 
   helm.hidden = reading || Boolean(open);
   helm.replaceChildren(
+    ...(past ? [] : [el("p", { class: "lead" }, w.lead)]),
     el(
       "button",
       {
@@ -420,7 +421,8 @@ function frame(t: number): void {
   if (alone && !still && !past) {
     // Until somebody takes over, the light looks around by itself.
     const s = (t - start) / 1000;
-    hand.x = 0.41 - Math.cos(s * 0.19) * 0.15;
+    // A phone shows a small part of the sea, so it stays with the lighthouse first.
+    hand.x = 0.41 - Math.cos(s * (phone() ? 0.13 : 0.19)) * 0.15;
     hand.y = 0.68 - Math.sin(s * 0.31) * 0.045;
     if (phone()) setPan(hand.x - 0.08);
   }
@@ -499,6 +501,7 @@ function hang(): void {
   const narrow = phone();
   /** What is on the page already. Words never cover other words. */
   const taken: [x: number, y: number, w: number, h: number][] = [];
+  const floor = narrow ? helm.offsetTop : canvas.clientHeight;
   for (const { future: f, slot: s } of puts) {
     const b = tag.get(f.id);
     if (!b) continue;
@@ -506,37 +509,62 @@ function hang(): void {
       f.zone === "dark"
         ? past && now.night > 0.55
         : !past && now.beam > 0.4 && reach(now.aim, aimAt(SCENE, s.at)) > 0.42;
-    if (there && f.zone !== "dark" && !alone) found.add(f.id);
+    if (there && f.zone !== "dark" && (!alone || less.matches)) found.add(f.id);
     b.classList.toggle("here", there);
     if (!there && !b.classList.contains("was") && b !== document.activeElement)
       continue;
     b.classList.toggle("was", there);
     const at = plate.where(s.x, s.top);
     const [w, h] = [b.offsetWidth, b.offsetHeight];
-    const x = clamp(at.x - w / 2, 10, canvas.clientWidth - w - 10);
+    const inside = (x: number): number =>
+      clamp(x, 10, canvas.clientWidth - w - 10);
+    let x = inside(at.x - w / 2);
     // Words of a thing that left the page would stick to its edge.
     const off = at.x < -20 || at.x > canvas.clientWidth + 20;
     b.classList.toggle("off", off);
-    let y = at.y - h - (narrow ? 10 : 14);
-    if (there && !off) {
-      for (const [tx, ty, tw, th] of taken.sort((a, c) => c[1] - a[1]))
-        if (
+    const highest = narrow ? 60 : short() ? 46 : 70;
+    const over = (x: number, y: number) =>
+      taken.find(
+        ([tx, ty, tw, th]) =>
           x < tx + tw + 6 &&
           tx < x + w + 6 &&
           y < ty + th + 6 &&
-          ty < y + h + 6
-        )
-          y = ty - h - 8;
+          ty < y + h + 6,
+      );
+    const low = clamp(at.y - h - (narrow ? 10 : 14), highest, floor - h);
+    let y = low;
+    if (there && !off) {
+      // Up first, for as long as there is sky. Then a little to the side, and only then down.
+      const ways = [0, -0.5, 0.5, -1, 1];
+      for (const [up, side] of [
+        ...ways.map((s) => [true, s] as const),
+        ...ways.map((s) => [false, s] as const),
+      ]) {
+        x = inside(at.x - w / 2 + side * w);
+        y = low;
+        for (let o = over(x, y); o; o = over(x, y))
+          y = up ? o[1] - h - 8 : o[1] + o[3] + 8;
+        if (y >= highest && y + h <= floor) break;
+      }
+      y = Math.max(highest, y);
       taken.push([x, y, w, h]);
     }
-    y = Math.max(narrow ? 60 : 70, y);
     b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
-    b.style.setProperty("--stem", `${(at.x - x).toFixed(1)}px`);
-    b.style.setProperty("--drop", `${Math.max(0, at.y - y - h).toFixed(1)}px`);
+    b.style.setProperty("--stem", `${clamp(at.x - x, 6, w - 6).toFixed(1)}px`);
+    // The line down to the thing stops where other words begin.
+    const next = Math.min(
+      at.y,
+      ...taken
+        .filter(
+          ([tx, ty, tw]) => ty > y + h && at.x > tx - 2 && at.x < tx + tw + 2,
+        )
+        .map(([, ty]) => ty),
+    );
+    b.style.setProperty("--drop", `${Math.max(0, next - y - h).toFixed(1)}px`);
   }
   if (found.size !== foundBefore) {
     foundBefore = found.size;
-    document.body.classList.add("moved");
+    if (!alone) document.body.classList.add("moved");
     const n = document.getElementById("found");
     if (n && !past) n.textContent = WORDS[lang].found(found.size, lit.length);
     if (found.size >= Math.ceil(lit.length * 0.75))

@@ -65,13 +65,9 @@ export function futurePanel(
     el(
       "div",
       { class: "acts" },
+      wanted && el("p", { class: "wanted", role: "status" }, w.wanted),
       wanted
-        ? el(
-            "p",
-            { class: "wanted", role: "status" },
-            w.wanted,
-            button(w.after, acts.after, "main"),
-          )
+        ? button(w.after, acts.after, "main")
         : button(w.want, acts.want, "main"),
       button(w.next, acts.next),
     ),

@@ -55,7 +55,7 @@ const en = {
   edgeAbout:
     "Predictions that somebody has a reason for, and that we have no fact for yet.",
   method: (by: string, year: number) =>
-    `The method is the Futures Cone, by ${by}. This form is from ${year}.`,
+    `The method is the Futures Cone, by ${by.replace(", ", " and ")}. This form is from ${year}.`,
   history:
     "Charles Taylor drew a cone before them. Joseph Voros added the absurd futures, and compared the cone to a light.",
   noView: "This browser can't draw the sea, so here is everything as text.",
@@ -111,7 +111,7 @@ const pt: typeof en = {
   edgeAbout:
     "Previsões que alguém tem motivo para esperar, e para as quais ainda não achamos um fato.",
   method: (by, year) =>
-    `O método é o Futures Cone (cone de futuros), de ${by}. Esta forma é de ${year}.`,
+    `O método é o Futures Cone (cone de futuros), de ${by.replace(", ", " e ")}. Esta forma é de ${year}.`,
   history:
     "Charles Taylor desenhou um cone antes deles. Joseph Voros incluiu os futuros absurdos e comparou o cone a uma luz.",
   noView:

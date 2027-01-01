@@ -292,7 +292,8 @@ button.main:hover {
   background: rgb(6 10 17 / 0.6);
   box-shadow: 0 0 22px 16px rgb(6 10 17 / 0.6);
 }
-#helm .deep {
+#helm .deep,
+#helm .lead {
   display: none;
 }
 #helm .legend {
@@ -447,16 +448,12 @@ li small {
   align-items: center;
   gap: 8px;
   margin: 22px -30px -30px;
-  padding: 14px 30px 26px;
-  background: linear-gradient(transparent, #080d15 22%);
+  padding: 18px 30px 26px;
+  background: linear-gradient(transparent, #080d15 16px);
 }
 .wanted {
   flex: 1 0 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 0 0 4px !important;
+  margin: 0 !important;
   color: var(--lamp);
   font: italic 400 18px/1.25 var(--serif);
 }
@@ -509,6 +506,7 @@ li small {
   margin-top: 60px;
 }
 #text .note {
+  margin: 0 0 32px;
   padding: 12px 16px;
   border: 1px solid var(--lamp);
 }
@@ -538,14 +536,6 @@ li small {
   #intro h1 {
     font-size: clamp(36px, 11vw, 48px);
   }
-  #intro .lead {
-    margin-top: 10px;
-    font-size: 17px;
-    line-height: 1.35;
-  }
-  .past #intro .lead {
-    font-size: 19px;
-  }
   .label {
     max-width: 168px;
     font-size: 18px;
@@ -570,9 +560,15 @@ li small {
     text-align: center;
   }
   /* The names need the sky, so the words go down to the water. */
-  .past #intro .lead,
+  #intro .lead,
   #helm .method {
     display: none;
+  }
+  body:not(.moved) #helm .lead {
+    display: block;
+    color: var(--pale);
+    font: 400 17px/1.35 var(--serif);
+    text-align: center;
   }
   #helm .deep {
     display: block;
@@ -593,7 +589,12 @@ li small {
     height: 54dvh;
   }
   #panel h2 {
-    font-size: 25px;
+    font-size: 24px;
+  }
+  #panel blockquote {
+    margin: 6px 0 14px;
+    padding: 7px 12px;
+    font-size: 17px;
   }
   .head {
     margin-block: -12px 0;
@@ -607,7 +608,7 @@ li small {
   .acts {
     bottom: -18px;
     margin: 16px calc(-1 * var(--gap)) -18px;
-    padding: 12px var(--gap) 14px;
+    padding: 18px var(--gap) 14px;
   }
   .acts button {
     padding-inline: 13px;
@@ -633,6 +634,13 @@ li small {
   }
   #panel {
     padding-top: 52px;
+  }
+  .label {
+    padding: 6px 10px;
+    font-size: 16px;
+  }
+  .label.dark {
+    max-width: 116px;
   }
   .acts {
     position: static;
