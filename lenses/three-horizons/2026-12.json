@@ -42,7 +42,7 @@
           "prediction": "fewer-first-jobs",
           "short": {
             "en": "The beginner's desk",
-            "pt-BR": "A mesa do iniciante"
+            "pt-BR": "A vaga de iniciante"
           },
           "because": {
             "en": "Many people learned a job by doing its small tasks. If AI does those, the first step into a job could be missing.",
@@ -76,10 +76,10 @@
             "pt-BR": "Menos horas, por lei"
           },
           "because": {
-            "en": "It shares the same work among more people. So a job could stay the main way to have a place in the world.",
-            "pt-BR": "Divide o mesmo trabalho entre mais gente. Assim, o emprego poderia continuar sendo o principal jeito de ter um lugar no mundo."
+            "en": "It could share the same work among more people, and a job would stay at the centre. It could also give everybody more time for the rest of life.",
+            "pt-BR": "Poderia dividir o mesmo trabalho entre mais gente, e o emprego continuaria no centro. Também poderia dar a todos mais tempo para o resto da vida."
           },
-          "leads": "old"
+          "leads": "both"
         },
         {
           "id": "orders-from-ai",
@@ -100,7 +100,7 @@
           "id": "work-in-seasons",
           "short": {
             "en": "Work in seasons",
-            "pt-BR": "Trabalho em estações"
+            "pt-BR": "Trabalhar por temporadas"
           },
           "says": {
             "en": "Some people could work hard for a season, and then learn, rest or care for someone.",
@@ -110,12 +110,7 @@
             "en": "When a week can have another shape, a year or a life could have one too.",
             "pt-BR": "Se a semana pode ter outro formato, um ano ou uma vida também poderiam ter."
           },
-          "seeds": [
-            {
-              "prediction": "shorter-week",
-              "signal": "sig-20210601-z74d"
-            }
-          ]
+          "seeds": []
         },
         {
           "id": "more-than-a-job",
@@ -125,8 +120,8 @@
             "pt-BR": "Mais que uma profissão"
           },
           "because": {
-            "en": "If work takes less of the week, people could find out who they are somewhere else.",
-            "pt-BR": "Se o trabalho ocupar menos da semana, as pessoas poderiam descobrir quem são em outro lugar."
+            "en": "At a party, people could ask what you love, and not what you do.",
+            "pt-BR": "Em uma festa, poderiam perguntar do que você gosta, e não o que você faz."
           },
           "seeds": []
         },
@@ -181,7 +176,7 @@
           },
           "because": {
             "en": "One roof for everything is hard to keep up in a small town. Large hospitals could do the difficult things more often, and better.",
-            "pt-BR": "Ter tudo sob o mesmo teto é difícil em uma cidade pequena. Hospitais grandes poderiam fazer o que é difícil com mais prática."
+            "pt-BR": "Ter tudo sob o mesmo teto é difícil em uma cidade pequena. Hospitais grandes poderiam fazer o que é difícil com mais frequência, e melhor."
           },
           "miss": {
             "en": "To be born, or to say goodbye, close to home.",
@@ -211,10 +206,10 @@
             "pt-BR": "Um robô no posto do interior"
           },
           "because": {
-            "en": "The exam could come to the patient. Then good care could depend less on where you live.",
-            "pt-BR": "O exame poderia ir até o paciente. Aí, um bom cuidado poderia depender menos de onde você mora."
+            "en": "Good care could depend less on where you live. It could also be the same clinic, with a machine before the doctor.",
+            "pt-BR": "Um bom cuidado poderia depender menos de onde você mora. Também pode ser o mesmo posto, com uma máquina antes do médico."
           },
-          "leads": "new"
+          "leads": "both"
         }
       ],
       "third": [
@@ -239,8 +234,8 @@
             "pt-BR": "Um remédio só para você"
           },
           "because": {
-            "en": "Medicine works with what helps most people. Then it could begin with the one person who is there.",
-            "pt-BR": "A medicina trabalha com o que ajuda a maioria. Assim, ela poderia começar pela pessoa que está ali."
+            "en": "Someone with a very rare illness could stop hearing that nobody makes a medicine for it.",
+            "pt-BR": "Quem tem uma doença muito rara poderia parar de ouvir que ninguém faz remédio para ela."
           },
           "seeds": []
         },
@@ -289,7 +284,7 @@
           },
           "because": {
             "en": "One teacher can reach a whole room this way. It could fit less well once everybody can ask an AI in between.",
-            "pt-BR": "Assim, um professor alcança a sala inteira. Isso pode perder o sentido quando cada um pergunta para uma IA no próprio ritmo."
+            "pt-BR": "Assim, um professor alcança a sala inteira. Isso pode funcionar menos bem quando cada um pergunta para uma IA no próprio ritmo."
           },
           "miss": {
             "en": "Being in it together, even when it was boring.",
@@ -338,10 +333,10 @@
             "pt-BR": "Sem óculos de IA na aula"
           },
           "because": {
-            "en": "It could keep the classroom as it was. It could also buy some quiet time to decide what AI is good for.",
-            "pt-BR": "Pode manter a sala de aula como era. Também pode dar um tempo de calma para decidir para que a IA serve."
+            "en": "It could buy some quiet time to decide what AI is good for. The classroom itself could stay as it was.",
+            "pt-BR": "Poderia dar um tempo de calma para decidir para que a IA serve. A sala de aula em si poderia continuar como era."
           },
-          "leads": "both"
+          "leads": "old"
         },
         {
           "id": "teacher-costs-extra",
@@ -360,16 +355,23 @@
       "third": [
         {
           "id": "time-for-each-one",
-          "prediction": "teachers-stay-with-ai",
           "short": {
             "en": "A teacher with time",
             "pt-BR": "Um professor com tempo"
+          },
+          "says": {
+            "en": "Some teachers could spend a whole morning with one person, while the others learn by themselves.",
+            "pt-BR": "Alguns professores poderiam passar uma manhã inteira com um aluno, enquanto os outros estudam sozinhos."
           },
           "because": {
             "en": "If AI explains the lesson, a teacher could have time for the person who sits there.",
             "pt-BR": "Se a IA explica a matéria, o professor poderia ter tempo para a pessoa que está ali."
           },
-          "seeds": []
+          "seeds": [
+            {
+              "prediction": "teachers-stay-with-ai"
+            }
+          ]
         },
         {
           "id": "someone-to-practise-with",
@@ -378,12 +380,12 @@
             "pt-BR": "Alguém para treinar junto"
           },
           "says": {
-            "en": "AI could be someone to practise with, and not someone who does it for you.",
-            "pt-BR": "A IA poderia ser alguém para treinar com você, e não alguém que faz no seu lugar."
+            "en": "AI could show you how, so that you can do it later without AI.",
+            "pt-BR": "A IA poderia mostrar como se faz, para você depois fazer sem ela."
           },
           "because": {
-            "en": "What you train yourself stays with you when the machine is off.",
-            "pt-BR": "O que você mesmo treina fica com você quando a máquina desliga."
+            "en": "What you learn stays with you when the machine is off.",
+            "pt-BR": "O que você aprende fica com você quando a máquina desliga."
           },
           "seeds": [
             {
@@ -475,7 +477,7 @@
           "id": "paid-family-care",
           "short": {
             "en": "Paid to care at home",
-            "pt-BR": "Pagos para cuidar em casa"
+            "pt-BR": "Receber para cuidar em casa"
           },
           "says": {
             "en": "More families could get money for the care that they give at home.",
@@ -507,16 +509,23 @@
       "third": [
         {
           "id": "care-with-time",
-          "prediction": "people-still-do-the-caring",
           "short": {
             "en": "Hands with more time",
             "pt-BR": "Mãos com mais tempo"
           },
-          "because": {
-            "en": "Not everything has to be new. If machines did the lifting, people could have more time to sit down and talk.",
-            "pt-BR": "Nem tudo precisa ser novo. Se as máquinas fizessem a parte pesada, as pessoas poderiam ter mais tempo para sentar e conversar."
+          "says": {
+            "en": "Someone could come to help an older person, and never have to look at the clock.",
+            "pt-BR": "Alguém poderia vir ajudar um idoso sem nunca precisar olhar o relógio."
           },
-          "seeds": []
+          "because": {
+            "en": "If a machine did the lifting, somebody could stay for a second coffee.",
+            "pt-BR": "Se uma máquina fizesse a parte pesada, alguém poderia ficar para mais um café."
+          },
+          "seeds": [
+            {
+              "prediction": "people-still-do-the-caring"
+            }
+          ]
         },
         {
           "id": "street-that-cares",
@@ -532,11 +541,7 @@
             "en": "Help could come from next door, and older people could give some of it back.",
             "pt-BR": "A ajuda poderia vir da casa ao lado, e os idosos também poderiam ajudar."
           },
-          "seeds": [
-            {
-              "prediction": "doctors-prescribe-company"
-            }
-          ]
+          "seeds": []
         }
       ]
     },
@@ -580,7 +585,7 @@
           },
           "miss": {
             "en": "The day when you are finally done.",
-            "pt-BR": "O dia em que você finalmente termina."
+            "pt-BR": "O dia em que você enfim pode parar."
           }
         }
       ],
@@ -648,7 +653,7 @@
           },
           "because": {
             "en": "Then a job would have to be worth it. The dull ones could have to pay better, or go away.",
-            "pt-BR": "Aí o emprego teria que valer a pena. Os chatos talvez tivessem que pagar melhor, ou sumir."
+            "pt-BR": "Aí o trabalho teria que valer a pena. Os empregos chatos talvez tivessem que pagar melhor, ou sumir."
           },
           "seeds": []
         },
@@ -674,7 +679,6 @@
   "titles": {
     "sig-20121212-t6yk": "Dividir o trabalho salvou empregos na crise, mas não por muito tempo",
     "sig-20160413-b9fm": "Pilotos de avião que voam menos no manual se saem pior nisso",
-    "sig-20210601-z74d": "A maioria dos trabalhadores da Islândia conquistou jornadas menores ou o direito a elas",
     "sig-20241121-3kfs": "A Forward começou a fechar suas clínicas depois de instalar 5 cabines CarePod. Planejava 3.200 por ano",
     "sig-20250123-t945": "Quarenta por cento dos sistemas de ensino proíbem celular na escola",
     "sig-20250205-n3nr": "Quem treinou a escrita com IA escreveu melhor depois, mesmo sem ela",
@@ -707,7 +711,6 @@
     "people-still-do-the-caring": "no signals yet | People, not robots, still give most of the care that older people get.",
     "same-doctor-costs-extra": "speculative | More people pay a yearly fee to keep the same family doctor.",
     "school-bans-on-ai-devices": "early signs | More countries ban AI glasses and similar devices at school.",
-    "shorter-week": "speculative | Full-time workers work fewer days or hours a week.",
     "skills-lost-to-ai": "speculative, contested | Experienced workers lose skills when they lean on AI.",
     "small-hospitals-close": "no signals yet | Many small hospitals close in Europe.",
     "start-own-company-first": "no signals yet, contested | More young people start out by working for themselves.",

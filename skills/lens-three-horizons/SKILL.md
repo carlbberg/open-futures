@@ -15,9 +15,9 @@ Read `docs/lenses.md` first. Its rules are above this skill.
 
 1. `git fetch origin`, then start a branch `lens/three-horizons-<year>-<month>` from `origin/draft`. Run `npm ci`.
 2. `npm run -s lenses -- three-horizons` lists what to read again.
-3. If it says "up to date", read the new predictions, and then the signals with a new check:
-   `git log --since=<written_on> --diff-filter=A --name-only --format= -- predictions`. If none makes a clearly better point than the
-   weakest one here, or a seed for a point without one, stop.
+3. If it says "up to date", read the new predictions and the signals with a new check. Each file in `answers/` is a check of the
+   signal in its name: `git log --since=<written_on> --diff-filter=A --name-only --format= -- predictions answers`. If none makes a
+   clearly better point or seed, stop.
 
 ## 2. Write the new edition
 
@@ -31,34 +31,35 @@ Read `docs/lenses.md` first. Its rules are above this skill.
      horizons leaves the drawing.
 3. **Change only those passages.**
 4. Keep what the drawing holds: four or five parts of life, and two or three points in each horizon. `npm run build` tells you if
-   something doesn't fit. The picture never changes: the lights have fixed places.
+   something doesn't fit.
 
 ## 3. Rules for a good point
 
 - **The three horizons are here today,** in different sizes. They aren't the past, the present and the future. Write no date, no
   year, no number, and never "by then".
 - **First horizon (`first`):** say what still works, then why it fits less well. `miss` is one small, concrete thing that a person
-  would miss. Never make fun of the old way: somebody loves it.
+  would miss. Somebody loves the old way.
 - **Second horizon (`second`):** `leads` is "old" if it could keep the old way alive, "new" if it could open a way to the new, and
-  "both" if it depends. `because` must say how. The test: if this works perfectly, is the old way still at the centre? Then it is
-  "old".
-- **Third horizon (`third`):** something at another centre, and not the old way with better machines. It could happen, and nobody
-  promised it. Where it would be unfair, say so.
+  "both" if it depends. This is our reading, and the page says so. `because` shows how. The test: if this works perfectly, is the old
+  way still at the centre? Then it is "old". Like points get like answers.
+- **Third horizon (`third`):** something at another centre, and not the old way with better machines. Nothing that says "still" or "keep"
+  belongs here. Where it would be unfair, say so.
 - **Seeds:** where it starts today. Name a prediction, and add `signal` only for a fact linked to it that really shows the new way,
-  small. Read the original page. The drawing names that fact only while two AIs or a person have checked it. No seed is a good
-  answer, and the drawing then asks the visitor for one.
-- **Look for a prediction first.** If one of ours says it, use `prediction`, and leave out `says`. Only write `says` for something
-  that we imagine, with "could", "may" or "some". The build refuses it otherwise.
-- **One question** closes each part of life: what to let go, what to keep, or what to grow. It has no right answer.
+  small. Read the original page. No seed is a good answer, and the
+  drawing then asks the visitor for one.
+- **Look for a prediction first.** If one of ours says it, use `prediction`, and leave out `says`. Only then write `says` in our
+  own words, with "could", "may" or "some". The build refuses it otherwise.
+- **Search the web for each point in our own words.** If it exists, say so in the pull request, and propose it as a signal. The page
+  names it only once it is checked.
+- **One question** closes each part of life: what to let go, what to keep, or what to grow.
 - Write for a curious 17-year-old. No sentence is over 18 words. The Portuguese is written, not translated.
 - `titles` has a Portuguese title for each checked signal or quote that shows. Translate the title only.
 
 ## 4. Mistakes that we nearly made
 
 - A tidier version of today in the third horizon. It belongs in the second.
-- A seed whose prediction says the opposite. The fact fits, but its prediction reads wrong next to it. That is why a fact which
-  loses its check is only counted, and its prediction isn't shown.
-- The model with the same name for growing a company. It isn't this one.
+- A seed whose prediction says the opposite. The fact fits, but its prediction reads wrong next to it.
+- A seed that shows something else: a shorter week isn't work in seasons.
 
 ## 5. Argue against it
 

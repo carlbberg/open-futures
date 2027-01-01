@@ -91,7 +91,7 @@ interface Drawing {
 export const HORIZONS = ["first", "second", "third"] as const;
 const itemsOf = (p: Part): Item[] => HORIZONS.flatMap((h) => p[h] as Item[]);
 
-/** A sentence that we imagined says so by itself, also when somebody quotes it alone. */
+/** A sentence of our own says so by itself, also when somebody quotes it alone. */
 const UNSURE: Record<(typeof LANGS)[number], RegExp> = {
   en: /\b(could|may|might|some)\b/i,
   "pt-BR":
@@ -216,15 +216,15 @@ export const threeHorizons: Method<HorizonsEdition, HorizonsLens, Drawing> = {
     return out;
   },
 
-  note: "It asks what is losing its fit, what people try, and what could be born. All three are here today, only in different sizes.",
+  note: "It asks what may be losing its fit, what people try, and what could be born. All three are here today, only in different sizes.",
 
   page(d) {
     const line = (x: Drawn, more: string): string =>
-      `- ${bold(x.short.en)} ${text(x.says.en)} _Why:_ ${text(x.because.en)}${level(x.prediction)}${more}`;
+      `- ${bold(x.short.en)} ${x.prediction ? "_The prediction:_" : "_Our own words:_"} ${text(x.says.en)} _Why:_ ${text(x.because.en)}${level(x.prediction)}${more}`;
     const leads = {
-      old: "It could keep the old way alive.",
-      new: "It could open a way to the new.",
-      both: "It could do either: keep the old way alive, or open a way to the new.",
+      old: "Our reading: it could keep the old way alive.",
+      new: "Our reading: it could open a way to the new.",
+      both: "Our reading: it could do either, keep the old way alive or open a way to the new.",
     };
     const seeds = (list: DrawnSeed[]): string =>
       list.length === 0
@@ -240,7 +240,7 @@ export const threeHorizons: Method<HorizonsEdition, HorizonsLens, Drawing> = {
             .join("");
     return d.parts.flatMap((p) => [
       `## ${text(p.name.en)}`,
-      "### The way we do it now, and why it is losing its fit",
+      "### The way we do it now, and why it may be losing its fit",
       p.first
         .map((x) => line(x, ` _What people could miss:_ ${text(x.miss.en)}`))
         .join("\n"),
@@ -250,7 +250,12 @@ export const threeHorizons: Method<HorizonsEdition, HorizonsLens, Drawing> = {
       p.third
         // The facts behind a prediction are its seeds, and its own page has them.
         .map((x) =>
-          line(x, x.prediction && x.seeds.length === 0 ? "" : seeds(x.seeds)),
+          line(
+            x,
+            x.prediction && x.prediction.signals_for > 0 && !x.seeds.length
+              ? ""
+              : seeds(x.seeds),
+          ),
         )
         .join("\n"),
       `**${text(p.question.en)}**`,

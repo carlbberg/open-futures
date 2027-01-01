@@ -48,6 +48,13 @@ const work = (e: HorizonsEdition) => {
   return p;
 };
 const ICELAND = "sig-20210601-z74d";
+/** The real edition, with a fact as the seed of its first point that could be born. */
+const withSeed = (): Horizons => {
+  const w = copy();
+  const [x] = work(newest(w)).third;
+  if (x) x.seeds = [{ prediction: "shorter-week", signal: ICELAND }];
+  return w;
+};
 
 describe("three horizons", () => {
   it("has no problems", () => {
@@ -154,24 +161,44 @@ describe("three horizons", () => {
 
   it("lets a seed go with its prediction", () => {
     const seeds = (r: typeof out) =>
-      part(draw(real, r), "work").third[0]?.seeds;
+      part(draw(withSeed(), r), "work").third[0]?.seeds;
     expect(seeds(out)).toHaveLength(1);
     expect(seeds(without("shorter-week"))).toEqual([]);
+  });
+
+  it("says so when a prediction has no seed in the records", () => {
+    const r = structuredClone(out);
+    const id = newest(real)
+      .parts.flatMap((p) => p.third)
+      .find((x) => x.prediction && x.seeds.length === 0)?.prediction;
+    const p = r.predictions.find((x) => x.id === id);
+    if (!p) throw new Error("no prediction");
+    const line = () =>
+      lensPages([real], r)
+        .get("pages/lenses/three-horizons.md")
+        ?.split("\n")
+        .find((x) => x.includes(`${p.id}.md`));
+    p.signals_for = 0;
+    expect(line()).toContain("none in the records yet");
+    p.signals_for = 3;
+    expect(line()).not.toContain("none in the records yet");
   });
 
   it("names a fact as a seed only while it is checked", () => {
     const r = structuredClone(out);
     const s = r.signals.find((x) => x.id === ICELAND);
     if (!s) throw new Error("no signal");
-    const seed = () => part(draw(real, r), "work").third[0]?.seeds[0];
+    const seed = () => part(draw(withSeed(), r), "work").third[0]?.seeds[0];
     s.checked = "two AIs";
     expect(seed()?.fact?.id).toBe(ICELAND);
     for (const nearly of ["nobody", "one AI"] as const) {
       s.checked = nearly;
       expect(seed()?.fact).toBeNull();
       expect(seed()?.waiting).toBe(true);
-      expect(JSON.stringify(draw(real, r))).not.toContain(s.title);
-      const page = lensPages([real], r).get("pages/lenses/three-horizons.md");
+      expect(JSON.stringify(draw(withSeed(), r))).not.toContain(s.title);
+      const page = lensPages([withSeed()], r).get(
+        "pages/lenses/three-horizons.md",
+      );
       expect(page).not.toContain(s.title);
       expect(page).toContain("still waits for its check");
     }
