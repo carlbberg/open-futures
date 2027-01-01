@@ -16,12 +16,14 @@ if sys.argv[2] == "pack":
     HERE = Path(__file__).parents[1] / "three-horizons"; small = lambda a, w, h: np.stack([np.asarray(Image.fromarray(a[..., c].astype(np.float32)).resize((w, h), Image.LANCZOS)) for c in range(3)], -1).clip(0)
     def glow(a):
         """The light of the brightest parts runs over a little, as in a lens."""
-        h, w, _ = a.shape; k = w if w > h else h // 2; b = np.minimum(a, 12 * np.percentile(a, 90)); s_ = 0
-        for size, much in ((k // 90, .06), (k // 24, .05)):
-            q = small(b, w // 4, h // 4); r = max(1, size // 4); k_ = np.exp(-(np.arange(-3 * r, 3 * r + 1) / r) ** 2 / 2); k_ /= k_.sum()
-            for axis in (0, 1): q = np.apply_along_axis(lambda v: np.convolve(np.pad(v, 3 * r, mode="edge"), k_, "valid"), axis, q)
-            s_ = s_ + much * small(q, w, h)
-        return a * .89 + s_
+        h, w, _ = a.shape; k = w if w > h else h // 2; p90 = np.percentile(a, 90)
+        def soft(x, size):
+            x = small(x, w // 4, h // 4); r = max(1, size // 4); k_ = np.exp(-(np.arange(-3 * r, 3 * r + 1) / r) ** 2 / 2); k_ /= k_.sum()
+            for axis in (0, 1): x = np.apply_along_axis(lambda v: np.convolve(np.pad(v, 3 * r, mode="edge"), k_, "valid"), axis, x)
+            return small(x, w, h)
+        # A lit window far away is a soft point, and not a box. The sun and the moon are large, and stay as they are.
+        on = (a.max(-1, keepdims=True) > 12 * p90) * np.ones(3); on = on * (soft(on, k // 60) < .25); b = a * on * np.minimum(1, 34 * p90 / np.maximum(a.max(-1, keepdims=True), 1e-9))
+        return a * (.89 - .55 * on) + soft(np.minimum(a, 40 * p90), k // 90) * .06 + soft(np.minimum(a, 40 * p90), k // 24) * .05 + .6 * soft(b, 4)
     def agx(c):
         """As in plate.ts, for the picture on the first page."""
         M1 = np.array([[.842479, .0423283, .0423757], [.0784336, .8784686, .0784336], [.0792237, .0791661, .8791430]]); M2 = np.array([[1.196879, -.0528969, -.0529716], [-.0980209, 1.1519031, -.0980435], [-.0990297, -.0989612, 1.1510737]])
@@ -34,7 +36,9 @@ if sys.argv[2] == "pack":
         for i in range(8):
             f = Path(sys.argv[1]) / f"{view}-{i}.exr"
             if not f.exists(): print("not there yet:", f); whites.append(1); airs.append([.3, .32, .38]); continue
-            a = glow(linear(f)); h, w, _ = a.shape; white = float(np.clip(np.percentile(a, 99.8), 1, 4.5)); pack({str(i): a}, HERE / "place", view, 87, white)
+            a = glow(linear(f)); h, w, _ = a.shape; white = float(np.clip(np.percentile(a, 99.8) * 1.3, .3, 4.5))
+            top = a.max(-1, keepdims=True); a = .65 * a * np.minimum(1, white / np.maximum(top, 1e-9)) + .35 * np.minimum(a, white)  # A lit window stays warm, and doesn't turn white.
+            much = 95 if np.median(a) < .05 * white else 87; pack({str(i): a}, HERE / "place", view, much, white)  # Blocks show in a dark sky first.
             sw = 640 if view == "wide" else 400; pack({str(i): small(a, sw, sw * h // w)}, HERE / "place", f"{view}-small", 72, white)
             whites.append(round(white, 4)); row = a[int(h * (.60 if view == "wide" else .5))]; airs.append([round(float(v), 4) for v in np.median(row, 0)])
             if view == "wide" and i == GLASS[0]:

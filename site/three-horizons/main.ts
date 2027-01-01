@@ -268,6 +268,8 @@ function place(t: number): void {
   heads.forEach((e, i) => {
     e.style.top = `${(1 - share[HORIZONS[i] ?? "first"](t)) * 100}%`;
   });
+  // When the old tree lies down, there is room above it. The moon stands on the other side.
+  document.body.classList.toggle("fallen", t > 3.5);
   document.body.classList.toggle("night", t > NIGHT[0] && t < NIGHT[1]);
   for (const [k, b] of stops) b.setAttribute("aria-pressed", String(k === h));
   drawSky();

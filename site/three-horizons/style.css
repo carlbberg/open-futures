@@ -200,7 +200,7 @@ a {
 .night .sign::before {
   background: radial-gradient(
     closest-side,
-    rgb(20 26 36 / 0.5) 30%,
+    rgb(20 30 48 / 0.3) 20%,
     transparent
   );
 }
@@ -210,6 +210,10 @@ a {
 }
 .sign.second {
   right: calc(var(--gap) + 2vw);
+}
+.fallen .sign.second {
+  right: auto;
+  left: calc(var(--gap) + 2vw);
 }
 .sign.third {
   left: calc(var(--gap) + 2vw);
