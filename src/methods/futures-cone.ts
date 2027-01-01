@@ -78,12 +78,12 @@ const HEADS: [Zone, string, string][] = [
   [
     "light",
     "In the light",
-    "Predictions with at least one fact for them, checked or not. The higher the level, the nearer to the lamp.",
+    "Predictions with at least one signal for them, checked or not. The higher the level, the nearer to the lamp.",
   ],
   [
     "edge",
     "At the edge of the light",
-    "Predictions that somebody expects, and that we have no fact for yet.",
+    "Predictions that somebody expects, and that we have no signal for yet.",
   ],
   [
     "dark",
@@ -182,7 +182,7 @@ export const futuresCone: Method<ConeEdition, ConeLens, Drawing> = {
     ];
   },
 
-  note: "It asks what could happen at all. The classic cone asks how possible or likely a future looks. We changed that: here the light is what we have found facts for, and it doesn't mean likely.",
+  note: "It asks what could happen at all. The classic cone asks how possible or likely a future looks. We changed that: here the light is what we have found signals for, and it doesn't mean likely.",
 
   page: ({ futures }) =>
     HEADS.flatMap(([zone, title, says]) => [

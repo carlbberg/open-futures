@@ -23,6 +23,10 @@ edge. What we imagined stands in the dark. When a level changes, the build moves
    `git log --since=<written_on> --diff-filter=A --name-only --format= -- predictions`. If none is clearly better than the weakest
    one here, stop and say so.
 
+**Cards.** Each prediction has one title and one summary for all lenses, in `lenses/cards.json`. When `npm run lenses` says
+"card", read its signals again and rewrite it there, in both languages. Copy a new title to `short` in every lens that uses it.
+Titles are literal. Rule 2 in `docs/lenses.md` says what a card needs.
+
 ## 2. Write the new edition
 
 1. Copy the newest `lenses/futures-cone/<year>-<month>.json` to a file for this month. Change `id` and `written_on`, say who you
@@ -52,7 +56,7 @@ edge. What we imagined stands in the dark. When a level changes, the build moves
 - **Never call the light likely, or the dark unlikely.** This lens can't survive that mistake. The dark says
   something about us, and nothing about the future.
 - **Never say which future is good.** Visitors choose one for themselves, and the page forgets it.
-- `short` is the name on the water, at most 30 characters. It may not sound surer than the prediction.
+- `short` is the name on the water, at most 46 characters. It may not sound surer than the prediction.
 - No sentence is over 18 words. The Portuguese is written, not translated.
 - `titles` has a Portuguese title for each checked signal or quote that shows. The build leaves
   `pt-BR` at `null` under `evidence.shown` in `dist/data/lenses/futures-cone.json` where one is missing.

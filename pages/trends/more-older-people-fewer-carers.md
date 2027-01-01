@@ -43,6 +43,6 @@ Age is not the same as need. If people stay healthy for longer, fewer of them ma
 
 ---
 
-A trend sums up what its predictions have in common. It isn't extra proof, and it never changes the level of a prediction. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-29.
+A trend sums up what its predictions have in common. It isn't extra proof, and it never changes the level of a prediction. An AI assistant wrote this text. Carlos Rosemberg approved the text on 2026-12-29. Last looked at on 2026-12-31.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../trends/more-older-people-fewer-carers.json)

@@ -247,7 +247,7 @@ function draw(): void {
     el(
       "small",
       {},
-      `${w.about} ${w.imagined}${layers.used_ai ? ` ${w.made}` : ""}`,
+      `${w.lines} ${w.signal}${layers.used_ai ? ` ${w.made}` : ""}`,
     ),
   );
   panel.hidden = reading || !dive;
@@ -487,7 +487,7 @@ function names(v: Look): void {
   const calm = still.matches ? 0 : 1;
   const lowest = free() * h;
   const highest = top.offsetHeight + 4;
-  const taken: { x: number; y: number; half: number }[] = [];
+  const taken: { x: number; y: number; half: number; tall: number }[] = [];
   const quiet = Math.abs(deep - goal) > 0.22;
   const [from, high] = tall && !dive ? between() : [0, 0];
   nodes.forEach((node, i) => {
@@ -516,9 +516,13 @@ function names(v: Look): void {
     x = Math.min(w - half - (dive ? 44 : 0), Math.max(left, x));
     // Two names never lie on each other. The later one goes down.
     for (const t of taken)
-      if (dive && Math.abs(x - t.x) < half + t.half && Math.abs(y - t.y) < 48)
-        y = t.y + 48;
-    taken.push({ x, y, half });
+      if (
+        dive &&
+        Math.abs(x - t.x) < half + t.half &&
+        Math.abs(y - t.y) < t.tall
+      )
+        y = t.y + t.tall;
+    taken.push({ x, y, half, tall: Math.max(48, node.offsetHeight + 6) });
     node.style.transform = `translate(-50%, 0) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     node.classList.toggle("here", !quiet);
   });

@@ -171,7 +171,7 @@ describe("the futures cone", () => {
       ],
       [
         "won't fit",
-        (e) => e.predictions.forEach((p) => (p.short.en = "x".repeat(40))),
+        (e) => e.predictions.forEach((p) => (p.short.en = "x".repeat(60))),
       ],
       ["an approval needs both", (e) => (e.approved_by = "Somebody")],
     ];

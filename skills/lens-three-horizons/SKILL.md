@@ -19,6 +19,10 @@ Read `docs/lenses.md` first. Its rules are above this skill.
    signal in its name: `git log --since=<written_on> --diff-filter=A --name-only --format= -- predictions answers`. If none makes a
    clearly better point or seed, stop.
 
+**Cards.** Each prediction has one title and one summary for all lenses, in `lenses/cards.json`. When `npm run lenses` says
+"card", read its signals again and rewrite it there, in both languages. Copy a new title to `short` in every lens that uses it.
+Titles are literal. Rule 2 in `docs/lenses.md` says what a card needs.
+
 ## 2. Write the new edition
 
 1. Copy the newest `lenses/three-horizons/<year>-<month>.json` to a file for this month. Change `id` and `written_on`, say who you

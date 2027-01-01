@@ -723,3 +723,9 @@ details summary {
     transition: none !important;
   }
 }
+/* The side of a card already has the line, so here the mark is only for a screen reader. */
+.whose-line {
+  position: absolute;
+  margin: 0;
+  border: 0;
+}

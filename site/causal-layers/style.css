@@ -695,10 +695,14 @@ button.word:hover {
     background: linear-gradient(transparent, rgb(3 30 38 / 0.74) 30px);
   }
   .tag-name.headline {
-    font-size: clamp(23px, 6.2vw, 34px);
+    font-size: clamp(18px, 5.2vw, 30px);
   }
   .tag-name:not(.headline) {
+    width: max-content;
+    max-width: 62vw;
+    white-space: normal;
     font-size: 16px;
+    text-wrap: balance;
   }
   #panel {
     width: 100%;

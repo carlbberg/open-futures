@@ -294,14 +294,14 @@ function paint(): void {
       past
         ? el("span", { class: "deep" }, w.dark)
         : el("span", { class: "legend" }, `${w.legend} ${w.chance}`),
-      el("span", { class: "line" }, w.line),
+      el("span", { class: "line" }, w.lines),
       el(
         "span",
         { class: "method" },
         w.method(cone.method.by, cone.method.year),
       ),
       el("span", { class: "changed" }, w.changed),
-      cone.used_ai && el("span", {}, w.made),
+      el("span", {}, `${w.signal}${cone.used_ai ? ` ${w.made}` : ""}`),
     ),
   );
   if (!plate) intro.append(el("p", { class: "wait", role: "status" }, w.wait));

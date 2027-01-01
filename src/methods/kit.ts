@@ -24,6 +24,13 @@ export interface Edition {
   /** How each prediction stood when this was written. npm run lenses fills it in. */
   seen: Record<string, string>;
 }
+/** What every lens says about one prediction: the same title and the same summary. See lenses/cards.json. */
+export interface Card {
+  title: Words;
+  summary: Words;
+  /** The signals and quotes that the summary takes its facts from. */
+  signals: string[];
+}
 /** The question, who made the method, and what the drawing was tested with. */
 export interface Lens {
   id: string;
@@ -36,10 +43,15 @@ export interface Kept<E extends Edition = Edition, L extends Lens = Lens> {
   lens: L;
   /** From the oldest to the newest. */
   editions: E[];
+  /** By the id of the prediction. All lenses share them. */
+  cards?: Record<string, Card>;
 }
 
 export interface About {
   id: string;
+  /** What a card says about it. Null while nobody has written it. */
+  title: Words | null;
+  summary: Words | null;
   level: Prediction["level"];
   contested: boolean;
   signals_for: number;

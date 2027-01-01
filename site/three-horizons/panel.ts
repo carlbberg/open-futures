@@ -1,5 +1,5 @@
 import { el, out } from "../shared/dom";
-import { known } from "../shared/evidence";
+import { describe, known, mark as line, signals } from "../shared/evidence";
 import type { Lang } from "../shared/lang";
 import { valley, type Item, type Seed } from "./data";
 import { HORIZONS, type Horizon } from "./time";
@@ -83,16 +83,26 @@ export function itemPanel(
   const w = WORDS[lang];
   return [
     el("p", { class: "kicker" }, w.horizons[h].name),
+    line(!x.prediction, lang, x.prediction ? undefined : w.ours),
     el("h2", { tabindex: "-1" }, x.short[lang]),
-    claim(x, lang),
-    mark(x, lang),
-    el("p", { class: "why" }, el("b", {}, w.why), ` ${x.because[lang]}`),
-    more(x, lang),
-    x.prediction && known(x.prediction, lang, false),
-    valley.used_ai && el("small", { class: "made" }, w.made),
+    el(
+      "p",
+      { class: "claim" },
+      describe(x.prediction, lang, x.says, x.because),
+    ),
+    ...(x.seeds ?? []).map(
+      (s) =>
+        s.fact &&
+        el(
+          "p",
+          { class: "signals" },
+          out(s.fact.title[lang] ?? s.fact.title.en, s.fact.url),
+        ),
+    ),
     el(
       "div",
       { class: "acts" },
+      x.prediction && signals(x.prediction, lang),
       button(w.next, acts.next, "main"),
       button(w.close, acts.close),
     ),

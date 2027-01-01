@@ -5,10 +5,10 @@ import type { Zone } from "./data";
 const en = {
   lead: "Move the light over the water, and see which futures stand there.",
   legend:
-    "Bright: we found facts for it. Dim: somebody expects it, and we found no fact yet.",
+    "Bright: we found signals for it. Dim: somebody expects it, and we found no signal yet.",
   chance: "Bright doesn't mean likely. A dim future could come true first.",
   changed:
-    "The classic cone asks how possible or likely a future looks. We changed that, and sort by facts.",
+    "The classic cone asks how possible or likely a future looks. We changed that, and sort by signals.",
   why: "Why it could happen:",
   wait: "The lamp is warming up.",
   drag: "Drag sideways to look around.",
@@ -28,8 +28,8 @@ const en = {
   /** Why it stands where it stands. Each one must be true for every future in its part of the sea. */
   stands: {
     light:
-      "We found at least one fact for it, checked or not. That doesn't make it likely.",
-    edge: "Somebody expects it, and we have no fact for it yet. That doesn't make it unlikely.",
+      "We found at least one signal for it, checked or not. That doesn't make it likely.",
+    edge: "Somebody expects it, and we have no signal for it yet. That doesn't make it unlikely.",
     dark: "It stands in the dark, because it isn't in our records. That doesn't make it impossible.",
   } as Record<Zone, string>,
   change: "What would have to change:",
@@ -51,15 +51,14 @@ const en = {
     "Which futures are good isn't ours to say. This page forgets your choice when you close it.",
   wantText:
     "Which one of these would you want? Look where it stands, and ask yourself:",
-  line: "Solid line: a prediction from our records. Broken line: imagined by us.",
   asText: "Text",
   asSea: "Sea",
   about:
-    "Predictions stand where our facts put them. What stands in the dark is imagined. Nothing here is certain.",
+    "Predictions stand where our signals put them. What stands in the dark is imagined. Nothing here is certain.",
   nearer:
-    "Predictions with at least one fact for them, checked or not. The higher the level, the nearer to the lamp.",
+    "Predictions with at least one signal for them, checked or not. The higher the level, the nearer to the lamp.",
   edgeAbout:
-    "Predictions that somebody expects, and that we have no fact for yet.",
+    "Predictions that somebody expects, and that we have no signal for yet.",
   method: (by: string, year: number) =>
     `The method is the Futures Cone, by ${by.replace(", ", " and ")}. This form is from ${year}.`,
   history:
@@ -76,11 +75,11 @@ const en = {
 const pt: typeof en = {
   lead: "Leve a luz pela água e veja que futuros aparecem.",
   legend:
-    "Luz forte: achamos fatos a favor. Luz fraca: alguém espera, e ainda não achamos nenhum.",
+    "Luz forte: achamos sinais a favor. Luz fraca: alguém espera, e ainda não achamos nenhum.",
   chance:
     "Luz forte não quer dizer provável. Um futuro na luz fraca pode chegar antes.",
   changed:
-    "O cone clássico pergunta se um futuro parece possível ou provável. Nós mudamos isso e separamos pelos fatos.",
+    "O cone clássico pergunta se um futuro parece possível ou provável. Nós mudamos isso e separamos pelos sinais.",
   why: "Por que poderia acontecer:",
   wait: "O farol está acendendo.",
   drag: "Arraste para o lado para olhar em volta.",
@@ -99,8 +98,8 @@ const pt: typeof en = {
   },
   stands: {
     light:
-      "Achamos pelo menos um fato a favor, checado ou não. Isso não quer dizer que seja provável.",
-    edge: "Alguém espera que aconteça, e ainda não achamos um fato a favor. Isso não quer dizer que seja improvável.",
+      "Achamos pelo menos um sinal a favor, checado ou não. Isso não quer dizer que seja provável.",
+    edge: "Alguém espera que aconteça, e ainda não achamos um sinal a favor. Isso não quer dizer que seja improvável.",
     dark: "Está no escuro porque não vem dos nossos registros. Isso não quer dizer que seja impossível.",
   },
   change: "O que teria que mudar:",
@@ -122,15 +121,14 @@ const pt: typeof en = {
     "Não cabe a nós dizer quais futuros são bons. Esta página esquece sua escolha quando você sai.",
   wantText:
     "Qual destes você gostaria de ver acontecer? Veja onde ele está e pergunte a si mesmo:",
-  line: "Linha cheia: previsão dos nossos registros. Linha tracejada: imaginado por nós.",
   asText: "Texto",
   asSea: "Mar",
   about:
-    "Cada previsão fica onde os nossos fatos a colocam. O que está no escuro é imaginado. Nada aqui é certo.",
+    "Cada previsão fica onde os nossos sinais a colocam. O que está no escuro é imaginado. Nada aqui é certo.",
   nearer:
-    "Previsões com pelo menos um fato a favor, checado ou não. Quanto mais alto o nível, mais perto do farol.",
+    "Previsões com pelo menos um sinal a favor, checado ou não. Quanto mais alto o nível, mais perto do farol.",
   edgeAbout:
-    "Previsões que alguém espera ver acontecer, e para as quais ainda não achamos um fato.",
+    "Previsões que alguém espera ver acontecer, e para as quais ainda não achamos um sinal.",
   method: (by, year) =>
     `O método é o Futures Cone (cone de futuros), de ${by.replace(", ", " e ")}. Esta versão é de ${year}.`,
   history:
