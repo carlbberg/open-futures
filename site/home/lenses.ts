@@ -66,10 +66,12 @@ export const LENSES: [Lens, ...Lens[]] = [
       "pt-BR": "O que poderia acontecer?",
     },
     line: {
-      en: "Some futures are likely, and many more are possible. See how far the light reaches, and what it misses.",
+      en: "Move a lighthouse beam over a dark sea. It finds what we have facts for. Then look past it.",
       "pt-BR":
-        "Alguns futuros são prováveis, e muitos outros são possíveis. Veja até onde a luz chega, e o que ela não mostra.",
+        "Leve a luz de um farol pelo mar escuro. Ela mostra para o que temos fatos. Depois, olhe além dela.",
     },
+    href: "./futures-cone/",
+    state: { en: "Open, first draft", "pt-BR": "Aberta, em rascunho" },
     fog: ["#0a1130", "#26306a"],
     dark: true,
     roam: [1.2, 0.5, 0.6],

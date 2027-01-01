@@ -2,14 +2,14 @@
 
 > **This is our own reading, not evidence.** It asks what could happen at all. The light is what we have found facts for, and not what is likely. This edition is a draft.
 
-Edition 2026-12. The method is [Futures Cone](<https://thevoroscope.com/2017/02/24/the-futures-cone-use-and-history/>), by Trevor Hancock and Clement Bezold, extended by Joseph Voros, from 1994. A line with a link and a level is one of our predictions. The others are only here.
+Edition 2026-12. The method is [Futures Cone](<https://thevoroscope.com/2017/02/24/the-futures-cone-use-and-history/>), by Trevor Hancock, Clement Bezold, from 1994. A line with a link and a level is one of our predictions. The others are only here.
 
 ## In the light
 
 Predictions with at least one fact for them. The higher the level, the nearer to the lamp.
 
 - **AI before the doctor.** For common illnesses, people see AI first and not a doctor. _Why:_ A phone answers in the middle of the night. Most clinics don't. ([Visits without doctor](<../predictions/visits-without-doctor.md>), early signs)
-- **A first job is hard to get.** Companies hire far fewer beginners for office jobs. _Why:_ The simple tasks that beginners learn from may be the first ones that AI does. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs)
+- **Fewer first jobs.** Companies hire far fewer beginners for office jobs. _Why:_ The simple tasks that beginners learn from may be the first ones that AI does. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs)
 - **Childhood without a feed.** More countries ban social media for children. _Why:_ When one country says no, it may get easier for the next one. ([No social media under 15](<../predictions/no-social-media-under-15.md>), early signs)
 - **A walk on prescription.** Doctors prescribe a club, a walk or a visit, and the health service pays. _Why:_ Loneliness can make people ill, and no pill keeps you company. ([Doctors prescribe company](<../predictions/doctors-prescribe-company.md>), speculative)
 

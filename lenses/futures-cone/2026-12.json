@@ -23,8 +23,8 @@
       "id": "first-job",
       "prediction": "fewer-first-jobs",
       "short": {
-        "en": "A first job is hard to get",
-        "pt-BR": "Primeiro emprego é raridade"
+        "en": "Fewer first jobs",
+        "pt-BR": "Menos primeiros empregos"
       },
       "because": {
         "en": "The simple tasks that beginners learn from may be the first ones that AI does.",
