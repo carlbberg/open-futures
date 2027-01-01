@@ -82,7 +82,28 @@ def spar(points, profile, material, name="spar", worn=.02, seed=0, step=.12):
             q = p[i] + (side[i] * a + other[i] * b) * end; q0 = Vector((q[0] + seed, q[1], q[2])); o = side[i] * a + other[i] * b; o /= np.linalg.norm(o) + 1e-9
             v.append(q + o * (worn * 1.6 * noise.noise(q0 * 2.3) + worn * noise.noise(q0 * 8) + worn * .8 * max(0, noise.noise(q0 * 17))))
     f = [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k) for i in range(len(p) - 1) for k in range(n)] + [tuple(range(n)), tuple(range((len(p) - 1) * n, len(p) * n))]
-    m = bpy.data.meshes.new(name); m.from_pydata([tuple(x) for x in v], [], f); m.materials.append(material); o = bpy.data.objects.new(name, m); bpy.context.scene.collection.objects.link(o); m.shade_smooth(); return o
+    m = bpy.data.meshes.new(name); m.from_pydata([tuple(x) for x in v], [], f); m.materials.append(material); o = bpy.data.objects.new(name, m); bpy.context.scene.collection.objects.link(o); m.shade_smooth()
+    ring = np.r_[0, np.cumsum([math.dist(profile[k], profile[(k + 1) % n]) for k in range(n)])]; u = m.uv_layers.new(); at = 0
+    for poly in m.polygons:
+        q = list(poly.vertices); side_ = len(q) == 4 and poly.index < (len(p) - 1) * n
+        for j, (loop, x) in enumerate(zip(poly.loop_indices, q)):
+            i, k = divmod(x, n); u.data[loop].uv = (t[i] + seed * .37, ring[k + 1 if side_ and j in (1, 2) and k == 0 and poly.index % n == n - 1 else k] + seed * .61) if side_ else (profile[k][0], profile[k][1])
+    return o
+
+def smooth(points, n=70):
+    """More points on the same bend, so that a rib is bent and not broken."""
+    p = np.array(points, float); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; t = np.linspace(0, d[-1], n); q = np.stack([np.interp(t, d, p[:, k]) for k in range(3)], -1)
+    for _ in range(int(n / len(p) * 2)): q[1:-1] = (q[:-2] + 2 * q[1:-1] + q[2:]) / 4
+    return q
+
+def grain(things, metres=1.2):
+    """Lays the picture of the wood along each timber, as it grew, and not across it."""
+    for m in {m for o in things for m in o.data.materials}:
+        n, l = m.node_tree.nodes, m.node_tree.links; at = n.new("ShaderNodeUVMap"); mp = next(x for x in n if x.type == "MAPPING")
+        for k in list(mp.inputs["Vector"].links): l.remove(k)
+        l.new(at.outputs[0], mp.inputs["Vector"])
+        for t in n:
+            if t.type == "TEX_IMAGE": t.projection = "FLAT"
 
 def round_(r, n=24): return [(r * math.cos(a), r * math.sin(a)) for a in np.linspace(0, math.tau, n, endpoint=False)]
 def square(w, h, per=5):
@@ -144,29 +165,97 @@ rust = lambda: surface("rusty_metal_02", "1k", 1.6)
 
 # ---------- 1. The surface: what people say floats here ----------
 
+def through(u, v, far=None):
+    """A point that the camera sees at u, v on the picture (from the top left, 0 to 1): `far` metres away, or else where that line meets the surface."""
+    c = bpy.context.scene.camera; f = c.data.sensor_width / c.data.lens / max(W, H); bpy.context.view_layer.update()
+    d = (c.matrix_world.to_quaternion() @ Vector(((u - .5) * W * f, (.5 - v) * H * f, -1))).normalized(); return c.location + d * (far or -c.location.z / d.z)
+
+def boat(long=6.4, wide=2.1, deep=.95, strakes=9):
+    """A wooden boat of planks that overlap, as somebody sees it from below. It points along x, and 0 is where the water is."""
+    paint = [surface("dark_wooden_planks", "2k", 2.6, bump=.5, tint=t) for t in ((5.2, 1.5, 1.0), (8.6, 8.8, 8.0), (1.0, 3.8, 5.0))]
+    half = lambda u: wide / 2 * max(0., 1 - abs(u) ** (2.3 if u > 0 else 4.2)) ** .8 * (1 if u > 0 else 1 - .25 * u * u); keel = lambda u: -deep * .62 * (1 - .75 * max(0, u) ** 4 - .25 * max(0, -u) ** 5); made = []
+    def skin(u, k):
+        """k is 0 at the keel and 1 at the edge."""
+        t = k * math.pi / 2; return half(u) * math.sin(t) ** .85, keel(u) + (deep * (.38 + .16 * u * u) - keel(u)) * (1 - math.cos(t)) ** .92
+    us = np.linspace(-.97, .995, 90)
+    for side in (-1, 1):
+        for i in range(strakes):
+            v, f = [], []; lo, hi = i / strakes, (i + 1) / strakes + .012
+            for u in us:
+                for k, out in ((lo, .024), (lo + .002, .030), ((lo + hi) / 2, .018), (hi, .002)):
+                    y, z = skin(u, max(k, .004)); y2, z2 = skin(u, max(k, .004) + .02); n = np.array((z2 - z, -(y2 - y))) ; n = n / (np.linalg.norm(n) + 1e-6) * (1 if n[1] < 0 else -1)
+                    v.append((u * long / 2, side * max(0, y + n[0] * out * (half(u) > .05)), z + n[1] * out))
+            f = [(a * 4 + b, a * 4 + b + 1, a * 4 + b + 5, a * 4 + b + 4) for a in range(len(us) - 1) for b in range(3)]
+            m = bpy.data.meshes.new("strake"); m.from_pydata(v, [], f); m.materials.append(paint[0 if i < strakes - 4 else 1 if i == strakes - 4 else 2])
+            map_ = m.uv_layers.new()
+            for l in m.loops: a, b = divmod(l.vertex_index, 4); map_.data[l.index].uv = (us[a] * long / 2 + i * .83 + side, 2.6 * (.055 + .109 * ((i * 4 + (side > 0)) % 9) + (b / 3 - .5) * .07))
+            o = bpy.data.objects.new("strake", m); bpy.context.scene.collection.objects.link(o); o.location.z = 0; m.shade_smooth(); m.set_sharp_from_angle(angle=.5); made.append(o)
+    made.append(spar([(u * long / 2, 0, keel(u) - .05) for u in np.linspace(-.97, .9, 30)], square(.07, .15), paint[0], "keel", .006)); made.append(spar([(u * long / 2, 0, keel(u) - .02) for u in np.linspace(.88, 1.0, 12)] + [(long / 2 * 1.02, 0, .5)], square(.07, .12), paint[0], "stem", .006))
+    made.append(spar([(-long * .5 - .13, 0, z) for z in np.linspace(.4, -.56, 9)], square(.04, .30), paint[1], "rudder", .006))
+    grain(made); old(made, coat=(.20, .24, .12), much=.22, dust=0, fine=2.2); return made
+
+def newspaper(seed):
+    """Columns, a large line and a picture, and not one letter: nobody should be able to read a headline that we made up."""
+    r = np.random.default_rng(seed); h, w = 1024, 720; a = np.ones((h, w, 3), np.float32) * np.array((.86, .82, .72), np.float32) * (1 + r.normal(0, .012, (h, w, 1))); ink = np.array((.10, .10, .11), np.float32)
+    def bar(x, y, long, thick, dark=.85): a[int(y):int(y + thick), int(x):int(x + long)] = a[int(y):int(y + thick), int(x):int(x + long)] * (1 - dark) + ink * dark
+    def line(x, y, wide, thick, dark):
+        e = x
+        while e < x + wide - thick: n = thick * r.uniform(1.2, 5); bar(e, y, min(n, x + wide - e), thick, dark * r.uniform(.8, 1)); e += n + thick * .55
+    bar(40, 92, 640, 3); line(150, 40, 420, 34, .8); y = 118
+    for _ in range(r.integers(1, 3)): line(40, y, r.uniform(430, 640), 40, .92); y += 62
+    cols = int(r.integers(3, 5)); cw = 640 / cols; pic = r.integers(0, cols - 1); ph = r.integers(190, 300)
+    for c in range(cols):
+        yy = y + 14
+        if pic <= c < pic + 2:
+            if c == pic: g = np.cumsum(np.cumsum(r.normal(0, 1, (ph, int(cw * 2 - 14))), 0), 1); g = (g - g.min()) / np.ptp(g); a[yy:yy + ph, int(40 + c * cw):int(40 + c * cw) + g.shape[1]] *= (.18 + .6 * g)[..., None]
+            yy += ph + 16
+        while yy < h - 50:
+            line(40 + c * cw, yy, cw - 14 if r.random() > .12 else (cw - 14) * r.uniform(.2, .8), 5, .62); yy += 11
+    i = bpy.data.images.new(f"news{seed}", w, h); px = np.ones((h, w, 4), np.float32); px[..., :3] = np.clip(a[::-1], 0, 1); i.pixels.foreach_set(px.ravel()); i.pack(); return i
+
+def sheet(seed, size=.5, curl=.12, spread=True):
+    """A sheet of wet paper. Light goes through it, so it glows when the sun is behind it."""
+    r = np.random.default_rng(seed); w, h = size * (1.42 if spread else .71), size; nx, ny = 44, 32; v, f, uv = [], [], []; p1, p2, p3 = r.uniform(0, 6, 3)
+    for j in range(ny):
+        for i in range(nx):
+            x, y = i / (nx - 1) - .5, j / (ny - 1) - .5; fold = .10 * abs(x) if spread else 0
+            z = size * (fold + curl * (math.sin(x * 5 + y * 2.2 + p1) * .55 + 1.7 * (x * math.cos(p2) + y * math.sin(p2)) ** 2 + .35 * math.sin(y * 7 - x * 3 + p3) + 1.6 * max(0, x + y - .55)))
+            v.append((x * w, y * h, z)); uv.append(((x + .5) * (2 if spread else 1), y + .5))
+    f = [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)]
+    m = bpy.data.meshes.new("sheet"); m.from_pydata(v, [], f); u = m.uv_layers.new(); [setattr(u.data[l.index], "uv", uv[l.vertex_index]) for l in m.loops]; m.shade_smooth()
+    k = bpy.data.materials.new("paper"); k.use_nodes = True; n, l = k.node_tree.nodes, k.node_tree.links; n.clear(); t = n.new("ShaderNodeTexImage"); t.image = newspaper(seed)
+    d, tr, mix, out = n.new("ShaderNodeBsdfDiffuse"), n.new("ShaderNodeBsdfTranslucent"), n.new("ShaderNodeMixShader"), n.new("ShaderNodeOutputMaterial"); mix.inputs[0].default_value = .62
+    l.new(t.outputs[0], d.inputs[0]); l.new(t.outputs[0], tr.inputs[0]); l.new(d.outputs[0], mix.inputs[1]); l.new(tr.outputs[0], mix.inputs[2]); l.new(mix.outputs[0], out.inputs[0]); m.materials.append(k)
+    o = bpy.data.objects.new("sheet", m); b = bpy.data.collections.new("sheet"); b.objects.link(o); return b
+
+def waterline(things):
+    """Cuts everything off where the water ends. What is above it can only be seen through the ripples."""
+    bpy.context.view_layer.update(); deps = bpy.context.evaluated_depsgraph_get()
+    for e in things:
+        for o, at in ([(o, e.matrix_world @ o.matrix_world) for o in e.instance_collection.objects] if e.type == "EMPTY" else [(e, e.matrix_world.copy())]):
+            m = bpy.data.meshes.new_from_object(o.evaluated_get(deps)) if e.type != "EMPTY" else o.data.copy(); m.transform(at); k = bmesh.new(); k.from_mesh(m)
+            bmesh.ops.bisect_plane(k, geom=k.verts[:] + k.edges[:] + k.faces[:], plane_co=(0, 0, -.004), plane_no=(0, 0, 1), clear_outer=True); k.to_mesh(m); k.free(); q = bpy.data.objects.new(o.name, m); bpy.context.scene.collection.objects.link(q)
+        bpy.data.objects.remove(e)
+
 def one():
-    ship = model("ship_pinnace"); hull = [o for o in ship.objects if o.name.startswith("wdg") or "sail" in o.name.lower()]
-    for o in hull: ship.objects.unlink(o)
-    old([ship], coat=(.12, .13, .08), much=.75, dust=0, fine=.7)
-    place(ship, (-3.9, 8.6, .15) if not TALL else (-2.0, 9.4, .15), turn=2.28 if not TALL else 2.5, scale=.42, tilt=(.03, .06))
-    buoy = model("ocean_buoy"); old([buoy], coat=(.10, .12, .05), much=.55, dust=0, fine=3); at = (4.0, 7.4) if not TALL else (1.75, 7.6)
-    place(buoy, (*at, -.02), turn=.6, scale=1.25, tilt=(.10, -.12)); chain((at[0] - .1, at[1], -1.0), (at[0] + .8, at[1] + 1.2, -9.5), .19, rust(), 0)
-    ring = model("lifebuoy"); place(ring, (1.5, 5.1, -.04) if not TALL else (.35, 4.6, -.04), turn=.5, tilt=(math.pi / 2 - .22, .1), scale=1.05)
-    for i, (part, x, y, t) in enumerate((("burgundy", .55, 6.3, .9), ("alsace", 2.6, 4.6, 2.2))):
-        if TALL: x, y = ((-.55, 5.4), (1.0, 6.4))[i]
-        place(model("wine_bottles_01", part=f"wine_bottles_01_{part}"), (x, y, -.1), turn=t, tilt=(1.15, .3), scale=1.0)
-    names = parts("postcard_set_01"); spots = [(.3, 4.5), (-.4, 5.2), (1.2, 3.9), (3.3, 6.0), (2.0, 7.4), (2.7, 6.9), (.9, 8.6), (-.2, 7.4), (3.0, 9.6), (5.4, 8.2), (1.7, 11), (4.4, 11.5)]
-    for i, (x, y) in enumerate(spots):
-        if TALL: x *= .55
-        z, tilt = (-.02, (math.pi / 2 + rnd.normal(0, .08), rnd.normal(0, .08))) if i % 3 else (-.3 - .12 * i, (rnd.uniform(.5, 2.4), rnd.uniform(-.6, .6)))
-        place(model("postcard_set_01", part=names[(i * 3 + 1) % len(names)]), (x, y, z), turn=rnd.uniform(0, 6.3), tilt=tilt, scale=2.1)
-    dome(1.0, .42, .10); sun = light("SUN", (0, 0, 9), 4.2, look=(-1.6, -2.2, 0), radius=.03)
-    sun.rotation_euler = Vector((-.30, -.60, -1)).to_track_quat("-Z", "Y").to_euler()
     if TALL: camera((0, 0, -5.4), (.05, 6, -2.1), lens=25)
     else: camera((0, 0, -5.5), (.1, 6, -.55), lens=23)
-    # Nothing above the water is seen from below: the page draws the surface itself.
-    lid = ground(lambda x, y: 0 * x, x=(-400, 400), y=(-50, 900), steps=(2, 2), material=plain("lid", (0, 0, 0), 1), name="lid")
-    for k in ("diffuse", "glossy", "transmission", "volume_scatter", "shadow"): setattr(lid, f"visible_{k}", False)
+    made = boat(); hold = bpy.data.objects.new("boat", None); bpy.context.scene.collection.objects.link(hold)
+    for o in made: o.parent = hold
+    hold.location = (*through(*((.235, .31) if not TALL else (.20, .33))).xy, 0); hold.rotation_euler = (.07, -.02, -.42 if not TALL else -.75); hold.scale = (1,) * 3 if not TALL else (.9,) * 3; cutting = list(made)
+    buoy = model("ocean_buoy"); old([buoy], coat=(.10, .12, .05), much=.3, dust=0, fine=3); at = through(*((.885, .30) if not TALL else (.88, .40)))
+    cutting.append(place(buoy, (at.x, at.y, -.02), turn=.6, scale=1.0, tilt=(.10, -.12))); chain((at.x - .1, at.y, -.8), (at.x + .8, at.y + 1.2, -9.5), .16, rust(), 0)
+    at = through(*((.655, .29) if not TALL else (.56, .20))); cutting.append(place(model("lifebuoy"), (at.x, at.y, -.05), turn=.5, tilt=(math.pi / 2 - .16, .1), scale=1.0))
+    # Where each sheet is on the picture, how far away, how it turns, and how large it is.
+    far = [(.47, .17, 5.6, (.5, .3, .6), .62), (.80, .13, 5.2, (-.4, .5, 2.4), .56), (.475, .385, 4.6, (.9, -.35, 1.2), .50), (.955, .60, 4.3, (1.1, .2, .4), .48), (.70, .58, 6.4, (.8, .7, 2.9), .50), (.37, .55, 7.5, (.4, -.8, .2), .5), (.89, .86, 6.5, (1.2, .4, 1.9), .5), (.48, .93, 5.6, (.7, -.5, 4.0), .46)]
+    if TALL: far = [(.30, .13, 5.4, (.5, .3, .6), .52), (.80, .11, 5.4, (-.4, .5, 2.4), .46), (.80, .30, 4.6, (.9, -.35, 1.2), .42), (.36, .34, 4.9, (1.0, .2, .4), .40), (.62, .52, 6.4, (.8, .7, 2.9), .5), (.2, .6, 6.4, (.4, -.8, .2), .46), (.85, .74, 6.5, (1.2, .4, 1.9), .5), (.4, .86, 5.6, (.7, -.5, 4.0), .46)]
+    for i, (u, v, d, (x, y, z), size) in enumerate(far): place(sheet(i + 3, size * 1.25, .16, i % 3 != 2), through(u, v, d), z, 1, (x, y))
+    # A few lie flat on top, further out.
+    for i, (u, v) in enumerate(((.57, .33), (.76, .385), (.43, .29), (.68, .42), (.53, .425)) if not TALL else ((.45, .27), (.70, .33), (.9, .25))):
+        at = through(u, v); cutting.append(place(sheet(i + 20, .62, .05, i % 2 == 0), (at.x, at.y, -.07), rnd.uniform(0, 6), 1, (rnd.normal(0, .05), rnd.normal(0, .05))))
+    waterline(cutting); dome(1.0, .46, .20); sun = light("SUN", (0, 0, 9), 4.2, look=(-1.6, -2.2, 0), radius=.03)
+    sun.rotation_euler = Vector((-.30, -.60, -1)).to_track_quat("-Z", "Y").to_euler()
+    s = bpy.context.scene; s.render.film_transparent = True; s.render.image_settings.color_mode = "RGBA"
     return {"sky": ["sky"], "sun": [sun]}, 2.2
 
 # ---------- 2. The systems: what people built, on the floor of a harbour ----------
@@ -217,13 +306,14 @@ def two():
 
 def three():
     bed = seabed(lambda x, y: .8 * waves(x * .5, y * .5) + ripples(x, y) * 1.5, (-110, 110), (-4, 160), (640, 620), surface("coast_sand_03", "2k", 5, tint=(.9, .9, .86)))
-    head, king, horse = model("marble_bust_01", "2k"), model("gothic_statue", "2k"), model("horse_statue_01")
-    old([head], coat=(.17, .19, .12), much=.5, dust=.75, metal=0, fine=.55); old([king], coat=(.14, .24, .20), much=.95, dust=.6, metal=.15, fine=.6); old([horse], much=.8, dust=.7, metal=0, fine=.5)
+    head, king, tusker = model("marble_bust_01", "2k"), model("gothic_statue", "2k"), model("carved_wooden_elephant", "2k")
+    old([head], coat=(.17, .19, .12), much=.5, dust=.75, metal=0, fine=.55); old([king], coat=(.14, .24, .20), much=.95, dust=.6, metal=.15, fine=.6); old([tusker], coat=(.15, .22, .17), much=.5, dust=.7, metal=0, fine=.45)
     x, y = (6.2, 15) if not TALL else (2.2, 15.5); place(head, (x, y, bed(x, y) - 3.4), turn=-.80, scale=27, tilt=(.05, .10))
-    x, y = (-3.6, 27) if not TALL else (-5.0, 27); place(king, (x, y, bed(x, y) - 1.2), turn=.7, scale=9.4, tilt=(-.02, -.05))
-    x, y = (27, 52) if not TALL else (14, 60); place(horse, (x, y, bed(x, y) - 2), turn=2.4, scale=80, tilt=(.02, .06))
+    # Carved by hand, far from where the head comes from, and just as large. It stands, and it lifts its trunk.
+    x, y = (-.9, 26) if not TALL else (-4.2, 27); lo, hi = bounds(tusker); place(tusker, (x, y, bed(x, y) - .7), turn=-.55, scale=9.6 / (hi - lo)[2], tilt=(0, .02))
+    x, y = (-17, 42) if not TALL else (13, 52); place(king, (x, y, bed(x, y) - 1.4), turn=.7, scale=9.4, tilt=(-.02, -.05))
     whale = cut("bronze_whale_statue", lambda x, y, z: z > .47); old([whale], coat=(.05, .055, .06), much=1.2, dust=0, metal=0, fine=.3); lo, hi = bounds(whale); print("whale", lo, hi)
-    place(whale, (3.4, 40, 14.5) if not TALL else (1.5, 40, 20), turn=1.9, scale=9, tilt=(-.25, .12))
+    place(whale, (6.5, 44, 17.5) if not TALL else (1.5, 40, 20), turn=1.9, scale=9, tilt=(-.25, .12))
     rocks = [model("namaqualand_boulder_02"), model("boulder_01")]; old(rocks, much=.7, dust=.8, fine=.6)
     for x, y, s in [(-1.2, 9, 1.4), (4.2, 11, 2.2), (-10, 12, 2.4), (2.6, 18, 2.2), (12.5, 17, 3.4), (-14, 24, 5), (17, 30, 5)] + [(rnd.uniform(-60, 60), rnd.uniform(38, 120), rnd.uniform(3, 8)) for _ in range(26)]:
         place(rocks[rnd.integers(2)], (x * (.55 if TALL and y < 14 else 1), y, bed(x, y) - .2 * s), rnd.uniform(0, 6), s, tuple(rnd.normal(0, .1, 2)))
@@ -245,15 +335,15 @@ def four():
         y = 4.4 + i * 1.75; k = 1 - .055 * i
         for side in (-1, 1):
             broken = rnd.uniform(.55, 1.0) if i not in (1, 2, 4) else 1
-            a = np.linspace(0, broken * 1.45, 12); pts = [(side * wide * k * math.sin(min(t, 1.62)) * (1.02 if t < 1.2 else 1) + rnd.normal(0, .015), y + .05 * math.sin(t * 3 + i), -.35 + high * k * (1 - math.cos(t)) * 1.18) for t in a]
-            k2 = rnd.uniform(.88, 1.12); spar(pts, square(.27 * k2, .22 * k2), wood, "rib", .035, i * 5 + side)
-    spar([(.05, y, bed(0, y) + .02 - .3 * max(0, 9.5 - y) ** .5) for y in np.linspace(7.6, 26, 9)], square(.38, .3), wood, "keel", .04)
-    for z, s in ((1.2, 1), (2.6, 1), (1.7, -1), (.8, -1)): spar([(s * wide * (1 - .032 * (y - 4)) * math.sin(math.acos(max(-1, 1 - (z + .35) / (high * 1.18)))) , y, z - .02 * y) for y in np.linspace(6.2 + z, 22, 8)], square(.07, .3), wood, "plank", .02, z * 9)
-    old([o for o in bpy.data.objects if o.name.startswith(("rib", "keel", "plank"))], coat=(.17, .16, .11), much=.7, dust=.8, fine=2)
+            a = np.linspace(0, broken * 1.45, 70); pts = [(side * wide * k * math.sin(min(t, 1.62)) * 1.01, y + .05 * math.sin(t * 3 + i), -.35 + high * k * (1 - math.cos(t)) * 1.18) for t in a]
+            k2 = rnd.uniform(.88, 1.12); spar(pts, square(.27 * k2, .22 * k2), wood, "rib", .010, i * 5 + side)
+    spar(smooth([(.05, y, bed(0, y) + .02 - .3 * max(0, 9.5 - y) ** .5) for y in np.linspace(7.6, 26, 9)]), square(.38, .3), wood, "keel", .014)
+    for z, s in ((1.2, 1), (2.6, 1), (1.7, -1), (.8, -1)): spar(smooth([(s * wide * (1 - .032 * (y - 4)) * math.sin(math.acos(max(-1, 1 - (z + .35) / (high * 1.18)))) , y, z - .02 * y) for y in np.linspace(6.2 + z, 22, 8)]), square(.07, .3), wood, "plank", .008, z * 9)
+    timbers = [o for o in bpy.data.objects if o.name.startswith(("rib", "keel", "plank"))]; grain(timbers); old(timbers, coat=(.17, .16, .11), much=.45, dust=.8, fine=2)
     urn, jug, brass, pot = model("antique_ceramic_vase_01", "2k"), model("jug_01"), model("brass_vase_01"), model("ceramic_vase_01")
-    old([urn], coat=(.17, .16, .11), much=.42, dust=.9, fine=3); old([brass], coat=(.12, .20, .16), much=.85, dust=.7, metal=.5, fine=8); old([pot, jug], coat=(.22, .19, .13), much=1.1, dust=.9, fine=6)
+    old([urn], coat=(.17, .16, .11), much=.1, dust=.9, fine=3); old([brass], coat=(.12, .20, .16), much=.85, dust=.7, metal=.5, fine=8); old([pot, jug], coat=(.22, .19, .13), much=1.1, dust=.9, fine=6)
     big = (.12, 6.3) if not TALL else (.0, 6.6); place(urn, (*big, bed(*big) - .22), turn=.5, scale=3.0, tilt=(.10, .20))
-    for b, x, y, s, t in ((pot, -.55, 5.2, 1.5, (1.35, .2)), (urn, 1.25, 7.5, 1.7, (.1, -.35)), (brass, -.62, 6.9, 1.5, (-.12, .16)), (pot, .95, 5.35, 1.15, (.1, .25)), (urn, -1.75, 8.2, 2.1, (1.2, .5)), (pot, 1.9, 9.4, 2.0, (.1, .2)), (brass, 1.0, 4.75, .85, (1.4, .3))):
+    for b, x, y, s, t in ((pot, -.55, 5.2, 1.5, (1.35, .2)), (urn, 1.25, 7.5, 1.7, (.1, -.35)), (brass, -.72, 6.7, 1.5, (1.42, .25)), (pot, .95, 5.35, 1.15, (.1, .25)), (urn, -1.75, 8.2, 2.1, (1.2, .5)), (pot, 1.9, 9.4, 2.0, (.1, .2)), (brass, 1.0, 4.75, .85, (1.4, .3))):
         if TALL: x *= .72
         place(b, (x, y, bed(x, y) - .06 * s), rnd.uniform(0, 6), s, t)
     face = model("marble_bust_01", "2k"); old([face], coat=(.2, .18, .13), much=.8, dust=.95, metal=0, fine=2.5); x, y = (-1.75, 5.6) if not TALL else (-1.15, 6.0); place(face, (x, y, bed(x, y) - .55), turn=.75, scale=2.7, tilt=(-.22, -.42))
@@ -278,12 +368,16 @@ print("polygons", sum(len(o.data.polygons) for o in bpy.data.objects if o.type =
 
 raw = OUT / f"raw-{STATION}{'t' if TALL else ''}"; shoot_lights(raw, groups)
 s = bpy.context.scene; s.render.resolution_x, s.render.resolution_y = 2 * W, 2 * H; far = shoot_depth(raw / "far.exr")
-if STATION == 1:
-    # The lid is where the water ends. There the page looks at the sky.
-    c = s.camera; m = np.array(c.matrix_world); f = c.data.sensor_width / c.data.lens / max(W, H); yy, xx = np.mgrid[0:2 * H, 0:2 * W]
-    ray = np.stack([(xx + .5 - W) * f / 2, -(yy + .5 - H) * f / 2, -np.ones_like(xx, float)], -1) @ m[:3, :3].T; z = m[2, 3] + ray[..., 2] * far; far = np.where(np.abs(z) < .004, 1e10, far)
 HAZE = {1: .055, 2: .055, 3: .022, 4: .06}[STATION]
-clear = np.exp(-far * HAZE).reshape(H, 2, W, 2).mean((1, 3)); half = np.minimum.reduce([far[a::4, b::4] for a in range(4) for b in range(4)])
+clear = np.exp(-far * HAZE).reshape(H, 2, W, 2).mean((1, 3))
+if STATION == 1:
+    # Nothing stands behind the things up here, so the page needs to know how much of each point they cover.
+    def cover(path): i = bpy.data.images.load(str(path)); a = np.empty(i.size[0] * i.size[1] * i.channels, np.float32); i.pixels.foreach_get(a); return a.reshape(i.size[1], i.size[0], i.channels)[::-1, :, 3].copy()
+    clear = cover(raw / "sky.exr")
+    # Under a flat angle the surface is a mirror. This is what it shows: the same things, from a camera as high above the water as ours is below.
+    c = s.camera; keep = c.matrix_world.copy(); d = keep.to_quaternion() @ Vector((0, 0, -1)); s.render.resolution_x, s.render.resolution_y = W // 2, H // 2; c.location.z *= -1; c.rotation_euler = Vector((d.x, d.y, -d.z)).to_track_quat("-Z", "Y").to_euler()
+    shoot_lights(raw / "mirror", {"all": [x for v in groups.values() for x in v]}); mirror = linear(raw / "mirror/all.exr")[::-1]; away = shoot_depth(raw / "mirror/far.exr")[::-1]; mirror_clear = cover(raw / "mirror/all.exr")[::-1] * np.exp(-np.minimum(away, 60) * HAZE); c.matrix_world = keep
+half = np.minimum.reduce([far[a::4, b::4] for a in range(4) for b in range(4)])
 fine = far[2::4, 2::4]; light_ = {k: linear(raw / f"{k}.exr") for k in groups}
 np.savez_compressed(raw / "all.npz", clear=clear.astype(np.float16), half=half.astype(np.float32), fine=fine.astype(np.float32), **{k: v.astype(np.float16) for k, v in light_.items()})
 if FINAL:
@@ -291,10 +385,11 @@ if FINAL:
     to = Path(__file__).parent.parent / "causal-layers/place"; name = f"{STATION}{'t' if TALL else ''}"; q = {1: 80, 2: 78, 3: 78, 4: 80}[STATION]
     white = {k: max(.02, float(np.percentile(v[clear > .02], 99.8))) for k, v in light_.items()}
     for k, v in light_.items(): pack({k: v}, to, name, quality=q, white=white[k])
+    if STATION == 1: white["mirror"] = max(.02, float(np.percentile(mirror[mirror_clear > .05], 99))); pack({"mirror": mirror}, to, name, quality=70, white=white["mirror"]); Image.fromarray((np.clip(mirror_clear, 0, 1) * 255).astype(np.uint8)).save(to / f"{name}-mirrored.webp", quality=80, method=6)
     pack_depth(half, to, name, near=near); a = clear * 255 + np.random.default_rng(2).uniform(-.5, .5, clear.shape)
     Image.fromarray(np.clip(a + .5, 0, 255).astype(np.uint8)).save(to / f"{name}-clear.webp", quality=88, method=6)
     # The net of light needs to know exactly where the ground is, so here near / distance has twelve bits: eight in red and four in green.
-    if STATION in (2, 3):
+    if STATION < 4:
         v = np.clip(near / fine * 4095 + .5, 0, 4095).astype(np.uint16); Image.fromarray(np.stack([(v >> 4), (v & 15) * 17, v * 0], -1).astype(np.uint8)).save(to / f"{name}-exact.webp", lossless=True, quality=100, method=6)
     # The page needs the camera too, to know where on the ground the light moves.
     c = s.camera; sun = next((o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "SUN"), None); ahead = c.matrix_world.to_quaternion() @ Vector((0, 0, -1))

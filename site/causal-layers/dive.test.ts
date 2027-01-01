@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { layers } from "./data";
-import { BOTTOM, Steps, layerOf, rest, thingsIn, waterAt } from "./dive";
+import {
+  BOTTOM,
+  Pace,
+  Steps,
+  Swim,
+  layerOf,
+  rest,
+  thingsIn,
+  waterAt,
+} from "./dive";
 import { WORDS } from "./words";
 
 describe("going down and up", () => {
@@ -24,6 +33,59 @@ describe("going down and up", () => {
     for (let t = 0; t < 1200; t += 16) sum += steps.take(30, t);
     expect(sum).toBe(1);
     expect(steps.take(-60, 2000)).toBe(-1);
+  });
+
+  /** What a trackpad sends: a hold, and then a long tail that gets weaker. */
+  const swipe = (strong: number, hold: number, from = 0): [number, number][] =>
+    Array.from({ length: 250 }, (_, i): [number, number] => [
+      from + i * 16,
+      Math.round(strong * Math.exp(-Math.max(0, i * 16 - hold) / 325)),
+    ]).filter(([, d]) => d > 0);
+  const count = (all: [number, number][]): number => {
+    const steps = new Steps();
+    return all.reduce((n, [t, d]) => n + steps.take(d, t), 0);
+  };
+  it("takes a swipe with a long tail as one step, and two flicks as two", () => {
+    for (const strong of [15, 60, 160, 240])
+      for (const hold of [100, 500])
+        expect(
+          count(swipe(strong, hold)),
+          `${String(strong)} ${String(hold)}`,
+        ).toBe(1);
+    for (const gap of [700, 1000])
+      expect(
+        count([
+          ...swipe(60, 80).filter(([t]) => t < gap),
+          ...swipe(60, 80, gap),
+        ]),
+      ).toBe(2);
+    // A wheel that somebody turns without a stop is one movement too.
+    expect(
+      count(
+        Array.from({ length: 28 }, (_, i): [number, number] => [i * 90, 100]),
+      ),
+    ).toBe(1);
+  });
+
+  it("starts slowly, ends slowly, and never goes past", () => {
+    const swim = new Swim();
+    const way = [0];
+    for (let i = 0; i < 300; i++) way.push(swim.on(way.at(-1) ?? 0, 1, 1 / 60));
+    const at = (i: number): number => way[i] ?? 0;
+    expect(at(1) - at(0)).toBeLessThan((at(25) - at(24)) / 3);
+    expect(Math.max(...way)).toBeLessThanOrEqual(1);
+    expect(way.at(-1)).toBe(1);
+  });
+
+  it("keeps softer pictures only when they help", () => {
+    const run = (dt: (sharp: number) => number): number => {
+      const pace = new Pace(1.5);
+      for (let i = 0; i < 1000; i++) pace.take(dt(pace.sharp));
+      return pace.sharp;
+    };
+    expect(run(() => 1 / 60)).toBe(1.5);
+    expect(run(() => 1 / 30)).toBe(1.5);
+    expect(run((s) => 0.02 * s * s)).toBeLessThan(1.3);
   });
 
   it("takes a wheel that clicks slowly as one step for each click", () => {

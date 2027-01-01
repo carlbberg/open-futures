@@ -8,13 +8,13 @@ interface Layer {
   who: string;
 }
 const en = {
-  lead: "A headline only floats on top. Pick one, and dive to the story that holds it up.",
+  lead: "Pick a headline and dive to the story underneath. Then change the story, and see what floats up.",
   about:
     "Some of this is a prediction from our records. The rest is imagined. Nothing here is certain.",
   layers: [
     {
       name: "The surface",
-      asks: "What do people say?",
+      asks: "What floats on top?",
       who: "Here, people often wait for others to act: the government, the companies.",
     },
     {
@@ -33,7 +33,9 @@ const en = {
       who: "Here, artists and leaders could change something. Or whoever tells the story.",
     },
   ] as Layer[],
-  whoLabel: "Who acts at this depth",
+  holds: "How it holds the headline up:",
+  self: "We predict this ourselves.",
+  imagine: "Imagine:",
   dive: "Dive",
   deeper: "Deeper",
   up: "Up",
@@ -41,7 +43,6 @@ const en = {
   topics: "Other headlines",
   again: "Dive again",
   change: "Change the story",
-  changeBack: "The first story",
   old: "The first story",
   other: "The other story",
   view: "Which story is at the bottom",
@@ -53,7 +54,9 @@ const en = {
   image: "An image that we chose for the bottom.",
   proverb:
     "Many people know this saying or tale. What we read into it is ours.",
-  fact: "A checked fact from these waters",
+  fact: (effect: string) => `A checked fact, ${effect}.`,
+  factBelow: (what: string) =>
+    `A checked fact about something below: “${what}”.`,
   next: "Also here:",
   disagree: "These two don't agree with each other.",
   route: "How deep you are",
@@ -67,18 +70,20 @@ const en = {
   imagined:
     "Solid line: a prediction from our records. Broken line: imagined by us.",
   noSea: "This browser can't draw the sea, so here is everything as text.",
+  seaGone:
+    "The picture stopped, so here is everything as text. It may come back.",
   withOther: "With another story at the bottom",
   mine: "imagined",
   theirs: "prediction",
 };
 const pt: typeof en = {
-  lead: "Uma manchete só boia na superfície. Escolha uma e mergulhe até a história que a sustenta.",
+  lead: "Escolha uma manchete e mergulhe até a história lá embaixo. Depois troque a história e veja o que boia.",
   about:
     "Uma parte são previsões dos nossos registros. O resto é imaginado. Nada aqui é certo.",
   layers: [
     {
       name: "A superfície",
-      asks: "O que se diz por aí?",
+      asks: "O que boia em cima?",
       who: "Aqui, muita gente espera que os outros ajam: o governo, as empresas.",
     },
     {
@@ -97,7 +102,9 @@ const pt: typeof en = {
       who: "Aqui, quem poderia mudar algo são artistas e líderes. Ou quem conta a história.",
     },
   ],
-  whoLabel: "Quem age nesta profundidade",
+  holds: "Como isso sustenta a manchete:",
+  self: "Esta previsão é nossa.",
+  imagine: "Imagine só:",
   dive: "Mergulhar",
   deeper: "Mais fundo",
   up: "Subir",
@@ -105,7 +112,6 @@ const pt: typeof en = {
   topics: "Outras manchetes",
   again: "Mergulhar",
   change: "Trocar a história",
-  changeBack: "A primeira história",
   old: "A primeira história",
   other: "A outra história",
   view: "Qual história está no fundo",
@@ -117,7 +123,8 @@ const pt: typeof en = {
   image: "Uma imagem que nós escolhemos para o fundo.",
   proverb:
     "Muita gente conhece esse ditado ou conto. A leitura que fazemos dele é nossa.",
-  fact: "Um fato checado destas águas",
+  fact: (effect) => `Um fato checado, ${effect}.`,
+  factBelow: (what) => `Um fato checado sobre algo mais abaixo: “${what}”.`,
   next: "Também aqui:",
   disagree: "Os dois não concordam entre si.",
   route: "A que profundidade você está",
@@ -132,6 +139,7 @@ const pt: typeof en = {
     "Linha cheia: previsão dos nossos registros. Linha tracejada: imaginado por nós.",
   noSea:
     "Este navegador não consegue desenhar o mar, então aqui está tudo em texto.",
+  seaGone: "A imagem parou, então aqui está tudo em texto. Ela pode voltar.",
   withOther: "Com outra história no fundo",
   mine: "imaginado",
   theirs: "previsão",

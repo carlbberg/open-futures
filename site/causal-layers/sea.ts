@@ -74,7 +74,7 @@ const PLACE = `${COMMON}${FINISH}
 in vec2 at; out vec4 color;
 uniform sampler2D light[${String(LIGHTS)}], far, clear, exact; uniform float net_; uniform vec3 weight[${String(LIGHTS)}];
 uniform vec4 frame; uniform vec3 way; uniform float haze, first, off, alpha, dark, surface; uniform vec2 lamp; uniform vec4 spot;
-uniform vec3 eyeAt, right, up, ahead, ray; uniform vec2 lens; uniform vec3 mouth;
+uniform vec3 eyeAt, right, up, ahead, ray; uniform vec2 lens; uniform vec3 mouth; uniform float story;
 
 /** A net of light, as the surface throws it on the ground: the lines where two slow waves are equal. */
 float net(vec2 p){ vec2 w = vec2(noise(p*.6+T*.11),noise(p*.6+9.-T*.09))*1.6;
@@ -86,8 +86,12 @@ vec2 steps(vec2 uv){ ivec2 size = textureSize(exact,0); vec2 p = uv*vec2(size)-.
   for (int k = 0; k < 4; k++) { vec2 t = texelFetch(exact,clamp(i+ivec2(k&1,k>>1),ivec2(0),size-1),0).rg*255.; v[k] = (t.x*16.+t.y/17.)/4095.; }
   float lo = min(min(v.x,v.y),min(v.z,v.w)), hi = max(max(v.x,v.y),max(v.z,v.w)); return vec2(mix(mix(v.x,v.y,g.x),mix(v.z,v.w,g.x),g.y), smoothstep(.04,.10,(hi-lo)/max(hi,.01))); }
 
-/** The sky through the ripples, and past the edge of it, the mirror of the deep. */
-vec3 above(vec3 d, vec2 s){
+/** How near the closest of the points around here is. At the edge of a thing, the distance is the one of the thing. */
+float nearest(vec2 uv){ ivec2 size = textureSize(exact,0), i = ivec2(floor(uv*vec2(size)-.5)); float n = 0.;
+  for (int k = 0; k < 4; k++) n = max(n,texelFetch(exact,clamp(i+ivec2(k&1,k>>1),ivec2(0),size-1),0).r); return n; }
+
+/** The sky through the ripples, and past the edge of it, the mirror of the deep and of what floats. */
+vec3 above(vec3 d, vec2 s, vec2 uv){
   float t = -eyeAt.z/max(d.z,.004); vec2 p = eyeAt.xy+d.xy*t; float fade = 1./(1.+t*.045); vec2 g = vec2(0.); float a = .055, f = 1.1; const float a0 = .16; vec2 q = p;
   for (int i = 0; i < 6; i++) { float r = float(i)*2.4+.5; vec2 k = vec2(cos(r),sin(r)); float ph = dot(k,q)*f+T*(.9+.35*float(i))*.8+2.*noise(p*.35*f+float(i)*7.+T*.12); g += k*cos(ph)*a*f; a *= .56; f *= 1.75; }
   g *= fade; vec3 n = normalize(vec3(-g,1.)); float c = dot(d,n), s2 = 1.7689*(1.-c*c);
@@ -95,6 +99,7 @@ vec3 above(vec3 d, vec2 s){
   vec3 sunny = normalize(-ray); sunny.xy *= 1.33; sunny.z = sqrt(max(.01,1.-dot(sunny.xy,sunny.xy))); float m = max(0.,dot(o,sunny));
   vec3 sky = mix(vec3(.40,.74,.92),vec3(.10,.36,.62),smoothstep(.2,1.,o.z))*(.66+.5*noise(p*.9+g*5.)+.35*g.x/a0)+ mix(vec3(1.,.93,.8),vec3(1.,.78,.5),other)*(pow(m,900.)*50.+pow(m,90.)*2.2+pow(m,10.)*.4);
   vec3 r = reflect(d,n); vec3 deep = mix(waterMid,waterLow,clamp(-r.z*1.3,0.,1.))*(.7+1.2*max(0.,g.x+.02))+waterUp*pow(max(0.,1.+r.z),6.)*.35;
+  { vec2 q = uv+vec2(g.x,g.y*1.7)*.16; float there = textureLod(light[3],q,1.).r; vec3 l = textureLod(light[2],q,1.).rgb; deep = deep*(1.-there)+l*l*weight[2]*day*exp(-t*haze*thick*soak*.6); }
   vec3 look = mix(deep,sky*day,open*open); vec3 lost = exp(-t*haze*thick*soak*.55); return look*lost+openWater(s)*(1.-lost); }
 
 float speck(vec2 s, float size, float seed, float speed){
@@ -105,13 +110,17 @@ float speck(vec2 s, float size, float seed, float speed){
 void main(){
   vec2 s = vec2(at.x,1.-at.y); vec2 uv0 = frame.xy+(s-.5)*frame.zw+vec2(0.,off*.5); float close = 0.; vec2 dx = dFdx(uv0), dy = dFdy(uv0), uv = uv0;
   // Walks from the front to the back, and stops at the first thing that is really there.
-  { vec2 best = uv0; float last = 1.; const float N = 22.;
+  { vec2 best = uv0; float last = 1.; float N = abs(off) > .01 ? 14. : 8.;
     for (float i = 0.; i <= N; i++) { float h = 1.-i/N; vec2 q = uv0+way.xy*h; float d = textureLod(far,q,0.).r;
       if (d >= h) { float a = last, b = h; for (int k = 0; k < 4; k++) { float m = (a+b)*.5; if (textureLod(far,uv0+way.xy*m,0.).r >= m) b = m; else a = m; } best = uv0+way.xy*b; close = b; break; } last = h; best = q; }
     uv = best; }
   // Past the edge of the pictures there is only water.
-  vec2 rim = smoothstep(vec2(-.004),vec2(.05),uv)*smoothstep(vec2(-.004),vec2(.05),1.-uv); float inside = rim.x*rim.y; if (frame.z > .9) inside = rim.y;
-  float seen = textureGrad(clear,clamp(uv,0.,1.),dx,dy).r; vec3 c = vec3(0.), l;
+  // On the way up, the ground goes away into the haze and isn't cut off.
+  vec2 rim = smoothstep(vec2(-.004),vec2(.05),uv)*smoothstep(vec2(-.004),vec2(.05,.05+.6*max(0.,off)),1.-uv); float inside = rim.x*rim.y; if (frame.z > .9) inside = rim.y;
+  float seen = textureGrad(clear,clamp(uv,0.,1.),dx,dy).r, cover = 1.;
+  // At the surface, nothing stands behind the things. There this picture says how much of a point they cover.
+  if (surface > .5) { cover = close > 0. ? seen : 0.; seen = exp(-first/max(nearest(uv),.003)*haze); }
+  vec3 c = vec3(0.), l;
   l = textureGrad(light[0],uv,dx,dy).rgb; vec3 soft = l*l*weight[0]; vec3 hard = vec3(0.), lamps = vec3(0.), glow = vec3(0.);
   vec3 d = normalize(ahead+right*(uv.x-.5)*lens.x-up*(uv.y-.5)*lens.y);
   if (dark < .5) { l = textureGrad(light[1],uv,dx,dy).rgb; hard = l*l*weight[1];
@@ -122,15 +131,14 @@ void main(){
   c = soft*day+hard*day+lamps+glow;
   vec2 look = (s-spot.xy)*vec2(page.x/page.y,1.); c *= 1.+spot.w*exp(-dot(look,look)/(spot.z*spot.z));
   float more = 1.+7.*off*off; vec3 left = pow(vec3(max(seen,1e-4)),soak*thick*more)*inside; vec3 water = openWater(s);
-  if (surface > .5 && seen < .12 && d.z > 0.) { float gap = 1.-smoothstep(.01,.12,seen); water = mix(water,above(d,s),gap*inside*(1.-smoothstep(.0,.5,abs(off)))); left *= 1.-gap; }
-  float front = 1.-pow(max(seen,1e-4)*inside,thick*.8);
+  float front = 1.-pow(max(seen,1e-4)*inside,thick*.8)*cover;
   // Beams from above, thinner where something stands close to the eye.
-  { vec2 q = s-vec2(BEAM); float a = q.x/(q.y+.06); float w = .5+.5*sin(q.x*3.+T*.1); float b = .5*noise(vec2(a*9.+T*.06,T*.05))+.3*noise(vec2(a*23.-T*.05,3.+T*.08))+.2*noise(vec2(a*51.+T*.04,9.+T*.1)); b = smoothstep(.42,.86,b)*(.55+.45*w)*exp(-max(0.,q.y)*1.35)*smoothstep(1.7,.2,abs(a)); water += beams*b*waterUp*2.6*(1.-abs(off)); c += beams*b*waterUp*.35*front; }
+  { vec2 q = s-vec2(BEAM); float a = q.x/(q.y+.06); float w = .5+.5*sin(q.x*3.+T*.1); float b = .5*noise(vec2(a*9.+T*.06,T*.05))+.3*noise(vec2(a*23.-T*.05,3.+T*.08))+.2*noise(vec2(a*51.+T*.04,9.+T*.1)); b = smoothstep(.42,.86,b)*(.55+.45*w)*exp(-max(0.,q.y)*1.35)*smoothstep(1.7,.2,abs(a)); water += beams*b*waterUp*2.6*(1.-abs(off)); if (surface < .5) c += beams*b*waterUp*.35*front; }
   if (dark > .5) { vec2 q = (s-lamp)*vec2(page.x/page.y,1.); water += vec3(.030,.055,.062)*exp(-dot(q,q)*5.)*(1.-other*.6);
     vec2 m = vec2((mouth.x-frame.x)/frame.z+.5,(mouth.y-off*.5-frame.y)/frame.w+.5); vec2 h = (s-m)*vec2(page.x/page.y,1.); float r = length(h);
-    water += other*vec3(1.,.50,.15)*(.10/(.16+r*r*9.)*.55); c += other*vec3(1.,.55,.18)*.05/(.03+r*r*6.)*front*.5;
-    float up_ = smoothstep(.0,-.55,h.y)*exp(-h.x*h.x*60./(1.+4.*abs(h.y)))*step(h.y,.0); water += other*vec3(1.,.52,.17)*up_*.0; }
-  c = c*left+water*(1.-left);
+    water += story*vec3(1.,.50,.15)*(.10/(.16+r*r*9.)*.55); c += story*vec3(1.,.55,.18)*.05/(.03+r*r*6.)*front*.5; }
+  if (surface > .5) { vec3 open = water; if (cover < .999 && d.z > 0.) open = mix(water,above(d,s,uv0)+(water-openWater(s))*.5,inside*(1.-smoothstep(.0,.5,abs(off)))); c = c*left+water*(1.-left)*cover+open*(1.-cover); }
+  else c = c*left+water*(1.-left);
   float dust = speck(s,9.,1.,.012)*step(close,.8)+speck(s,17.,2.,.009)*.7*step(close,.45)+speck(s,31.,3.,.006)*.5*step(close,.2);
   vec3 lit = dark > .5 ? (vec3(.10,.15,.16)*exp(-dot((s-lamp)*vec2(page.x/page.y,1.),(s-lamp)*vec2(page.x/page.y,1.))*6.)+other*vec3(.9,.48,.15)*.28+vec3(.002,.004,.006)) : waterUp*.9+day*.05;
   c += dust*lit*(surface > .5 ? .6 : 1.);
@@ -231,6 +239,8 @@ export class Sea {
   private quad: WebGLVertexArrayObject;
   private many: WebGLVertexArrayObject;
   private round = 0;
+  /** True while the pictures for the other shape of the page are still on their way. */
+  private stale = false;
 
   constructor(private canvas: HTMLCanvasElement) {
     const gl = canvas.getContext("webgl2", {
@@ -287,9 +297,6 @@ export class Sea {
     gl.bindVertexArray(null);
   }
 
-  get ready(): number {
-    return this.loaded.size;
-  }
   has(i: number): boolean {
     return this.loaded.has(i);
   }
@@ -329,11 +336,16 @@ export class Sea {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       return t;
     });
+    if (this.stale) this.clear();
     this.loaded.set(i, { place, textures, program });
   }
-  /** Before other pictures come, for a page that was turned. */
+  /** For a page that was turned. The old pictures stay until the first new one is here. */
   forget(): void {
     this.round++;
+    this.stale = true;
+  }
+  private clear(): void {
+    this.stale = false;
     for (const l of this.loaded.values()) {
       for (const t of l.textures) this.gl.deleteTexture(t);
       this.gl.deleteProgram(l.program.it);
@@ -436,6 +448,8 @@ export class Sea {
     this.shared(program, v);
     const frame = this.frame(p);
     const off = v.deep - i;
+    // A little of the other story is always there, as a promise.
+    const story = Math.max(v.other, 0.05 + 0.02 * Math.sin(v.time * 0.9));
     l.textures.forEach((t, k) => {
       gl.activeTexture(gl.TEXTURE0 + k);
       gl.bindTexture(gl.TEXTURE_2D, t);
@@ -451,7 +465,7 @@ export class Sea {
       Array.from({ length: LIGHTS }, (_, k) => {
         const it = p.lights[k];
         if (!it) return [0, 0, 0];
-        const by = it.name === "story" ? it.white * v.other : it.white;
+        const by = it.name === "story" ? it.white * story : it.white;
         return it.tint.map((x) => x * by);
       }).flat(),
     );
@@ -462,7 +476,8 @@ export class Sea {
     program.set("first", p.first);
     program.set("off", off);
     program.set("alpha", alpha);
-    program.set("dark", n > 2 ? 1 : 0);
+    program.set("dark", p.dark ? 1 : 0);
+    program.set("story", story);
     program.set("surface", i === 0 ? 1 : 0);
     program.set("lamp", v.lamp);
     program.set("spot", v.spot);

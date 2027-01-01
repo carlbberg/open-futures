@@ -71,11 +71,21 @@ interface Drawn {
   says: Words;
   because: Words | null;
   prediction: About | null;
+  /** True for a prediction that no source makes: we predict it ourselves. */
+  ours: boolean;
 }
 interface DrawnDive {
   id: string;
   short: Words;
-  surface: { says: Words; prediction: About; fact: Fact | null };
+  surface: {
+    says: Words;
+    prediction: About;
+    ours: boolean;
+    /** Null when it isn't checked any more, and not there when the edition never had one. */
+    fact?: Fact | null;
+    /** The thing below the surface that the fact belongs to. Null when it is the headline itself. */
+    under: Words | null;
+  };
   systems: Drawn[];
   ways: Drawn[];
   story: Story;
@@ -92,6 +102,12 @@ const usedBy = (d: Dive): string[] => [
   d.surface.prediction,
   ...[...d.systems, ...d.other.systems].flatMap((t) => t.prediction ?? []),
 ];
+/** How a fact relates to its prediction, in the words of the site. */
+const EFFECTS: Record<string, string> = {
+  supports: "points to it",
+  weakens: "points against it",
+  context: "background only",
+};
 /** Everything in a dive that we say ourselves. */
 const oursIn = (d: Dive): (Words | undefined)[] => [
   ...[...d.systems, ...d.ways, ...d.other.systems, ...d.other.ways].flatMap(
@@ -144,7 +160,8 @@ export const causalLayers: Method<LayersEdition, LayersLens, Drawing> = {
   draw(e, { about, live }) {
     // A prediction that was withdrawn leaves its layer. At the surface, the whole dive goes with it.
     const draw = (t: Thing): Drawn[] => {
-      const says = t.prediction ? live(t.prediction)?.statement : t.says;
+      const p = t.prediction ? live(t.prediction) : null;
+      const says = t.prediction ? p?.statement : t.says;
       return says
         ? [
             {
@@ -153,6 +170,7 @@ export const causalLayers: Method<LayersEdition, LayersLens, Drawing> = {
               says,
               because: t.because ?? null,
               prediction: about(t.prediction),
+              ours: Boolean(p?.ours),
             },
           ]
         : [];
@@ -163,9 +181,14 @@ export const causalLayers: Method<LayersEdition, LayersLens, Drawing> = {
         const known = about(d.surface.prediction);
         if (!p || !known) return [];
         // What about() shows is checked. So a fact that isn't, or that lost its prediction, can't get in.
-        const fact = usedBy(d)
-          .flatMap((id) => about(id)?.evidence.shown ?? [])
-          .find((s) => s.id === d.surface.fact && s.kind === "fact");
+        const shows = (id: string): Fact | undefined =>
+          about(id)?.evidence.shown.find(
+            (s) => s.id === d.surface.fact && s.kind === "fact",
+          );
+        const from = usedBy(d).find(shows);
+        const under = [...d.systems, ...d.other.systems].find(
+          (t) => t.prediction === from,
+        );
         return [
           {
             id: d.id,
@@ -173,7 +196,14 @@ export const causalLayers: Method<LayersEdition, LayersLens, Drawing> = {
             surface: {
               says: p.statement,
               prediction: known,
-              fact: fact ?? null,
+              ours: Boolean(p.ours),
+              ...(d.surface.fact !== undefined && {
+                fact: (from ? shows(from) : null) ?? null,
+              }),
+              under:
+                from && from !== d.surface.prediction
+                  ? (under?.short ?? null)
+                  : null,
             },
             systems: d.systems.flatMap(draw),
             ways: d.ways.flatMap(draw),
@@ -200,7 +230,7 @@ export const causalLayers: Method<LayersEdition, LayersLens, Drawing> = {
         out.push(
           `${x.id}: only ${String(x.systems.length)} of its systems is left, because predictions were withdrawn`,
         );
-      if (!x.surface.fact)
+      if (x.surface.fact === null)
         out.push(`${x.id}: no checked fact shows next to its headline`);
     }
     return out;
@@ -209,20 +239,27 @@ export const causalLayers: Method<LayersEdition, LayersLens, Drawing> = {
   note: "It asks what a headline rests on: systems, ways of seeing, and an old story at the bottom. Then it changes the story and comes up again.",
 
   page(d) {
-    const line = (t: Drawn): string =>
-      `- ${bold(t.short.en)} ${text(t.says.en)}${t.because ? ` _Why:_ ${text(t.because.en)}` : ""}${level(t.prediction)}`;
-    const list = (items: Drawn[]): string => items.map(line).join("\n");
+    const self = (ours: boolean): string =>
+      ours ? " _We predict this ourselves._" : "";
+    const line = (t: Drawn, label: string): string =>
+      `- ${bold(t.short.en)} ${text(t.says.en)}${t.because ? ` ${label}${text(t.because.en)}` : ""}${self(t.ours)}${level(t.prediction)}`;
+    const list = (items: Drawn[], label = ""): string =>
+      items.map((t) => line(t, label)).join("\n");
+    const fact = ({ fact: f, under }: DrawnDive["surface"]): string =>
+      f
+        ? `\n\n${under ? `A checked fact about something below, “${text(under.en)}”` : `A checked fact, ${EFFECTS[f.effect] ?? "background only"}`}: ${link(f.title.en, f.url)}, ${text(f.publisher)}.`
+        : "";
     const story = (s: Story): string =>
       `${bold(s.image.en)} ${text(s.says.en)}${s.known ? " _Many people know this saying or tale. What we read into it is ours._" : ""}`;
     return d.dives.flatMap((x) => [
       `## ${text(x.short.en)}`,
-      `### What people say\n\n**${text(x.surface.says.en)}**${level(x.surface.prediction)}${x.surface.fact ? `\n\nA checked fact: ${link(x.surface.fact.title.en, x.surface.fact.url)}, ${text(x.surface.fact.publisher)}.` : ""}`,
-      `### The systems\n\n${list(x.systems)}`,
+      `### What floats on top\n\n**${text(x.surface.says.en)}**${self(x.surface.ours)}${level(x.surface.prediction)}${fact(x.surface)}`,
+      `### The systems\n\n${list(x.systems, "_How it holds the headline up:_ ")}`,
       `### Ways of seeing\n\n${list(x.ways)}`,
       `### The story at the bottom\n\n${story(x.story)}`,
       `### With another story\n\n${story(x.other.story)}`,
       list([...x.other.ways, ...x.other.systems]),
-      `An imagined headline, not news: ${bold(x.other.surface.headline.en)} ${text(x.other.surface.because.en)}`,
+      `An imagined headline, not news: ${bold(`Imagine: ${x.other.surface.headline.en}`)} ${text(x.other.surface.because.en)}`,
     ]);
   },
 };

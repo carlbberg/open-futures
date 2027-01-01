@@ -9,7 +9,6 @@ export interface Acts {
   go: (layer: number) => void;
   pick: (thing: number) => void;
   tell: (other: boolean) => void;
-  again: () => void;
   home: () => void;
 }
 type Kid = Node | false | null;
@@ -27,7 +26,13 @@ const button = (label: string, act: () => void, kind = ""): HTMLElement =>
 const kind = (words: string, ours: boolean): HTMLElement =>
   el("p", { class: ours ? "tag ours" : "tag" }, words);
 const why = (words: string | undefined, label: string): Kid =>
-  words ? el("p", { class: "why" }, el("b", {}, label), ` ${words}`) : null;
+  words
+    ? el("p", { class: "why" }, label && el("b", {}, `${label} `), words)
+    : null;
+const self = (ours: boolean, lang: Lang): Kid =>
+  ours && el("p", { class: "self" }, WORDS[lang].self);
+const headline = (d: Dive, lang: Lang): string =>
+  `${WORDS[lang].imagine} ${d.other.surface.headline[lang]}`;
 
 /** The words for where somebody is. */
 export function layerPanel(
@@ -101,7 +106,7 @@ export function layerPanel(
           head,
           which,
           kind(w.headline, true),
-          el("h2", { tabindex: "-1" }, d.other.surface.headline[lang]),
+          el("h2", { tabindex: "-1" }, headline(d, lang)),
           el("p", { class: "why" }, d.other.surface.because[lang]),
           el(
             "p",
@@ -121,8 +126,9 @@ export function layerPanel(
           which,
           kind(w.known, false),
           el("h2", { tabindex: "-1" }, d.surface.says[lang]),
+          self(d.surface.ours, lang),
           known(d.surface.prediction, lang, false),
-          d.surface.fact && nearby(d, lang),
+          d.surface.fact ? nearby(d, lang) : null,
         );
   if (layer === BOTTOM) {
     const s = other ? d.other.story : d.story;
@@ -149,14 +155,14 @@ export function layerPanel(
       kind(s.known ? w.proverb : w.image, true),
       el("h2", { tabindex: "-1", class: "story" }, s.image[lang]),
       el("p", { class: "tells" }, s.says[lang]),
-      other
-        ? el("p", { class: "why" }, w.otherHint)
-        : el(
-            "p",
-            { class: "method" },
-            `${w.method(layers.method.by, layers.method.year)} `,
-            out(w.source, layers.method.url),
-          ),
+      other && el("p", { class: "why" }, `${w.otherHint} ${here?.who ?? ""}`),
+      !other &&
+        el(
+          "p",
+          { class: "method" },
+          `${w.method(layers.method.by, layers.method.year)} `,
+          out(w.source, layers.method.url),
+        ),
     );
   }
   if (!thing) return board(moves(down(w.deeper)), head, which);
@@ -180,7 +186,7 @@ export function layerPanel(
     which,
     thing.prediction ? kind(w.known, false) : kind(w.ours, true),
     el("h2", { tabindex: "-1" }, thing.says[lang]),
-    why(thing.because?.[lang], w.why),
+    why(thing.because?.[lang], layer === 1 && !other ? w.holds : ""),
     things.length > 1 &&
       el(
         "p",
@@ -210,6 +216,7 @@ export function layerPanel(
         el("b", {}, w.before),
         ` ${before.map((t) => t.short[lang]).join(". ")}.`,
       ),
+    self(thing.ours, lang),
     thing.prediction && known(thing.prediction, lang, false),
   );
 }
@@ -217,11 +224,17 @@ export function layerPanel(
 /** A fact that floats next to the headline. It is there only while it is checked. */
 function nearby(d: Dive, lang: Lang): HTMLElement {
   const w = WORDS[lang];
-  const f = d.surface.fact;
+  const { fact: f, under } = d.surface;
   return el(
     "p",
     { class: "nearby" },
-    el("span", { class: "mark" }, w.fact),
+    el(
+      "span",
+      { class: "mark" },
+      under
+        ? w.factBelow(under[lang])
+        : w.fact(w.effects[f?.effect ?? ""] ?? ""),
+    ),
     f && out(f.title[lang] ?? f.title.en, f.url),
     el(
       "small",
@@ -237,7 +250,7 @@ function nearby(d: Dive, lang: Lang): HTMLElement {
 export function asText(lang: Lang): Node[] {
   const w = WORDS[lang];
   const ours = (): HTMLElement => el("p", { class: "ours" }, w.ours);
-  const list = (items: Thing[]): HTMLElement =>
+  const list = (items: Thing[], label = ""): HTMLElement =>
     el(
       "ul",
       {},
@@ -250,8 +263,10 @@ export function asText(lang: Lang): Node[] {
             "p",
             {},
             t.says[lang],
-            t.because && el("em", {}, ` ${w.why} ${t.because[lang]}`),
+            t.because &&
+              el("em", {}, ` ${label && `${label} `}${t.because[lang]}`),
           ),
+          self(t.ours, lang),
           t.prediction ? known(t.prediction, lang) : ours(),
         ),
       ),
@@ -263,6 +278,7 @@ export function asText(lang: Lang): Node[] {
       {},
       el("h4", {}, `${l?.name ?? ""}. ${l?.asks ?? ""}`),
       ...what,
+      el("p", { class: "who" }, l?.who ?? ""),
     );
   };
   const story = (s: Story): Node[] => [
@@ -281,10 +297,11 @@ export function asText(lang: Lang): Node[] {
         layer(
           0,
           el("p", {}, d.surface.says[lang]),
+          self(d.surface.ours, lang),
           known(d.surface.prediction, lang),
-          d.surface.fact && nearby(d, lang),
+          d.surface.fact ? nearby(d, lang) : null,
         ),
-        layer(1, list(d.systems)),
+        layer(1, list(d.systems, w.holds)),
         layer(2, el("p", {}, w.disagree), list(d.ways)),
         layer(3, ...story(d.story)),
         el(
@@ -294,21 +311,9 @@ export function asText(lang: Lang): Node[] {
           ...story(d.other.story),
           list(d.other.ways),
           list(d.other.systems),
-          el("p", {}, el("strong", {}, d.other.surface.headline[lang])),
+          el("p", {}, el("strong", {}, headline(d, lang))),
           el("p", {}, d.other.surface.because[lang]),
           el("p", { class: "ours" }, w.headline),
-        ),
-      ),
-    ),
-    el(
-      "section",
-      {},
-      el("h3", {}, w.whoLabel),
-      el(
-        "ul",
-        {},
-        ...w.layers.map((l) =>
-          el("li", {}, el("strong", {}, l.name), el("p", {}, l.who)),
         ),
       ),
     ),

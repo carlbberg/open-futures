@@ -6,22 +6,22 @@ Edition 2026-12. The method is [Causal Layered Analysis](<https://www.metafuture
 
 ## AI sees you first
 
-### What people say
+### What floats on top
 
 **For common illnesses, people see AI first and not a doctor.** ([Visits without doctor](<../predictions/visits-without-doctor.md>), early signs)
 
-A checked fact: [68% of Canadians would rather wait two weeks for a doctor than get an immediate AI diagnosis](<https://press.liaisonstrategies.ca/ai-in-health-care-canadians-using-ai-but-draw-the-line-at-autonomous-diagnosis/>), Liaison Strategies.
+A checked fact, background only: [Forward began closing its clinics after installing 5 CarePod kiosks. It had planned 3,200 a year](<https://www.jucm.com/forward-closes-up-shop-after-well-funded-push-into-primary-care/>), Journal of Urgent Care Medicine.
 
 ### The systems
 
-- **Too far from a doctor.** In rural areas, AI and robots do the first exam at the clinic. _Why:_ Where no doctor lives nearby, a machine may look like the only way to be seen. ([AI clinics for rural areas](<../predictions/ai-clinics-for-rural-areas.md>), speculative)
-- **Time costs money.** More people pay a yearly fee to keep the same family doctor. _Why:_ An hour with one person is expensive, so it may turn into something you buy. ([Same doctor costs extra](<../predictions/same-doctor-costs-extra.md>), speculative)
-- **Short visits.** A clinic could be paid for each visit, and not for how you feel afterwards. _Why:_ If more visits bring more money, a machine that never gets tired fits right in.
+- **Too far from a doctor.** In rural areas, AI and robots do the first exam at the clinic. _How it holds the headline up:_ If rural clinics start with a machine, the rest of us could get used to it. _We predict this ourselves._ ([AI clinics for rural areas](<../predictions/ai-clinics-for-rural-areas.md>), speculative)
+- **More people to look after.** There are many more older people in the world. _How it holds the headline up:_ If more people grow old, there could be more visits than doctors to do them. ([Many more older people](<../predictions/many-more-older-people.md>), speculative)
+- **Short visits.** A clinic could be paid for each visit, and not for how you feel afterwards. _How it holds the headline up:_ If more visits bring more money, a machine that never gets tired fits right in.
 
 ### Ways of seeing
 
-- **Find the broken part.** Some of us think that being ill is a fault. Whoever finds it fastest is the best doctor. _Why:_ Seen like this, it may not matter if a person or a program finds it.
-- **Listen to the person.** Some of us think that illness happens to a whole life. Someone has to listen to it. _Why:_ Seen like this, the right answer could still leave you alone.
+- **Find the broken part.** Some of us think that being ill is a fault. Whoever finds it fastest is the best doctor. Seen like this, it may not matter if a person or a program finds it.
+- **Ask the driver.** Some of us think the driver knows the car best. Ask them before you open the hood. Seen like this, a quick answer may miss what only you noticed.
 
 ### The story at the bottom
 
@@ -33,29 +33,27 @@ A checked fact: [68% of Canadians would rather wait two weeks for a doctor than 
 
 - **Health is between us.** A street where people know each other could be as much a part of health as a pill.
 - **You know the soil.** The doctor may know plants, but you know the ground they grow in.
-- **A walk on prescription.** Doctors prescribe a club, a walk or a visit, and the health service pays. _Why:_ If health grows between people, a doctor could send you to meet some. ([Doctors prescribe company](<../predictions/doctors-prescribe-company.md>), speculative)
+- **A walk on prescription.** Doctors prescribe a club, a walk or a visit, and the health service pays. If health grows between people, a doctor could send you to meet some. _We predict this ourselves._ ([Doctors prescribe company](<../predictions/doctors-prescribe-company.md>), speculative)
 - **AI pulls the weeds.** AI could watch the small things every day, so nurses may have time to visit.
 
-An imagined headline, not news: **Clinic gives out seeds with every check-up.** In a garden, going home with something to look after could be part of the cure.
+An imagined headline, not news: **Imagine: Clinic gives out seeds with every check-up.** In a garden, going home with something to look after could be part of the cure.
 
 ## “So, what do you do?”
 
-### What people say
+### What floats on top
 
 **Fewer adults have a job, and AI is a main reason.** ([Fewer jobs overall](<../predictions/fewer-jobs-overall.md>), no signals yet, and there are facts against it)
 
-A checked fact: [Most workers in Iceland won shorter hours or the right to them](<https://autonomy.work/wp-content/uploads/2021/06/ICELAND_4DW.pdf>), Autonomy Institute.
-
 ### The systems
 
-- **The first step is missing.** Companies hire far fewer beginners for office jobs. _Why:_ Rent, a pension and respect often come with a job. Fewer first jobs could shut that door. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs, and there are facts against it)
-- **Who gets the free hours?** Full-time workers work fewer days or hours a week. _Why:_ If machines do part of the work, somebody gets the time back. It could be the workers. ([Shorter week](<../predictions/shorter-week.md>), speculative)
-- **Money comes through jobs.** In many places, a wage may be the only door to a share of what everybody makes. _Why:_ So when jobs move, everything that hangs on them could move too.
+- **The first step is missing.** Companies hire far fewer beginners for office jobs. _How it holds the headline up:_ If beginners can't get in, fewer people could have a job later on. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs, and there are facts against it)
+- **Robots on the factory floor.** Many robots with a human shape work in factories and warehouses. _How it holds the headline up:_ If a robot can do the tasks, some employers may not replace people who leave. ([Human shaped robots at work](<../predictions/human-shaped-robots-at-work.md>), no signals yet)
+- **Money comes through jobs.** In many places, a wage may be the only door to a share of what everybody makes. _How it holds the headline up:_ So when jobs move, everything that hangs on them could move too.
 
 ### Ways of seeing
 
-- **Work makes you someone.** Some of us think that a person without a job has lost their place. _Why:_ Seen like this, losing a job could feel like disappearing.
-- **Work is only a deal.** Some of us think that work is time sold for money, and life starts after it. _Why:_ Seen like this, less work sounds fine, if the money still comes.
+- **Work makes you someone.** Some of us think that a person without a job has lost their place. Seen like this, losing a job could feel like disappearing.
+- **Some birds live closer.** Some of us think the worm was never shared fairly. Some birds start closer to it. Seen like this, losing a job may say more about the start than about you.
 
 ### The story at the bottom
 
@@ -67,30 +65,30 @@ A checked fact: [Most workers in Iceland won shorter hours or the right to them]
 
 - **You already count.** People could count from the day they are born, and not from their first job.
 - **Care is work too.** Raising a child or sitting with a sick friend may be worth as much as a salary.
-- **A share for everyone.** Countries pay every adult a monthly income, with no conditions. _Why:_ If everyone has a seat, everyone could also get a plate, with no questions asked. ([Basic income](<../predictions/basic-income.md>), speculative)
-- **People still bring a dish.** With a basic income, most people still choose to work. _Why:_ Guests may like to bring something, even when nobody counts. ([Work without needing money](<../predictions/work-without-needing-money.md>), speculative)
+- **A share for everyone.** Countries pay every adult a monthly income, with no conditions. If everyone has a seat, everyone could also get a plate, with no questions asked. ([Basic income](<../predictions/basic-income.md>), speculative)
+- **Ask about the choir.** A group or a hobby says more about people than their job does. If a job doesn't buy your seat, what you love could say more about you. ([Group matters more than job](<../predictions/group-matters-more-than-job.md>), no signals yet)
 - **Days for other people.** Time spent on a neighbour could count for your pension, like time at an office.
 
-An imagined headline, not news: **New at parties: nobody asks what you do.** If a job isn't what makes you someone, people could ask something better.
+An imagined headline, not news: **Imagine: New at parties: nobody asks what you do.** If a job isn't what makes you someone, people could ask something better.
 
 ## A robot for Grandma
 
-### What people say
+### What floats on top
 
-**Public health services pay for robots that keep older people company at home.** ([Companion robots](<../predictions/companion-robots.md>), early signs)
+**Public health services pay for robots that keep older people company at home.** _We predict this ourselves._ ([Companion robots](<../predictions/companion-robots.md>), early signs)
 
-A checked fact: [Shanghai adds a companion robot to its subsidised rental list for older residents](<https://english.shanghai.gov.cn/en-Public-Scitechcenter/20251203/862832b6dbd64530933663c380c4fa7f.html>), Shanghai Municipal People's Government.
+A checked fact, background only: [Shanghai adds a companion robot to its subsidised rental list for older residents](<https://english.shanghai.gov.cn/en-Public-Scitechcenter/20251203/862832b6dbd64530933663c380c4fa7f.html>), Shanghai Municipal People's Government.
 
 ### The systems
 
-- **More long days at home.** There are many more older people in the world. _Why:_ If more people live to be old, more of them could spend long days alone. ([Many more older people](<../predictions/many-more-older-people.md>), speculative)
-- **Families got smaller.** There are fewer relatives to care for each older person in Europe. _Why:_ Somebody has to come by, and there may be fewer people to ask. ([Few relatives to care](<../predictions/few-relatives-to-care.md>), speculative)
-- **Everyone is busy.** The ones who would visit may be at work, in another city, or both. _Why:_ A robot doesn't need a day off to come by, so it could look like a good deal.
+- **More long days at home.** There are many more older people in the world. _How it holds the headline up:_ If more people live to be old, more of them could spend long days alone. ([Many more older people](<../predictions/many-more-older-people.md>), speculative)
+- **Fewer relatives nearby.** There are fewer relatives to care for each older person in Europe. _How it holds the headline up:_ Somebody has to come by, and there may be fewer people to ask. ([Few relatives to care](<../predictions/few-relatives-to-care.md>), speculative)
+- **Everyone is busy.** The ones who would visit may be at work, in another city, or both. _How it holds the headline up:_ A robot doesn't need a day off to come by, so it could look like a good deal.
 
 ### Ways of seeing
 
-- **Loneliness has a fix.** Some of us think that loneliness is a problem like any other. A good tool could solve it. _Why:_ Seen like this, a robot that talks back may be enough.
-- **It is a family's duty.** Some of us think that good children look after their parents, and that a robot is a disgrace. _Why:_ Seen like this, somebody may have to give up a job, and it could be a daughter.
+- **Loneliness has a fix.** Some of us think that loneliness is a problem like any other. A good tool could solve it. Seen like this, a robot that talks back may be enough.
+- **It is a family's duty.** Some of us think that good children look after their parents, and that a robot is a disgrace. Seen like this, somebody may have to give up a job, and it could be a daughter.
 
 ### The story at the bottom
 
@@ -100,31 +98,31 @@ A checked fact: [Shanghai adds a companion robot to its subsidised rental list f
 
 **The oldest tree gives the most shade.** Nobody asks what it costs to keep. People come and sit under it.
 
-- **Old people are a place.** Older people could be where a street meets, and not a problem that it has.
-- **Memory is a gift.** Somebody who remembers may be as useful as somebody who is quick.
-- **People come by.** People, not robots, still give most of the care that older people get. _Why:_ If people want the shade, they could come by themselves. ([People still do the caring](<../predictions/people-still-do-the-caring.md>), no signals yet)
+- **The bench by the door.** Some streets could meet at an older neighbour's door, because the stories are there.
+- **Who remembers the flood?** Somebody who remembers the last flood could be the first person a street asks.
+- **People come by.** People, not robots, still give most of the care that older people get. If people want the shade, they could come by themselves. ([People still do the caring](<../predictions/people-still-do-the-caring.md>), no signals yet)
 - **One kitchen for both.** A school and a home for older people could share a kitchen and a garden.
 
-An imagined headline, not news: **Waiting list to have lunch with older neighbours.** If the best shade is under the oldest tree, everyone could want a seat there.
+An imagined headline, not news: **Imagine: Waiting list to have lunch with older neighbours.** If the best shade is under the oldest tree, everyone could want a seat there.
 
 ## Is that cheating?
 
-### What people say
+### What floats on top
 
 **Universities go back to tests in person, to stop cheating with AI.** ([Tests in person for diplomas](<../predictions/tests-in-person-for-diplomas.md>), speculative, and there are facts against it)
 
-A checked fact: [People who practised writing with AI wrote better without it](<https://arxiv.org/abs/2502.02880>), arXiv.
+A checked fact about something below, “Even experts can forget”: [People who practised writing with AI wrote better without it](<https://arxiv.org/abs/2502.02880>), arXiv.
 
 ### The systems
 
-- **A good grade, and nothing learned.** Experienced workers lose skills when they lean on AI. _Why:_ If a program does the thinking, a good grade may hide that nobody learned. ([Skills lost to AI](<../predictions/skills-lost-to-ai.md>), speculative, and there are facts against it)
-- **Few places to start.** Companies hire far fewer beginners for office jobs. _Why:_ When few beginners get in, every grade can seem to decide a life. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs, and there are facts against it)
-- **One exam, one door.** A single exam could decide who gets in, so some people do anything to pass it. _Why:_ The narrower the door, the better a shortcut may look.
+- **Even experts can forget.** Experienced workers lose skills when they lean on AI. _How it holds the headline up:_ If even experts lose a skill, some teachers may fear that students never build it. ([Skills lost to AI](<../predictions/skills-lost-to-ai.md>), speculative, and there are facts against it)
+- **Few places to start.** Companies hire far fewer beginners for office jobs. _How it holds the headline up:_ When few beginners get in, every grade can seem to decide a life. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs, and there are facts against it)
+- **One exam, one door.** A single exam could decide who gets in, so some people do anything to pass it. _How it holds the headline up:_ The narrower the door, the better a shortcut may look.
 
 ### Ways of seeing
 
-- **A test shows who you are.** Some of us think that a grade is proof. So any help makes it a lie. _Why:_ Seen like this, the answer could be a room, a pen and a guard.
-- **It is only a tool.** Some of us think that AI is like a calculator. What everybody uses can't be cheating. _Why:_ Seen like this, the old test may be the thing that is wrong.
+- **A test shows who you are.** Some of us think that a grade is proof. So any help makes it a lie. Seen like this, the answer could be a room, a pen and a guard.
+- **It is only a tool.** Some of us think that AI is like a calculator. What everybody uses can't be cheating. Seen like this, the old test may be the thing that is wrong.
 
 ### The story at the bottom
 
@@ -136,29 +134,29 @@ A checked fact: [People who practised writing with AI wrote better without it](<
 
 - **Wrong notes help.** A wrong note could be the best part of the day, because that is when someone helps.
 - **AI plays along.** AI may be one more player in the room, and not a way out of it.
-- **Someone hears who is lost.** Schools use AI but keep their teachers. _Why:_ A band needs a person who hears who has stopped playing. ([Teachers stay with AI](<../predictions/teachers-stay-with-ai.md>), speculative)
+- **Someone hears who is lost.** Schools use AI but keep their teachers. A band needs a person who hears who has stopped playing. ([Teachers stay with AI](<../predictions/teachers-stay-with-ai.md>), speculative)
 - **The exam is a show.** Students could show what they made, and answer questions from the audience.
 
-An imagined headline, not news: **Tickets for the final exam are sold out.** If an exam is a concert, people could want to be there.
+An imagined headline, not news: **Imagine: Tickets for the final exam are sold out.** If an exam is a concert, people could want to be there.
 
 ## A phone in a small hand
 
-### What people say
+### What floats on top
 
 **More countries ban social media for children.** ([No social media under 15](<../predictions/no-social-media-under-15.md>), early signs)
 
-A checked fact: [Forty percent of education systems ban phones at school](<https://world-education-blog.org/2025/01/23/to-ban-or-not-to-ban-monitoring-countries-regulations-on-smartphone-use-in-school/>), UNESCO, Global Education Monitoring Report.
+A checked fact about something below, “School makes the rule”: [Forty percent of education systems ban phones at school](<https://world-education-blog.org/2025/01/23/to-ban-or-not-to-ban-monitoring-countries-regulations-on-smartphone-use-in-school/>), UNESCO, Global Education Monitoring Report.
 
 ### The systems
 
-- **School makes the rule.** More countries ban AI glasses and similar devices at school. _Why:_ One rule at school may be easier than a fight at every kitchen table. ([School bans on AI devices](<../predictions/school-bans-on-ai-devices.md>), early signs)
-- **Everyone is there.** Nearly everyone in the world uses the internet. _Why:_ When nearly everyone is online, a child who isn't could feel left out. ([Nine in ten online](<../predictions/nine-in-ten-online.md>), speculative)
-- **Your time is their money.** Some apps may earn more the longer a child stays. _Why:_ So the app could be built to make leaving hard.
+- **School makes the rule.** More countries ban AI glasses and similar devices at school. _How it holds the headline up:_ Where a school rule works, parents may ask for one that covers every app. ([School bans on AI devices](<../predictions/school-bans-on-ai-devices.md>), early signs)
+- **Everyone is there.** Nearly everyone in the world uses the internet. _How it holds the headline up:_ When nearly everyone is online, a child who isn't could feel left out. ([Nine in ten online](<../predictions/nine-in-ten-online.md>), speculative)
+- **Your time is their money.** Some apps may earn more the longer a child stays. _How it holds the headline up:_ So the app could be built to make leaving hard.
 
 ### Ways of seeing
 
-- **Children need a wall.** Some of us think that a child is safest where danger can't get in. _Why:_ Seen like this, a ban may be the kindest thing to do.
-- **You learn to swim in water.** Some of us think that children learn by trying, with somebody close by. _Why:_ Seen like this, a ban could only move the first dive to a later day.
+- **Children need a wall.** Some of us think that a child is safest where danger can't get in. Seen like this, a ban may be the kindest thing to do.
+- **Learn what a wolf looks like.** Some of us think that a child should learn early what a wolf looks like. Seen like this, a ban could only move the first meeting to a later day.
 
 ### The story at the bottom
 
@@ -170,10 +168,10 @@ A checked fact: [Forty percent of education systems ban phones at school](<https
 
 - **Everyone raises a little.** Neighbours, coaches and the people who make games could all help to raise a child.
 - **Children know the forest.** Children may write better rules, because they know the way around.
-- **Small groups, known faces.** People spend more time in small online groups than on large social networks. _Why:_ In a small group, somebody may notice when a child goes quiet. ([Small social networks](<../predictions/small-social-networks.md>), no signals yet)
-- **Somewhere to go.** Cities could pay for places where children meet after school, phone or no phone.
+- **Small groups, known faces.** People spend more time in small online groups than on large social networks. In a small group, somebody may notice when a child goes quiet. ([Small social networks](<../predictions/small-social-networks.md>), no signals yet)
+- **The key to the gym.** A gym could stay open until dinner, and the children could hold the key.
 
-An imagined headline, not news: **Children's council sends an app back to its makers.** In a village, the ones who use the path could also have a say in it.
+An imagined headline, not news: **Imagine: Children's council sends an app back to its makers.** In a village, the ones who use the path could also have a say in it.
 
 ---
 

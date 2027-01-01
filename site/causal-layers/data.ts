@@ -14,6 +14,8 @@ export interface Thing {
   because: Words | null;
   /** Null for what we imagined. */
   prediction: About | null;
+  /** True for a prediction that no source makes. */
+  ours: boolean;
 }
 export interface Story {
   id: string;
@@ -24,7 +26,13 @@ export interface Story {
 export interface Dive {
   id: string;
   short: Words;
-  surface: { says: Words; prediction: About; fact: Shown | null };
+  surface: {
+    says: Words;
+    prediction: About;
+    ours: boolean;
+    fact?: Shown | null;
+    under: Words | null;
+  };
   systems: Thing[];
   ways: Thing[];
   story: Story;

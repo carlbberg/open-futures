@@ -15,6 +15,8 @@ export interface Place {
   clear: string;
   /** The same distance with more steps, where a net of light lies on the ground. */
   exact: string | null;
+  /** True where the only light is a lamp. */
+  dark: boolean;
   aspect: number;
   haze: number;
   /** How far away the closest thing is, in metres. */
@@ -103,12 +105,17 @@ function place(name: Name, own: Own): Place {
   const wide = 36 / m.lens / Math.max(w, h);
   return {
     ...own,
-    lights: Object.entries(m.white).map(([k, white]) => ({
+    // At the surface, two more pictures come along: what the water mirrors, and how much of it there is.
+    lights: [
+      ...Object.entries(m.white),
+      ...("mirror" in m.white ? [["mirrored", 1] as const] : []),
+    ].map(([k, white]) => ({
       name: k,
       url: url(`${name}-${k}`),
       white,
       tint: TINTS[k] ?? [1, 1, 1],
     })),
+    dark: "story" in m.white,
     far: url(`${name}-depth`),
     clear: url(`${name}-clear`),
     exact: urls[`./place/${name}-exact.webp`] ?? null,

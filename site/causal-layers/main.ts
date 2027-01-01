@@ -3,7 +3,16 @@ import "./style.css";
 import { el } from "../shared/dom";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { layers, type Dive } from "./data";
-import { BOTTOM, Steps, layerOf, rest, thingsIn, waterAt } from "./dive";
+import {
+  BOTTOM,
+  Pace,
+  Steps,
+  Swim,
+  layerOf,
+  rest,
+  thingsIn,
+  waterAt,
+} from "./dive";
 import { asText, layerPanel, type Acts } from "./panel";
 import { placesFor } from "./places";
 import { Sea, type Look } from "./sea";
@@ -18,6 +27,8 @@ const tags = get("tags");
 const panel = get("panel");
 const line = get("line");
 const text = get("text");
+const said = el("p", { class: "unseen", "aria-live": "polite" });
+document.body.append(said);
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const coarse = matchMedia("(pointer: coarse)");
 
@@ -53,11 +64,13 @@ try {
 
 const isTall = (): boolean => innerWidth / innerHeight < 0.8;
 let tall = isTall();
-/** The surface first. The rest comes while somebody reads. */
+/** Where somebody is comes first. The rest comes while they read. */
 async function fetchPlaces(): Promise<void> {
   const mine = tall;
-  const places = placesFor(mine);
-  for (const [i, p] of places.entries()) {
+  const places = [...placesFor(mine).entries()].sort(
+    ([a], [b]) => Math.abs(a - goal) - Math.abs(b - goal),
+  );
+  for (const [i, p] of places) {
     if (mine !== tall || !sea) return;
     await sea.load(i, p);
     moved = true;
@@ -70,9 +83,27 @@ function fail(why?: unknown): void {
   reading = true;
   draw();
 }
+/** A phone can take the picture away while somebody is somewhere else, and give it back later. */
+let lost = false;
+let readBefore = false;
 canvas.addEventListener("webglcontextlost", (e) => {
   e.preventDefault();
+  lost = true;
+  readBefore = reading;
   fail();
+});
+canvas.addEventListener("webglcontextrestored", () => {
+  try {
+    sea = new Sea(canvas);
+  } catch (e) {
+    fail(e);
+    return;
+  }
+  lost = false;
+  reading = readBefore;
+  draw();
+  scrollTo(0, 0);
+  fetchPlaces().catch(fail);
 });
 
 // ---------- Going up and down ----------
@@ -96,6 +127,21 @@ function go(layer: number, focus = true): void {
   at = 0;
   if (still.matches) deep = goal;
   show(focus);
+  // Who dives with a wheel or a finger keeps the focus where it was, so a screen reader has to be told.
+  said.textContent = focus
+    ? ""
+    : `${WORDS[lang].layers[goal]?.name ?? ""}. ${panel.querySelector("h2")?.textContent ?? ""}`;
+}
+/** Under the bottom there is only another story. */
+function nudge(): void {
+  const b = panel.querySelector(".acts .main");
+  if (other || !b) return;
+  b.classList.remove("nudge");
+  void panel.offsetWidth;
+  b.classList.add("nudge");
+  setTimeout(() => {
+    b.classList.remove("nudge");
+  }, 1600);
 }
 function start(d: Dive): void {
   dive = d;
@@ -122,9 +168,6 @@ const acts: Acts = {
     show(!again);
     if (again) document.getElementById(again)?.focus();
   },
-  again: () => {
-    go(1);
-  },
   home: () => {
     dive = null;
     goal = 0;
@@ -133,7 +176,7 @@ const acts: Acts = {
     show();
   },
 };
-/** One layer down or up. Without a headline, the first one that nobody has seen yet. */
+/** One layer down or up. From the headlines, it starts with the first one. */
 function step(way: number, focus = true): void {
   if (reading) return;
   if (!dive) {
@@ -141,6 +184,7 @@ function step(way: number, focus = true): void {
     if (way > 0 && first) start(first);
     return;
   }
+  if (goal === BOTTOM && way > 0) nudge();
   go(goal + way, focus);
 }
 
@@ -190,7 +234,10 @@ function draw(): void {
   text.hidden = !reading;
   text.replaceChildren(
     ...(reading
-      ? [...(sea ? [] : [el("p", {}, w.noSea)]), ...asText(lang)]
+      ? [
+          ...(sea ? [] : [el("p", {}, lost ? w.seaGone : w.noSea)]),
+          ...asText(lang),
+        ]
       : []),
   );
   home.hidden = reading || Boolean(dive);
@@ -311,6 +358,11 @@ addEventListener(
   { passive: false },
 );
 
+/** Somebody who made the page larger moves around in it with one finger, and doesn't dive. */
+const large = (): boolean => (visualViewport?.scale ?? 1) > 1.05;
+visualViewport?.addEventListener("resize", () => {
+  document.body.classList.toggle("large", large());
+});
 /** One finger dives and points the lamp. A second one stops the dive, and nothing jumps. */
 let grip: {
   id: number;
@@ -326,7 +378,7 @@ for (const place of [canvas, tags, home]) {
     fingers = e.isPrimary ? 1 : fingers + 1;
     pulled = false;
     grip =
-      fingers === 1
+      fingers === 1 && !large()
         ? {
             id: e.pointerId,
             x: e.clientX,
@@ -379,7 +431,11 @@ for (const end of ["pointerup", "pointercancel"] as const)
       const swipe = still.matches ? way : speed;
       if (Math.abs(swipe) > (still.matches ? 40 : 0.2))
         step(Math.sign(swipe), false);
-    } else go(rest(deep, speed, goal), false);
+    } else {
+      swim.speed = Math.max(-2, Math.min(2, speed));
+      if (goal === BOTTOM && deep > BOTTOM + 0.05) nudge();
+      go(rest(deep, speed, goal), false);
+    }
   });
 // A finger that dived didn't choose the name under it. A click of the keyboard has no detail.
 tags.addEventListener(
@@ -409,8 +465,8 @@ addEventListener("focusin", () => {
 
 let clock = 0;
 let before = performance.now();
-let sharp = Math.min(1.75, devicePixelRatio);
-let slow = 0;
+const pace = new Pace(Math.min(coarse.matches ? 1.5 : 1.75, devicePixelRatio));
+const swim = new Swim();
 let look: Look | null = null;
 
 /** The part of the page that the words leave free, as a part of its height. */
@@ -430,6 +486,8 @@ function names(v: Look): void {
   const place = placesFor(tall)[goal];
   const calm = still.matches ? 0 : 1;
   const lowest = free() * h;
+  const highest = top.offsetHeight + 4;
+  const taken: { x: number; y: number; half: number }[] = [];
   const quiet = Math.abs(deep - goal) > 0.22;
   const [from, high] = tall && !dive ? between() : [0, 0];
   nodes.forEach((node, i) => {
@@ -449,13 +507,18 @@ function names(v: Look): void {
         x: tx * w,
         y: ty * h,
       };
-      [x, y] = [p.x, Math.min(lowest - 60, p.y)];
+      [x, y] = [p.x, Math.max(highest, Math.min(lowest - 60, p.y))];
     }
     const half = node.offsetWidth / 2 + 10;
     // Names keep away from the words and from the line.
     const words = dive ? panel : home;
     const left = tall ? half : words.offsetLeft + words.offsetWidth + half;
     x = Math.min(w - half - (dive ? 44 : 0), Math.max(left, x));
+    // Two names never lie on each other. The later one goes down.
+    for (const t of taken)
+      if (dive && Math.abs(x - t.x) < half + t.half && Math.abs(y - t.y) < 48)
+        y = t.y + 48;
+    taken.push({ x, y, half });
     node.style.transform = `translate(-50%, 0) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     node.classList.toggle("here", !quiet);
   });
@@ -473,21 +536,11 @@ function frame(now: number): void {
   if (calm && !moved) return;
   const dt = Math.min(0.1, (now - before) / 1000);
   before = now;
-  // A phone that can't keep up gets softer pictures, and not slower ones.
-  if (!calm && dt > 0.034) slow++;
-  else slow = Math.max(0, slow - 1);
-  if (slow > 45 && sharp > 0.8) {
-    sharp = Math.max(0.75, sharp * 0.8);
-    slow = 0;
-  }
+  if (!calm) pace.take(dt);
   const ease = (rate: number): number => (calm ? 1 : 1 - Math.exp(-dt * rate));
   if (!calm) clock += dt;
-  if (!grip || !pulled) {
-    // Slow to start and slow to end, like somebody who swims.
-    const way = goal - deep;
-    deep +=
-      way * ease(1.5) + Math.sign(way) * Math.min(Math.abs(way), 0.12 * dt);
-  }
+  if (!grip || !pulled) deep = calm ? goal : swim.on(deep, goal, dt);
+  else swim.speed = 0;
   warm += ((other ? 1 : 0) - warm) * ease(1.1);
   eye[0] += ((calm ? 0 : aim[0]) - eye[0]) * ease(2);
   eye[1] += ((calm ? 0 : aim[1]) - eye[1]) * ease(2);
@@ -510,8 +563,8 @@ function frame(now: number): void {
     lamp,
     spot: [0, 0, 1, 0],
     shade: tall
-      ? [shaded * 0.86, 0, free() - (dive ? 0.07 : 0.16)]
-      : [shaded * 0.92, 0.46, 2],
+      ? [shaded * 0.9, 0, free() - (dive ? 0.07 : 0.16)]
+      : [shaded * 0.92, innerHeight < 521 ? 0.56 : 0.46, 2],
     time: calm ? 12 : clock,
     alive: calm ? 0 : 1,
   };
@@ -528,7 +581,7 @@ function frame(now: number): void {
         ],
       };
   }
-  sea.draw(look, sharp);
+  sea.draw(look, pace.sharp);
   names(look);
   moved = false;
 }

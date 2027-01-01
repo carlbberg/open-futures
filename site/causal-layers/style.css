@@ -47,7 +47,11 @@ body {
     system-ui,
     sans-serif;
 }
+.reading #top {
+  background: #0b3a44;
+}
 body.reading {
+  background-attachment: fixed;
   overflow: auto;
   overscroll-behavior: auto;
 }
@@ -59,6 +63,11 @@ body.reading {
   opacity: 0;
   transition: opacity 1.6s;
   touch-action: pinch-zoom;
+}
+/* Whoever made the page larger has to be able to move around in it. */
+.large #sea,
+.large .tag-name {
+  touch-action: auto;
 }
 .wet #sea {
   opacity: 1;
@@ -136,10 +145,11 @@ button.main:hover {
   justify-content: space-between;
   gap: 12px;
   min-height: 60px;
-  padding: 6px var(--gap) 44px;
+  padding: 6px var(--gap) 10px;
   background: linear-gradient(
-    rgb(3 24 32 / 0.6),
-    rgb(3 24 32 / 0.48) 50%,
+    rgb(6 56 66 / 0.72),
+    rgb(6 56 66 / 0.56) 45%,
+    rgb(6 56 66 / 0.24) 75%,
     transparent
   );
   font-size: 15px;
@@ -234,13 +244,26 @@ button.main:hover {
   font-size: clamp(24px, 2.2vw, 34px);
   font-weight: 380;
   letter-spacing: -0.015em;
-  background: rgb(3 24 32 / 0.5);
-  box-shadow: 0 0 16px 8px rgb(3 24 32 / 0.5);
+  background: none;
   text-shadow:
     0 0 3px rgb(4 23 31 / 0.55),
     0 0 18px rgb(4 23 31 / 0.85);
   letter-spacing: -0.015em;
   transition-delay: calc(0.4s + var(--turn) * 0.16s);
+}
+/* One soft shade that has no edge. */
+.tag-name.headline::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -18px -44px;
+  background: radial-gradient(
+    closest-side,
+    rgb(3 30 38 / 0.68),
+    rgb(3 30 38 / 0.56) 50%,
+    rgb(3 30 38 / 0.22) 78%,
+    transparent
+  );
 }
 .tag-name.headline:hover::after {
   border-bottom-width: 2.5px;
@@ -326,6 +349,9 @@ button.main:hover {
 #panel .tells {
   font: italic 380 22px/1.35 var(--serif);
 }
+.self {
+  font-size: 15px;
+}
 .why b,
 .was b {
   font-weight: 700;
@@ -365,6 +391,16 @@ button.word:hover {
   flex: none;
   flex-wrap: wrap;
   gap: 10px;
+}
+.nudge {
+  animation: nudge 0.8s ease-in-out 2;
+  box-shadow: 0 0 0 6px rgb(255 217 160 / 0.4);
+}
+@keyframes nudge {
+  50% {
+    background: var(--lamp);
+    box-shadow: 0 0 0 14px rgb(255 217 160 / 0);
+  }
 }
 .hint {
   flex-basis: 100%;
@@ -437,7 +473,7 @@ button.word:hover {
   color: var(--light);
 }
 .known > a {
-  padding-block: 10px;
+  padding-block: 11px;
 }
 .mark {
   font-size: 13px;
@@ -566,6 +602,10 @@ button.word:hover {
   gap: 18px;
   padding-left: 0;
   list-style: none;
+}
+#text .who {
+  margin-top: 14px;
+  font-style: italic;
 }
 #text .ours {
   padding-left: 12px;
@@ -710,6 +750,28 @@ button.word:hover {
   }
   #panel h2.story {
     font-size: 34px;
+  }
+  .which .long {
+    display: none;
+  }
+  .which .short {
+    display: inline;
+  }
+  /* There is little room, so what it says comes before the choice. */
+  #panel .words > * {
+    order: 5;
+  }
+  #panel .words > .layer {
+    order: 1;
+  }
+  #panel .words > .tag {
+    order: 2;
+  }
+  #panel .words > h2 {
+    order: 3;
+  }
+  #panel .words > .which {
+    order: 4;
   }
   #line button {
     min-height: 48px;

@@ -21,25 +21,81 @@ export function rest(deep: number, speed: number, from: number): number {
   return layerOf(from + Math.sign(way));
 }
 
-/** Turns a wheel or a trackpad into steps. One long swipe is one step, however long it goes on. */
+/** Turns a wheel or a trackpad into steps. One swipe is one step, however long it goes on. */
 export class Steps {
   private sum = 0;
   private last = -1e9;
   private stepped = -1e9;
+  /** The weakest that the last swipe has become. A new one starts clearly stronger. */
+  private low = 0;
   /** Gives back 1 for down, -1 for up, and 0 for not yet. `now` is in milliseconds. */
   take(delta: number, now: number): -1 | 0 | 1 {
     const quiet = now - this.last > 160;
+    const strong = Math.abs(delta);
     this.last = now;
     if (quiet) this.sum = 0;
-    // What is left of the last swipe is no new one.
-    if (now - this.stepped < 650 || (!quiet && now - this.stepped < 1300))
+    if (now - this.stepped < 650) {
+      this.low = strong;
       return 0;
+    }
+    if (!quiet && this.low > 0 && strong <= this.low * 1.5 + 6) {
+      this.low = Math.max(1, Math.min(this.low, strong));
+      this.sum = 0;
+      return 0;
+    }
+    this.low = 0;
     this.sum += delta;
     if (Math.abs(this.sum) < 40) return 0;
     const way = this.sum > 0 ? 1 : -1;
     this.sum = 0;
     this.stepped = now;
+    this.low = Infinity;
     return way;
+  }
+}
+
+/** Goes to a layer like somebody who swims: slow to start, and slow to end. */
+export class Swim {
+  speed = 0;
+  /** Gives back where somebody is after `dt` seconds. */
+  on(from: number, to: number, dt: number): number {
+    const pull = 2.7;
+    let at = from;
+    for (let left = dt; left > 0; left -= 0.016) {
+      const t = Math.min(left, 0.016);
+      this.speed += (pull * pull * (to - at) - 2 * pull * this.speed) * t;
+      at += this.speed * t;
+    }
+    if (Math.abs(to - at) > 0.0004 || Math.abs(this.speed) > 0.002) return at;
+    this.speed = 0;
+    return to;
+  }
+}
+
+/** Draws softer pictures when a phone can't keep up, and only if that makes it faster. */
+export class Pace {
+  private sum = 0;
+  private count = 0;
+  private before = 0;
+  private was = 0;
+  private done = false;
+  constructor(public sharp: number) {}
+  /** `dt` is how long the last picture took, in seconds. */
+  take(dt: number): void {
+    this.sum += dt;
+    if (this.done || ++this.count < 45) return;
+    const mean = this.sum / this.count;
+    this.sum = this.count = 0;
+    if (this.was > 0 && mean > this.before * 0.92) {
+      this.sharp = this.was;
+      this.done = true;
+      return;
+    }
+    this.was = 0;
+    if (mean < 0.024 || this.sharp <= 0.75) return;
+    this.before = mean;
+    this.was = this.sharp;
+    this.sharp = Math.max(0.75, this.sharp * 0.8);
   }
 }
 

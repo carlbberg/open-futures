@@ -81,7 +81,7 @@ describe("the dive", () => {
       ["is no signal", (d) => (d.surface.fact = "sig-nobody")],
       [
         "belongs to no prediction in this dive",
-        (d) => (d.surface.fact = "sig-20250123-t945"),
+        (d) => (d.surface.fact = "sig-20251203-5u6x"),
       ],
       [
         "unknown prediction nobody-said-this",
@@ -110,10 +110,10 @@ describe("the dive", () => {
   });
 
   it("lets a withdrawn prediction leave its layer, and keeps the rest", () => {
-    const r = without("same-doctor-costs-extra");
+    const r = without("many-more-older-people");
     expect(lensProblems(real, r)).toEqual([]);
     const d = drawn(r);
-    expect(d?.systems.map((t) => t.id)).not.toContain("time-costs");
+    expect(d?.systems.map((t) => t.id)).not.toContain("more-to-care-for");
     expect(d?.systems.map((t) => t.id)).toContain("short-visits");
     const other = drawn(without("doctors-prescribe-company"));
     expect(other?.other.systems.map((t) => t.id)).toEqual(["ai-pulls-weeds"]);
@@ -138,17 +138,35 @@ describe("the dive", () => {
   });
 
   it("shows the fact at the surface only while it is checked", () => {
-    const id = dive(real).surface.fact;
-    expect(drawn()?.surface.fact?.id).toBe(id);
+    const id = dive(real, "phone").surface.fact;
+    const phone = (r = out) => drawn(r, "phone")?.surface;
+    expect(phone()?.fact?.id).toBe(id);
     for (const checked of ["nobody", "one AI"] as const) {
       const r = structuredClone(out);
       for (const s of r.signals) if (s.id === id) s.checked = checked;
-      expect(drawn(r)?.surface.fact).toBeNull();
+      expect(phone(r)?.fact).toBeNull();
+      expect(lensWarnings(real, r).join("\n")).toContain(
+        "phone: no checked fact shows next to its headline",
+      );
     }
     // It belongs to a prediction. Without that one, nothing says why it is here.
-    expect(drawn(without("ai-clinics-for-rural-areas"))?.surface.fact).toBe(
-      null,
+    expect(phone(without("school-bans-on-ai-devices"))?.fact).toBeNull();
+  });
+
+  it("says what a fact belongs to, and which predictions are ours", () => {
+    expect(drawn(out, "phone")?.surface.under?.en).toBe(
+      "School makes the rule",
     );
+    expect(drawn(out, "company")?.surface.under).toBeNull();
+    expect(drawn(out, "company")?.surface.ours).toBe(true);
+    expect(drawn(out, "phone")?.surface.ours).toBe(false);
+    // A dive that never had a fact has nothing to warn about.
+    expect(drawn(out, "work")?.surface).not.toHaveProperty("fact");
+    const page = lensPages([real], out).get("pages/lenses/causal-layers.md");
+    expect(page).toContain(
+      "A checked fact about something below, “School makes the rule”",
+    );
+    expect(page).toContain("_We predict this ourselves._");
   });
 
   it("marks everything else as ours, and never gives it a level", () => {
@@ -191,7 +209,7 @@ describe("the dive", () => {
     expect(page).toContain("not evidence");
     for (const d of newest(real).dives)
       expect(page).toContain(
-        `An imagined headline, not news: **${d.other.surface.headline.en}`,
+        `An imagined headline, not news: **Imagine: ${d.other.surface.headline.en}`,
       );
   });
 });
