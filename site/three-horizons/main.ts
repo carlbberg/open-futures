@@ -5,7 +5,7 @@ import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { Plate } from "../shared/plate";
 import { valley, type Item } from "./data";
 import { asText, itemPanel } from "./panel";
-import { AIR, files, PLACES, spots, type Pictures } from "./place";
+import { files, PLACES, spots, type Pictures } from "./place";
 import {
   between,
   horizonAt,
@@ -164,7 +164,7 @@ function paint(): void {
           veil: Math.exp(-(((t - 3.5) / 0.42) ** 2)) * 0.93,
           air: [0, 1, 2].map((c) =>
             between(
-              AIR.map((a) => a[c] ?? 0),
+              shown.air.map((a) => a[c] ?? 0),
               t,
             ),
           ),

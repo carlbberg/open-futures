@@ -7,18 +7,20 @@ What will stand there at the end is already in the first picture, small, on the 
     python site/art/three-horizons.py <out> <wide|tall> <moments, such as 0,3,7> 1920 64 final       # light, as EXR
     python site/art/three-horizons.py <out> pack                                                     # those EXR as pictures for the page
 """
-import sys
+import json, sys
 from kit import *
 
 GLASS = 6, .16, 0, .78  # For the first page: the moment, the left and top edge of the cut, and its width.
 if sys.argv[2] == "pack":
-    from PIL import Image, ImageFilter
+    from PIL import Image
     HERE = Path(__file__).parents[1] / "three-horizons"; small = lambda a, w, h: np.stack([np.asarray(Image.fromarray(a[..., c].astype(np.float32)).resize((w, h), Image.LANCZOS)) for c in range(3)], -1).clip(0)
     def glow(a):
         """The light of the brightest parts runs over a little, as in a lens."""
         h, w, _ = a.shape; k = w if w > h else h // 2; b = np.minimum(a, 12 * np.percentile(a, 90)); s_ = 0
         for size, much in ((k // 90, .06), (k // 24, .05)):
-            q = small(b, w // 4, h // 4); q = np.stack([np.asarray(Image.fromarray(q[..., c]).filter(ImageFilter.GaussianBlur(size / 4))) for c in range(3)], -1); s_ = s_ + much * small(q, w, h)
+            q = small(b, w // 4, h // 4); r = max(1, size // 4); k_ = np.exp(-(np.arange(-3 * r, 3 * r + 1) / r) ** 2 / 2); k_ /= k_.sum()
+            for axis in (0, 1): q = np.apply_along_axis(lambda v: np.convolve(np.pad(v, 3 * r, mode="edge"), k_, "valid"), axis, q)
+            s_ = s_ + much * small(q, w, h)
         return a * .89 + s_
     def agx(c):
         """As in plate.ts, for the picture on the first page."""
@@ -26,18 +28,20 @@ if sys.argv[2] == "pack":
         c = np.clip((np.log2(np.maximum(c @ M1, 1e-10)) + 12.47393) / 16.5, 0, 1); a = c * c; b = a * a
         c = 15.5 * b * a - 40.14 * b * c + 31.96 * b - 6.868 * a * c + .4298 * a + .1191 * c - .00232; y = (c @ np.array([.2126, .7152, .0722]))[..., None]
         return np.clip((y + 1.12 * (np.maximum(c, 0) ** 1.18 - y)) @ M2, 0, 1)
+    told = {}
     for view in ("wide", "tall"):
         whites, airs = [], []
         for i in range(8):
             f = Path(sys.argv[1]) / f"{view}-{i}.exr"
-            if not f.exists(): print("not there yet:", f); continue
-            a = glow(linear(f)); h, w, _ = a.shape; white = float(np.percentile(a, 99.8)); pack({str(i): a}, HERE / "place", view, 80, white)
+            if not f.exists(): print("not there yet:", f); whites.append(1); airs.append([.3, .32, .38]); continue
+            a = glow(linear(f)); h, w, _ = a.shape; white = float(np.clip(np.percentile(a, 99.8), 1, 4.5)); pack({str(i): a}, HERE / "place", view, 87, white)
             sw = 640 if view == "wide" else 400; pack({str(i): small(a, sw, sw * h // w)}, HERE / "place", f"{view}-small", 72, white)
             whites.append(round(white, 4)); row = a[int(h * (.60 if view == "wide" else .5))]; airs.append([round(float(v), 4) for v in np.median(row, 0)])
             if view == "wide" and i == GLASS[0]:
                 x, y, k = GLASS[1:]; cut = agx(a)[int(y * h):int(y * h) + round(k * w / 1.4), int(x * w):int(x * w) + round(k * w)]
                 Image.fromarray((cut * 255 + .5).astype(np.uint8)).resize((1400, 1000), Image.LANCZOS).save(HERE / "glass.webp", quality=80, method=6)
-        print(view, "white", whites); print(view, "air", airs)
+        told[view] = {"white": whites, "air": airs}
+    (HERE / "place/light.json").write_text(json.dumps(told) + "\n"); print(told)
     sys.exit()
 
 if "," in sys.argv[3]:  # Several moments in one turn. Each one gets its own process, because Blender keeps the memory of the last.

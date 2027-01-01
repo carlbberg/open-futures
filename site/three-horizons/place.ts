@@ -1,3 +1,4 @@
+import light from "./place/light.json";
 import { between, MOMENTS, type Horizon } from "./time";
 
 /** One value for each moment. */
@@ -7,8 +8,10 @@ export interface Pictures {
   name: "wide" | "tall";
   /** Width by height. */
   aspect: number;
-  /** What the brightest value of each picture stands for. site/art/three-horizons.py prints it. */
+  /** What the brightest value of each picture stands for. site/art/three-horizons.py measures it. */
   white: readonly number[];
+  /** The colour of the air at each moment, in the light of the pictures. */
+  air: readonly (readonly number[])[];
   /** How far down the valley lies, from 0 to 1. The mist goes there. */
   valley: number;
   /** Where the lights hang, from 0 to 1 in the picture, for the first, the second and the third of them. */
@@ -27,7 +30,8 @@ export const PLACES: Record<Pictures["name"], Pictures> = {
   wide: {
     name: "wide",
     aspect: 16 / 9,
-    white: all(1),
+    white: light.wide.white,
+    air: light.wide.air,
     valley: 0.65,
     spots: {
       first: [
@@ -50,7 +54,8 @@ export const PLACES: Record<Pictures["name"], Pictures> = {
   tall: {
     name: "tall",
     aspect: 0.42,
-    white: all(1),
+    white: light.tall.white,
+    air: light.tall.air,
     valley: 0.48,
     spots: {
       first: [
@@ -96,9 +101,3 @@ export function spots(
   if (!s) throw new Error(`no place for light ${i + 1} in ${h}`);
   return [between(s[0], t), between(s[1], t)];
 }
-
-/** The colour of the air at each moment, in the light of the pictures. */
-export const AIR: readonly (readonly number[])[] = Array.from(
-  { length: MOMENTS },
-  () => [0.3, 0.32, 0.38],
-);
