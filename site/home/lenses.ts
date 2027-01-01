@@ -1,5 +1,6 @@
 import type { Lang, Words } from "../shared/lang";
 import { draft, question } from "../../dist/data/lenses/futures-wheel.json";
+import * as triangle from "../../dist/data/lenses/futures-triangle.json";
 import type { World } from "./worlds";
 
 export interface Lens {
@@ -95,15 +96,16 @@ export const LENSES: [Lens, ...Lens[]] = [
   {
     id: "futures-triangle",
     method: { en: "Futures triangle", "pt-BR": "Triângulo de futuros" },
-    question: {
-      en: "What pushes, what pulls, what holds on?",
-      "pt-BR": "O que empurra, o que puxa, o que segura?",
-    },
+    question: triangle.question,
     line: {
       en: "Three ropes meet in one ring. Move it, and all three feel it.",
       "pt-BR":
         "Três cordas se encontram em uma argola. Mexa nela, e as três sentem.",
     },
+    href: "./futures-triangle/",
+    ...(triangle.draft
+      ? { state: { en: "Open, first draft", "pt-BR": "Aberta, em rascunho" } }
+      : {}),
     fog: ["#f6ad8a", "#e07f60"],
     roam: [0.9, 0.5, 0.5],
     start: [0, 0],
