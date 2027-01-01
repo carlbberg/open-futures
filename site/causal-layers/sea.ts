@@ -1,10 +1,15 @@
 /**
- * The water. Each place is a set of rendered pictures without any water in it: white light from above, a lamp, and how
+ * The water. Each place is a set of rendered pictures without any water in it: soft light and sun, and how
  * clear the water in front of each point is. Here they get the sea: its colour, the haze, the light that moves on the
  * ground, the beams, the dust, the fish and the surface seen from below. So the same place can lie in another sea.
  */
+import { BOTTOM } from "./dive";
 import { coming } from "../shared/arrive";
 import type { Place } from "./places";
+
+/** The bottom with the other story. It lies where the first one does, so the two can change places. */
+export const OTHER = BOTTOM + 1;
+const layerOf = (key: number): number => Math.min(BOTTOM, key);
 
 export type Three = readonly [number, number, number];
 /** One sea, at one depth. Colours are linear light. */
@@ -13,7 +18,7 @@ export interface Water {
   up: Three;
   mid: Three;
   low: Three;
-  /** What is left of the light that falls from above, and of the lamp. */
+  /** What is left of the light that falls from above. */
   day: Three;
   /** How fast red, green and blue get lost on the way to the eye. */
   soak: Three;
@@ -30,10 +35,6 @@ export interface Look {
   other: number;
   /** Where the eye is, from -1 to 1. */
   eye: readonly [number, number];
-  /** Where the lamp points on the page, from 0 to 1. */
-  lamp: readonly [number, number];
-  /** A place on the page that somebody looks at: x, y, radius, and how much brighter it gets. */
-  spot: readonly [number, number, number, number];
   /** How dark the side with the words is, and how far it reaches: from the left, and from below. */
   shade: readonly [number, number, number];
   time: number;
@@ -41,7 +42,7 @@ export interface Look {
   alive: number;
 }
 
-const LIGHTS = 5;
+const LIGHTS = 4;
 const VERTEX = `#version 300 es
 in vec2 p; out vec2 at; void main(){ at = p*.5+.5; gl_Position = vec4(p,0.,1.); }`;
 
@@ -59,7 +60,7 @@ vec3 agx(vec3 c){
   c = mat3(.842479062253094,.0423282422610123,.0423756549057051,.0784335999999992,.878468636469772,.0784336,.0792237451477643,.0791661274605434,.879142973793104)*max(c,0.);
   c = clamp((log2(max(c,1e-10))+12.47393)/(4.026069+12.47393),0.,1.);
   vec3 a = c*c, b = a*a; c = 15.5*b*a-40.14*b*c+31.96*b-6.868*a*c+.4298*a+.1191*c-.00232;
-  float l = dot(c,vec3(.2126,.7152,.0722)); c = l+1.22*(pow(max(c,0.),vec3(1.2))-l);
+  float l = dot(c,vec3(.2126,.7152,.0722)); c = l+1.5*(pow(max(c,0.),vec3(1.12))-l);
   c = mat3(1.19687900512017,-.0528968517574562,-.0529716355144438,-.0980208811401368,1.15190312990417,-.0980434501171241,-.0990297440797205,-.0989611768448433,1.15107367264116)*c;
   return clamp(c,0.,1.); }
 `;
@@ -67,15 +68,15 @@ const FINISH = `
 uniform vec3 shade;
 vec3 finish(vec3 c, vec2 s){
   float k = shade.x*max(1.-smoothstep(shade.y*.45,shade.y*1.25,s.x), smoothstep(shade.z-.16,shade.z+.12,s.y));
-  c = mix(c,waterLow*.35+vec3(.0008,.0016,.002),k); float edge = length((s-.5)*vec2(1.,.9)); c *= 1.-.55*smoothstep(.38,.85,edge);
+  c = mix(c,waterLow*.55,min(1.,k*1.07)); float edge = length((s-.5)*vec2(1.,.9)); c *= 1.-.20*smoothstep(.42,.9,edge);
   return agx(c)+(hash(gl_FragCoord.xy+fract(T)*61.)-.5)/160.; }
 `;
 
 const PLACE = `${COMMON}${FINISH}
 in vec2 at; out vec4 color;
 uniform sampler2D light[${String(LIGHTS)}], far, clear, exact; uniform float net_; uniform vec3 weight[${String(LIGHTS)}];
-uniform vec4 frame; uniform vec3 way; uniform float haze, first, off, alpha, dark, surface; uniform vec2 lamp; uniform vec4 spot;
-uniform vec3 eyeAt, right, up, ahead, ray; uniform vec2 lens; uniform vec3 mouth; uniform float story;
+uniform vec4 frame; uniform vec3 way; uniform float haze, first, off, alpha, surface;
+uniform vec3 eyeAt, right, up, ahead, ray; uniform vec2 lens;
 
 /** A net of light, as the surface throws it on the ground: the lines where two slow waves are equal. */
 float net(vec2 p){ vec2 w = vec2(noise(p*.6+T*.11),noise(p*.6+9.-T*.09))*1.6;
@@ -122,26 +123,19 @@ void main(){
   // At the surface, nothing stands behind the things. There this picture says how much of a point they cover.
   float ink = 1.; if (surface > .5) { cover = close > 0. ? clamp((seen-.08)/.86,0.,1.) : 0.; ink = min(1.,cover/max(seen,.02)); seen = exp(-first/max(nearest(uv),.003)*haze); }
   vec3 c = vec3(0.), l;
-  l = textureGrad(light[0],uv,dx,dy).rgb; vec3 soft = l*l*weight[0]; vec3 hard = vec3(0.), lamps = vec3(0.), glow = vec3(0.);
+  l = textureGrad(light[0],uv,dx,dy).rgb; vec3 soft = l*l*weight[0]; vec3 hard = vec3(0.);
   vec3 d = normalize(ahead+right*(uv.x-.5)*lens.x-up*(uv.y-.5)*lens.y);
-  if (dark < .5) { l = textureGrad(light[1],uv,dx,dy).rgb; hard = l*l*weight[1];
+  { l = textureGrad(light[1],uv,dx,dy).rgb; hard = l*l*weight[1];
     if (net_ > .5) { vec2 at_ = steps(uv); vec3 w = eyeAt+d*(first/max(at_.x,.003)/max(.2,dot(d,ahead))); vec2 g = (w.xy-ray.xy*(w.z/ray.z)); float far_ = smoothstep(.10,.55,seen)*(1.-at_.y); hard *= mix(.74,.42+1.25*net(g*NET),far_); } hard *= sun; if (surface > .5) hard *= vec3(1.9,1.65,1.3); }
-  else { l = textureGrad(light[1],uv,dx,dy).rgb; vec3 a = l*l*weight[1]; l = textureGrad(light[2],uv,dx,dy).rgb; vec3 b = l*l*weight[2]; l = textureGrad(light[3],uv,dx,dy).rgb; vec3 e = l*l*weight[3];
-    float x = lamp.x*2.-1.; lamps = a*max(0.,-x)+b*(1.-abs(x))+e*max(0.,x); vec2 q = (s-lamp)*vec2(page.x/page.y,1.); float r = length(q)/(page.x > page.y ? 1. : .8); lamps *= .2+3.4*exp(-r*r*4.);
-    l = textureGrad(light[4],uv,dx,dy).rgb; glow = l*l*weight[4]; }
-  c = (soft*day+hard*day+lamps+glow)*ink;
-  vec2 look = (s-spot.xy)*vec2(page.x/page.y,1.); c *= 1.+spot.w*exp(-dot(look,look)/(spot.z*spot.z));
+  c = (soft*day+hard*day)*ink;
   float more = 1.+7.*off*off; vec3 left = pow(vec3(max(seen,1e-4)),soak*thick*more)*inside; vec3 water = openWater(s);
   float front = 1.-pow(max(seen,1e-4)*inside,thick*.8)*cover;
   // Beams from above, thinner where something stands close to the eye.
-  { vec2 q = s-vec2(BEAM); float a = q.x/(q.y+.06); float w = .5+.5*sin(q.x*3.+T*.1); float b = .5*noise(vec2(a*9.+T*.06,T*.05))+.3*noise(vec2(a*23.-T*.05,3.+T*.08))+.2*noise(vec2(a*51.+T*.04,9.+T*.1)); b = smoothstep(.42,.86,b)*(.55+.45*w)*exp(-max(0.,q.y)*1.35)*smoothstep(1.7,.2,abs(a)); water += beams*b*waterUp*2.6*(1.-abs(off)); if (surface < .5) c += beams*b*waterUp*.35*front; }
-  if (dark > .5) { vec2 q = (s-lamp)*vec2(page.x/page.y,1.); water += vec3(.030,.055,.062)*exp(-dot(q,q)*5.)*(1.-other*.6);
-    vec2 m = vec2((mouth.x-frame.x)/frame.z+.5,(mouth.y-off*.5-frame.y)/frame.w+.5); vec2 h = (s-m)*vec2(page.x/page.y,1.); float r = length(h);
-    water += story*vec3(1.,.50,.15)*(.10/(.16+r*r*9.)*.55); c += story*vec3(1.,.55,.18)*.05/(.03+r*r*6.)*front*.5; }
+  { vec2 q = s-vec2(BEAM); float a = q.x/(q.y+.06); float w = .5+.5*sin(q.x*3.+T*.1); float b = .5*noise(vec2(a*9.+T*.06,T*.05))+.3*noise(vec2(a*23.-T*.05,3.+T*.08))+.2*noise(vec2(a*51.+T*.04,9.+T*.1)); b = smoothstep(.42,.86,b)*(.55+.45*w)*exp(-max(0.,q.y)*1.35)*smoothstep(1.7,.2,abs(a)); water += beams*b*waterUp*2.6*(1.-abs(off)); if (surface < .5) c += beams*b*waterUp*.16*front; }
   if (surface > .5) { vec3 open = water; vec3 d0 = normalize(ahead+right*(uv0.x-.5)*lens.x-up*(uv0.y-.5)*lens.y); if (cover < .999 && d0.z > 0.) open = mix(water,above(d0,s,uv0)+(water-openWater(s))*.5,inside*(1.-smoothstep(.0,.5,abs(off)))); c = c*left+water*(1.-left)*cover+open*(1.-cover); }
   else c = c*left+water*(1.-left);
   float dust = speck(s,9.,1.,.012)*step(close,.8)+speck(s,17.,2.,.009)*.7*step(close,.45)+speck(s,31.,3.,.006)*.5*step(close,.2);
-  vec3 lit = dark > .5 ? (vec3(.10,.15,.16)*exp(-dot((s-lamp)*vec2(page.x/page.y,1.),(s-lamp)*vec2(page.x/page.y,1.))*6.)+other*vec3(.9,.48,.15)*.28+vec3(.002,.004,.006)) : waterUp*.9+day*.05;
+  vec3 lit = waterUp*.9+day*.05;
   c += dust*lit*(surface > .5 ? .6 : 1.);
   color = vec4(finish(c,s),alpha); }`;
 
@@ -241,7 +235,7 @@ export class Sea {
   private many: WebGLVertexArrayObject;
   private round = 0;
   /** True while the pictures for the other shape of the page are still on their way. */
-  private stale = false;
+  stale = false;
 
   constructor(private canvas: HTMLCanvasElement) {
     const gl = canvas.getContext("webgl2", {
@@ -340,18 +334,24 @@ export class Sea {
     if (this.stale) this.clear();
     this.loaded.set(i, { place, textures, program });
   }
+  /** For another dive: only the surface stays. */
+  surface(): void {
+    this.round++;
+    this.clear((i) => i > 0);
+  }
   /** For a page that was turned. The old pictures stay until the first new one is here. */
   forget(): void {
     this.round++;
     this.stale = true;
   }
-  private clear(): void {
+  private clear(which: (i: number) => boolean = () => true): void {
     this.stale = false;
-    for (const l of this.loaded.values()) {
+    for (const [i, l] of this.loaded) {
+      if (!which(i)) continue;
       for (const t of l.textures) this.gl.deleteTexture(t);
       this.gl.deleteProgram(l.program.it);
+      this.loaded.delete(i);
     }
-    this.loaded.clear();
   }
 
   /** The part of a picture that fills the page: its middle, and its width and height. */
@@ -377,16 +377,23 @@ export class Sea {
     const l = this.loaded.get(i);
     if (!l) return null;
     const [cx, cy, w, h] = this.frame(l.place);
-    const [wx, wy] = this.way(v, i);
-    const off = v.deep - i;
+    const [wx, wy] = this.way(v, l.place, i);
+    const off = v.deep - layerOf(i);
     return {
       x: ((x - wx * near - cx) / w + 0.5) * this.canvas.clientWidth,
       y:
         ((y - off * 0.5 - wy * near - cy) / h + 0.5) * this.canvas.clientHeight,
     };
   }
-  private way(v: Look, i: number): [number, number] {
-    return [v.eye[0] * 0.016, v.eye[1] * 0.012 + (v.deep - i) * 0.05];
+  /** How far the closest thing moves. In open water it drifts a little, also when nobody moves. */
+  private way(v: Look, p: Place, i: number): [number, number] {
+    const drift = p.open ? v.alive : 0;
+    return [
+      v.eye[0] * 0.016 + drift * 0.007 * Math.sin(v.time * 0.37 + i * 2),
+      v.eye[1] * 0.012 +
+        (v.deep - layerOf(i)) * 0.05 +
+        drift * 0.009 * Math.sin(v.time * 0.53 + i),
+    ];
   }
 
   draw(v: Look, sharp: number): void {
@@ -400,7 +407,7 @@ export class Sea {
     }
     gl.viewport(0, 0, w, h);
     // A place that isn't there yet gives its turn to the closest one that is.
-    const all = [...this.loaded.keys()];
+    const all = [...this.loaded.keys()].filter((i) => i < OTHER);
     if (all.length === 0) return;
     const near = Math.floor(Math.min(2.999, v.deep));
     const part = v.deep - near;
@@ -419,7 +426,11 @@ export class Sea {
       ]);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    for (const [i, alpha] of steps) this.one(i, alpha, v);
+    for (const [i, alpha] of steps) {
+      this.one(i, alpha, v);
+      if (i === BOTTOM && v.other > 0 && this.has(OTHER))
+        this.one(OTHER, alpha * v.other, v);
+    }
   }
 
   private shared(p: Program, v: Look): void {
@@ -448,9 +459,7 @@ export class Sea {
     const n = p.lights.length;
     this.shared(program, v);
     const frame = this.frame(p);
-    const off = v.deep - i;
-    // A little of the other story is always there, as a promise.
-    const story = Math.max(v.other, 0.05 + 0.02 * Math.sin(v.time * 0.9));
+    const off = v.deep - layerOf(i);
     l.textures.forEach((t, k) => {
       gl.activeTexture(gl.TEXTURE0 + k);
       gl.bindTexture(gl.TEXTURE_2D, t);
@@ -466,29 +475,23 @@ export class Sea {
       Array.from({ length: LIGHTS }, (_, k) => {
         const it = p.lights[k];
         if (!it) return [0, 0, 0];
-        const by = it.name === "story" ? it.white * story : it.white;
-        return it.tint.map((x) => x * by);
+        return [it.white, it.white, it.white];
       }).flat(),
     );
-    const [wx, wy] = this.way(v, i);
+    const [wx, wy] = this.way(v, p, i);
     program.set("frame", frame);
     program.set("way", [wx, wy, 0]);
     program.set("haze", p.haze);
     program.set("first", p.first);
     program.set("off", off);
     program.set("alpha", alpha);
-    program.set("dark", p.dark ? 1 : 0);
-    program.set("story", story);
     program.set("surface", i === 0 ? 1 : 0);
-    program.set("lamp", v.lamp);
-    program.set("spot", v.spot);
     program.set("eyeAt", p.eye.at);
     program.set("right", p.eye.right);
     program.set("up", p.eye.up);
     program.set("ahead", p.eye.ahead);
     program.set("lens", p.eye.lens);
     program.set("ray", p.ray);
-    program.set("mouth", p.mouth);
     gl.bindVertexArray(this.quad);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     // Few fish in the old sea, and a full school in the other one.

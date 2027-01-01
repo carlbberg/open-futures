@@ -16,7 +16,7 @@ A visitor should leave a little more fascinated by what may lie ahead, and still
 | 4     | **Backcasting**             | How would we know that it is coming?    | Lamps on a road, from a future back to today      | Draft |
 | 5     | **Futures Triangle**        | What pushes, what pulls, what holds on? | Three ropes that meet in one ring                 | Draft |
 | 6     | **Three Horizons**          | What is ending, and what is being born? | A valley that changes with the years              | Draft |
-| 7     | **Causal Layered Analysis** | What lies underneath?                   | A dive, from the headlines down to a wreck        | Draft |
+| 7     | **Causal Layered Analysis** | What lies underneath?                   | A dive, from the headlines to the one sea floor   | Draft |
 
 A draft works and was reviewed by AIs that didn't build it. Carlos hasn't approved its texts yet.
 

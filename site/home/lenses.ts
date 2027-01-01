@@ -149,7 +149,7 @@ export const LENSES: [Lens, ...Lens[]] = [
     fog: ["#1a6f7c", "#06283f"],
     dark: true,
     roam: [1, 1.15, 0.5],
-    start: [0.1, 0.3],
+    start: [0.2, 0.12],
   },
 ];
 

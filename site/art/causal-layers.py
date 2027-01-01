@@ -1,6 +1,6 @@
-"""The dive of causal-layers: four places in one sea, each a little deeper.
+"""The surface of causal-layers, where every dive begins. What lies below it comes from causal-dives.py.
 
-    ~/blender/bin/python site/art/causal-layers.py <out folder> <width> <height> <samples> <station 1-4> [final]
+    ~/blender/bin/python site/art/causal-layers.py <out folder> <width> <height> <samples> 1 [final]
 
 A height above the width gives the picture for phones. The light is white and there is no water in it: the page adds the
 colour, the haze, the moving light on the ground and the surface, so that the sea can change while somebody looks at it.
@@ -262,110 +262,7 @@ def one():
     s = bpy.context.scene; s.render.film_transparent = True; s.render.image_settings.color_mode = "RGBA"
     return {"sky": ["sky"], "sun": [sun]}, 2.2
 
-# ---------- 2. The systems: what people built, on the floor of a harbour ----------
-
-def two():
-    bed = seabed(lambda x, y: .16 * waves(x, y) + ripples(x, y) - .02 * np.clip(y - 10, 0, 50), (-60, 60), (-3, 90), (700, 620), surface("coast_sand_01", "2k", 2.6, tint=(.95, .93, .85)))
-    pier = model("modular_wooden_pier"); keep = [o for o in pier.objects]
-    print("pier", [(o.name, tuple(round(v, 1) for v in o.dimensions)) for o in keep])
-    wood = surface("weathered_planks", "1k", 1.4, tint=(.5, .46, .38)); post = bpy.data.meshes.new("post")
-    # Two rows of posts that go up out of sight, with beams between them.
-    for i in range(9):
-        y = 5.2 + i * 4.3
-        for side, x in enumerate((-4.6, -1.5) if not TALL else (-2.6, .1)):
-            lean = rnd.normal(0, .02, 2); r = rnd.uniform(.17, .22); base = bed(x, y) - .4
-            pts = [(x + lean[0] * z + .02 * math.sin(z * 2 + i), y + lean[1] * z, base + z) for z in np.linspace(0, 11, 12)]
-            spar(pts, round_(r), wood, "post", .03, i * 7 + side)
-        a, b = ((-4.7, -1.4) if not TALL else (-2.7, .2)); z = 4.2 if not TALL else 5.2
-        spar([(a, y, z), ((a + b) / 2, y, z + rnd.normal(0, .04)), (b, y, z)], square(.2, .24), wood, "beam", .02, i)
-        if i % 2 == 0: spar([(a, y + .1, 1.0), ((a + b) / 2, y + .1, z / 2 + .4), (b, y + .1, z - .2)], square(.09, .2), wood, "brace", .015, i)
-    old([o for o in bpy.data.objects if o.name.startswith(("post", "beam", "brace"))], coat=(.15, .17, .07), much=.85, dust=.4, fine=1.6)
-    # A line of old pipes that comes from behind you and goes on into the haze.
-    iron = surface("rusty_metal_03", "1k", 1.2, tint=(.75, .7, .66)); xs = (lambda y: 1.7 + .16 * y - .0022 * y * y) if not TALL else (lambda y: .95 + .07 * y - .001 * y * y)
-    for off, r in ((0, .34), (.82, .22)):
-        pts = [(xs(y) + off, y, bed(xs(y) + off, y) + r * .55) for y in np.linspace(-1, 60, 24)]; tube(pts, r, iron, "pipe", 24)
-        for y in np.arange(1.9 + off, 56, 3.6):
-            for d in (-.09, .09):
-                bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=r * 1.38, depth=.1, location=(xs(y + d) + off, y + d, bed(xs(y) + off, y) + r * .55), rotation=(math.pi / 2, 0, -.14)); bpy.context.object.data.materials.append(iron)
-                bpy.context.object.name = "pipe flange"
-    old([o for o in bpy.data.objects if o.name.startswith("pipe")], coat=(.13, .15, .08), much=.7, dust=.85, fine=2)
-    lamp = model("street_lamp_01"); old([lamp], coat=(.12, .15, .08), much=.65, dust=.5, fine=2); lo, hi = bounds(lamp); print("lamp", lo, hi)
-    x, y = (.55, 9.2) if not TALL else (-.75, 9.8); place(lamp, (x, y, bed(x, y) - .35), turn=.4, tilt=(.05, -.13), scale=1.0)
-    rocks = [model("namaqualand_boulder_02"), model("namaqualand_boulder_05"), model("boulder_01")]; old(rocks, much=.75, dust=.7, fine=1.5)
-    near = [(-3.2, 4.0, .5), (-2.5, 4.7, .3), (4.8, 7.2, .8), (5.9, 8.4, 1.2), (3.9, 12.5, .9), (-.4, 14, .7), (8.5, 13, 1.6), (-7.5, 11, 1.8), (-6.4, 7.6, .9)] + [(rnd.uniform(-22, 24), rnd.uniform(16, 50), rnd.uniform(.8, 2.6)) for _ in range(26)]
-    for x, y, s in near:
-        if TALL and y < 10: x *= .55
-        place(rocks[rnd.integers(3)], (x, y, bed(x, y) - .12 * s), rnd.uniform(0, 6), s, tuple(rnd.normal(0, .1, 2)))
-    tyre = model("old_tyre"); old([tyre], much=.8, dust=.9, fine=4); x, y = (-.35, 4.7) if not TALL else (-.5, 5.0); place(tyre, (x, y, bed(x, y) + .16), .55, 1.25, (-.42, .08))  # leaning back, half in the sand, so that its hole shows
-    chain((3.0, 3.0, bed(3, 3) + .05), (-2.0, 9.5, bed(-2, 9.5) + .06), .2, rust())
-    green = [weed(f"weed{i}", 34, .85, seed=i) for i in range(4)]
-    spots = [(rnd.normal(cx, 1.1), rnd.normal(cy, 1.3)) for cx, cy, n in ((4.9, 6.2, 34), (-3.6, 5.4, 26), (7.5, 11, 40), (-6, 10, 40), (1.0, 13, 26), (11, 18, 50), (-9, 19, 50)) for _ in range(n)]
-    scatter(green, [(x * (.6 if TALL and y < 9 else 1), y, bed(x * (.6 if TALL and y < 9 else 1), y) - .02) for x, y in spots if y > 3.4], 5, (.5, 1.25))
-    dome(.8, .36, .10); sun = light("SUN", (0, 0, 9), 4.6, radius=.035); sun.rotation_euler = Vector((-.32, -.30, -1)).to_track_quat("-Z", "Y").to_euler()
-    if TALL: camera((.1, -.6, 2.1), (.05, 9, 1.25), lens=25)
-    else: camera((.1, -.4, 1.5), (.35, 9, 2.35), lens=24)
-    return {"sky": ["sky"], "sun": [sun]}, 2.0
-
-# ---------- 3. The ways of seeing: giants who look in different directions ----------
-
-def three():
-    bed = seabed(lambda x, y: .8 * waves(x * .5, y * .5) + ripples(x, y) * 1.5, (-110, 110), (-4, 160), (640, 620), surface("coast_sand_03", "2k", 5, tint=(.9, .9, .86)))
-    head, king, tusker = model("marble_bust_01", "2k"), model("gothic_statue", "2k"), model("carved_wooden_elephant", "2k")
-    old([head], coat=(.17, .19, .12), much=.5, dust=.75, metal=0, fine=.55); old([king], coat=(.14, .24, .20), much=.95, dust=.6, metal=.15, fine=.6); old([tusker], coat=(.15, .22, .17), much=.5, dust=.7, metal=0, fine=.45)
-    x, y = (6.6, 15) if not TALL else (2.9, 15.5); place(head, (x, y, bed(x, y) - 3.4), turn=-.80, scale=27, tilt=(.05, .10))
-    # Carved by hand, far from where the head comes from, and just as large. It stands, and it lifts its trunk.
-    x, y = (-1.3, 27) if not TALL else (-7.9, 24); lo, hi = bounds(tusker); place(tusker, (x, y, bed(x, y) - .7), turn=2.0, scale=(11 if not TALL else 12.5) / (hi - lo)[2], tilt=(0, .02))
-    x, y = (-17, 42) if not TALL else (13, 52); place(king, (x, y, bed(x, y) - 1.4), turn=.7, scale=9.4, tilt=(-.02, -.05))
-    whale = cut("bronze_whale_statue", lambda x, y, z: z > .47); old([whale], coat=(.05, .055, .06), much=1.2, dust=0, metal=0, fine=.3); lo, hi = bounds(whale); print("whale", lo, hi)
-    place(whale, (6.5, 44, 17.5) if not TALL else (1.5, 40, 20), turn=1.9, scale=9, tilt=(-.25, .12))
-    rocks = [model("namaqualand_boulder_02"), model("boulder_01")]; old(rocks, much=.7, dust=.8, fine=.6)
-    for x, y, s in [(-1.2, 9, 1.4), (4.2, 11, 2.2), (-10, 12, 2.4), (2.6, 18, 2.2), (12.5, 17, 3.4), (-14, 24, 5), (17, 30, 5)] + [(rnd.uniform(-60, 60), rnd.uniform(38, 120), rnd.uniform(3, 8)) for _ in range(26)]:
-        place(rocks[rnd.integers(2)], (x * (.55 if TALL and y < 14 else 1), y, bed(x, y) - .2 * s), rnd.uniform(0, 6), s, tuple(rnd.normal(0, .1, 2)))
-    fans = [fan(f"fan{i}", c, i, 1.0) for i, c in enumerate(((.42, .10, .16), (.55, .28, .08), (.34, .14, .36)))]
-    for x, y, s in [(3.4, 8.6, 2.4), (4.6, 9.6, 1.8), (-1.6, 8.0, 1.5), (-9.6, 11.4, 2.6), (6.6, 14, 2.8), (-3.0, 11.0, 1.3), (1.6, 13, 1.8), (11, 15.5, 3)]: x *= .5 if TALL and y < 12 else 1; place(fans[rnd.integers(3)], (x, y, bed(x, y) - .05), rnd.uniform(-.5, .5), s)
-    scatter([weed(f"weed{i}", 30, 1.3, seed=i) for i in range(3)], [(x, y, bed(x, y)) for x, y in zip(rnd.normal(0, 14, 260), rnd.uniform(8, 36, 260))], 3, (.5, 1.3))
-    dome(.9, .34, .09); sun = light("SUN", (0, 0, 9), 4.2, radius=.05); sun.rotation_euler = Vector((.36, .06, -1)).to_track_quat("-Z", "Y").to_euler()
-    if TALL: camera((.4, -1, 3.8), (.3, 20, 3.9), lens=24)
-    else: camera((.4, -1, 3.2), (.6, 20, 6.4), lens=25)
-    return {"sky": ["sky"], "sun": [sun]}, 7.0
-
-# ---------- 4. The story: something very old in the dark ----------
-
-def four():
-    bed = seabed(lambda x, y: .22 * waves(x * .8, y * .8) + .6 * ripples(x, y) + .05 * np.clip(np.abs(x) - 2, 0, 9), (-26, 26), (-3, 46), (620, 640), surface("coast_sand_05", "2k", 2.4, tint=(.8, .76, .7)))
-    wood = surface("dark_wooden_planks", "2k", 1.3, bump=1.5, tint=(1.0, .84, .66)); wide, high = (3.7, 4.3) if not TALL else (2.5, 5.0)
-    # The ribs of a ship, like the inside of a church.
-    for i in range(11):
-        y = 4.4 + i * 1.75; k = 1 - .055 * i
-        for side in (-1, 1):
-            broken = rnd.uniform(.55, 1.0) if i not in (1, 2, 4) else 1
-            a = np.linspace(0, broken * 1.45, 70); pts = [(side * wide * k * math.sin(min(t, 1.62)) * 1.01, y + .05 * math.sin(t * 3 + i), -.35 + high * k * (1 - math.cos(t)) * 1.18) for t in a]
-            k2 = rnd.uniform(.88, 1.12); spar(pts, square(.27 * k2, .22 * k2), wood, "rib", .010, i * 5 + side)
-    spar(smooth([(.05, y, bed(0, y) + .02 - .3 * max(0, 9.5 - y) ** .5) for y in np.linspace(7.6, 26, 9)]), square(.38, .3), wood, "keel", .014)
-    for z, s in ((1.2, 1), (2.6, 1), (1.7, -1), (.8, -1)): spar(smooth([(s * wide * (1 - .032 * (y - 4)) * math.sin(math.acos(max(-1, 1 - (z + .35) / (high * 1.18)))) , y, z - .02 * y) for y in np.linspace(6.2 + z, 22, 8)]), square(.07, .3), wood, "plank", .008, z * 9)
-    timbers = [o for o in bpy.data.objects if o.name.startswith(("rib", "keel", "plank"))]; grain(timbers); old(timbers, coat=(.17, .16, .11), much=.22, dust=.5, fine=2)
-    urn, jug, brass, pot = model("antique_ceramic_vase_01", "2k"), model("jug_01"), model("brass_vase_01"), model("ceramic_vase_01")
-    old([urn], coat=(.17, .16, .11), much=.1, dust=.9, fine=3); old([brass], coat=(.12, .20, .16), much=.85, dust=.7, metal=.5, fine=8); old([pot, jug], coat=(.22, .19, .13), much=1.1, dust=.9, fine=6)
-    big = (.12, 6.3) if not TALL else (.0, 6.6); place(urn, (*big, bed(*big) - .07), turn=.5, scale=3.0, tilt=(.03, .06))
-    for b, x, y, s, t in ((pot, -.55, 5.2, 1.5, (1.35, .2)), (urn, 1.3, 7.5, 1.7, (.04, -.10)), (brass, -.72, 6.7, 1.5, (1.42, .25)), (pot, .95, 5.35, 1.15, (.1, .25)), (urn, -1.75, 8.2, 2.1, (1.2, .5)), (pot, 1.9, 9.4, 2.0, (.1, .2)), (brass, 1.0, 4.75, .85, (1.4, .3))):
-        if TALL: x *= .72
-        place(b, (x, y, bed(x, y) - .06 * s), rnd.uniform(0, 6), s, t)
-    face = model("marble_bust_01", "2k"); old([face], coat=(.2, .18, .13), much=.8, dust=.95, metal=0, fine=2.5); x, y = (-1.75, 5.6) if not TALL else (-1.15, 6.0); place(face, (x, y, bed(x, y) - .55), turn=.75, scale=2.7, tilt=(-.22, -.42))
-    rocks = [model("namaqualand_boulder_02"), model("boulder_01")]; old(rocks, much=.6, dust=.9, fine=2)
-    for x, y, s in [(2.7, 5.6, .7), (-3.4, 5.4, .8), (2.5, 11, 1), (-2.6, 11.5, 1.3), (5.6, 9, 2), (-6, 9, 2.2), (-1.7, 4.3, .22), (1.75, 4.2, .25)] + [(rnd.uniform(-16, 16), rnd.uniform(14, 34), rnd.uniform(1, 3)) for _ in range(14)]: place(rocks[rnd.integers(2)], (x * (.7 if TALL and y < 9 else 1), y, bed(x, y) - .15 * s), rnd.uniform(0, 6), s)
-    fans = [fan(f"fan{i}", c, i + 5, .6) for i, c in enumerate(((.45, .10, .14), (.5, .26, .08)))]
-    for x, y, s in [(2.15, 6.0, 1.7), (-3.0, 7.2, 2.2), (2.9, 8.2, 2.4), (-1.2, 9.4, 1.3)]: x *= .74 if TALL else 1; place(fans[rnd.integers(2)], (x, y, bed(x, y) - .03), rnd.uniform(-.4, .4), s)
-    shell = model("lambis_shell"); [place(shell, (x, y, bed(x, y) + .01), t, 1.8) for x, y, t in ((.25, 4.25, 1), (-.75, 4.35, 3), (1.35, 5.7, 5))]
-    dome(.5, .3, .2); eye = (0, .2, 1.45); lamps = {}
-    for name, x in (("left", -3.2), ("middle", 0), ("right", 3.2)):
-        x *= .7 if TALL else 1; lamps[name] = [light("SPOT", (x * .42, 1.0, 2.5), 900, look=(x * .62, 7, .55), angle=1.0, blend=.9, radius=.05)]
-    # The other story shines out of the old jar.
-    mouth = (big[0] - .05, big[1] - .05, 1.62); lamps["story"] = [light("POINT", mouth, 420, radius=.16), light("POINT", (big[0] - .3, big[1] - 1.1, .5), 60, radius=.3), light("POINT", (.2, 12.5, 1.6), 330, radius=.5)]
-    if TALL: camera((0, .2, 1.75), (0, 7, -.75), lens=26)
-    else: camera(eye, (0, 7, 1.45), lens=25)
-    return {"sky": ["sky"], **lamps}, 3.6
-
-groups, near = [one, two, three, four][STATION - 1]()
+groups, near = one()
 print("polygons", sum(len(o.data.polygons) for o in bpy.data.objects if o.type == "MESH"), flush=True)
 
 # ---------- Pictures ----------

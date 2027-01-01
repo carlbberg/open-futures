@@ -50,8 +50,6 @@ let deep = 0;
 let warm = 0;
 const eye: [number, number] = [0, 0];
 let aim: [number, number] = [0, 0];
-const lamp: [number, number] = [0.5, 0.5];
-let hand: [number, number] | null = null;
 let shaded = 0;
 let moved = true;
 
@@ -68,12 +66,13 @@ const isTall = (): boolean => innerWidth / innerHeight < 0.8;
 let tall = isTall();
 /** Where somebody is comes first. The rest comes while they read. */
 async function fetchPlaces(): Promise<void> {
-  const mine = tall;
-  const places = [...placesFor(mine).entries()].sort(
+  const [mine, topic] = [tall, last];
+  const places = [...placesFor(mine, topic).entries()].sort(
     ([a], [b]) => Math.abs(a - goal) - Math.abs(b - goal),
   );
   for (const [i, p] of places) {
-    if (mine !== tall || !sea) return;
+    if (mine !== tall || topic !== last || !sea) return;
+    if (sea.has(i) && !sea.stale) continue;
     await sea.load(i, p);
     moved = true;
     document.body.classList.add("wet");
@@ -149,7 +148,12 @@ function nudge(): void {
 }
 function start(d: Dive): void {
   dive = d;
-  last = d.id;
+  // Below the surface, every dive has things of its own.
+  if (last !== d.id) {
+    last = d.id;
+    sea?.surface();
+    fetchPlaces().catch(fail);
+  }
   goal = 0;
   at = 0;
   other = changed = false;
@@ -377,7 +381,7 @@ const large = (): boolean => (visualViewport?.scale ?? 1) > 1.05;
 visualViewport?.addEventListener("resize", () => {
   document.body.classList.toggle("large", large());
 });
-/** One finger dives and points the lamp. A second one stops the dive, and nothing jumps. */
+/** One finger dives and looks around. A second one stops the dive, and nothing jumps. */
 let grip: {
   id: number;
   x: number;
@@ -405,8 +409,7 @@ for (const place of [canvas, tags, home]) {
   });
 }
 function point(e: PointerEvent): void {
-  hand = [e.clientX / innerWidth, e.clientY / innerHeight];
-  aim = [hand[0] * 2 - 1, hand[1] * 2 - 1];
+  aim = [(e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1];
   moved = true;
 }
 addEventListener("pointermove", (e) => {
@@ -497,7 +500,7 @@ function between(): [number, number] {
 function names(v: Look): void {
   const nodes = [...tags.children] as HTMLElement[];
   const [w, h] = [innerWidth, innerHeight];
-  const place = placesFor(tall)[goal];
+  const place = placesFor(tall, last)[goal];
   const calm = still.matches ? 0 : 1;
   const lowest = free() * h;
   const highest = top.offsetHeight + 4;
@@ -562,47 +565,29 @@ function frame(now: number): void {
   warm += ((other ? 1 : 0) - warm) * ease(1.1);
   eye[0] += ((calm ? 0 : aim[0]) - eye[0]) * ease(2);
   eye[1] += ((calm ? 0 : aim[1]) - eye[1]) * ease(2);
-  const wander: [number, number] = [
-    0.56 + Math.sin(clock * 0.23) * 0.2,
-    (tall ? 0.33 : 0.58) + Math.sin(clock * 0.31) * 0.05,
-  ];
-  const to = hand && !calm ? hand : calm ? [0.55, tall ? 0.34 : 0.58] : wander;
-  lamp[0] += ((to[0] ?? 0.5) - lamp[0]) * ease(3.2);
-  lamp[1] += (Math.min(tall ? 0.55 : 1, to[1] ?? 0.5) - lamp[1]) * ease(3.2);
   shaded += ((dive ? 1 : 0.8) - shaded) * ease(3);
-  const place = placesFor(tall)[goal];
-  const tag = dive && place?.tags[at];
-  const things = dive ? thingsIn(dive, goal, other).length : 0;
   look = {
     deep,
     water: waterAt(deep, warm),
     other: warm,
     eye,
-    lamp,
-    spot: [0, 0, 1, 0],
     shade: tall
       ? [shaded * 0.9, 0, free() - (dive ? 0.07 : 0.16)]
       : [
           shaded * 0.92,
-          innerHeight < 521 ? (goal === 0 ? 0.76 : 0.56) : 0.46,
+          innerHeight < 521
+            ? goal === 0
+              ? 0.76
+              : 0.56
+            : // The sand is bright, and the largest words stand on it.
+              goal === BOTTOM
+              ? 0.54
+              : 0.46,
           2,
         ],
     time: calm ? 12 : clock,
     alive: calm ? 0 : 1,
   };
-  if (tag && things > 0) {
-    const p = sea.where(goal, tag[0], tag[1], tag[2], look);
-    if (p)
-      look = {
-        ...look,
-        spot: [
-          p.x / innerWidth,
-          p.y / innerHeight + 0.05,
-          0.26,
-          0.55 * Math.max(0, 1 - 4 * Math.abs(deep - goal)),
-        ],
-      };
-  }
   sea.draw(look, pace.sharp);
   names(look);
   moved = false;
