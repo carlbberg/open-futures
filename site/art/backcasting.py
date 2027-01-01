@@ -1,4 +1,4 @@
-"""The road of the lens Backcasting: an avenue at dusk, six old street lamps, and a house with its lights on far away.
+"""The road of the lens Backcasting: an avenue on a spring morning, six old street lamps, and a house far away.
 
     python site/art/backcasting.py /tmp/look 640 360 8 C            # a quick look with every lamp on
     python site/art/backcasting.py /tmp/place 1600 900 64 C pack    # one picture for each light, and what the viewer needs
@@ -15,7 +15,6 @@ from kit import *
 OUT, W, H, SAMPLES, WHERE = Path(sys.argv[1]), *map(int, sys.argv[2:5]), sys.argv[5]
 PACK = "pack" in sys.argv[6:]
 PLACE = Path(__file__).parents[1] / "backcasting/place"
-TURN = -34
 WARM, RED = (1.0, .60, .26), (1.0, .10, .035)
 rnd = np.random.default_rng(7)
 
@@ -39,21 +38,17 @@ STANDS = {  # where the eye is (from the middle of the road, and along it), wher
 }
 
 start(W, H, SAMPLES, exposure=.4)
-sky("belfast_sunset_puresky", "2k", .085, turn=math.radians(-90 + TURN), tint=(1.0, .90, 1.0))
-def soften(power):
-    """The sun has just gone. Its band keeps its colour, but it may not outshine the lamps."""
-    t = bpy.context.scene.world.node_tree; b = t.nodes["Background"]; way = b.inputs["Color"].links[0].from_socket; g = t.nodes.new("ShaderNodeGamma"); g.inputs["Gamma"].default_value = power
-    t.links.new(way, g.inputs["Color"]); t.links.new(g.outputs["Color"], b.inputs["Color"])
-soften(.72)
+sky("qwantani_morning_puresky", "2k", 1.15, tint=(.90, 1.0, 1.10))
+SUN = light("SUN", (0, 0, 40), 5.2, (1.0, .86, .66), look=(-34, -60, 9), radius=math.radians(1.2))  # Low, ahead and to the right: the leaves glow.
 
 # ---------- Ground ----------
-stones = surface("patterned_cobblestone", "2k", 2.6, bump=1.2, wet=.72)
+stones = surface("patterned_cobblestone", "2k", 2.6, bump=1.2, wet=.12, tint=(1.35, 1.25, 1.12))
 o = ground(lambda x, y: .02 - .05 * (np.abs(x) / HALF) ** 2 + .012 * np.sin(x * 2.1 + y * .7) * np.sin(y * .43 + 1), x=(-HALF, HALF), y=(-8, 118), steps=(28, 700), material=stones, name="road")
 v = np.empty(len(o.data.vertices) * 3); o.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3)
 v[:, 2] += rise(v[:, 1]); v[:, 0] += road(v[:, 1]); o.data.vertices.foreach_set("co", v.ravel())
-leafy = surface("leaves_forest_ground", "2k", 1.9, bump=1.3, wet=.25)
+leafy = surface("aerial_grass_rock", "2k", 5, bump=.8, tint=(.80, 1.20, .42))
 ground(lambda x, y: land(x, y) - .25 * (np.abs(x - road(y)) < HALF), x=(-46, 46), y=(-8, 150), steps=(700, 640), material=leafy)
-kerb = surface("concrete_floor_01", "1k", 1.5, tint=(.6, .6, .62), wet=.35)
+kerb = surface("concrete_floor_01", "1k", 1.5, tint=(1.0, .98, .93))
 for side in (-1, 1):
     y = -7.0
     while y < 105:
@@ -76,13 +71,13 @@ def lamp(i, y, side):
             for k in range(len(m)): me.materials[k] = glow
             o.visible_shadow = False
         o.location = (x, y, z); o.scale = (s,) * 3; o.rotation_euler = (rnd.normal(0, .008), rnd.normal(0, .008), rnd.uniform(-.2, .2)); bpy.context.scene.collection.objects.link(o)
-    l = light("POINT", (x, y, z + 3.33 * s), 520, WARM, radius=.07)
+    l = light("POINT", (x, y, z + 3.33 * s), 220, WARM, radius=.07)
     return [l, glow], (x, y, z + 3.33 * s)
 LIT, HEADS = zip(*(lamp(i + 1, *k) for i, k in enumerate(LAMPS)))
 
 # ---------- The house at the end ----------
 def room(k):
-    """What a passer-by sees of a room in the evening: a lamp, a warm wall, curtains, and something on the sill."""
+    """What a passer-by sees of a room from the street: a lamp, a warm wall, curtains, and something on the sill."""
     w, h = 192, 288; g = np.random.default_rng(40 + k); u, v = np.meshgrid((np.arange(w) + .5) / w, (np.arange(h) + .5) / h)  # v goes up.
     lx, ly = g.uniform(.35, .65), g.uniform(.5, .62); far = np.hypot((u - lx) * .7, v - ly)
     c = (.20 + .85 * np.exp(-(far / .34) ** 2))[..., None] * np.array([1, .60, .27]); c[(np.abs(u - lx) < .10 + (ly - v) * .25) & (np.abs(v - ly) < .07)] = (1.5, 1.05, .55)
@@ -100,10 +95,10 @@ def room(k):
     m = plain(f"home{k}", (.02, .02, .025), .12); n = m.node_tree.nodes; t = n.new("ShaderNodeTexImage"); t.image = i; q = n["Principled BSDF"]
     m.node_tree.links.new(t.outputs["Color"], q.inputs["Emission Color"]); q.inputs["Emission Strength"].default_value = .95; HOME.append(m); return m
 HOME, ROOMS = [], []  # Everything that shines in the houses. And for the large one, where its windows are.
-TRIM = plain("trim", (.50, .46, .40), .55)
+TRIM = plain("trim", (.86, .84, .78), .55)
 def house(x, y, w, d, h, turn=0.0, windows=(), door=False):
     """Plaster walls, a tiled roof, windows that lie deep in the wall, and for the large one a door with a step and a lantern."""
-    z = at(x, y) - .4; wall = surface("plaster_grey_04", "1k", 3, tint=(.8, .74, .68)); roof = surface("clay_roof_tiles_03", "1k", 3, wet=.4); c, sn = math.cos(turn), math.sin(turn)
+    z = at(x, y) - .4; wall = surface("plaster_grey_04", "1k", 3, tint=(1.55, 1.42, 1.22)); roof = surface("clay_roof_tiles_03", "1k", 3, tint=(1.5, 1.15, 1.0)); c, sn = math.cos(turn), math.sin(turn)
     def add(o, px, py, pz, mat): o.location = (x + px * c - py * sn, y + px * sn + py * c, z + pz); o.rotation_euler[2] = turn; o.data.materials.append(mat); return o
     def box(px, py, pz, sx, sy, sz, mat, soft=.012):
         bpy.ops.mesh.primitive_cube_add(size=1); o = bpy.context.object; o.scale = (sx, sy, sz); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); add(o, px, py, pz, mat); k = o.modifiers.new("b", "BEVEL"); k.width = soft; return o
@@ -138,7 +133,7 @@ def house(x, y, w, d, h, turn=0.0, windows=(), door=False):
         if "glass" in o.name: k.data.materials.clear(); k.data.materials.append(flame); k.visible_shadow = False
     box(lx, -b - .1, lz + .52, .04, .26, .04, TRIM)
     HOME.append(light("POINT", (x + lx * c - (ly - .22) * sn, y + lx * sn + (ly - .22) * c, z + lz + .2), 75, (1, .56, .24), radius=.06))
-    for wx, wz, ww, wh in windows[:2]:  # The light of the rooms falls on the leaves outside.
+    for wx, wz, ww, wh in windows[:2]:  # The light of the rooms falls on what stands outside.
         HOME.append(light("SPOT", (x + wx * c, y - b - .12, z + wz), 130, (1, .58, .26), look=(x + wx * 1.3, y - b - 4, z), radius=.3, angle=math.radians(110), blend=.9))
 hx = float(road(99)); FRONT = 104 - 3.5
 house(hx + .6, 104, 8, 7, 4.6, -.05, [(-2.3, 1.9, 1.0, 1.5), (2.3, 1.9, 1.0, 1.5), (-1.6, 4.9, .9, 1.2), (1.6, 4.9, .9, 1.2), (0, 6.9, .7, .8)], door=True)
@@ -148,7 +143,7 @@ LANTERN = next(k for k in HOME if getattr(k, "type", "") == "LIGHT" and k.data.t
 
 # ---------- Trees, and what lies under them ----------
 def tint(name, *colours):
-    """Autumn: every tree of a kind gets one of these colours."""
+    """Spring: every tree of a kind gets one of these colours."""
     for m in bpy.data.materials:
         if not m.name.startswith(name): continue
         n, l = m.node_tree.nodes, m.node_tree.links; way = next(k for k in l if k.to_socket.name == "Diffuse"); goal, was = way.to_socket, way.from_socket
@@ -157,8 +152,15 @@ def tint(name, *colours):
         e = ramp.color_ramp.elements; e[0].color = (*colours[0], 1); e[1].color = (*colours[-1], 1)
         for k, c in enumerate(colours[1:-1]): e.new((k + 1) / (len(colours) - 1)).color = (*c, 1)
         l.new(bw.outputs[0], mix.inputs["A"]); l.new(ramp.outputs[0], mix.inputs["B"]); l.new(mix.outputs["Result"], goal)
+def green(name, by):
+    """Makes the leaves of a scan fresher."""
+    for m in bpy.data.materials:
+        if not m.name.startswith(name) or not m.node_tree: continue
+        n, l = m.node_tree.nodes, m.node_tree.links
+        for p in [k for k in n if k.type == "BSDF_PRINCIPLED" and k.inputs["Base Color"].links]:
+            x = n.new("ShaderNodeMix"); x.data_type = "RGBA"; x.blend_type = "MULTIPLY"; x.inputs["Factor"].default_value = 1; x.inputs["B"].default_value = (*by, 1); i = p.inputs["Base Color"]; l.new(i.links[0].from_socket, x.inputs["A"]); l.new(x.outputs["Result"], i)
 tall = model("tree_small_02", part="tree_small_02_LOD0"); wide = model("jacaranda_tree", part="jacaranda_tree_LOD0")
-tint("tree_small_02_leaves", (4.8, 1.8, .30), (5.8, 2.9, .45), (3.8, 1.15, .22)); tint("jacaranda_tree_leaves", (4.5, 1.6, .25), (5.2, 2.3, .35), (3.4, 1.0, .18))
+tint("tree_small_02_leaves", (2.5, 3.9, .55), (4.6, 2.5, 3.1), (3.1, 4.2, .6), (5.4, 3.5, 3.9)); tint("jacaranda_tree_leaves", (2.2, 3.4, .5), (3.0, 3.9, .7), (1.8, 3.0, .5))
 y = 3.5
 while y < 98:
     for side in (-1, 1):
@@ -171,14 +173,21 @@ for k in range(26):
     place(wide, (x, ty, at(x, ty) - .3), rnd.uniform(0, math.tau), rnd.uniform(.42, .62))
 grass = [model("grass_medium_01", part=p) for p in ("tall_a_LOD0", "tall_b_LOD0", "mid_c_LOD0", "small_a_LOD0")]
 pts = []
-for _ in range(2600):
-    y = rnd.uniform(-3, 60) if rnd.random() < .8 else rnd.uniform(60, 100); side = rnd.choice([-1, 1]); x = float(road(y)) + side * (HALF + .35 + rnd.gamma(1.6, 1.4)); pts.append((x, y, at(x, y)))
-scatter(grass, pts, scale=(.45, 1.15))
+for _ in range(15000):
+    y = -3 + 103 * rnd.random() ** 1.5; side = rnd.choice([-1, 1]); x = float(road(y)) + side * (HALF + .32 + rnd.gamma(1.5, 3.2)); pts.append((x, y, at(x, y)))
+green("grass_medium_01", (1.5, 2.3, .75)); scatter(grass, pts, scale=(.35, .85))
+kinds = [model("dandelion_01", part=f"dandelion_01_{k}_LOD0") for k in "abc"] + [model("flower_gazania", part=f"flower_gazania_{k}_LOD0") for k in "abdfg"] + [model("periwinkle_plant", part=f"periwinkle_plant_0{k}_LOD0") for k in (1, 2, 3)]
+pts = []
+for _ in range(90):  # Flowers stand together.
+    y = -1 + 95 * rnd.random() ** 1.4; side = rnd.choice([-1, 1]); x = float(road(y)) + side * (HALF + .7 + rnd.gamma(1.5, 1.5))
+    for dx, dy in rnd.normal(0, .45, (rnd.integers(4, 12), 2)):
+        if abs(x + dx - float(road(y + dy))) > HALF + .4: pts.append((x + dx, y + dy, at(x + dx, y + dy)))
+scatter(kinds, pts, seed=9, scale=(1.3, 2.3))
 def leaf(k):
-    """One fallen leaf, a little curled."""
+    """One fallen petal, a little curled."""
     a = np.linspace(-1, 1, 7); out = np.sqrt(np.clip(1 - a ** 2, 0, 1)) * (.42 + .1 * np.sin(k * 2 + a * 5)); curl = .25 * (k % 3 - .6)
     v = [(x, s * w, curl * x * x + .35 * abs(s * w)) for x, w in zip(a, out) for s in (-1, 0, 1)]; f = [(3 * i + j, 3 * i + j + 1, 3 * i + j + 4, 3 * i + j + 3) for i in range(6) for j in range(2)]
-    me = bpy.data.meshes.new(f"leaf{k}"); me.from_pydata(v, [], f); me.shade_smooth(); me.materials.append(plain(f"leaf{k}", [(.42, .17, .03), (.5, .27, .05), (.27, .09, .02), (.36, .22, .06)][k % 4], .42))
+    me = bpy.data.meshes.new(f"leaf{k}"); me.from_pydata(v, [], f); me.shade_smooth(); me.materials.append(plain(f"leaf{k}", [(.86, .50, .58), (.90, .66, .70), (.80, .40, .50), (.92, .78, .78)][k % 4], .5))
     b = bpy.data.collections.new(f"leaf{k}"); b.objects.link(bpy.data.objects.new(f"leaf{k}", me)); return b
 pts = []
 for _ in range(5200):
@@ -227,7 +236,7 @@ def rays():
     c = cam.data; bpy.context.view_layer.update(); m = np.array(cam.matrix_world); half = c.sensor_width / c.lens / 2 / max(W, H); f, g = half * W, half * H
     x = (np.arange(W) + .5) / W * 2 - 1; y = 2 * low - (np.arange(H) + .5) / H * 2; gx, gy = np.meshgrid(x * f, y * g)
     return np.stack([gx, gy, -np.ones_like(gx)], -1) @ m[:3, :3].T, m, (f, g)
-THICK, LOW = .0085, 3.0  # How much of the light the mist takes in one metre, and how high it lies.
+THICK, LOW = .0032, 3.4  # How much of the light the mist takes in one metre, and how high it lies.
 def through(d, r):
     """How much mist there is between the eye and the thing. Thicker near the ground."""
     far = np.minimum(d, 260); base = eye[2] - 1.62; dz = r[..., 2] * far - .034 * r[..., 1] * far; k = dz / LOW; k = np.where(np.abs(k) < 1e-3, 1e-3, k)
@@ -237,7 +246,7 @@ def halo(head, d, r, power, colour):
     long = np.linalg.norm(r, axis=-1); u = r / long[..., None]; to = np.array(head) - np.array(eye); t = u @ to; h = np.sqrt(np.clip(to @ to - t ** 2, .012, None)); far = np.minimum(d * long, 260)
     return (power * THICK * 1.5e-1 / (4 * math.pi) / h * (np.arctan((far - t) / h) + np.arctan(t / h)) * np.exp(-THICK * .8 * np.linalg.norm(to)))[..., None] * np.array(colour)
 
-LIGHTS = {"sky": ["sky"], "home": HOME, **{f"lamp{i + 1}": list(k) for i, k in enumerate(LIT)}, "no": list(NO)}
+LIGHTS = {"sky": ["sky", SUN], "home": HOME, **{f"lamp{i + 1}": list(k) for i, k in enumerate(LIT)}, "no": list(NO)}
 def fringe(a, d, tau):
     """Between small leaves a pixel can hold the sky, with the distance of a leaf. It gets the mist of the sky, so it doesn't shine."""
     light = a.sum(-1); sky = np.where(d > 1e9, light, 0); far = np.where(d > 1e9, tau, 0)
@@ -249,13 +258,14 @@ def air(a, name, d, r, tau):
     if name == "sky": tau = fringe(a, d, tau)
     clear = np.exp(-tau)[..., None]; a = a * clear
     if name == "sky":
-        haze = np.array([.15, .19, .33]) * .16 + np.array([1.0, .52, .34]) * .16 * .30 * np.exp(-((r[..., 0] / np.linalg.norm(r, axis=-1)) ** 2) / .10)[..., None]
+        haze = np.array([.55, .76, 1.0]) * .46 + np.array([1.0, .78, .46]) * .24 * np.exp(-((r[..., 0] / np.linalg.norm(r, axis=-1)) ** 2) / .10)[..., None]
         a = a + haze * 1.35 * (1 - clear)
-    if name.startswith("lamp"): a = a + halo(HEADS[int(name[4]) - 1], d, r, 520, WARM)
+    if name.startswith("lamp"): a = a + halo(HEADS[int(name[4]) - 1], d, r, 900, WARM)
     if name == "no": a = a + halo(NO_HEAD, d, r, 26, RED)
     if name == "home": a = a + halo(tuple(LANTERN.location), d, r, 110, (1, .56, .24))
     return a
 near = 6.0
+SOFT = lambda k: k == "no" or k.startswith("lamp")  # By day a lamp lights little around it, so half the size is enough.
 def shot(where):
     stand(where); seen = {"E": 5, "A": 5, "B": 3, "C": 1}[where.upper()]; name = where if where.isupper() else f"tall-{where}"  # Names that differ only in a capital are one file on a Mac.
     groups = {k: g for k, g in LIGHTS.items() if not (k.startswith("lamp") and int(k[4]) < seen) and not (k == "no" and seen > 1)}
@@ -273,10 +283,12 @@ def shot(where):
     keep = OUT / where
     for k, g in groups.items():
         if (keep / f"{k}.exr").exists(): continue
-        if time.time() - BEGAN > 200: sys.exit("more to do")  # Somebody else may want the machine. Start it again to go on.
-        shoot_lights(keep, {k: g})
+        if time.time() - BEGAN > 1500: sys.exit("more to do")  # Somebody else may want the machine. Start it again to go on.
+        q = bpy.context.scene; small = SOFT(k); q.render.resolution_percentage = 50 if small else 100; q.cycles.samples = max(8, SAMPLES // 3) if small else SAMPLES // 2 if k == "home" else SAMPLES
+        shoot_lights(keep, {k: g}); q.render.resolution_percentage = 100
     white = 1.2; dim = lambda a: a * np.minimum(1, white / np.maximum(a.max(-1), 1e-6))[..., None]  # What is too bright for a picture keeps its colour.
-    lit = {k: dim(air(linear(keep / f"{k}.exr"), k, d, r, tau)) for k in groups}
+    half = lambda k: (slice(None, None, 2),) * 2 if SOFT(k) else (slice(None),) * 2
+    lit = {k: dim(air(linear(keep / f"{k}.exr"), k, d[half(k)], r[half(k)], tau[half(k)])) for k in groups}
     for k, corners in zip(("left", "right", "attic"), ROOMS[2:]):  # The rooms upstairs get a picture of their own, so each future has other windows lit.
         q = np.array([spot(c)[:2] for c in corners]) * (W, H); x0, y0 = np.floor(q.min(0) - 1).astype(int); x1, y1 = np.ceil(q.max(0) + 2).astype(int); g = 3
         around = lit["home"][y0 - g:y1 + g, x0 - g:x1 + g].copy(); around[g:-g, g:-g] = np.nan; part = np.zeros_like(lit["home"])
@@ -285,7 +297,7 @@ def shot(where):
     if where.isupper(): pack_depth(d, PLACE, name, near=near)
     if where == "C":  # What the glass on the home page shows: the same road, without the page around it.
         from PIL import Image
-        a = sum(air(linear(keep / f"{k}.exr"), k, d, r, tau) * (.16 if k == "lamp1" else 1) for k in groups if k not in ("no", "lamp4")); i = bpy.data.images.new("glass", W, H, float_buffer=True)
+        full = lambda a: a if a.shape[0] == H else a.repeat(2, 0).repeat(2, 1); a = sum(full(air(linear(keep / f"{k}.exr"), k, d[half(k)], r[half(k)], tau[half(k)])) * (.16 if k == "lamp1" else 1) for k in groups if k not in ("no", "lamp4")); i = bpy.data.images.new("glass", W, H, float_buffer=True)
         i.pixels.foreach_set(np.concatenate([a[::-1], np.ones((H, W, 1))], -1).astype(np.float32).ravel()); s = bpy.context.scene; s.render.image_settings.file_format = "PNG"; i.save_render(str(OUT / "glass.png"), scene=s)
         g = Image.open(OUT / "glass.png").convert("RGB"); wide = H * 1.4; left = W * .5 - wide * .5; g.crop((int(left), 0, int(left + wide), H)).resize((1400, 1000), Image.LANCZOS).save(PLACE.parent / "glass.webp", quality=80, method=6)
     notes = PLACE / "road.json"; every = json.loads(notes.read_text()) if notes.exists() else {}

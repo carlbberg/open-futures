@@ -75,13 +75,17 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "prediction", "short", "because"],
+        "required": ["id", "prediction", "thing", "short", "because"],
         "properties": {
           "id": {
             "$ref": "#/$defs/id"
           },
           "prediction": {
             "$ref": "#/$defs/id"
+          },
+          "thing": {
+            "$ref": "#/$defs/id",
+            "description": "What the light finds: something that the text talks about. `lit` in lens.json lists what the picture has."
           },
           "short": {
             "$ref": "#/$defs/words"
