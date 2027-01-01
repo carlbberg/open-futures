@@ -2,13 +2,16 @@ import { describe, expect, it } from "vitest";
 import { valley } from "./data";
 import { PLACES, spots } from "./place";
 import {
+  follow,
+  haze,
   HORIZONS,
   horizonAt,
   LAST,
-  MOMENTS,
+  PICTURES,
   push,
   share,
   STOP,
+  veil,
   weights,
 } from "./time";
 
@@ -18,13 +21,29 @@ describe("time in the valley", () => {
   it("adds two pictures at most, and always up to one", () => {
     for (const t of times) {
       const w = weights(t);
-      expect(w).toHaveLength(MOMENTS);
+      expect(w).toHaveLength(PICTURES.length);
       expect(w.filter((x) => x > 0).length).toBeLessThanOrEqual(2);
       expect(w.reduce((a, b) => a + b)).toBeCloseTo(1);
     }
     expect(weights(3)[3]).toBe(1);
     expect(weights(-4)[0]).toBe(1);
-    expect(weights(99)[LAST]).toBe(1);
+    expect(weights(99).at(-1)).toBe(1);
+  });
+
+  it("shows one picture alone at rest, without mist in front of it", () => {
+    for (let t = 0; t <= LAST; t++) {
+      expect(weights(t)[PICTURES.findIndex((p) => p === t)]).toBe(1);
+      expect(veil(t)).toBe(0);
+      expect(haze(t)).toBe(0);
+    }
+  });
+
+  it("never shows two sizes of a tree without mist", () => {
+    for (let t = 3; t <= LAST; t += 0.01) {
+      const two = weights(t).filter((x) => x > 0.02).length === 2;
+      if (two && t < 4) expect(veil(t), String(t)).toBe(1);
+      if (two && t > 5) expect(haze(t), String(t)).toBeGreaterThan(0.3);
+    }
   });
 
   it("has all three horizons at every moment, only in different sizes", () => {
@@ -51,6 +70,14 @@ describe("time in the valley", () => {
     expect(m).toEqual({ at: LAST, speed: 0 });
     expect(steps / 60).toBeGreaterThan(4);
     expect(steps / 60).toBeLessThan(12);
+  });
+
+  it("stays under the hand that holds it", () => {
+    let m = { at: 1, speed: 0 };
+    for (let i = 0; i < 9; i++) m = follow(m, 6, 1 / 60);
+    expect(m.at).toBeGreaterThan(5.7);
+    expect(Math.abs(m.speed)).toBeLessThan(1.2);
+    expect(follow(m, 6, 0)).toEqual(m);
   });
 });
 

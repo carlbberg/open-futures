@@ -5,15 +5,19 @@ import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { Plate } from "../shared/plate";
 import { valley, type Item } from "./data";
 import { asText, itemPanel } from "./panel";
+import { sides, type Box, type Name, type Side } from "./labels";
 import { files, GAIN, PLACES, spots, type Pictures } from "./place";
 import {
   between,
+  follow,
+  haze,
   horizonAt,
   HORIZONS,
   LAST,
   push,
   share,
   STOP,
+  veil,
   weights,
   type Horizon,
   type Motion,
@@ -44,17 +48,25 @@ let reading = false;
 let begun = false;
 let time: Motion = { at: 0, speed: 0 };
 let goal = 0;
+/** True while somebody holds time in their hand. */
+let held = false;
 
 // ---------- The picture ----------
 
-/** Mist moves in the valley all the time. In the night, a bank of it goes by, and in there the old tree falls. */
-const GLSL = `uniform float mist, veil; uniform vec3 air;
+/**
+ * Mist moves in the valley all the time. In the night it hides everything for a moment, and in there the old tree
+ * falls. In the morning, the sun lights a bank of it around the new tree, and there it grows.
+ */
+const GLSL = `uniform float mist, veil, haze, sun; uniform vec3 air; uniform vec2 sky;
 vec3 more(vec3 c, vec2 uv, float near){
   float low = exp(-pow((uv.y-valley)/.055,2.));
   float a = fbm(vec2(uv.x*2.6+T*.010, uv.y*11.-T*.006));
   c = mix(c, air, low*smoothstep(.30,.85,a)*mist);
   if (veil > .001) { float b = fbm(vec2(uv.x*1.8-T*.016+veil*.5, uv.y*3.2+T*.008));
-    c = mix(c, air*1.15, veil*smoothstep(.05,.45,uv.y)*smoothstep(-.1,.62,b)); }
+    c = mix(c, air*(.45+.9*b+.35*(1.-uv.y)), clamp(veil*1.9-(1.-b)*.9, 0., 1.)); }
+  if (haze > .001) { float b = fbm(vec2(uv.x*2.2-T*.014+haze*.4, uv.y*4.+T*.006));
+    float here = smoothstep(.28,.80,uv.x)*smoothstep(sky.x,sky.y,uv.y);
+    c = mix(c, air*sun*vec3(1.06,1.,.90)*(1.55+.7*b), .9*here*clamp(haze*1.7-(1.-b)*.8, 0., 1.)); }
   return c; }`;
 
 let plate: Plate | null = null;
@@ -65,6 +77,12 @@ let loading = 0;
 const fitting = (): Pictures =>
   innerWidth / Math.max(1, innerHeight) < 0.85 ? PLACES.tall : PLACES.wide;
 
+/** Gives the memory of a picture back at once. A browser allows only a few of them. */
+const letDown = (c: HTMLCanvasElement): void => {
+  if (c.id !== "valley")
+    c.getContext("webgl2")?.getExtension("WEBGL_lose_context")?.loseContext();
+  c.remove();
+};
 /** Every set of pictures gets a canvas of its own, so that the old one and its memory can go. */
 async function show(p: Pictures, small: boolean): Promise<void> {
   const mine = ++loading;
@@ -76,11 +94,11 @@ async function show(p: Pictures, small: boolean): Promise<void> {
     white: 1,
     glsl: GLSL.replace("valley", p.valley.toFixed(3)),
   }).catch((e: unknown) => {
-    fresh.remove();
+    letDown(fresh);
     throw e;
   });
   if (mine !== loading) {
-    fresh.remove();
+    letDown(fresh);
     return;
   }
   const old = canvas;
@@ -88,29 +106,37 @@ async function show(p: Pictures, small: boolean): Promise<void> {
   plate = next;
   shown = p;
   fresh.addEventListener("webglcontextlost", () => {
-    if (canvas === fresh) void begin();
+    if (canvas !== fresh) return;
+    plate = null;
+    void begin();
   });
   paint();
   old.classList.add("gone");
   setTimeout(
     () => {
-      if (old instanceof HTMLCanvasElement && old.id !== "valley")
-        old
-          .getContext("webgl2")
-          ?.getExtension("WEBGL_lose_context")
-          ?.loseContext();
-      old.remove();
+      letDown(old);
     },
     still.matches ? 0 : 900,
   );
 }
 
+/** The pictures that are on their way, if any. */
+let wanted: Pictures | null = null;
+let turns = 0;
 async function begin(): Promise<void> {
   const p = fitting();
+  if (wanted === p) return;
+  wanted = p;
+  const mine = ++turns;
   try {
-    await show(p, true);
+    // Somebody may turn the phone while the pictures load. Then this starts again with the others, and stops here.
+    if (!plate) await show(p, true);
+    if (mine !== turns) return;
     await show(p, false);
+    if (mine === turns) wanted = null;
   } catch (e) {
+    if (mine !== turns) return;
+    wanted = null;
     console.warn(e);
     if (plate) return;
     document.body.classList.add("blind");
@@ -130,12 +156,16 @@ function tick(now: number): void {
   const moving = time.at !== goal || time.speed !== 0;
   // While only the mist moves, a few pictures a second are enough, and the battery lasts longer.
   if (!moving && dt < 0.05) {
+    last ||= now;
     wake();
     return;
   }
   last = now;
   if (still.matches) time = { at: goal, speed: 0 };
-  else {
+  else if (held) {
+    time = follow(time, goal, dt);
+    seconds += Math.min(dt, 0.4);
+  } else {
     // On a slow device, several small steps for one picture, so that time goes by at the same speed.
     for (let left = Math.min(dt, 0.4); left > 0; left -= 0.04)
       time = push(time, goal, Math.min(left, 0.04));
@@ -160,13 +190,14 @@ function paint(): void {
         time: seconds,
         more: {
           mist: between([0.1, 0.16, 0.26, 0.4, 0.5, 0.5, 0.3, 0.06], t),
-          // The deepest mist is where the standing tree and the fallen one would both show.
-          veil: Math.exp(-(((t - 3.5) / 0.42) ** 2)) * 0.93,
+          veil: veil(t),
+          haze: haze(t),
+          // It reaches over the new tree, which fills the sky on a wide page only.
+          sky: shown.name === "wide" ? [-0.05, 0.22] : [0.2, 0.38],
+          // The higher the sun, the brighter the mist.
+          sun: t > 6 ? 1.1 + 1.7 * Math.sin(Math.PI * (t - 6)) : 1.1,
           air: [0, 1, 2].map((c) =>
-            between(
-              shown.air.map((a) => a[c] ?? 0),
-              t,
-            ),
+            w.reduce((sum, x, i) => sum + x * (shown.air[i]?.[c] ?? 0), 0),
           ),
         },
       },
@@ -195,6 +226,7 @@ function drawSky(force = false): void {
     : [
         el("h2", {}, w.horizons[h].sky),
         el("p", {}, w.horizons[h].more),
+        h === "second" && el("p", { class: "but" }, w.horizons.second.but),
         ...(h === "third" && part
           ? [
               el(
@@ -207,6 +239,7 @@ function drawSky(force = false): void {
           : []),
       ];
   sky.replaceChildren(el("div", { class: `sign ${now}` }, ...parts));
+  stale = true;
 }
 
 // ---------- The lights ----------
@@ -216,8 +249,52 @@ interface Light {
   i: number;
   item: Item;
   button: HTMLButtonElement;
+  name: HTMLElement;
+  /** The size of its name, and the side on which it stands now. */
+  size: [w: number, h: number];
+  side: Side | null;
 }
 let lights: Light[] = [];
+/** True when the size of something has changed, so that everything has to be measured again. */
+let stale = true;
+/** What a name must not cover, and how far down a light can hang. */
+let blocked: Box[] = [];
+let floor = 0;
+
+function measure(): void {
+  stale = false;
+  const words = document.createRange();
+  for (const l of lights) {
+    // A name on two lines takes all the width that it may have. It should only be as wide as its words.
+    l.name.style.width = "";
+    words.selectNodeContents(l.name);
+    const spare = l.name.clientWidth - words.getBoundingClientRect().width;
+    if (spare > 30)
+      l.name.style.width = `${Math.ceil(l.name.offsetWidth - spare + 20)}px`;
+    l.size = [l.name.offsetWidth, l.name.offsetHeight];
+  }
+  const air = parseFloat(getComputedStyle(dock).paddingTop);
+  floor = dock.offsetTop + Math.max(0, air - 16);
+  const box = (e: Element | null, room = 0): Box[] => {
+    const r = e?.getBoundingClientRect();
+    return r && r.width > 0
+      ? [
+          {
+            x: r.left - room,
+            y: r.top - room,
+            w: r.width + 2 * room,
+            h: r.height + 2 * room,
+          },
+        ]
+      : [];
+  };
+  blocked = [
+    ...box(sky.querySelector(".sign"), 6),
+    ...box(panel, 8),
+    ...[...top.children].flatMap((e) => box(e, 2)),
+    { x: 0, y: floor + 10, w: innerWidth, h: innerHeight },
+  ];
+}
 
 function hang(): void {
   const w = WORDS[lang];
@@ -226,6 +303,7 @@ function hang(): void {
     ? []
     : HORIZONS.flatMap((h) =>
         (part?.[h] ?? []).map((item, i) => {
+          const name = el("span", {}, item.short[lang]);
           const button = el(
             "button",
             {
@@ -237,44 +315,75 @@ function hang(): void {
               },
             },
             el("i", {}),
-            el("span", {}, item.short[lang]),
+            name,
           );
-          return { h, i, item, button };
+          return { h, i, item, button, name, size: [0, 0], side: null };
         }),
       );
   points.replaceChildren(...lights.map((l) => l.button));
+  stale = true;
 }
 
 /** Puts everything that depends on time where it belongs. */
 function place(t: number): void {
   const h = horizonAt(t);
   const { clientWidth: w, clientHeight: tall } = main;
+  // When the old tree lies down, there is room above it. The moon stands on the other side.
+  document.body.classList.toggle("fallen", t > 3.75);
+  document.body.classList.toggle("night", t > NIGHT[0] && t < NIGHT[1]);
+  drawSky();
+  if (stale) measure();
+  // With a card open, the picture of a phone moves up, and the lights with it. style.css has the same number.
+  const up =
+    open !== null && document.body.classList.contains("tall") ? tall / 4 : 0;
+  const here: [Light, Name][] = [];
+  // While time moves, a name stays where it was for as long as it can. At rest it goes to its best place.
+  const moving = time.at !== goal || time.speed !== 0;
   for (const l of lights) {
     const [x, y] = spots(shown, l.h, l.i, t);
     const at = plate?.where(x, y) ?? { x: x * w, y: y * tall };
     // Somebody may hold a window in a shape that cuts off a side. Then the lights wait at the edge.
     const px = Math.min(w - 26, Math.max(26, at.x));
-    const py = Math.min(tall - 190, Math.max(80, at.y));
+    const py = Math.min(floor + up - 22, Math.max(80, at.y));
     l.button.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`;
     l.button.style.setProperty("--size", share[l.h](t).toFixed(3));
     l.button.classList.toggle("here", l.h === h);
-    // A label goes to the other side before it meets the edge, or the card when that lies on the right.
-    const card = open !== null && open.h !== "third";
-    l.button.classList.toggle("left", px > w * (w < 700 || card ? 0.5 : 0.78));
+    const [wide, high] = l.size;
+    const name = {
+      x: px,
+      y: py - up,
+      w: wide,
+      h: high,
+      before: moving ? l.side : null,
+    };
+    if (l.h === h) here.push([l, name]);
+    else l.side = null;
+    l.button.classList.toggle(
+      "left",
+      l.side ? l.side.side === "left" : px > w / 2,
+    );
     l.button.classList.toggle(
       "open",
       open !== null && open.h === l.h && open.i === l.i,
     );
   }
+  sides(
+    here.map(([, n]) => n),
+    blocked,
+    w,
+  ).forEach((side, i) => {
+    const l = here[i]?.[0];
+    if (!l) return;
+    l.side = side;
+    l.button.classList.toggle("quiet", side === null);
+    l.name.style.setProperty("--down", `${side?.down ?? 0}px`);
+    if (side) l.button.classList.toggle("left", side.side === "left");
+  });
   head.style.left = `${(t / LAST) * 100}%`;
   heads.forEach((e, i) => {
     e.style.top = `${(1 - share[HORIZONS[i] ?? "first"](t)) * 100}%`;
   });
-  // When the old tree lies down, there is room above it. The moon stands on the other side.
-  document.body.classList.toggle("fallen", t > 3.75);
-  document.body.classList.toggle("night", t > NIGHT[0] && t < NIGHT[1]);
   for (const [k, b] of stops) b.setAttribute("aria-pressed", String(k === h));
-  drawSky();
 }
 /** Between these moments, light words read better in the sky than dark ones. */
 const NIGHT = [2.5, 4.5] as const;
@@ -297,15 +406,19 @@ function choose(h: Horizon, i: number, quiet = false): void {
   );
   panel.hidden = false;
   panel.scrollTop = 0;
+  stale = true;
   if (horizonAt(goal) !== h) travel(STOP[h]);
   if (!quiet) panel.querySelector("h2")?.focus({ preventScroll: true });
   paint();
 }
 function close(): void {
   const was = open;
+  // Where the card was, there is nothing to stand on any more. So the next key starts at its light.
+  const inside = panel.contains(document.activeElement);
   open = null;
   panel.hidden = true;
-  if (was)
+  stale = true;
+  if (was && inside)
     lights
       .find((l) => l.h === was.h && l.i === was.i)
       ?.button.focus({ preventScroll: true });
@@ -316,17 +429,20 @@ function close(): void {
 
 function travel(to: number, tell = true): void {
   goal = Math.min(LAST, Math.max(0, to));
+  // A card belongs to its time, and goes when that is over.
+  if (open && horizonAt(goal) !== open.h) close();
   if (goal > 0.3) begun = true;
   if (tell) range.value = String(Math.round(goal));
   range.setAttribute(
     "aria-valuetext",
     `${WORDS[lang].moments[Math.round(goal)] ?? ""}. ${WORDS[lang].horizons[horizonAt(goal)].name}`,
   );
-  last = 0;
+  if (!frame) last = 0;
   wake();
 }
 /** Comes to rest on a whole picture, never between two. */
 const settle = (): void => {
+  held = false;
   travel(Math.round(goal));
 };
 
@@ -339,9 +455,27 @@ const range = el("input", {
   input: () => {
     travel(Number(range.value), false);
   },
+  // A hand moves time as it likes. A key goes from one moment to the next.
+  pointerdown: () => {
+    range.step = "0.01";
+    held = true;
+  },
 });
+const release = (): void => {
+  if (range.step === "1") return;
+  settle();
+  range.step = "1";
+  range.value = String(goal);
+};
+for (const end of ["pointerup", "pointercancel", "change"])
+  range.addEventListener(end, release);
 const heads = HORIZONS.map((h) => el("i", { class: h }));
-const head = el("div", { class: "head", "aria-hidden": "true" }, ...heads);
+const head = el(
+  "div",
+  { class: "head", "aria-hidden": "true" },
+  el("b", {}, "‹ ›"),
+  ...heads,
+);
 let stops: [Horizon, HTMLElement][] = [];
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -376,9 +510,9 @@ function drawDock(): void {
         type: "button",
         class: h,
         click: () => {
-          if (open && open.h !== h) close();
           travel(STOP[h]);
         },
+        style: `left: ${(STOP[h] / LAST) * 100}%`,
       },
       w.horizons[h].go,
     ),
@@ -414,35 +548,48 @@ function drawDock(): void {
     ),
     el("div", { class: "track" }, curves(), head, range),
     el("div", { class: "stops" }, ...stops.map(([, b]) => b)),
-    el("small", {}, w.legend),
+    el("small", {}, `${w.legend} `, el("span", {}, w.higher)),
   );
 }
 
 // A hand that pulls to the right pulls time forward.
-const hands = new Map<number, { x: number; y: number }>();
-let pull: { x: number; y: number; from: number; far: boolean } | null = null;
+const hands = new Set<number>();
+/** Across or up, whichever it was at the start: to change that on the way would make time jump. */
+let pull: {
+  x: number;
+  y: number;
+  from: number;
+  way: "across" | "up" | null;
+} | null = null;
+/** This part of the page is all the time there is. */
+const REACH = 0.8;
 main.addEventListener("pointerdown", (e) => {
   if (reading || (e.target as Element).closest("#panel, #dock")) return;
-  hands.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  hands.add(e.pointerId);
+  // Two fingers mean something else, and time comes to rest where the first one left it.
+  if (pull?.way) settle();
+  document.body.classList.remove("pulling");
   pull =
     hands.size === 1 && e.button === 0
-      ? { x: e.clientX, y: e.clientY, from: goal, far: false }
-      : null; // Two fingers mean something else.
+      ? { x: e.clientX, y: e.clientY, from: goal, way: null }
+      : null;
 });
 addEventListener("pointermove", (e) => {
   if (!pull || !hands.has(e.pointerId)) return;
   const [dx, dy] = [e.clientX - pull.x, pull.y - e.clientY];
-  const d = Math.abs(dx) > Math.abs(dy) ? dx : dy;
-  if (!pull.far && Math.abs(d) < 9) return;
-  if (!pull.far) {
-    pull.far = true;
+  if (!pull.way) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 9) return;
+    pull.way = Math.abs(dx) > Math.abs(dy) ? "across" : "up";
+    pull.from = time.at;
+    held = true;
     document.body.classList.add("pulling");
   }
-  travel(pull.from + (d / Math.max(420, Math.min(innerWidth, 1100))) * 6);
+  const part = pull.way === "across" ? dx / innerWidth : dy / innerHeight;
+  travel(pull.from + (part / REACH) * LAST);
 });
 const letGo = (e: PointerEvent): void => {
   hands.delete(e.pointerId);
-  if (pull?.far) {
+  if (pull?.way) {
     settle();
     // The end of a pull is no touch on the light that happens to be there.
     addEventListener(
@@ -477,8 +624,12 @@ addEventListener(
 addEventListener("keydown", (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === "Escape" && open) close();
-  if (reading || e.target === range) return;
-  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (reading) return;
+  const step = {
+    ArrowRight: 1,
+    ArrowLeft: -1,
+    ...(e.target === range && { ArrowUp: 1, ArrowDown: -1 }),
+  }[e.key];
   if (step) travel(Math.round(goal) + step);
   else if (e.key === "Home") travel(0);
   else if (e.key === "End") travel(LAST);
@@ -504,17 +655,19 @@ function drawTop(): void {
     el(
       "nav",
       {},
-      el(
-        "button",
-        {
-          type: "button",
-          "aria-pressed": String(reading),
-          click: () => {
-            read(!reading);
+      // Without a picture, there is no valley to go back to.
+      !document.body.classList.contains("blind") &&
+        el(
+          "button",
+          {
+            type: "button",
+            "aria-pressed": String(reading),
+            click: () => {
+              read(!reading);
+            },
           },
-        },
-        reading ? w.asView : w.asText,
-      ),
+          reading ? w.asView : w.asText,
+        ),
       el(
         "button",
         {
@@ -577,9 +730,18 @@ document.addEventListener("visibilitychange", () => {
     wake();
   }
 });
+let turning = 0;
 addEventListener("resize", () => {
-  if (plate && fitting() !== shown)
-    void show(fitting(), false).catch(() => undefined);
+  stale = true;
+  paint();
+  clearTimeout(turning);
+  // A hand at the edge of a window passes many shapes, and only the last one counts.
+  turning = window.setTimeout(() => {
+    if (fitting() !== (wanted ?? shown)) void begin();
+  }, 200);
+});
+void document.fonts.ready.then(() => {
+  stale = true;
   paint();
 });
 

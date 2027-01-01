@@ -11,6 +11,8 @@ interface Place {
   sky: string;
   /** Under it. */
   more: string;
+  /** What the picture can't show. */
+  but?: string;
 }
 const en = {
   horizons: {
@@ -18,25 +20,25 @@ const en = {
       go: "Ending",
       name: "The way we do it now",
       sky: "The way we do it now",
-      more: "It has stood here for a long time. It still gives shade, and it is losing its fit.",
+      more: "It has stood here for a long time. It still gives shade, and it may be losing its fit.",
     },
     second: {
       go: "In between",
       name: "What people try now",
       sky: "The restless night",
-      more: "People try things out. Some keep the old way alive, and some open a way to the new.",
+      more: "People try things out. Some may keep the old way alive, and some may open a way to the new.",
+      but: "Here, the old tree always falls. In life, an old way can also stay.",
     },
     third: {
       go: "Beginning",
       name: "What could be born",
       sky: "What could be born",
-      more: "Nobody promised it. Some of it may already start, very small, somewhere today.",
+      more: "Nothing here is certain. Some of it may already start somewhere today.",
     },
   } satisfies Record<Horizon, Place>,
-  lead: "An old tree in the last light, and small shoots in the grass. Drag through the night.",
-  hint: "Touch a light to read it.",
+  lead: "Drag right to move through the night. Touch a light to read it.",
   about:
-    "Some lights are predictions from our records. The rest is imagined. Nothing here is certain, and the picture proves nothing.",
+    "Some lights are predictions from our records. The rest are our own words. Nothing here is certain, and the picture proves nothing. In it, the old tree always falls. In life, an old way can also stay.",
   parts: "Parts of life",
   time: "Time in the valley",
   moments: [
@@ -52,9 +54,9 @@ const en = {
   points: "The lights in the valley",
   miss: "What people could miss:",
   leads: {
-    old: "It could keep the old way alive",
-    new: "It could open a way to the new",
-    both: "It could do either: keep the old alive, or open a way to the new",
+    old: "Our reading: it could keep the old way alive",
+    new: "Our reading: it could open a way to the new",
+    both: "Our reading: it could do either, keep the old way alive or open a way to the new",
   },
   seeds: "Seeds: where it starts today",
   seedFact: "A fact that two AIs or a person have checked",
@@ -66,15 +68,18 @@ const en = {
   asView: "Valley",
   close: "Close",
   next: "Next light",
-  legend:
-    "Solid edge: a prediction from our records. Broken edge: imagined by us.",
+  /** In this lens, our own words can also describe what is already there. */
+  ours: "Our own words, not from the records. Some of this may already exist.",
+  prediction: "The prediction:",
+  higher: "Higher line: more of it around us. All three are here today.",
+  legend: "Solid edge: a recorded prediction. Broken: our own words.",
   method: (by: string, year: number) =>
     `The method is Three Horizons. ${by} described it in ${year}, for the British government:`,
   methodMore:
-    "We follow how it is used since then: all three horizons are here today, in different sizes. It isn't the growth model for companies with the same name.",
+    "They adapted a growth model for companies by Baghai, Coley and White, from 1999. They also drew all three horizons as present at once. In 2006 each horizon still had a time span. We leave the dates out.",
   methodLinks: "Read more:",
   noView: "This browser can't draw the valley, so here is everything as text.",
-  inFirst: "The way we do it now, and why it is losing its fit",
+  inFirst: "The way we do it now, and why it may be losing its fit",
   inSecond: "What people try now",
   inThird: "What could be born",
 };
@@ -84,25 +89,25 @@ const pt: typeof en = {
       go: "Acabando",
       name: "O jeito de hoje",
       sky: "O jeito de hoje",
-      more: "Está aqui faz muito tempo. Ainda dá sombra, mas já não combina tanto com o mundo em volta.",
+      more: "Está aqui faz muito tempo. Ainda dá sombra, mas talvez já não sirva tão bem.",
     },
     second: {
       go: "No meio",
       name: "O que as pessoas tentam agora",
       sky: "A noite inquieta",
-      more: "As pessoas experimentam. Umas coisas mantêm vivo o jeito antigo, outras abrem caminho para o novo.",
+      more: "As pessoas experimentam. Umas coisas podem manter vivo o jeito antigo, outras podem abrir caminho para o novo.",
+      but: "Aqui, a árvore antiga sempre cai. Na vida, um jeito antigo também pode ficar.",
     },
     third: {
       go: "Nascendo",
       name: "O que poderia nascer",
       sky: "O que poderia nascer",
-      more: "Ninguém prometeu. Talvez uma parte já esteja começando, bem pequena, em algum lugar.",
+      more: "Nada aqui é certo. Talvez uma parte já esteja começando em algum lugar.",
     },
   },
-  lead: "Uma árvore antiga na última luz, e brotos pequenos no capim. Arraste e atravesse a noite.",
-  hint: "Toque em uma luz para ler.",
+  lead: "Arraste para a direita e atravesse a noite. Toque em uma luz para ler.",
   about:
-    "Algumas luzes são previsões dos nossos registros. O resto é imaginado. Nada aqui é certo, e a imagem não prova nada.",
+    "Algumas luzes são previsões dos nossos registros. As outras são palavras nossas. Nada aqui é certo, e a imagem não prova nada. Nela, a árvore antiga sempre cai. Na vida, um jeito antigo também pode ficar.",
   parts: "Partes da vida",
   time: "O tempo no vale",
   moments: [
@@ -118,9 +123,9 @@ const pt: typeof en = {
   points: "As luzes do vale",
   miss: "Do que daria saudade:",
   leads: {
-    old: "Poderia manter vivo o jeito antigo",
-    new: "Poderia abrir caminho para o novo",
-    both: "Poderia ir para os dois lados: manter vivo o antigo ou abrir caminho para o novo",
+    old: "Nossa leitura: poderia manter vivo o jeito antigo",
+    new: "Nossa leitura: poderia abrir caminho para o novo",
+    both: "Nossa leitura: poderia ir para os dois lados, manter vivo o jeito antigo ou abrir caminho para o novo",
   },
   seeds: "Sementes: onde isso começa hoje",
   seedFact: "Um fato que duas IAs ou uma pessoa já checaram",
@@ -133,16 +138,18 @@ const pt: typeof en = {
   asView: "Vale",
   close: "Fechar",
   next: "Próxima luz",
-  legend:
-    "Borda cheia: previsão dos nossos registros. Borda tracejada: imaginado por nós.",
+  ours: "Palavras nossas, não dos registros. Parte disso talvez já exista.",
+  prediction: "A previsão:",
+  higher: "Linha mais alta: mais presente. As três já existem hoje.",
+  legend: "Borda cheia: previsão dos registros. Tracejada: palavras nossas.",
   method: (by, year) =>
     `O método se chama Three Horizons (três horizontes). ${by.replace(" and ", " e ")} o descreveram em ${year}, para o governo britânico:`,
   methodMore:
-    "Seguimos o jeito como ele é usado desde então: os três horizontes já estão aqui hoje, em tamanhos diferentes. Não é o modelo de crescimento para empresas que tem o mesmo nome.",
+    "Eles adaptaram um modelo de crescimento para empresas, de Baghai, Coley e White, de 1999. E desenharam os três horizontes como presentes ao mesmo tempo. Em 2006, cada horizonte ainda tinha um prazo. Nós deixamos as datas de fora.",
   methodLinks: "Para ler mais (em inglês):",
   noView:
     "Este navegador não consegue desenhar o vale, então aqui está tudo em texto.",
-  inFirst: "O jeito de hoje, e por que ele já não serve tão bem",
+  inFirst: "O jeito de hoje, e por que ele talvez já não sirva tão bem",
   inSecond: "O que as pessoas tentam agora",
   inThird: "O que poderia nascer",
 };

@@ -1,5 +1,5 @@
 import light from "./place/light.json";
-import { between, MOMENTS, type Horizon } from "./time";
+import { between, MOMENTS, PICTURES, type Horizon } from "./time";
 
 /** One value for each moment. */
 type Track = readonly number[];
@@ -8,9 +8,9 @@ export interface Pictures {
   name: "wide" | "tall";
   /** Width by height. */
   aspect: number;
-  /** What the brightest value of each picture stands for. site/art/three-horizons.py measures it. */
+  /** What the brightest value of each picture stands for, from the first to the last of PICTURES. site/art/three-horizons.py measures it. */
   white: readonly number[];
-  /** The colour of the air at each moment, in the light of the pictures. */
+  /** The colour of the air in each picture, in the same light. */
   air: readonly (readonly number[])[];
   /** How far down the valley lies, from 0 to 1. The mist goes there. */
   valley: number;
@@ -64,9 +64,9 @@ export const PLACES: Record<Pictures["name"], Pictures> = {
         [falls(0.28, 0.62), falls(0.435, 0.43)],
       ],
       second: [
-        [all(0.33), all(0.42)],
-        [all(0.56), all(0.475)],
-        [all(0.33), all(0.53)],
+        [all(0.3), all(0.4)],
+        [all(0.62), all(0.435)],
+        [all(0.3), all(0.505)],
       ],
       third: [
         [grows(0.813, 0.8), grows(0.497, 0.365)],
@@ -84,14 +84,14 @@ const pictures = import.meta.glob<string>("./place/*.webp", {
 });
 /** The files of one view, from the first moment to the last: small ones for a quick start, or the real ones. */
 export const files = (name: Pictures["name"], small: boolean): string[] =>
-  Array.from({ length: MOMENTS }, (_, i) => {
-    const url = pictures[`./place/${name}${small ? "-small" : ""}-${i}.webp`];
-    if (!url) throw new Error(`no picture ${name} ${i}`);
+  PICTURES.map((at) => {
+    const url = pictures[`./place/${name}${small ? "-small" : ""}-${at}.webp`];
+    if (!url) throw new Error(`no picture ${name} ${at}`);
     return url;
   });
 
-/** How far the eye opens at each moment. */
-export const GAIN: Track = [1.05, 1, 1, 1.15, 1, 1.05, 1.1, 1.7];
+/** How far the eye opens for each picture. */
+export const GAIN: Track = [1.05, 1, 1, 1.15, 1, 1.05, 1.07, 1.1, 1.4, 1.55];
 
 /** Where a light hangs. */
 export function spots(

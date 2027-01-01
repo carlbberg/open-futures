@@ -43,6 +43,16 @@ function seed(s: Seed, lang: Lang): HTMLElement {
   );
 }
 
+/** What a point says. A prediction is called one, so that nobody takes it for the news of today. */
+const claim = (x: Item, lang: Lang): HTMLElement =>
+  el(
+    "p",
+    { class: "claim" },
+    x.prediction && el("b", {}, WORDS[lang].prediction),
+    x.prediction && " ",
+    x.says[lang],
+  );
+
 /** What belongs to a point in its horizon: what we could miss, where it leads, or where it starts. */
 function more(x: Item, lang: Lang): HTMLElement | null {
   const w = WORDS[lang];
@@ -58,8 +68,10 @@ function more(x: Item, lang: Lang): HTMLElement | null {
       el("p", { class: "kind" }, w.seeds),
       el("ul", {}, ...x.seeds.map((s) => seed(s, lang))),
     );
-  // For a prediction, its own facts and its level say where it starts.
-  return x.prediction ? null : el("p", { class: "none" }, w.seedNone);
+  // The facts for a prediction are its seeds, and they stand below it.
+  return x.prediction && x.prediction.signals_for > 0
+    ? null
+    : el("p", { class: "none" }, w.seedNone);
 }
 
 export function itemPanel(
@@ -71,11 +83,13 @@ export function itemPanel(
   const w = WORDS[lang];
   return [
     el("p", { class: "kicker" }, w.horizons[h].name),
-    el("h2", { tabindex: "-1" }, x.says[lang]),
+    el("h2", { tabindex: "-1" }, x.short[lang]),
+    claim(x, lang),
     mark(x, lang),
     el("p", { class: "why" }, el("b", {}, w.why), ` ${x.because[lang]}`),
     more(x, lang),
     x.prediction && known(x.prediction, lang, false),
+    valley.used_ai && el("small", { class: "made" }, w.made),
     el(
       "div",
       { class: "acts" },
@@ -111,7 +125,7 @@ export function asText(lang: Lang): Node[] {
                 "li",
                 { class: "item" },
                 el("strong", {}, x.short[lang]),
-                el("p", {}, x.says[lang]),
+                claim(x, lang),
                 !x.prediction && mark(x, lang),
                 el("p", {}, el("b", {}, w.why), ` ${x.because[lang]}`),
                 more(x, lang),

@@ -1,5 +1,6 @@
 """The valley of Three Horizons: one place at eight moments, from a late evening to a clear morning.
 
+Between the last three there are two more, seen only while time moves, so that the new tree grows and doesn't jump.
 The camera and the ground never move. The old tree loses its leaves and falls in the night, and something else grows.
 What will stand there at the end is already in the first picture, small, on the right.
 
@@ -10,7 +11,8 @@ What will stand there at the end is already in the first picture, small, on the 
 import json, sys
 from kit import *
 
-GLASS = 6, .16, 0, .78  # For the first page: the moment, the left and top edge of the cut, and its width.
+STEPS = ["0", "1", "2", "3", "4", "5", "5.5", "6", "6.5", "7"]  # Every picture, in the order of time.
+GLASS = "6", .16, 0, .78  # For the first page: the moment, the left and top edge of the cut, and its width.
 if sys.argv[2] == "pack":
     from PIL import Image
     HERE = Path(__file__).parents[1] / "three-horizons"; small = lambda a, w, h: np.stack([np.asarray(Image.fromarray(a[..., c].astype(np.float32)).resize((w, h), Image.LANCZOS)) for c in range(3)], -1).clip(0)
@@ -21,9 +23,9 @@ if sys.argv[2] == "pack":
             x = small(x, w // 4, h // 4); r = max(1, size // 4); k_ = np.exp(-(np.arange(-3 * r, 3 * r + 1) / r) ** 2 / 2); k_ /= k_.sum()
             for axis in (0, 1): x = np.apply_along_axis(lambda v: np.convolve(np.pad(v, 3 * r, mode="edge"), k_, "valid"), axis, x)
             return small(x, w, h)
-        # A lit window far away is a soft point, and not a box. The sun and the moon are large, and stay as they are.
-        on = (a.max(-1, keepdims=True) > 5 * p90) * np.ones(3) * lit; on = on * (soft(on, k // 60) < .25); b = a * on * np.minimum(1, 16 * p90 / np.maximum(a.max(-1, keepdims=True), 1e-9))
-        return a * (.89 - .55 * on) + soft(np.minimum(a, 40 * p90), k // 90) * .06 + soft(np.minimum(a, 40 * p90), k // 24) * .05 + .6 * soft(b, 4)
+        # A lit window far away is a small, dull point: bright ones looked like the lights that one can touch. The sun and the moon are large, and stay as they are.
+        on = (a.max(-1, keepdims=True) > 5 * p90) * np.ones(3) * lit; on = on * (soft(on, k // 60) < .25); b = on * a * np.minimum(1, 2.6 * p90 / np.maximum(a.max(-1, keepdims=True), 1e-9)); a = a * (1 - on) + .45 * b + .7 * soft(b, 4)
+        return a * .89 + soft(np.minimum(a, 40 * p90), k // 90) * .06 + soft(np.minimum(a, 40 * p90), k // 24) * .05
     def agx(c):
         """As in plate.ts, for the picture on the first page."""
         M1 = np.array([[.842479, .0423283, .0423757], [.0784336, .8784686, .0784336], [.0792237, .0791661, .8791430]]); M2 = np.array([[1.196879, -.0528969, -.0529716], [-.0980209, 1.1519031, -.0980435], [-.0990297, -.0989612, 1.1510737]])
@@ -33,13 +35,13 @@ if sys.argv[2] == "pack":
     told = {}
     for view in ("wide", "tall"):
         whites, airs = [], []
-        for i in range(8):
+        for i in STEPS:
             f = Path(sys.argv[1]) / f"{view}-{i}.exr"
             if not f.exists(): print("not there yet:", f); whites.append(1); airs.append([.3, .32, .38]); continue
-            a = glow(linear(f), 1 <= i <= 5); h, w, _ = a.shape; white = float(np.clip(np.percentile(a, 99.8) * 1.3, .3, 4.5))
-            top = a.max(-1, keepdims=True); warm = 0 if i == 4 else .65; a = warm * a * np.minimum(1, white / np.maximum(top, 1e-9)) + (1 - warm) * np.minimum(a, white)  # A lit window stays warm, and the moon stays white.
-            much = 95 if np.median(a) < .05 * white else 87; pack({str(i): a}, HERE / "place", view, much, white)  # Blocks show in a dark sky first.
-            sw = 640 if view == "wide" else 400; pack({str(i): small(a, sw, sw * h // w)}, HERE / "place", f"{view}-small", 72, white)
+            a = glow(linear(f), 1 <= float(i) < 5.1); h, w, _ = a.shape; white = float(np.clip(np.percentile(a, 99.8) * 1.3, .3, 4.5))
+            top = a.max(-1, keepdims=True); warm = 0 if i == "4" else .65; a = warm * a * np.minimum(1, white / np.maximum(top, 1e-9)) + (1 - warm) * np.minimum(a, white)  # A lit window stays warm, and the moon stays white.
+            much = 95 if np.median(a) < .05 * white else 82 if "." in i else 87; pack({i: a}, HERE / "place", view, much, white)  # Blocks show in a dark sky first.
+            sw = 640 if view == "wide" else 400; pack({i: small(a, sw, sw * h // w)}, HERE / "place", f"{view}-small", 72, white)
             whites.append(round(white, 4)); row = a[int(h * (.60 if view == "wide" else .5))]; airs.append([round(float(v), 4) for v in np.median(row, 0)])
             if view == "wide" and i == GLASS[0]:
                 x, y, k = GLASS[1:]; cut = agx(a)[int(y * h):int(y * h) + round(k * w / 1.4), int(x * w):int(x * w) + round(k * w)]
@@ -55,7 +57,7 @@ if "," in sys.argv[3]:  # Several moments in one turn. Each one gets its own pro
     sys.exit()
 import kit
 if os.environ.get("HAS_TURN"): kit._turn = True
-OUT, VIEW, NOW = sys.argv[1], sys.argv[2], int(sys.argv[3])
+OUT, VIEW, NOW = sys.argv[1], sys.argv[2], float(sys.argv[3])
 W = int(sys.argv[4]) if len(sys.argv) > 4 else 640
 SAMPLES = int(sys.argv[5]) if len(sys.argv) > 5 else 8
 FINAL = len(sys.argv) > 6
@@ -67,16 +69,18 @@ H = W * 9 // 16 if VIEW == "wide" else round(W / .42)  # A phone needs sky for w
 # leaves left, how far the old tree leans or has fallen (degrees), the height of the new tree in metres,
 # how green, how many flowers, haze, and mist in the valley
 KEYS = "sky power tint az leaves lean new green bloom haze mist".split()
-MOMENTS = [dict(zip(KEYS, m)) for m in [
+MOMENTS = {float(k): dict(zip(KEYS, m)) for k, m in zip(STEPS, [
     ("qwantani_late_afternoon_puresky", .85, (1.42, .98, .56), 116, .95, 0, .40, .10, .05, .0012, .001),
     ("qwantani_sunset_puresky", .62, (1.10, .93, .82), 113, .55, 0, .50, .14, .07, .0013, .002),
     ("qwantani_dusk_2_puresky", .30, (.86, .94, 1.12), 112, .25, 1.5, .70, .20, .10, .0012, .003),
     ("qwantani_night_puresky", .12, (.50, .80, 1.45), 82, .06, 4, 1.0, .30, .16, .0010, .004),
     ("qwantani_moonrise_puresky", .16, (.70, .88, 1.15), 60, .0, 80, 1.7, .42, .26, .0016, .010),
     ("qwantani_dawn_puresky", .40, (1.10, .93, .93), 64, .0, 81, 2.7, .58, .42, .0014, .009),
+    ("qwantani_sunrise_puresky", .50, (1.22, .95, .80), 63, .0, 81.5, 3.45, .68, .55, .0013, .008),
     ("qwantani_sunrise_puresky", .68, (1.28, .97, .74), 62, .0, 82, 4.4, .78, .68, .0011, .005),
-    ("kloofendal_48d_partly_cloudy_puresky", 1.9, (1.08, 1.0, .90), 28, .0, 83, 7.2, 1.0, 1.0, .0006, .001),
-]]
+    ("qwantani_morning_puresky", .62, (1.16, .97, .80), 30, .0, 82.5, 5.7, .90, .85, .0009, .003),
+    ("qwantani_morning_puresky", .86, (1.16, .99, .84), -8, .0, 83, 7.2, 1.0, 1.0, .0004, .0008),
+])}
 M = MOMENTS[NOW]
 # How bright a sky is, where its light comes from, and which colour it has at the horizon, away from the light and near it.
 def read_sky(name):
@@ -86,7 +90,7 @@ def read_sky(name):
 aim = lambda az, up: Vector((math.cos(math.radians(az)) * math.cos(math.radians(up)), math.sin(math.radians(az)) * math.cos(math.radians(up)), math.sin(math.radians(up))))
 
 s = start(W, H, SAMPLES, exposure=0)
-s.cycles.transparent_max_bounces = 24
+s.cycles.transparent_max_bounces = 64; s.cycles.adaptive_threshold = .012 if FINAL else .03
 THERE, UP, COOL, WARM = read_sky(M["sky"]); SUN = aim(M["az"], UP); COOL, WARM = (tuple(float(c * k * M["power"]) for c, k in zip(x, M["tint"])) for x in (COOL, WARM))
 print("the light stands", round(UP, 1), "degrees high, the air is", np.round(COOL, 3), np.round(WARM, 3))
 
@@ -154,9 +158,12 @@ def solid(m):
             if mix.inputs[1].links[0].from_node == x: return fac[0].from_socket
             k = n.new("ShaderNodeMath"); k.operation = "SUBTRACT"; k.inputs[0].default_value = 1; l.new(fac[0].from_socket, k.inputs[1]); return k.outputs[0]
 def surface_of(m): return next(x for x in m.node_tree.nodes if x.type == "OUTPUT_MATERIAL" and x.inputs["Surface"].links).inputs["Surface"]
-def thin(m, keep, turn=None, how=0.0):
-    """Keeps a part of the leaves, each one whole, and turns the colour of the rest."""
+def thin(m, keep, turn=None, how=0.0, low=None):
+    """Keeps a part of the leaves, each one whole, and turns the colour of the rest. None hang lower than `low`, in metres of the scan."""
     n, l = nodes(m); g = n.new("ShaderNodeNewGeometry"); c = n.new("ShaderNodeMath"); c.operation = "LESS_THAN"; c.inputs[1].default_value = keep; l.new(g.outputs["Random Per Island"], c.inputs[0])
+    if low is not None:
+        p = n.new("ShaderNodeTexCoord"); z_ = n.new("ShaderNodeSeparateXYZ"); l.new(p.outputs["Object"], z_.inputs[0]); a_, b_ = n.new("ShaderNodeMath"), n.new("ShaderNodeMath")
+        a_.operation, b_.operation = "GREATER_THAN", "MULTIPLY"; a_.inputs[1].default_value = low; l.new(z_.outputs["Z"], a_.inputs[0]); l.new(a_.outputs[0], b_.inputs[0]); l.new(c.outputs[0], b_.inputs[1]); c = b_
     c.name = "keep"; s_ = surface_of(m); x = n.new("ShaderNodeMixShader"); t_ = n.new("ShaderNodeBsdfTransparent")
     l.new(c.outputs[0], x.inputs[0]); l.new(t_.outputs[0], x.inputs[1]); l.new(s_.links[0].from_socket, x.inputs[2]); l.new(x.outputs[0], s_)
     if turn: colour(m, turn, how)
@@ -193,7 +200,7 @@ autumn = lambda m: thin(m, M["leaves"], (.62, .33, .07), .35 + .5 * min(1, NOW /
 old, mats = own(model("island_tree_02", RES, "island_tree_02_LOD0"), "old")
 for name, m in mats.items():
     if "leaves" in name: autumn(m)
-    elif "branches" in name and NOW > 4: shorten(m, {5: 3.5, 6: 3.2, 7: 2.95}[NOW])
+    elif "branches" in name and NOW > 3: shorten(m, {4: 3.9, 5: 3.5, 5.5: 3.35, 6: 3.2, 6.5: 3.1, 7: 2.95}[NOW])
     if NOW > 4 and "leaves" not in name: colour(m, (.30, .36, .16), .16 * (NOW - 4))
 at = (OLD[0], OLD[1], z(near, *OLD) - .15 - .1 * max(0, NOW - 4))
 fall = math.radians(M["lean"])
@@ -212,21 +219,22 @@ else:
 # ---------- What comes ----------
 
 rnd = np.random.default_rng(5)
-def bloom_of(m):
+def bloom_of(m, keep):
     """The leaves turn into flowers, and more light comes through them. Without this, the asset lays a yellow noise over them."""
-    colour(m, (.80, .60, .98), .86 * max(0, M["bloom"] - .3) / .7, 4.0)
+    open_ = max(0, M["bloom"] - .3) / .7; colour(m, (.86, .74, .98), .80 * open_, 4.2)
     for x in m.node_tree.nodes:
         if x.type != "GROUP": continue
         x.inputs["Translucency"].default_value = .6; t_ = x.node_tree; k = t_.nodes["Mix.001"].inputs["Factor"]
         if k.links: t_.links.remove(k.links[0])
         k.default_value = 0
+    thin(m, 1 - (1 - keep) * open_, low=5.5 if NOW > 5.1 else None)
 new, mats = own(model("jacaranda_tree", RES, "jacaranda_tree_LOD0"), "new")
 for name, m in mats.items():
-    if "leaves" in name: bloom_of(m)
+    if "leaves" in name: bloom_of(m, .84)
 more, extra = own(model("jacaranda_tree", RES, "jacaranda_tree_LOD1"), "more")
 for name, m in extra.items():
     if "leaves" not in name: clear(m)
-    else: bloom_of(m)
+    else: bloom_of(m, .3)
 NEW = [(6.0, 13.0, 1.0, .4) if VIEW == "wide" else (4.6, 14.0, .95, .4), (13.5, 24, .72, 2.1), (3.2, 24, .5, 4.0), (15.5, 17, .8, 5.0)]
 for x, y, k, turn in NEW:
     place(new, (x, y, z(near, x, y) - .03), turn=turn, scale=M["new"] * k / 19.3)
@@ -250,10 +258,15 @@ def set_of(name):
     return [model(name, part=p) for p in ps[:3]]
 F = [b for f in FLOWERS for b in set_of(f)]
 q = np.random.default_rng(8)
-for x, y in meadow_points(4200, None, (y0 + .8, 30), 22, 1.3):
-    late = q.random(); b = F[q.integers(len(F))]; turn, k = q.uniform(0, math.tau), q.uniform(1.0, 1.9)
+drift = lambda x, y, k: rough(x + 31 * k, y * 1.5 + 17 * k, 7, 3)  # Flowers stand together with their own kind.
+def flower(x, y, among, here):
+    late = q.random(); b = among[q.integers(len(among))]; turn, k = q.uniform(0, math.tau), q.uniform(1.0, 1.9)
     grown = np.clip((bloom - late * .9) * 4, 0, 1) * (1 if x > -2 else .8)
-    if grown > .05: put(b, (x, y, z(near, x, y)), turn, k * grown)
+    if grown > .05 and here: put(b, (x, y, z(near, x, y)), turn, k * grown)
+for x, y in meadow_points(4200, None, (y0 + .8, 30), 22, 1.3): flower(x, y, F, NOW < 5.1 or drift(x, y, 0) > .55)
+if NOW > 5.1:
+    for i_, f in enumerate(FLOWERS):
+        for x, y in meadow_points(3600, None, (y0 + .8, 34), 40 + i_, 1.25): flower(x, y, set_of(f), drift(x, y, i_ + 1) > (.2, .45, .35, .6, .2)[i_])
 ferns = [model("fern_02", part=p) for p in ("fern_02_a", "fern_02_b", "fern_02_c")]
 for x, y in zip(q.normal(-3.4, 3.2, 46), q.normal(13.2, 1.5, 46)):
     late, turn, k = q.random(), q.uniform(0, math.tau), q.uniform(.7, 1.5)
@@ -352,5 +365,5 @@ else: camera((-.7, EYE, z(near, 0, EYE) + 1.9), (-.7, 20, z(near, 0, EYE) + 1.9)
 Path(OUT).mkdir(parents=True, exist_ok=True)
 if FINAL:
     from kit import _exr
-    with Clock(): _exr(f"{OUT}/{VIEW}-{NOW}.exr")
-else: shoot(f"{OUT}/{VIEW}-{NOW}.png")
+    with Clock(): _exr(f"{OUT}/{VIEW}-{NOW:g}.exr")
+else: shoot(f"{OUT}/{VIEW}-{NOW:g}.png")
