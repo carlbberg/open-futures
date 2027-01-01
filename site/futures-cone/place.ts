@@ -1,10 +1,10 @@
 import scene from "./place/place.json";
-import depth from "./place/sea-depth.webp";
 import glow from "./place/sea-glow.webp";
 import lamp from "./place/sea-lamp.webp";
 import map from "./place/sea-map.webp";
 import moon from "./place/sea-moon.webp";
 import room from "./place/sea-room.webp";
+import shape from "./place/sea-shape.webp";
 import sky from "./place/sea-sky.webp";
 import type { Place } from "../shared/plate";
 import { LIMIT, WIDE, type Scene } from "./sea";
@@ -41,35 +41,36 @@ float shaft(vec3 from, vec3 d, float far){
   float gone = smoothstep(1.1,.7,t/len);
   float ahead = 1.+1.6*pow(max(-k,0.),5.);
   return exp(-off*off*1.9)/wide/sqrt(q)*dust*(.25+.75*gone)*ahead*smoothstep(-1.,2.5,far-s+wide*.5); }
+float sparks(vec2 w, float k, float hard){ w *= k; return pow(noise(vec2(w.x*3.1-T*1.3,w.y*1.15+T*1.6))*noise(vec2(w.x*1.9+T,w.y*2.1-T*.9)),hard); }
 float star(vec2 p, float cell, float much, float px){
   vec2 i = floor(p/cell), r = vec2(hash(i),hash(i+31.7)); float on = step(1.-much,hash(i+7.3)); vec2 o = (fract(p/cell)-(.15+.7*r))*cell/px;
   float size = .45+.75*pow(hash(i+3.1),6.), shake = 1.-.35*calm*noise(vec2(T*(1.2+r.x),r.y*90.)); return on*exp(-dot(o,o)/size)*(.25+pow(hash(i+11.9),5.)*2.4)*shake; }
 vec3 more(vec3 none, vec2 uv, float nothing){
-  float near = textureLod(light[6],uv,0.).r;
+  vec3 form = textureLod(light[6],uv,0.).rgb; float near = form.r*form.r;
   vec2 gx = dFdx(at)*frame.zw, gy = dFdy(at)*frame.zw*vec2(1.,-1.), q = uv;
-  vec3 v = ray(uv); vec3 m = textureLod(light[5],uv,0.).rgb; bool sky = m.b > .75; float wet = v.z < -.0004 ? smoothstep(.3,.45,m.b)*(1.-smoothstep(.55,.7,m.b)) : 0.;
+  vec3 v = ray(uv); vec3 m = textureLod(light[5],uv,0.).rgb; float open = 1.-form.b; float wet = v.z < -.0004 ? smoothstep(.3,.7,form.g) : 0.;
   float d = near > .002 ? NEAR/near : 1e4; vec2 W = vec2(0.); float dw = EYE.z/max(-v.z,1e-4);
   if (v.z < 0. && wet > 0.) { d = mix(d,dw,wet); W = v.xy*dw;
     float near_ = min(1.,34./dw);
     vec2 r = vec2(noise(vec2(W.x*.55+T*.35,W.y*.42-T*.6)),noise(vec2(W.x*.9-T*.4,W.y*.33+T*.75+9.)))-.5; vec2 to = uv+r*vec2(.0042,.0075)*near_*wet*calm;
-    float same = textureLod(light[5],to,0.).b; q = same > .35 && same < .65 ? to : uv; m = textureLod(light[5],q,0.).rgb; }
+    q = textureLod(light[6],to,0.).g > .9 ? to : uv; m = textureLod(light[5],q,0.).rgb; }
   float way = mix(${f(((scene.az[0] ?? 0) * Math.PI) / 180)},${f(((scene.az[1] ?? 0) * Math.PI) / 180)},m.r), far = m.g*FAR, limit = 1.-smoothstep(${f(LIMIT + 0.012)},${f(LIMIT + 0.045)},uv.x);
   float glint = 1.; if (wet > 0.) { float n = noise(vec2(W.x*1.7+T*.8,W.y*.75-T*1.1))*noise(vec2(W.x*.7-T*.5,W.y*1.2+T*.7+4.)); glint = mix(1.,.55+n*1.8,wet*calm); }
   vec3 c = layer(light[0],q,gx,gy,${f(scene.white.lamp)})*reach(way,far)*smoothstep(9.,15.,far)*limit*beam.z*6.4*pow(max(far,14.)/42.,.6);
   c += layer(light[1],q,gx,gy,${f(scene.white.room)})*(.012+beam.z*1.1)*glint;
   c += layer(light[2],q,gx,gy,${f(scene.white.sky)})*mix(.52,.95,night)*vec3(.92,1.,1.1);
-  c += layer(light[3],q,gx,gy,${f(scene.white.moon)})*mix(.02,1.,night*night)*mix(1.,.55*glint,wet);
+  c += layer(light[3],q,gx,gy,${f(scene.white.moon)})*mix(.02,1.,night*night)*mix(1.,.42*glint,wet);
   float look = focus.y*exp(-pow((uv.x-focus.x)/.034,4.));
-  c += layer(light[4],q,gx,gy,${f(scene.white.glow)})*night*(1.5+.9*look)*glint*(1.-.08*calm*noise(vec2(T*3.,1.)));
+  c += layer(light[4],q,gx,gy,${f(scene.white.glow)})*night*(2.7+1.3*look)*glint*(1.-.08*calm*noise(vec2(T*3.,1.)));
   // Air: far things fade into the night a little.
   vec3 haze = vec3(.0105,.0175,.028)*mix(.5,1.2,night);
-  if (!sky) c = mix(c,haze,(1.-exp(-d*.0021))*.85);
-  float low = exp(-pow((uv.y-HORIZON+.012)/.03,2.)); c += haze*low*(.35+.9*fbm(vec2(uv.x*7.+T*.006,uv.y*26.)))*(sky ? 1. : smoothstep(30.,160.,d))*fogs;
-  if (sky) {
+  c = mix(c,haze,(1.-exp(-d*.0021))*.85*form.b);
+  float low = exp(-pow((uv.y-HORIZON+.012)/.03,2.)); c += haze*low*(.35+.9*fbm(vec2(uv.x*7.+T*.006,uv.y*26.)))*mix(smoothstep(30.,160.,d),1.,open)*fogs;
+  if (open > .01) {
     vec2 p = vec2((uv.x-.5)*ASPECT,uv.y); float px = frame.w/size.y*1.05, up = smoothstep(HORIZON-.02,HORIZON-.34,uv.y); vec2 l = mat2(.86,.51,-.51,.86)*(p-vec2(.42,.12));
     float band = exp(-l.y*l.y*26.)*(.35+.95*fbm(l*vec2(4.,7.)+3.)), lane = smoothstep(.42,.72,fbm(l*vec2(5.,15.)+11.))*exp(-l.y*l.y*120.);
     float s = star(p,.034,.32,px)+star(p+9.,.017,.22+.35*band,px*.8)*.65+star(p+17.,.009,.05+.5*band*night,px*.62)*.4*night;
-    vec3 tone = mix(vec3(1.,.84,.70),vec3(.74,.86,1.),hash(floor(p/.034)+2.)); c += s*tone*up*mix(.055,.30,night); c += vec3(.030,.036,.052)*band*(1.-.75*lane)*up*night; }
+    vec3 tone = mix(vec3(1.,.84,.70),vec3(.74,.86,1.),hash(floor(p/.034)+2.)); c += open*s*tone*up*mix(.055,.30,night); c += open*vec3(.030,.036,.052)*band*(1.-.75*lane)*up*night; }
   // The glow of the Moon in the mist.
   vec2 mo = (uv-vec2(${f(moonAt.x)},${f((moonAt.top + moonAt.foot) / 2)}))*vec2(ASPECT,1.); float md = length(mo); c += vec3(.62,.72,.95)*(.016/(1.+md*md*90.)+.05*exp(-md*9.))*mix(.03,1.,night*night)*(wet > 0. ? .25 : 1.);
   vec3 dir = normalize(v); float ds = d*length(v); vec3 warm = vec3(1.,.83,.60);
@@ -77,7 +78,8 @@ vec3 more(vec3 none, vec2 uv, float nothing){
     float air = shaft(EYE,dir,ds); c += warm*air*.2*beam.z;
     if (wet > 0.) {
       float w0 = atan(W.y-LAMP.y,W.x-LAMP.x), r0 = distance(W,LAMP.xy), pool = reach(w0,r0)*limit*wet*pow(40./max(r0,14.),1.1);
-      float n = fbm(vec2(W.x*.9+T*.5,W.y*.45-T*.7)), spark = pow(noise(vec2(W.x*3.1-T*1.3,W.y*1.15+T*1.6))*noise(vec2(W.x*1.9+T,W.y*2.1-T*.9)),3.)*min(1.,60./dw);
+      float n = fbm(vec2(W.x*.9+T*.5,W.y*.45-T*.7)), spark = sparks(W,1.,3.6)*smoothstep(16.,60.,dw)*min(1.,70./dw)+sparks(W+7.,2.3,5.5)*1.9*smoothstep(8.,22.,dw)*(1.-smoothstep(38.,80.,dw))+sparks(W+3.,5.,7.)*3.*(1.-smoothstep(14.,34.,dw));
+      spark *= .1+3.*n*n;
       c += pool*beam.z*(vec3(.034,.066,.070)*(.3+1.6*n*n)+warm*spark*.9);
       vec3 up = normalize(vec3(dir.x+(n-.5)*.10*calm,dir.y,-dir.z+(n-.5)*.09)); c += warm*shaft(vec3(W,0.),up,400.)*.03*beam.z*wet; }
     // The lamp itself, seen through wet air. It flares when it turns to us.
@@ -91,7 +93,7 @@ vec3 more(vec3 none, vec2 uv, float nothing){
 
 /** The layers, in the order that the shader expects them. */
 export const PLACE: Place = {
-  lights: [lamp, room, sky, moon, glow, map, depth],
+  lights: [lamp, room, sky, moon, glow, map, shape],
   aspect: scene.aspect,
   white: 1,
   glsl,

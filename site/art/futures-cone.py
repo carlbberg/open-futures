@@ -3,6 +3,7 @@
   python site/art/futures-cone.py <folder> 960 400 8            a quick look at every layer, in sheet.png
   python site/art/futures-cone.py <folder> 2880 1200 48 lamp    one layer at full size, as an EXR. Also: room, sky, moon, glow
   python site/art/futures-cone.py <folder> 1440 600 8 map       where everything is. Half the size is enough
+  python site/art/futures-cone.py <folder> 2880 1200 16 shape   the outlines: how near, water or not, sky or not
   python site/art/futures-cone.py <folder> 0 0 0 pack           turns the EXRs into site/futures-cone/place/
 
 The layers: `lamp` is everything lit by the lighthouse in all directions at once, and the browser cuts the beam out of it.
@@ -171,6 +172,8 @@ def sheet(out, names):
         x = linear(out / f"{n}.exr"); x = x / max(1e-6, np.percentile(x, 98.5)); a.append(np.clip(x, 0, 1) ** (1 / 2.2))
     Image.fromarray((np.concatenate(a) * 255).astype(np.uint8)).save(out / "sheet.png"); print(out / "sheet.png", flush=True)
 
+CLOSE = 14.0
+
 def shoot_map(out):
     """Where each pixel is, as seen from the lamp: red is the direction, green how far, and blue is water.
 
@@ -193,6 +196,19 @@ def shoot_map(out):
     with Clock(): a = _exr_(out / "map.exr")
     v.material_override = None; s.cycles.samples, s.cycles.use_denoising, s.world = keep
     for o in lamps: o.hide_render = False
+    return a
+
+def shoot_shape(out):
+    """What each pixel is: red is how near (the square root of near / distance), green is water, and blue is anything but sky."""
+    s, v = bpy.context.scene, bpy.context.view_layer; keep = s.cycles.samples, s.cycles.use_denoising, s.world
+    m = bpy.data.materials.new("shape"); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; n.clear()
+    d, k, q, i, c, e = (n.new(x) for x in ("ShaderNodeCameraData", "ShaderNodeMath", "ShaderNodeMath", "ShaderNodeObjectInfo", "ShaderNodeCombineColor", "ShaderNodeEmission"))
+    k.operation, q.operation = "DIVIDE", "SQRT"; k.inputs[0].default_value = CLOSE; l.new(d.outputs["View Z Depth"], k.inputs[1]); l.new(k.outputs[0], q.inputs[0])
+    l.new(q.outputs[0], c.inputs[0]); l.new(i.outputs["Object Index"], c.inputs[1]); c.inputs[2].default_value = 1
+    l.new(c.outputs[0], e.inputs[0]); l.new(e.outputs[0], n.new("ShaderNodeOutputMaterial").inputs[0])
+    v.material_override = m; s.world = None; s.cycles.samples, s.cycles.use_denoising = 16, False
+    with Clock(): a = _exr_(out / "shape.exr")
+    v.material_override = None; s.cycles.samples, s.cycles.use_denoising, s.world = keep
     return a
 
 # ---------- Where things are ----------
@@ -277,22 +293,39 @@ def world():
     a, b = r.color_ramp.elements; a.color, b.color = (.030, .050, .080, 1), (.004, .008, .02, 1); r.color_ramp.elements.new(.22).color = (.013, .025, .050, 1)
     l.new(r.outputs[0], n["Background"].inputs["Color"])
 
+def soft(a, sx, sy):
+    """A blur with a bell shape, for an array of several layers."""
+    for axis, s in ((1, sx), (0, sy)):
+        if s <= 0: continue
+        r = int(s * 3); k = np.exp(-np.arange(-r, r + 1) ** 2 / (2 * s * s)); k /= k.sum(); pad = [(0, 0)] * 3; pad[axis] = (r, r); b = np.pad(a, pad, mode="edge"); o = np.zeros_like(a)
+        for i, v in enumerate(k): o += v * (b[:, i:i + a.shape[1]] if axis else b[i:i + a.shape[0]])
+        a = o
+    return a
+
 def pack_all(out):
     """The EXRs as pictures for the browser. Each layer has its own white, because one is a lamp and another is starlight."""
     from PIL import Image
-    HERE.joinpath("place").mkdir(parents=True, exist_ok=True); near = 14.0; white = {}
+    HERE.joinpath("place").mkdir(parents=True, exist_ok=True); white = {}
     for n, top, q in (("lamp", 99.6, 92), ("room", 99.9, 90), ("sky", 99.9, 88), ("moon", 99.8, 92), ("glow", 99.75, 92)):
         a = linear(out / f"{n}.exr"); white[n] = pack({n: a}, HERE / "place", "sea", q, white=float(np.percentile(a.max(-1), top)))["white"]
-    d = np.load(out / "depth.npy"); m = linear(out / "map.exr"); h, w = m.shape[:2]; hit = m[..., 2:3]; m = np.where(hit > .02, m / np.maximum(hit, .02), 0)
-    u = (np.arange(w) + .5) / w; v = (np.arange(h) + .5) / h; U, V = np.meshgrid(u, v); slope = (HORIZON - V) * 2 * HALF / ASPECT
-    flat = np.where(slope < 0, EYE[2] / np.maximum(-slope, 1e-6), 1e10); sea_ = (np.abs(d / flat - 1) < .07) | ((d > 900) & (d < 1e9)); m[..., 2] = sea_ * .5 + (d > 1e9) * 1.0
-    m[..., :2] = np.where((hit > .02), m[..., :2], 0);
-    Image.fromarray((np.clip(m, 0, 1) * 255 + .5).astype(np.uint8)).save(HERE / "place/sea-map.webp", lossless=True, method=6)
-    pack_depth(d, HERE / "place", "sea", near)
+    # The shape: sharp, and as large as the light. The map: wider than the things, so that no edge has a dark line.
+    shape = np.clip(linear(out / "shape.exr"), 0, 1)
+    Image.fromarray((shape * 255 + .5).astype(np.uint8)).save(HERE / "place/sea-shape.webp", lossless=True, method=6)
+    m = linear(out / "map.exr"); h, w = m.shape[:2]; hit = m[..., 2]
+    wet = np.asarray(Image.fromarray((shape[..., 1] * 255).astype(np.uint8)).resize((w, h), Image.BOX)) > 127
+    full = np.zeros((h, w, 2), np.float32); had = np.zeros((h, w), np.float32)
+    # Water takes the mean of what its neighbours mirror. Things and water stay apart.
+    for part, (sx, sy) in ((wet, (3, 5)), (~wet, (0, 0))):
+        k = np.where(part, hit, 0); got, sure = np.zeros_like(full), np.zeros_like(had)
+        for grow in (0, 1, 3, 8, 20):
+            x, y = (sx, sy) if grow == 0 else (max(sx, grow), max(sy, grow)); f = soft(np.dstack([m[..., 0] * part, m[..., 1] * part, k]), x, y); a = np.clip(f[..., 2] * 400, 0, 1) * (1 - sure)
+            got += (f[..., :2] / np.maximum(f[..., 2:3], 1e-5)) * a[..., None]; sure += a
+        full[part] = got[part]; had[part] = sure[part]
+    Image.fromarray((np.clip(np.dstack([full, had]), 0, 1) * 255 + .5).astype(np.uint8)).save(HERE / "place/sea-map.webp", lossless=True, method=6)
     def seen(t):
         x, d, top = t; X, Y = spot(x, d); y = lambda z: HORIZON - (z - EYE[2]) / d * ASPECT / (2 * HALF)
         return {"x": x, "top": round(y(top), 4), "foot": round(y(0), 4), "at": [round(X, 2), round(Y, 2)]}
-    (HERE / "place/place.json").write_text(json.dumps({"white": white, "aspect": ASPECT, "half": round(HALF, 5), "horizon": HORIZON, "eye": EYE[2], "lamp": [round(x, 3) for x in LAMP], "az": AZ, "far": FAR, "near": near,
+    (HERE / "place/place.json").write_text(json.dumps({"white": white, "aspect": ASPECT, "half": round(HALF, 5), "horizon": HORIZON, "eye": EYE[2], "lamp": [round(x, 3) for x in LAMP], "az": AZ, "far": FAR, "near": CLOSE,
         "light": {k: seen(v) for k, v in NEAR.items()}, "edge": {k: seen(v) for k, v in EDGE.items()}, "dark": {k: seen(v) for k, v in DARK.items()}}, indent=2) + "\n")
     print(sum(f.stat().st_size for f in HERE.joinpath("place").iterdir()) // 1000, "KB")
 
@@ -307,8 +340,9 @@ if __name__ == "__main__":
     # What the eyes find once they are used to the dark: a little light from the whole sky, from behind us.
     stars = light("SUN", (0, 0, 50), .16, (.62, .76, 1), look=(38, 60, 16), radius=.9); stars.visible_glossy = False
     layers = {"lamp": ([lamp], {}), "room": ([near], {G["lens"]: 60, G["window"]: 6}), "sky": (["sky"], {}), "moon": ([G["moonlight"], stars, *G["whale"]], {G["moon"]: 3}), "glow": ([*G["bed"], *G["clock"], *G["tree"]], {bpy.data.materials["flame"]: 24}), "work": (["sky", sun], {})}
-    for name in ([k for k in layers if k != "work"] + ["map"] if what == "look" else what.split("+")):
-        if name == "map": shoot_map(out); np.save(out / "depth.npy", shoot_depth(out / "depth.exr")); continue
+    for name in ([k for k in layers if k != "work"] + ["map", "shape"] if what == "look" else what.split("+")):
+        if name == "shape": shoot_shape(out); continue
+        if name == "map": shoot_map(out); continue
         on, glow = layers[name]
         for m, v in glow.items(): p = m.node_tree.nodes["Principled BSDF"]; p.inputs["Emission Color"].default_value = p.inputs["Base Color"].default_value if not p.inputs["Emission Color"].links else (1, 1, 1, 1); m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = v
         shoot_lights(out, {name: [*on, *glow]})

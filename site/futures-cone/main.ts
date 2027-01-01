@@ -467,12 +467,12 @@ function frame(t: number): void {
       at: [now.x, now.y],
       zoom: now.zoom,
       time: clock,
-      exposure: 1.25,
+      exposure: 1.5,
       more: {
         beam: [now.aim[0], now.aim[1], now.beam],
         night: now.night,
         calm: still ? 0 : 1,
-        fogs: 1,
+        fogs: 1.7,
         focus: [now.look, now.focus],
         // In front of the thing, and a little to its side.
         wish: at
