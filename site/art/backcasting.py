@@ -3,8 +3,8 @@
     python site/art/backcasting.py /tmp/look 640 360 8 C            # a quick look with every lamp on
     python site/art/backcasting.py /tmp/place 1600 900 64 C pack    # one picture for each light, and what the viewer needs
 
-The letter is where the camera stands: A in the future, B on the way, C today. A small a, b or c is the tall version for
-phones, and C,B,A makes all three. Run Prettier on place/road.json when it has changed. Lamp 6 is the farthest one, and lamp 1 is the last one before today.
+The letter is where the camera stands: E at the far end, then A and B on the way, and C today. A small letter is the tall
+version for phones, and C,B,A,E makes all four. Run Prettier on place/road.json when it has changed. Lamp 6 is the farthest one, and lamp 1 is the last one before today.
 """
 import json, sys, time
 from pathlib import Path
@@ -33,6 +33,7 @@ at = lambda x, y: float(land(np.array(float(x)), np.array(float(y))))
 # y of the lamp, and its side of the road.
 LAMPS = [(8.5, 1), (17, -1), (28, 1), (41, -1), (56, 1), (73, -1)]
 STANDS = {  # where the eye is (from the middle of the road, and along it), where it looks, its lens, and how low the horizon lies
+    "E": ((.15, 71), (-5.6, 104), 27, .585), "e": ((.15, 71), (.6, 104), 20, .30),
     "C": ((-.75, -1.6), (-2.6, 26), 27, .585), "B": ((-.35, 18.5), (-2.2, 46), 27, .585), "A": ((.0, 44.5), (-2.4, 72), 27, .585),
     "c": ((-.3, -1.6), (.35, 26), 20, .30), "b": ((.0, 18.5), (.4, 46), 20, .30), "a": ((.1, 44.5), (.0, 72), 20, .30),
 }
@@ -80,26 +81,63 @@ def lamp(i, y, side):
 LIT, HEADS = zip(*(lamp(i + 1, *k) for i, k in enumerate(LAMPS)))
 
 # ---------- The house at the end ----------
-def house(x, y, w, d, h, turn=0.0, windows=()):
-    z = at(x, y) - .4; wall = surface("plaster_grey_04", "1k", 3, tint=(.8, .74, .68)); roof = surface("clay_roof_tiles_03", "1k", 3, wet=.4)
+def room(k):
+    """What a passer-by sees of a room in the evening: a lamp, a warm wall, curtains, and something on the sill."""
+    w, h = 96, 144; g = np.random.default_rng(40 + k); u, v = np.meshgrid((np.arange(w) + .5) / w, (np.arange(h) + .5) / h)  # v goes up.
+    lx, ly = g.uniform(.35, .65), g.uniform(.5, .62); far = np.hypot((u - lx) * .7, v - ly)
+    c = (.20 + .85 * np.exp(-(far / .34) ** 2))[..., None] * np.array([1, .60, .27]); c[(np.abs(u - lx) < .10 + (ly - v) * .25) & (np.abs(v - ly) < .07)] = (1.5, 1.05, .55)
+    side = np.minimum(u, 1 - u); edge = .17 + .07 * np.sin(v * 2.2 + k); folds = .62 + .30 * np.sin(u * 95 + k)
+    c = np.where((side < edge)[..., None], (folds * (.34 + .25 * np.exp(-(far / .4) ** 2)))[..., None] * np.array([1, .50, .22]), c)
+    for px in g.uniform(.3, .7, 2): c[(np.hypot((u - px) * .8, v - .17) < g.uniform(.05, .09)) | ((np.abs(u - px) < .035) & (v < .14))] = (.05, .035, .02)
+    i = bpy.data.images.new(f"room{k}", w, h, float_buffer=True); i.pixels.foreach_set(np.concatenate([c, np.ones((h, w, 1))], -1).astype(np.float32).ravel()); i.pack()
+    m = plain(f"home{k}", (.02, .02, .025), .12); n = m.node_tree.nodes; t = n.new("ShaderNodeTexImage"); t.image = i; q = n["Principled BSDF"]
+    m.node_tree.links.new(t.outputs["Color"], q.inputs["Emission Color"]); q.inputs["Emission Strength"].default_value = .95; HOME.append(m); return m
+HOME, ROOMS = [], []  # Everything that shines in the houses. And for the large one, where its windows are.
+TRIM = plain("trim", (.50, .46, .40), .55)
+def house(x, y, w, d, h, turn=0.0, windows=(), door=False):
+    """Plaster walls, a tiled roof, windows that lie deep in the wall, and for the large one a door with a step and a lantern."""
+    z = at(x, y) - .4; wall = surface("plaster_grey_04", "1k", 3, tint=(.8, .74, .68)); roof = surface("clay_roof_tiles_03", "1k", 3, wet=.4); c, sn = math.cos(turn), math.sin(turn)
+    def add(o, px, py, pz, mat): o.location = (x + px * c - py * sn, y + px * sn + py * c, z + pz); o.rotation_euler[2] = turn; o.data.materials.append(mat); return o
+    def box(px, py, pz, sx, sy, sz, mat, soft=.012):
+        bpy.ops.mesh.primitive_cube_add(size=1); o = bpy.context.object; o.scale = (sx, sy, sz); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); add(o, px, py, pz, mat); k = o.modifiers.new("b", "BEVEL"); k.width = soft; return o
     me = bpy.data.meshes.new("house"); g = h + w * .55; a, b, e = w / 2, d / 2, .35
-    me.from_pydata([(-a, -b, 0), (a, -b, 0), (a, b, 0), (-a, b, 0), (-a, -b, h), (a, -b, h), (a, b, h), (-a, b, h), (0, -b, g), (0, b, g)], [], [(0, 1, 5, 8, 4), (2, 3, 7, 9, 6), (1, 2, 6, 5), (3, 0, 4, 7)])
+    me.from_pydata([(-a, -b, 0), (a, -b, 0), (a, b, 0), (-a, b, 0), (-a, -b, h), (a, -b, h), (a, b, h), (-a, b, h), (0, -b, g), (0, b, g)], [], [(0, 1, 5, 8, 4), (2, 3, 7, 9, 6), (1, 2, 6, 5), (3, 0, 4, 7), (3, 2, 1, 0), (4, 8, 9, 7), (8, 5, 6, 9)])
     r = bpy.data.meshes.new("roof"); q = (h - e * 1.1); r.from_pydata([(-a - e, -b - e, q), (0, -b - e, g + .1), (a + e, -b - e, q), (-a - e, b + e, q), (0, b + e, g + .1), (a + e, b + e, q)], [], [(0, 1, 4, 3), (1, 2, 5, 4)])
-    for m, mat, thick in ((me, wall, 0), (r, roof, .16)):
-        m.materials.append(mat); o = bpy.data.objects.new(m.name, m); o.location = (x, y, z); o.rotation_euler[2] = turn; bpy.context.scene.collection.objects.link(o)
-        if thick: t = o.modifiers.new("t", "SOLIDIFY"); t.thickness = thick
-    c = plain("chimney", (.16, .1, .08), .9); bpy.ops.mesh.primitive_cube_add(size=1, location=(x + a * .45, y, z + g - .2)); k = bpy.context.object; k.scale = (.6, .6, 1.8); k.data.materials.append(c)
-    for wx, wz, ww, wh in windows:
-        for dx in (-1, 1):
-            for dz in (-1, 1):
-                bpy.ops.mesh.primitive_plane_add(size=1); p = bpy.context.object; p.scale = (ww * .44, wh * .44, 1); p.data.materials.append(HOME)
-                lx, ly = wx + dx * ww * .25, -b - .03; p.location = (x + lx * math.cos(turn) - ly * math.sin(turn), y + lx * math.sin(turn) + ly * math.cos(turn), z + wz + dz * wh * .25); p.rotation_euler = (math.pi / 2, 0, turn)
-HOME = plain("home", (1, .56, .22), .4, glow=3.2)
-hx = float(road(99))
-house(hx + .6, 104, 8, 7, 4.6, -.05, [(-2.3, 1.9, 1.0, 1.5), (2.3, 1.9, 1.0, 1.5), (-1.6, 4.9, .9, 1.2), (1.6, 4.9, .9, 1.2), (0, 6.9, .7, .8)])
+    shell, tiles = (bpy.data.objects.new(m.name, m) for m in (me, r))
+    for o, mat in ((shell, wall), (tiles, roof)): bpy.context.scene.collection.objects.link(o); add(o, 0, 0, 0, mat)
+    t = tiles.modifiers.new("t", "SOLIDIFY"); t.thickness = .16
+    bpy.ops.mesh.primitive_cube_add(size=1); o = bpy.context.object; o.scale = (.6, .6, 1.8); add(o, a * .45, 0, g - .2, plain("chimney", (.16, .1, .08), .9))
+    holes = [*windows] + ([(0, 1.72, 1.2, 2.3)] if door else []); cut = bpy.data.collections.new("holes")
+    for wx, wz, ww, wh in holes:
+        o = box(wx, -b, wz, ww, .5, wh, wall, 0); bpy.context.scene.collection.objects.unlink(o); cut.objects.link(o)
+    k = shell.modifiers.new("holes", "BOOLEAN"); k.operand_type = "COLLECTION"; k.collection = cut; k.solver = "EXACT"
+    for i, (wx, wz, ww, wh) in enumerate(windows):
+        bpy.ops.mesh.primitive_plane_add(size=1); o = bpy.context.object; o.scale = (ww, wh, 1); add(o, wx, -b + .2, wz, room(i + (0 if door else 9))); o.rotation_euler = (math.pi / 2, 0, turn)
+        for dx in (-1, 1): box(wx + dx * (ww / 2 + .05), -b - .02, wz, .12, .1, wh + .22, TRIM); box(wx + dx * (ww / 2 - .03), -b + .15, wz, .07, .06, wh, TRIM)
+        box(wx, -b - .02, wz + wh / 2 + .06, ww + .22, .11, .13, TRIM); box(wx, -b - .07, wz - wh / 2 - .05, ww + .34, .26, .09, TRIM); box(wx, -b + .15, wz + wh / 2 - .03, ww, .06, .07, TRIM)
+        box(wx, -b + .15, wz, .05, .05, wh, TRIM); box(wx, -b + .15, wz + wh * .16, ww, .05, .045, TRIM)
+        if door: ROOMS.append([(x + (wx + dx * ww / 2) * c + b * sn, y + (wx + dx * ww / 2) * sn - b * c, z + wz + dz * wh / 2) for dx in (-1, 1) for dz in (-1, 1)])
+    if not door: return
+    leaf = surface("weathered_planks", "1k", .9, tint=(.22, .42, .36), turn=math.pi / 2); stone = surface("concrete_floor_01", "1k", 1.5, tint=(.75, .73, .7), wet=.35)
+    box(0, -b + .2, 1.72, 1.2, .06, 2.3, leaf)
+    for dx in (-1, 1): box(dx * .69, -b - .03, 1.75, .17, .13, 2.5, TRIM)
+    box(0, -b - .04, 3.0, 1.75, .18, .2, TRIM); box(0, -b - .34, 3.16, 2.1, .85, .07, roof)  # A small roof over the door.
+    for dx in (-.9, .9): box(dx, -b - .28, 2.9, .07, .6, .07, TRIM)
+    bpy.ops.mesh.primitive_plane_add(size=1); o = bpy.context.object; o.scale = (.56, .5, 1); add(o, 0, -b + .16, 2.4, room(20)); o.rotation_euler = (math.pi / 2, 0, turn); box(0, -b + .15, 2.4, .04, .05, .5, TRIM); box(.43, -b + .12, 1.6, .05, .1, .05, plain("handle", (.5, .36, .16), .3, metal=1))
+    box(0, -b - .55, .46, 2.1, 1.1, .17, stone, .02); box(0, -b - .85, .30, 2.9, 1.7, .17, stone, .02)
+    flame = plain("home flame", (1, .56, .24), .3, glow=14); HOME.append(flame); lx, ly, lz = 1.12, -b - .2, 2.2
+    for o in model("Lantern_01").objects:
+        k = o.copy(); k.data = o.data.copy(); k.location = (x + lx * c - ly * sn, y + lx * sn + ly * c, z + lz); k.scale = (1.5,) * 3; bpy.context.scene.collection.objects.link(k)
+        if "glass" in o.name: k.data.materials.clear(); k.data.materials.append(flame); k.visible_shadow = False
+    box(lx, -b - .1, lz + .52, .04, .26, .04, TRIM)
+    HOME.append(light("POINT", (x + lx * c - (ly - .22) * sn, y + lx * sn + (ly - .22) * c, z + lz + .2), 75, (1, .56, .24), radius=.06))
+    for wx, wz, ww, wh in windows[:2]:  # The light of the rooms falls on the leaves outside.
+        HOME.append(light("SPOT", (x + wx * c, y - b - .12, z + wz), 130, (1, .58, .26), look=(x + wx * 1.3, y - b - 4, z), radius=.3, angle=math.radians(110), blend=.9))
+hx = float(road(99)); FRONT = 104 - 3.5
+house(hx + .6, 104, 8, 7, 4.6, -.05, [(-2.3, 1.9, 1.0, 1.5), (2.3, 1.9, 1.0, 1.5), (-1.6, 4.9, .9, 1.2), (1.6, 4.9, .9, 1.2), (0, 6.9, .7, .8)], door=True)
 house(hx - 10.5, 111, 7, 9, 3.6, .25, [(-1.6, 1.8, .9, 1.3), (1.5, 1.8, .9, 1.3)])
 house(hx + 12, 113, 7, 10, 3.8, -.3, [(1.4, 1.9, .9, 1.3), (0, 4.9, .7, .9)])
-DOOR = light("POINT", (hx + .6, 98.5, at(hx, 98.5) + 2.6), 260, (1, .56, .24), radius=.3)
+LANTERN = next(k for k in HOME if getattr(k, "type", "") == "LIGHT" and k.data.type == "POINT")
 
 # ---------- Trees, and what lies under them ----------
 def tint(name, *colours):
@@ -192,7 +230,7 @@ def halo(head, d, r, power, colour):
     long = np.linalg.norm(r, axis=-1); u = r / long[..., None]; to = np.array(head) - np.array(eye); t = u @ to; h = np.sqrt(np.clip(to @ to - t ** 2, .012, None)); far = np.minimum(d * long, 260)
     return (power * THICK * 1.5e-1 / (4 * math.pi) / h * (np.arctan((far - t) / h) + np.arctan(t / h)) * np.exp(-THICK * .8 * np.linalg.norm(to)))[..., None] * np.array(colour)
 
-LIGHTS = {"sky": ["sky"], "home": [HOME, DOOR], **{f"lamp{i + 1}": list(k) for i, k in enumerate(LIT)}, "no": list(NO)}
+LIGHTS = {"sky": ["sky"], "home": HOME, **{f"lamp{i + 1}": list(k) for i, k in enumerate(LIT)}, "no": list(NO)}
 def fringe(a, d, tau):
     """Between small leaves a pixel can hold the sky, with the distance of a leaf. It gets the mist of the sky, so it doesn't shine."""
     light = a.sum(-1); sky = np.where(d > 1e9, light, 0); far = np.where(d > 1e9, tau, 0)
@@ -208,11 +246,11 @@ def air(a, name, d, r, tau):
         a = a + haze * 1.35 * (1 - clear)
     if name.startswith("lamp"): a = a + halo(HEADS[int(name[4]) - 1], d, r, 520, WARM)
     if name == "no": a = a + halo(NO_HEAD, d, r, 26, RED)
-    if name == "home": a = a + halo(tuple(DOOR.location), d, r, 260, (1, .56, .24))
+    if name == "home": a = a + halo(tuple(LANTERN.location), d, r, 110, (1, .56, .24))
     return a
 near = 6.0
 def shot(where):
-    stand(where); seen = {"A": 5, "B": 3, "C": 1}[where.upper()]
+    stand(where); seen = {"E": 5, "A": 5, "B": 3, "C": 1}[where.upper()]; name = where if where.isupper() else f"tall-{where}"  # Names that differ only in a capital are one file on a Mac.
     groups = {k: g for k, g in LIGHTS.items() if not (k.startswith("lamp") and int(k[4]) < seen) and not (k == "no" and seen > 1)}
     d = shoot_depth(OUT / f"{where}-depth.exr"); r, m, (fx, fy) = rays(); tau = through(d, r)
     if not PACK:
@@ -231,14 +269,20 @@ def shot(where):
         if time.time() - BEGAN > 200: sys.exit("more to do")  # Somebody else may want the machine. Start it again to go on.
         shoot_lights(keep, {k: g})
     white = 1.2; dim = lambda a: a * np.minimum(1, white / np.maximum(a.max(-1), 1e-6))[..., None]  # What is too bright for a picture keeps its colour.
-    pack({k: dim(air(linear(keep / f"{k}.exr"), k, d, r, tau)) for k in groups}, PLACE, where, quality=84, white=white); pack_depth(d, PLACE, where, near=near)
+    lit = {k: dim(air(linear(keep / f"{k}.exr"), k, d, r, tau)) for k in groups}
+    for k, corners in zip(("left", "right", "attic"), ROOMS[2:]):  # The rooms upstairs get a picture of their own, so each future has other windows lit.
+        q = np.array([spot(c)[:2] for c in corners]) * (W, H); x0, y0 = np.floor(q.min(0) - 1).astype(int); x1, y1 = np.ceil(q.max(0) + 2).astype(int); g = 3
+        around = lit["home"][y0 - g:y1 + g, x0 - g:x1 + g].copy(); around[g:-g, g:-g] = np.nan; part = np.zeros_like(lit["home"])
+        part[y0:y1, x0:x1] = np.clip(lit["home"][y0:y1, x0:x1] - np.nanmedian(around, (0, 1)), 0, None); lit["home"] = lit["home"] - part; lit[k] = part
+    pack(lit, PLACE, name, quality=90 if where in "Ee" else 84, white=white)
+    if where.isupper(): pack_depth(d, PLACE, name, near=near)
     if where == "C":  # What the glass on the home page shows: the same road, without the page around it.
         from PIL import Image
         a = sum(air(linear(keep / f"{k}.exr"), k, d, r, tau) * (.16 if k == "lamp1" else 1) for k in groups if k not in ("no", "lamp4")); i = bpy.data.images.new("glass", W, H, float_buffer=True)
         i.pixels.foreach_set(np.concatenate([a[::-1], np.ones((H, W, 1))], -1).astype(np.float32).ravel()); s = bpy.context.scene; s.render.image_settings.file_format = "PNG"; i.save_render(str(OUT / "glass.png"), scene=s)
         g = Image.open(OUT / "glass.png").convert("RGB"); wide = H * 1.4; left = W * .5 - wide * .5; g.crop((int(left), 0, int(left + wide), H)).resize((1400, 1000), Image.LANCZOS).save(PLACE.parent / "glass.webp", quality=80, method=6)
     notes = PLACE / "road.json"; every = json.loads(notes.read_text()) if notes.exists() else {}
-    every[where] = {"lights": list(groups), "aspect": round(W / H, 4), "white": white, "spots": {**{f"lamp{i + 1}": spot(h) for i, h in enumerate(HEADS) if i + 1 >= seen}, "home": spot((hx + .6, 104, at(hx, 104) + 3.4)), **({"no": spot(NO_HEAD)} if seen == 1 else {})}}
+    every[name] = {"lights": list(lit), "aspect": round(W / H, 4), "white": white, "spots": {**{f"lamp{i + 1}": spot(h) for i, h in enumerate(HEADS) if i + 1 >= seen}, "home": spot((hx + .6, FRONT, at(hx, 104) + 3.4)), **({"no": spot(NO_HEAD)} if seen == 1 else {})}}
     notes.write_text(json.dumps(dict(sorted(every.items())), indent=2) + "\n")
 long, short = max(W, H), min(W, H)
 for where in WHERE.split(","):
