@@ -14,9 +14,10 @@ Read `docs/lenses.md` first. Its rules are above this skill.
 ## 1. See what moved
 
 1. `git fetch origin`, then start a branch `lens/three-horizons-<year>-<month>` from `origin/draft`. Run `npm ci`.
-2. `npm run -s lenses` lists what to read again for each lens. Look only at `three-horizons`.
-3. If it says "up to date", read the predictions added and the signals checked since `written_on`. If none makes a clearly better
-   point than the weakest one here, or a seed for a point without one, stop. Change nothing.
+2. `npm run -s lenses -- three-horizons` lists what to read again.
+3. If it says "up to date", read the new predictions, and then the signals with a new check:
+   `git log --since=<written_on> --diff-filter=A --name-only --format= -- predictions`. If none makes a clearly better point than the
+   weakest one here, or a seed for a point without one, stop.
 
 ## 2. Write the new edition
 
