@@ -642,11 +642,13 @@ async function open(): Promise<void> {
   // Somebody may have pulled before the ropes were there.
   if (wanted) send(wanted);
 }
+/** If somebody was reading the text before the drawing was taken away. */
+let was = false;
 // A phone may take the drawing away from a page in the background, and give it back later.
 canvas.addEventListener("webglcontextlost", (e) => {
   e.preventDefault();
   scene = null;
-  was = reading;
+  if (!failed) was = reading;
   failed = reading = true;
   document.body.classList.remove("ready");
   show();
@@ -655,7 +657,6 @@ canvas.addEventListener("webglcontextrestored", () => {
   reading = was;
   void open();
 });
-let was = false;
 small.addEventListener("change", () => {
   sayPlace();
   size();

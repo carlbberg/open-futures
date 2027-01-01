@@ -196,6 +196,8 @@ body:not(.reading) main::before {
   border-bottom: 1px solid color-mix(in srgb, var(--sand) 30%, transparent);
 }
 .tabs button {
+  min-width: 44px;
+  text-align: left;
   min-height: 44px;
   padding: 0 0 2px;
   margin-bottom: -1px;
@@ -721,6 +723,15 @@ body:not(.ready) :is(#stage, #place) {
   }
   .tag span {
     font-size: 12px;
+  }
+}
+/* A narrow page has no room for the button next to the question. */
+@media (min-width: 821px) and (max-width: 1180px) and (min-height: 561px) {
+  #place:has(#reset) {
+    display: block;
+  }
+  #place #reset {
+    margin-top: 8px;
   }
 }
 /* On both of them, one line says where the ring is, and the panel begins with what that means. */

@@ -50,7 +50,7 @@ Read `docs/lenses.md` first. Its rules are above this skill.
   the right answer.
 - **Never say which force is stronger.** Nobody has measured it.
 - `says` and `wins` use "could", "may", "might" or "some", and never a source, a number or a year.
-- Nothing that we imagined may read as a fact. That is the one mistake that this lens can't survive.
+- Nothing that we imagined may read as a fact. This lens can't survive that mistake.
 - Write for a curious 17-year-old. No sentence is over 18 words. The Portuguese is written, not translated.
 - `titles` has a Portuguese title for each signal and quote, also for those that still wait. Translate the title only.
 
