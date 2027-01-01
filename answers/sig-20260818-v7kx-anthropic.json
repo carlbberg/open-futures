@@ -1,0 +1,14 @@
+{
+  "id": "sig-20260818-v7kx-anthropic",
+  "signal": "sig-20260818-v7kx",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2027-01-01",
+  "of": "1b3c7411c10d",
+  "shows": "A think tank asked 120 UK universities in 2024, and 78 percent relied on online, remote exams for marks that count. Only 10 percent of institutions have someone watch online in all such tests, and 70 percent of universities plan to keep using online exams that nobody supervises. The report wants them ended at once and replaced by exams in person.",
+  "predictions": [
+    { "id": "tests-in-person-for-diplomas", "effect": "weakens" }
+  ],
+  "agrees": true,
+  "why": "I compared the 120 universities, the year 2024, the 78 percent and the 10 percent. All are on the page. We left out that 70 percent plan to keep such exams, which points the same way as our link, and that the report comes from a think tank that wants them banned. Nothing that changes the story."
+}

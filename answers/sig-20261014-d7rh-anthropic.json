@@ -1,0 +1,15 @@
+{
+  "id": "sig-20261014-d7rh-anthropic",
+  "signal": "sig-20261014-d7rh",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2027-01-01",
+  "of": "22de6fd7042f",
+  "shows": "On 14 October 2026 the Brazilian Senate passed a constitutional amendment that cuts the maximum working week from 44 to 40 hours and gives two days of rest instead of one, with no pay cut. Some changes come in gradually, and the text goes on to be promulgated.",
+  "predictions": [
+    { "id": "shorter-week", "effect": "supports" },
+    { "id": "four-day-week", "effect": "context" }
+  ],
+  "agrees": false,
+  "why": "The 44 and 40 hours, the two days off, the same pay and the 75 votes to 1 are right. But the link to shorter-week should be supports. A lower legal limit on the working week is a direct cause of people working fewer hours, and it moves the way our sentence says. Our reason for context is that it does not reach 35 hours, but that number is only in our own test. We also left out that some changes come in gradually."
+}

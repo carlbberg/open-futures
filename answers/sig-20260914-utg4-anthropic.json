@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260914-utg4-anthropic",
+  "signal": "sig-20260914-utg4",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2027-01-01",
+  "of": "215485f93009",
+  "shows": "A Utah law from July 2026 bans smart glasses during school hours, unless the local board makes exceptions, for example for health. Some US districts also banned them this school year, while few state phone policies name them.",
+  "predictions": [{ "id": "school-bans-on-ai-devices", "effect": "supports" }],
+  "agrees": true,
+  "why": "I compared the law, July 2026, the exceptions and the districts in other states. All are on the page. We left out that few state phone policies name smart glasses. That does not change what Utah did."
+}

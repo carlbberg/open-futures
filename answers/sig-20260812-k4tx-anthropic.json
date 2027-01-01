@@ -1,0 +1,15 @@
+{
+  "id": "sig-20260812-k4tx-anthropic",
+  "signal": "sig-20260812-k4tx",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2027-01-01",
+  "of": "1861ca139323",
+  "shows": "In US payroll data to June 2026, employment of workers aged 22 to 25 in the jobs most exposed to AI is about 19 percent below where it would be if it had kept pace with less exposed jobs, mainly because of less hiring. The gap was 15 percent a year before. There is no widespread job loss, and the authors say this does not prove that AI caused it.",
+  "predictions": [
+    { "id": "fewer-first-jobs", "effect": "supports" },
+    { "id": "fewer-jobs-overall", "effect": "weakens" }
+  ],
+  "agrees": true,
+  "why": "I compared the 19 percent, the ages, the missing gap for experienced workers and the missing wide job loss. All are on the page. We left out that the gap comes mostly from less hiring, that it was 15 percent a year before, and that it shrinks when education is counted. Our summary already says that this is no proof of a cause, so the story stays the same. The page could also weaken fewer-jobs-overall, which we do not link."
+}

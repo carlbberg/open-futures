@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260917-fgp4-anthropic",
+  "signal": "sig-20260917-fgp4",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2027-01-01",
+  "of": "ddf6c54a54bb",
+  "shows": "In a survey by Acosta Group, 22 percent of shoppers trust AI agents to do the shopping for them, and 35 percent of Millennials do. 34 percent of shoppers use AI to find products and compare prices. It measures trust, not how many purchases AI makes.",
+  "predictions": [{ "id": "ai-buys-for-you", "effect": "context" }],
+  "agrees": false,
+  "why": "The 22 percent and the 35 percent are right. But the link to ai-buys-for-you should be context. The survey measures trust at one moment. It does not show that buying by AI failed, stopped or shrank, and a slow start does not count. We also give the place as US, and the article does not say where people answered. We left out that 34 percent already use AI to find products and compare prices."
+}
