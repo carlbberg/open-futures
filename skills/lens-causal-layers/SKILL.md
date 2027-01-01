@@ -47,9 +47,9 @@ A new dive needs no new picture. The four places stand for the layers, not for a
 - What is ours says "could", "may" or "some", and has no number. A belief starts with "Some of us think".
 - `known` is `true` only for a saying or a tale that most readers know. Never say where a proverb comes from.
 - **The Portuguese may use another image,** if it means the same. "The early bird catches the worm" became "Deus ajuda quem
-  cedo madruga". Say it out loud.
+  cedo madruga".
 - Write for a curious 17-year-old. No sentence is over 18 words.
-- `titles` has a Portuguese title for each checked signal or quote that shows. Translate the title only.
+- `titles` has a Portuguese title for each checked signal or quote that shows.
 
 ## 4. Mistakes that nearly got in
 
