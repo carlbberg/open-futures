@@ -14,7 +14,7 @@ Read `docs/lenses.md` first. Its rules are above this skill.
 ## 1. See what moved
 
 1. `git fetch origin`, then start a branch `lens/futures-wheel-<year>-<month>` from `origin/draft`. Run `npm ci`.
-2. `npm run -s lenses` lists what to read again for each lens. Look only at `futures-wheel`.
+2. `npm run -s lenses -- futures-wheel` lists what to read again.
 3. If it says "up to date", read the predictions added since `written_on`. If none would make a clearly better drop than
    the weakest one here, stop. Say so, and change nothing.
 
@@ -52,7 +52,7 @@ another company. Say in the pull request that this is missing.
 
 ## 5. Send it
 
-1. `npm run -s lenses -- --seen` notes how the predictions stand now. Do this last, after you read them.
+1. `npm run -s lenses -- --seen futures-wheel` notes how the predictions stand now. Do this last, after you read them.
 2. `npx prettier --write lenses`, `npm run build`, `npm run check`, then `npm --prefix site ci` and
    `npm --prefix site run check`.
 3. `npm --prefix site run dev`, and open `/futures-wheel/`. Touch each changed drop at a phone's size, in both languages.
