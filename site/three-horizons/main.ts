@@ -258,7 +258,9 @@ function place(t: number): void {
     l.button.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`;
     l.button.style.setProperty("--size", share[l.h](t).toFixed(3));
     l.button.classList.toggle("here", l.h === h);
-    l.button.classList.toggle("left", px > w * (w < 700 ? 0.5 : 0.78));
+    // A label goes to the other side before it meets the edge, or the card when that lies on the right.
+    const card = open !== null && open.h !== "third";
+    l.button.classList.toggle("left", px > w * (w < 700 || card ? 0.5 : 0.78));
     l.button.classList.toggle(
       "open",
       open !== null && open.h === l.h && open.i === l.i,
@@ -269,7 +271,7 @@ function place(t: number): void {
     e.style.top = `${(1 - share[HORIZONS[i] ?? "first"](t)) * 100}%`;
   });
   // When the old tree lies down, there is room above it. The moon stands on the other side.
-  document.body.classList.toggle("fallen", t > 3.5);
+  document.body.classList.toggle("fallen", t > 3.75);
   document.body.classList.toggle("night", t > NIGHT[0] && t < NIGHT[1]);
   for (const [k, b] of stops) b.setAttribute("aria-pressed", String(k === h));
   drawSky();

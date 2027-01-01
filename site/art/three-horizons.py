@@ -37,7 +37,7 @@ if sys.argv[2] == "pack":
             f = Path(sys.argv[1]) / f"{view}-{i}.exr"
             if not f.exists(): print("not there yet:", f); whites.append(1); airs.append([.3, .32, .38]); continue
             a = glow(linear(f), 1 <= i <= 5); h, w, _ = a.shape; white = float(np.clip(np.percentile(a, 99.8) * 1.3, .3, 4.5))
-            top = a.max(-1, keepdims=True); a = .65 * a * np.minimum(1, white / np.maximum(top, 1e-9)) + .35 * np.minimum(a, white)  # A lit window stays warm, and doesn't turn white.
+            top = a.max(-1, keepdims=True); warm = 0 if i == 4 else .65; a = warm * a * np.minimum(1, white / np.maximum(top, 1e-9)) + (1 - warm) * np.minimum(a, white)  # A lit window stays warm, and the moon stays white.
             much = 95 if np.median(a) < .05 * white else 87; pack({str(i): a}, HERE / "place", view, much, white)  # Blocks show in a dark sky first.
             sw = 640 if view == "wide" else 400; pack({str(i): small(a, sw, sw * h // w)}, HERE / "place", f"{view}-small", 72, white)
             whites.append(round(white, 4)); row = a[int(h * (.60 if view == "wide" else .5))]; airs.append([round(float(v), 4) for v in np.median(row, 0)])

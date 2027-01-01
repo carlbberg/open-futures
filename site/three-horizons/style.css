@@ -211,6 +211,9 @@ a {
 .sign.second {
   right: calc(var(--gap) + 2vw);
 }
+.sign.intro {
+  width: min(36vw, 540px);
+}
 .fallen .sign.second {
   right: auto;
   left: calc(var(--gap) + 2vw);
@@ -220,7 +223,7 @@ a {
   width: min(38vw, 540px);
 }
 .sign h1 {
-  font-size: clamp(36px, 4.4vw, 66px);
+  font-size: clamp(34px, 3.9vw, 62px);
 }
 .sign h2 {
   font-size: clamp(26px, 2.6vw, 38px);
@@ -228,6 +231,7 @@ a {
 .sign p {
   max-width: 26em;
   margin: 14px 0 0;
+  text-wrap: balance;
   font-size: 18px;
   line-height: 1.4;
 }
@@ -340,7 +344,9 @@ body.open .sign.third {
   left: 42px;
   width: max-content;
   padding: 7px 12px 8px;
-  border: 1.5px dashed rgb(251 245 232 / 0.75);
+  border: 1.5px solid transparent;
+  outline: 1.5px dashed rgb(251 245 232 / 0.85);
+  outline-offset: -5px;
   border-radius: 4px;
   background: var(--smoke);
   font-size: 16px;
@@ -351,7 +357,8 @@ body.open .sign.third {
   transition: opacity 0.6s;
 }
 .light.known span {
-  border-style: solid;
+  border-color: rgb(251 245 232 / 0.85);
+  outline: none;
 }
 .light.left span {
   right: 42px;
@@ -380,7 +387,7 @@ body.open .sign.third {
 }
 .light:not(.known).open span,
 .light:not(.known):hover span {
-  border-color: var(--soft);
+  outline-color: var(--soft);
 }
 .light:focus-visible {
   outline: none;
@@ -748,6 +755,7 @@ body.reading #top {
     padding: 0 11px;
   }
   .sign,
+  .sign.intro,
   .sign.third {
     top: 64px;
     right: var(--gap) !important;
@@ -854,8 +862,27 @@ body.reading #top {
     top: 58px;
     max-height: calc(100% - 66px);
   }
+  .sign.third p:not(.ask) {
+    display: none;
+  }
+  .sign .ask {
+    max-width: 15em;
+  }
+  #panel h2 {
+    font-size: 21px;
+  }
+  .parts {
+    flex-wrap: nowrap;
+  }
+  .parts button {
+    padding: 0 8px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
   #dock {
+    grid-template-columns: auto minmax(0, 1fr);
     padding-top: 30px;
+    padding-bottom: 4px;
   }
   .track {
     height: 38px;

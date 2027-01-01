@@ -211,8 +211,8 @@
             "pt-BR": "Um robô no posto do interior"
           },
           "because": {
-            "en": "The exam could come to the patient. Then good care would no longer depend on where you live.",
-            "pt-BR": "O exame poderia ir até o paciente. Aí, um bom cuidado já não dependeria de onde você mora."
+            "en": "The exam could come to the patient. Then good care could depend less on where you live.",
+            "pt-BR": "O exame poderia ir até o paciente. Aí, um bom cuidado poderia depender menos de onde você mora."
           },
           "leads": "new"
         }
@@ -478,8 +478,8 @@
             "pt-BR": "Pagos para cuidar em casa"
           },
           "says": {
-            "en": "Some families could get money for the care that they give at home.",
-            "pt-BR": "Algumas famílias poderiam receber dinheiro pelo cuidado que dão em casa."
+            "en": "More families could get money for the care that they give at home.",
+            "pt-BR": "Mais famílias poderiam receber dinheiro pelo cuidado que dão em casa."
           },
           "because": {
             "en": "Care would stay where it was, with the family. It would only be easier to carry.",

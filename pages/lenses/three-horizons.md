@@ -35,7 +35,7 @@ Edition 2026-12. The method is [Three Horizons](<https://assets.publishing.servi
 ### What people try now
 
 - **AI answers first.** For common illnesses, people see AI first and not a doctor. _Why:_ It could be the old waiting room with a machine at the door. It could also let people look after more of their health at home. ([Visits without doctor](<../predictions/visits-without-doctor.md>), early signs) _It could do either: keep the old way alive, or open a way to the new._
-- **A robot at the village clinic.** In rural areas, AI and robots do the first exam at the clinic. _Why:_ The exam could come to the patient. Then good care would no longer depend on where you live. ([AI clinics for rural areas](<../predictions/ai-clinics-for-rural-areas.md>), speculative) _It could open a way to the new._
+- **A robot at the village clinic.** In rural areas, AI and robots do the first exam at the clinic. _Why:_ The exam could come to the patient. Then good care could depend less on where you live. ([AI clinics for rural areas](<../predictions/ai-clinics-for-rural-areas.md>), speculative) _It could open a way to the new._
 
 ### What could be born
 
@@ -76,7 +76,7 @@ Edition 2026-12. The method is [Three Horizons](<https://assets.publishing.servi
 ### What people try now
 
 - **A robot says good morning.** Public health services pay for robots that keep older people company at home. _Why:_ It could hide that nobody comes to visit. It could also give a tired family some rest, and time for real visits. ([Companion robots](<../predictions/companion-robots.md>), early signs) _It could do either: keep the old way alive, or open a way to the new._
-- **Paid to care at home.** Some families could get money for the care that they give at home. _Why:_ Care would stay where it was, with the family. It would only be easier to carry. _It could keep the old way alive._
+- **Paid to care at home.** More families could get money for the care that they give at home. _Why:_ Care would stay where it was, with the family. It would only be easier to carry. _It could keep the old way alive._
 - **A student in the spare room.** Some older people could share their home with a student, who helps instead of paying rent. _Why:_ It could show that people can look after each other without being a family. _It could open a way to the new._
 
 ### What could be born
