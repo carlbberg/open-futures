@@ -143,6 +143,14 @@ function enter(e: MouseEvent, href: string): void {
   if (leaving) return;
   leaving = true;
   document.body.classList.add("leaving");
+  // The page comes while the glass still grows, so that the fade can start at once.
+  const soon = document.createElement("link");
+  soon.rel = "prefetch";
+  soon.href = href;
+  document.head.append(soon);
+  // A browser that can't fade from page to page goes through the fog.
+  document.body.classList.toggle("fog", !("onpageswap" in window));
+  document.body.style.setProperty("--fog", lens().fog[0]);
   setTimeout(() => {
     location.href = href;
   }, 720);
@@ -152,7 +160,7 @@ let leaving = false;
 addEventListener("pageshow", () => {
   leaving = false;
   grown = 0;
-  document.body.classList.remove("leaving");
+  document.body.classList.remove("leaving", "fog");
   moved = true;
 });
 
