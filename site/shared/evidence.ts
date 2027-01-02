@@ -1,5 +1,6 @@
 import "./card.css";
 import { el, out } from "./dom";
+import { icon } from "./options";
 import type { Lang, Words } from "./lang";
 
 export interface Shown {
@@ -71,8 +72,8 @@ const en = {
       : `${n} records still wait for a full check.`) +
     (counted ? " The numbers above may include them." : ""),
   none: "None of it has been checked by two AIs or a person yet.",
-  all: "See all the evidence",
-  signals: "See the signals",
+  all: "See all the evidence on GitHub",
+  signals: "See the signals on GitHub",
   /** The guide of every lens says these. See guide.ts. */
   guide: "How to read",
   shut: "Close",
@@ -125,8 +126,8 @@ const pt: typeof en = {
       : `${n} registros ainda esperam a checagem completa.`) +
     (counted ? " Os números acima podem incluir esses registros." : ""),
   none: "Nada disso foi checado por duas IAs ou por uma pessoa ainda.",
-  all: "Ver todas as evidências (em inglês)",
-  signals: "Ver os sinais (em inglês)",
+  all: "Ver todas as evidências no GitHub (em inglês)",
+  signals: "Ver os sinais no GitHub (em inglês)",
   guide: "Como ler",
   shut: "Fechar",
   solid: "Uma previsão dos nossos registros",
@@ -170,9 +171,18 @@ export const mark = (
     el("span", { "aria-hidden": "true" }, brief),
     el("span", { class: "told" }, say),
   );
+/** A link that leaves the lens. It shows that before somebody follows it, and GitHub has its own mark. */
+export const leave = (label: string, url: string): HTMLElement => {
+  const a = out(label, url);
+  if (!a.matches("a")) return a;
+  a.classList.add("leads-out");
+  if (new URL(url).hostname === "github.com") a.prepend(icon("github"));
+  a.append(icon("out"));
+  return a;
+};
 /** The one link of a card. The page behind it has the level, the counts and every source. */
 export const signals = (p: About, lang: Lang): HTMLElement =>
-  el("p", { class: "signals" }, out(SAYS[lang].signals, p.page));
+  el("p", { class: "signals" }, leave(SAYS[lang].signals, p.page));
 /** What a card says under its title: the shared summary of a prediction, or our own sentences. */
 export const describe = (
   p: About | null,
@@ -239,6 +249,6 @@ export function known(p: About, lang: Lang, named = true): HTMLElement {
         {},
         w.waiting(p.evidence.waiting, p.signals_for + p.signals_against > 0),
       ),
-    out(w.all, p.page),
+    leave(w.all, p.page),
   );
 }

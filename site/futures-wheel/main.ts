@@ -1,7 +1,7 @@
 import "@fontsource/young-serif/400.css";
 import "@fontsource-variable/karla/index.css";
 import "./style.css";
-import { face, type Icon } from "../shared/options";
+import { button, face, sign, type Icon } from "../shared/options";
 import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
 import { option, reached } from "../shared/count";
@@ -357,7 +357,12 @@ function floaters(): void {
   });
   meeting =
     view.at === "meet"
-      ? el("div", { class: "label met" }, el("span", {}, view.what.short[lang]))
+      ? el(
+          "div",
+          { class: "label met" },
+          el("small", {}, WORDS[lang].meet),
+          el("span", {}, view.what.short[lang]),
+        )
       : null;
   meetFrom = still.matches ? 0 : Math.max(t, pond.busyUntil() - 0.7);
   labels.replaceChildren(
@@ -617,22 +622,19 @@ async function print(): Promise<void> {
       !framed &&
         el(
           "a",
-          { class: "button main", href: url, download: "open-futures.jpg" },
-          w.save,
+          {
+            class: "button signed main",
+            href: url,
+            download: "open-futures.jpg",
+          },
+          ...sign("save", w.save),
         ),
       !framed && canShare && file
-        ? el(
-            "button",
-            {
-              type: "button",
-              click: () => {
-                navigator
-                  .share({ files: [file], text: wheel.question[lang] })
-                  .catch(() => undefined);
-              },
-            },
-            w.share,
-          )
+        ? button("share", w.share, () => {
+            navigator
+              .share({ files: [file], text: wheel.question[lang] })
+              .catch(() => undefined);
+          })
         : null,
     ),
   );

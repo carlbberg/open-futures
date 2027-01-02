@@ -72,8 +72,13 @@ skills/lens-<method>/          how an AI brings this lens up to date
    - We say **signal** and not "fact". The guide explains the word.
    - A lamp, a seed or a strand that shows one signal by itself still needs a checked one.
    - **The ways out stand in the corner of the card,** as icons: close, back, up. Close is always the last one, at the top right,
-     and it stays there while the words scroll. The buttons below the words are only for what somebody can do next.
+     and it stays there while the words scroll. The buttons below the words are for what somebody can do next.
+     If the next thing is one level up, the button has the arrow back and says where it leads: "Back to all drops".
      `site/shared/ways.ts` makes the top of every card. A lens sets `--ways-top` and `--ways-behind` for it.
+   - **Every button below the words has a drawing,** from `button()` in `site/shared/options.ts`. Lists of names to pick from
+     don't need one.
+   - **A link that leaves the lens shows it:** the mark of GitHub if it leads there, and the arrow out of a box. `leave()` in
+     `site/shared/evidence.ts` makes it.
 3. **No percentages and no scores of our own.** A level is about evidence. It isn't a chance. A card may give a percentage that
    a signal reports.
 4. **No year as if a source had said it.**

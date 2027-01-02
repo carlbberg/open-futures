@@ -2,13 +2,11 @@ import type { Lang } from "../shared/lang";
 import { el, out } from "../shared/dom";
 import { describe, known, mark, signals } from "../shared/evidence";
 import type { Guide } from "../shared/guide";
+import { button } from "../shared/options";
 import { ways } from "../shared/ways";
 import { wheel, type Item, type Meeting } from "./data";
 import { INKS, type Spot } from "./pond";
 import { WORDS } from "./words";
-
-const button = (label: string, act: () => void, kind = ""): HTMLElement =>
-  el("button", { type: "button", class: kind, click: act }, label);
 
 export interface Acts {
   go: (id: string) => void;
@@ -43,11 +41,11 @@ export function spotPanel(
   const { item } = s;
   const level = (n: number): string => `--level:${String(n)}`;
   return [
-    ways(
-      mark(!item.prediction, lang),
-      came && { icon: "back", name: w.back, act: acts.back },
-      { icon: "close", name: w.close, act: acts.home },
-    ),
+    ways(mark(!item.prediction, lang), {
+      icon: "close",
+      name: w.close,
+      act: acts.home,
+    }),
     way.length > 0 &&
       el(
         "nav",
@@ -86,13 +84,20 @@ export function spotPanel(
       { class: "why" },
       describe(item.prediction, lang, item.says, item.because),
     ),
-    actions(lang, acts, item.prediction && signals(item.prediction, lang)),
+    actions(
+      lang,
+      acts,
+      way.length > 0 ? w.up : came ? w.toMeeting : w.toAll,
+      item.prediction && signals(item.prediction, lang),
+    ),
   ].filter((x): x is HTMLElement => Boolean(x));
 }
 
+/** The first button always leads one level up, and says where that is. */
 const actions = (
   lang: Lang,
   acts: Acts,
+  up: string,
   link: HTMLElement | null = null,
 ): HTMLElement => {
   const w = WORDS[lang];
@@ -100,8 +105,8 @@ const actions = (
     "div",
     { class: "acts" },
     link,
-    button(w.another, acts.home, "main"),
-    button(w.keep, acts.print),
+    button("back", up, acts.back, "main"),
+    button("save", w.keep, acts.print),
   );
 };
 
@@ -121,7 +126,7 @@ export function meetPanel(
     mark(true, lang),
     el("h2", { tabindex: "-1" }, t.short[lang]),
     el("p", { class: "why" }, describe(null, lang, t.says, t.because)),
-    actions(lang, acts),
+    actions(lang, acts, w.toAll),
   ];
 }
 

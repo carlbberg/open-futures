@@ -1,6 +1,7 @@
 import { el, out } from "../shared/dom";
 import { describe, known, mark, signals } from "../shared/evidence";
 import type { Guide } from "../shared/guide";
+import { button } from "../shared/options";
 import { ways } from "../shared/ways";
 import type { Lang } from "../shared/lang";
 import { layers, type Dive, type Story, type Thing } from "./data";
@@ -22,7 +23,8 @@ const board = (acts: HTMLElement, head: HTMLElement, ...all: Kid[]): Node[] => [
   el("div", { class: "words" }, ...kids(...all)),
   acts,
 ];
-const button = (label: string, act: () => void, kind = ""): HTMLElement =>
+/** The name of something else at this depth, in a sentence. */
+const word = (label: string, act: () => void, kind: string): HTMLElement =>
   el("button", { type: "button", class: kind, click: act }, label);
 
 const self = (ours: boolean, lang: Lang): Kid =>
@@ -93,6 +95,7 @@ export function layerPanel(
     el("div", { class: "acts" }, ...extra);
   const down = (words: string): Node =>
     button(
+      "down",
       words,
       () => {
         acts.go(layer + 1);
@@ -102,7 +105,7 @@ export function layerPanel(
   if (layer === 0)
     return other
       ? board(
-          moves(button(w.topics, acts.home, "main"), down(w.again)),
+          moves(button("back", w.topics, acts.home, "main"), down(w.again)),
           head,
           which,
           mark(true, lang, w.headline),
@@ -132,6 +135,7 @@ export function layerPanel(
       moves(
         other
           ? button(
+              "up",
               w.swim,
               () => {
                 acts.go(layer - 1);
@@ -139,6 +143,7 @@ export function layerPanel(
               "main",
             )
           : button(
+              "swap",
               w.change,
               () => {
                 acts.tell(true);
@@ -164,6 +169,7 @@ export function layerPanel(
           { class: "acts" },
           link,
           button(
+            "up",
             w.up,
             () => {
               acts.go(layer - 1);
@@ -191,7 +197,7 @@ export function layerPanel(
           t === thing
             ? []
             : [
-                button(
+                word(
                   t.short[lang],
                   () => {
                     acts.pick(i);
