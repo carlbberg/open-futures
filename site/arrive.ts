@@ -21,6 +21,7 @@ const STYLE = (tall: string, wide: string, border: number, line: string) => `
 @keyframes arrive{to{transform:scaleX(.2)}}
 .arrived #arrive i{opacity:0}
 .reading #arrive{display:none}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:.9s;animation-timing-function:ease-in-out}}
 @media (prefers-reduced-motion:reduce){#arrive i{animation:none;transform:scaleX(.1);transition:none}}
 `;
 
@@ -36,6 +37,8 @@ function against(color: string): string {
  * Makes every page show something at once. The soft picture and the line stand in the page, and the styles come after
  * them, because a browser shows nothing before the styles that stand in the head are here. The files that the place
  * needs first are named in the head, so they don't have to wait for the code that asks for them.
+ *
+ * From one page to the next, the browser fades the old picture into the new one. Both pages have to ask for it.
  */
 export function arrive(): Plugin {
   return {
