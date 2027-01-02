@@ -131,6 +131,40 @@ describe("counting", () => {
     expect(names()).toEqual(["lens_open"]);
   });
 
+  it("hears the options and the links that every lens has", async () => {
+    /** As much of an element as the ear looks at. */
+    class Thing {
+      constructor(
+        readonly icon: string,
+        readonly signal = false,
+      ) {}
+      closest(what: string) {
+        if (what.startsWith("#top")) return this.icon ? this : null;
+        return this.signal ? this : null;
+      }
+      querySelector() {
+        return { getAttribute: () => this.icon };
+      }
+    }
+    vi.stubGlobal("Element", Thing);
+    await visit("/backcasting/");
+    const touch = (on: Thing): void => {
+      const e = new Event("click");
+      Object.defineProperty(e, "target", { value: on });
+      document.dispatchEvent(e);
+    };
+    for (const icon of ["text", "view", "help", "language", "soundOn"])
+      touch(new Thing(icon));
+    touch(new Thing("", true));
+    touch(new Thing(""));
+    expect(told.slice(1).map((t) => t.values["option"] ?? t.name)).toEqual([
+      "text",
+      "guide",
+      "Portuguese",
+      "lens_signal_click",
+    ]);
+  });
+
   it("knows every lens by its folder", async () => {
     const here = new URL("../", import.meta.url);
     for (const id of readdirSync(here)) {

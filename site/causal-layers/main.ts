@@ -4,6 +4,7 @@ import { face, type Icon } from "../shared/options";
 import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
 import { reached } from "../shared/count";
+import { guide } from "../shared/guide";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { layers, type Dive } from "./data";
 import {
@@ -16,7 +17,7 @@ import {
   thingsIn,
   waterAt,
 } from "./dive";
-import { asText, layerPanel, type Acts } from "./panel";
+import { asText, explain, layerPanel, type Acts } from "./panel";
 import { placesFor } from "./places";
 import { Sea, type Look } from "./sea";
 import { WORDS } from "./words";
@@ -233,11 +234,12 @@ function draw(): void {
         { href: "../#causal-layers", "aria-label": w.lenses },
         "Open Futures",
       ),
-      layers.draft && `. ${w.draft}`,
+      layers.draft && el("span", { class: "draft" }, `. ${w.draft}`),
     ),
     el(
       "nav",
       {},
+      guide(lang, () => explain(lang)),
       sea &&
         flip(
           "read",
@@ -273,11 +275,6 @@ function draw(): void {
   home.replaceChildren(
     el("h1", { tabindex: "-1" }, layers.question[lang]),
     el("p", {}, w.lead),
-    el(
-      "small",
-      {},
-      `${w.lines} ${w.signal}${layers.used_ai ? ` ${w.made}` : ""}`,
-    ),
   );
   panel.hidden = reading || !dive;
   panel.replaceChildren(
@@ -504,9 +501,7 @@ const free = (): number =>
 /** The space for the headlines on a phone: where it starts, and how high it is. */
 function between(): [number, number] {
   const from = home.querySelector("p")?.getBoundingClientRect().bottom ?? 0;
-  const to =
-    home.querySelector("small")?.getBoundingClientRect().top ?? innerHeight;
-  return [from + 8, to - from - 14];
+  return [from + 14, innerHeight - from - 30];
 }
 function names(v: Look): void {
   const nodes = [...tags.children] as HTMLElement[];

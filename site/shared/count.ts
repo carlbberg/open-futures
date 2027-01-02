@@ -151,6 +151,7 @@ function hear(e: Event): void {
   const face = at.closest("#top button")?.querySelector("[data-icon]");
   const icon = face?.getAttribute("data-icon");
   if (icon === "text") option("text");
+  if (icon === "help") option("guide");
   if (icon === "soundOff") option("sound");
   if (icon === "language") option(english() ? "Portuguese" : "English");
   if (at.closest(".signals a, .known a")) tell("lens_signal_click");

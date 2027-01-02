@@ -65,6 +65,9 @@ const ROOMS: Record<"left" | "right" | "attic", number>[] = [
   { left: 0, right: 0, attic: 1 },
 ];
 
+/** Daylight is strong, so a lamp has to be stronger than at night. Else a burning one looks as if it were off. */
+const DAY = 1.7;
+
 /** What the page tells the road each time it is drawn. */
 export interface Scene {
   /** What to draw, from the back to the front. */
@@ -157,7 +160,8 @@ export class Road {
       want[k] = on * 1.35;
     v.lamps.forEach(
       (l, i) =>
-        (want[`lamp${i + 1}`] = v.still ? STILL[l] : flame(l, v.time, i + 1)),
+        (want[`lamp${i + 1}`] =
+          (v.still ? STILL[l] : flame(l, v.time, i + 1)) * DAY),
     );
     want.no = (v.still ? STILL[v.no] : flame(v.no, v.time, 9)) * 1.1;
     for (const [k, w] of Object.entries(want)) {

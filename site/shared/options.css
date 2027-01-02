@@ -38,6 +38,16 @@
     clip-path: inset(50%);
   }
 }
+/* The smallest phones. Every option stays, and the word Draft goes. */
+@media (max-width: 359px) {
+  #top button:has(> .icon) {
+    min-width: 38px;
+    padding-inline: 6px;
+  }
+  #top .draft {
+    display: none;
+  }
+}
 #top button[hidden] {
   display: none;
 }

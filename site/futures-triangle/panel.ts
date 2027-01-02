@@ -1,5 +1,6 @@
 import { el, out } from "../shared/dom";
 import { describe, known, mark as line, signals } from "../shared/evidence";
+import { line as stroke, type Guide } from "../shared/guide";
 import type { Lang } from "../shared/lang";
 import { triangle, type Question, type Rope, type Strand } from "./data";
 import { FORCES, type Force } from "./rope";
@@ -56,10 +57,11 @@ function card(s: Strand, lang: Lang): HTMLElement {
   const w = WORDS[lang];
   const r = s.record;
   const ours = !r && !s.prediction;
+  const kind = r?.kind === "fact" ? w.fact : w.quote;
   return el(
     "li",
     { class: r ? r.kind : ours ? "ours" : "record" },
-    line(ours, lang, r ? (r.kind === "fact" ? w.fact : w.quote) : undefined),
+    r ? line(false, lang, kind, kind) : line(ours, lang),
     el("h3", {}, s.short[lang]),
     el(
       "p",
@@ -150,20 +152,6 @@ export function panel(q: Question, tab: Tab, lang: Lang, acts: Acts): Node[] {
                 }),
               ),
           ),
-          el(
-            "details",
-            {},
-            el("summary", {}, w.how),
-            el("p", { class: "quiet" }, `${w.key} ${w.signal}`),
-            el("p", { class: "quiet" }, w.fair),
-            el(
-              "p",
-              { class: "quiet" },
-              `${w.method(triangle.method.by, triangle.method.year)} `,
-              out(triangle.method.name, triangle.method.url),
-            ),
-            triangle.used_ai && el("p", { class: "quiet" }, w.made),
-          ),
         ]
       : [
           el("p", { class: "asks" }, w.asks[tab]),
@@ -177,6 +165,23 @@ export function panel(q: Question, tab: Tab, lang: Lang, acts: Acts): Node[] {
           ),
         ]),
   ].filter((x): x is HTMLElement => Boolean(x));
+}
+
+/** What the guide says here. */
+export function explain(lang: Lang): Guide {
+  const w = WORDS[lang];
+  return {
+    steps: w.steps,
+    keys: [[stroke("double"), w.quote]],
+    method: [
+      [w.fair],
+      [
+        `${w.method(triangle.method.by, triangle.method.year)} `,
+        out(triangle.method.name, triangle.method.url),
+      ],
+    ],
+    usedAi: triangle.used_ai,
+  };
 }
 
 /** Everything at once, for a screen reader, for paper, or for whoever would rather read. */

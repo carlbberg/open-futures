@@ -18,6 +18,9 @@
   font-display: swap;
 }
 :root {
+  --guide-paper: #211710;
+  --guide-head: 500 23px var(--head);
+  --guide-ink: var(--cream);
   --night: #17100b;
   --cream: #f6ead6;
   --sand: #d6c3a4;
@@ -784,11 +787,13 @@ body:not(.ready) :is(#stage, #place) {
     transition: none;
   }
 }
-/* The side of a card already has the line, so here the mark is only for a screen reader. */
+/* The side of a card already has the line, so here the mark is only the word. */
 .whose-line {
-  position: absolute;
-  margin: 0;
-  border: 0;
+  margin: 0 !important;
+  opacity: 0.8;
+}
+.whose-line > i {
+  display: none;
 }
 .record.main h3 {
   margin: 1px 0 5px;

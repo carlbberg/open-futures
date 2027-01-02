@@ -4,9 +4,17 @@ import { face, type Icon } from "../shared/options";
 import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
 import { reached } from "../shared/count";
+import { guide } from "../shared/guide";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { data, type Light } from "./data";
-import { asText, homePanel, lamp, stopPanel, type Acts } from "./panel";
+import {
+  asText,
+  explain,
+  homePanel,
+  lamp,
+  stopPanel,
+  type Acts,
+} from "./panel";
 import { Road } from "./road";
 import {
   LAMPS,
@@ -148,6 +156,7 @@ function heading(): void {
       "div",
       {},
       ...(data.draft ? [el("span", { class: "draft" }, w.draft)] : []),
+      guide(lang, () => explain(lang)),
       ...(road
         ? [
             swap(

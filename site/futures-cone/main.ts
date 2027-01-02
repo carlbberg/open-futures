@@ -3,9 +3,10 @@ import { face, type Icon } from "../shared/options";
 import { el } from "../shared/dom";
 import { reached } from "../shared/count";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
+import { guide } from "../shared/guide";
 import { Plate } from "../shared/plate";
 import { cone } from "./data";
-import { asText, askPanel, futurePanel, story, type Acts } from "./panel";
+import { asText, askPanel, explain, futurePanel, type Acts } from "./panel";
 import { arrived } from "../shared/arrive";
 import { PLACE, SCENE, WEIGHTS } from "./place";
 import {
@@ -225,6 +226,7 @@ function paint(): void {
       "nav",
       {},
       cone.draft && el("span", { class: "draft" }, w.draft),
+      guide(lang, () => explain(lang)),
       !broken &&
         small(reading ? "view" : "text", reading ? w.asSea : w.asText, () => {
           reading = !reading;
@@ -251,7 +253,6 @@ function paint(): void {
       ? [
           el("p", { class: "adapt" }, w.adapt),
           el("p", { class: "lead", role: "status" }, w.dark),
-          story(lang),
         ]
       : [
           el("h1", {}, cone.question[lang]),
@@ -296,17 +297,7 @@ function paint(): void {
         { id: "found" },
         past ? (roams ? w.drag : "") : w.found(found.size, lit.length),
       ),
-      past
-        ? el("span", { class: "deep" }, w.dark)
-        : el("span", { class: "legend" }, `${w.legend} ${w.chance}`),
-      el("span", { class: "line" }, w.lines),
-      el(
-        "span",
-        { class: "method" },
-        w.method(cone.method.by, cone.method.year),
-      ),
-      el("span", { class: "changed" }, w.changed),
-      el("span", {}, `${w.signal}${cone.used_ai ? ` ${w.made}` : ""}`),
+      past && el("span", { class: "deep" }, w.dark),
     ),
   );
   if (!plate) intro.append(el("p", { class: "wait", role: "status" }, w.wait));
@@ -564,7 +555,7 @@ function hang(): void {
   if (measure) {
     measure = false;
     written = [
-      ...intro.querySelectorAll("h1, .adapt, .story, .lead"),
+      ...intro.querySelectorAll("h1, .adapt, .lead"),
       ...helm.querySelectorAll(".turn, p"),
     ]
       .filter((e) => !e.matches(".moved:not(.past) .lead"))

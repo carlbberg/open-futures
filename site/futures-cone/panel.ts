@@ -1,5 +1,6 @@
 import { el, out } from "../shared/dom";
 import { describe, known, mark, signals } from "../shared/evidence";
+import type { Guide } from "../shared/guide";
 import { ways } from "../shared/ways";
 import type { Lang } from "../shared/lang";
 import { cone, type Future, type Zone } from "./data";
@@ -100,6 +101,30 @@ export function askPanel(f: Future, lang: Lang, acts: Acts): Node[] {
     el("p", { class: "stands" }, w.oursToSay),
     el("div", { class: "acts" }, button(w.another, acts.back, "main")),
   ];
+}
+
+/** A spot of light, as strong as the light over such a future. */
+const spot = (kind: string): HTMLElement => el("i", { class: `spot ${kind}` });
+/** What the guide says here. */
+export function explain(lang: Lang): Guide {
+  const w = WORDS[lang];
+  return {
+    steps: w.steps,
+    keys: [
+      [spot("bright"), w.bright],
+      [spot("dim"), w.dim],
+    ],
+    method: [
+      [w.chance],
+      [
+        `${w.method(cone.method.by, cone.method.year)} ${w.changed} `,
+        out(cone.method.name, cone.method.url),
+      ],
+      [el("b", {}, w.storyTitle)],
+      [story(lang)],
+    ],
+    usedAi: cone.used_ai,
+  };
 }
 
 /** Everything at once, for a screen reader, for paper, or for whoever would rather read. */

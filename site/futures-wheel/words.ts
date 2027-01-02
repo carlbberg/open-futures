@@ -7,6 +7,11 @@ const en = {
   second: "Now touch another one, and see where the two meet.",
   about:
     "Some steps are predictions from our records. The rest is imagined. Nothing here is certain.",
+  doing: [
+    "Touch a drop. Its rings show what could follow.",
+    "Touch a name in the rings to go one step further.",
+    "Open another drop, and see where the two meet.",
+  ],
   clean: "Clear",
   cleanLong: "Clear the water and start again",
   sound: "Sound",
@@ -40,6 +45,11 @@ const pt: typeof en = {
   second: "Agora toque em outra e veja onde as duas se encontram.",
   about:
     "Alguns passos são previsões dos nossos registros. O resto é imaginado. Nada aqui é certo.",
+  doing: [
+    "Toque em uma gota. Os anéis mostram o que pode vir depois.",
+    "Toque em um nome nos anéis para ir um passo além.",
+    "Abra outra gota e veja onde as duas se encontram.",
+  ],
   clean: "Limpar",
   cleanLong: "Limpar a água e começar de novo",
   sound: "Som",
