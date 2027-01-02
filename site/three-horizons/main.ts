@@ -4,9 +4,10 @@ import { face } from "../shared/options";
 import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
+import { guide } from "../shared/guide";
 import { Plate } from "../shared/plate";
 import { valley, type Item } from "./data";
-import { asText, itemPanel } from "./panel";
+import { asText, explain, itemPanel } from "./panel";
 import { sides, type Box, type Name, type Side } from "./labels";
 import { files, GAIN, PLACES, spots, type Pictures } from "./place";
 import {
@@ -232,15 +233,7 @@ function drawSky(force = false): void {
   sign = now;
   const w = WORDS[lang];
   const parts = intro
-    ? [
-        el("h1", { tabindex: "-1" }, valley.question[lang]),
-        el("p", {}, w.lead),
-        el(
-          "small",
-          { class: "about" },
-          `${w.signal}${valley.used_ai ? ` ${w.made}` : ""}`,
-        ),
-      ]
+    ? [el("h1", { tabindex: "-1" }, valley.question[lang]), el("p", {}, w.lead)]
     : [
         el("h2", {}, w.horizons[h].sky),
         el("p", {}, w.horizons[h].more),
@@ -566,7 +559,6 @@ function drawDock(): void {
     ),
     el("div", { class: "track" }, curves(), head, range),
     el("div", { class: "stops" }, ...stops.map(([, b]) => b)),
-    el("small", {}, `${w.legend} `, el("span", {}, w.higher)),
   );
 }
 
@@ -668,11 +660,12 @@ function drawTop(): void {
         { href: "../#three-horizons", "aria-label": w.lenses },
         "Open Futures",
       ),
-      valley.draft && el("span", {}, w.draft),
+      valley.draft && el("span", { class: "draft" }, w.draft),
     ),
     el(
       "nav",
       {},
+      guide(lang, () => explain(lang)),
       // Without a picture, there is no valley to go back to.
       !document.body.classList.contains("blind") &&
         el(
@@ -715,7 +708,7 @@ function read(on: boolean): void {
     scrollTo(0, 0);
     text.querySelector("h1")?.focus({ preventScroll: true });
   } else {
-    top.querySelector("button")?.focus();
+    top.querySelector<HTMLElement>("[aria-pressed]")?.focus();
     last = 0;
     wake();
   }

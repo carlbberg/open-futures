@@ -1,6 +1,7 @@
 import type { Lang } from "../shared/lang";
 import { el, out } from "../shared/dom";
 import { describe, known, mark, signals } from "../shared/evidence";
+import type { Guide } from "../shared/guide";
 import { ways } from "../shared/ways";
 import { data, type Light, type Sign, type Way } from "./data";
 import type { Stop } from "./walk";
@@ -71,12 +72,13 @@ function light(s: Sign, way: Way, lang: Lang, red: boolean): HTMLElement {
   );
 }
 
-/** A stop on the walk, as a card. The lamp itself shows if a signal lights it, and the text view says why. */
+/** A stop on the walk, as a card. Most lamps are dark, so each card says what its lamp does, and why. */
 function stopCard(
   s: Sign,
   way: Way,
   lang: Lang,
   title: HTMLElement,
+  red = false,
 ): HTMLElement {
   const w = WORDS[lang];
   return card(
@@ -85,10 +87,11 @@ function stopCard(
     title,
     el(
       "p",
-      { class: "says" },
-      describe(s.prediction, lang, s.says, s.because),
-      !s.prediction && s.light === "dark" && ` ${w.noSignal}`,
+      { class: "says-lamp" },
+      lamp(s.light, red),
+      s.prediction ? w.lampPrediction : w.lamps[s.light],
     ),
+    el("p", { class: "says" }, describe(s.prediction, lang, s.says, s.because)),
     ...s.facts.map((f) =>
       el("p", { class: "signals" }, out(f.title[lang] ?? f.title.en, f.url)),
     ),
@@ -145,59 +148,47 @@ export function homePanel(chosen: number, lang: Lang, acts: Acts): Node[] {
         ),
       ),
     ),
-    el("p", { class: "key" }, lamp("burns"), w.key),
     card(false, mark(false, lang), el("p", { class: "says" }, way.says[lang])),
     button(w.start, acts.start, "main"),
-    el(
-      "details",
-      { class: "legend" },
-      el("summary", {}, w.legend),
-      ...(["burns", "waits", "dark"] as const).map((l) =>
-        el("p", { class: "row" }, lamp(l), w.lamps[l]),
-      ),
-      el("p", { class: "row" }, lamp("burns", true), w.red),
-      el("p", {}, w.order),
-    ),
-    how(lang),
   ];
 }
 
-const how = (lang: Lang): HTMLElement =>
-  el(
-    "details",
-    { class: "legend" },
-    el("summary", {}, WORDS[lang].how),
-    ...method(lang),
-  );
+/** What the guide says here. */
+export function explain(lang: Lang): Guide {
+  const w = WORDS[lang];
+  return {
+    steps: w.steps,
+    keys: [
+      ...(["burns", "waits", "dark"] as const).map((l): [Node, string] => [
+        lamp(l),
+        w.lamps[l],
+      ]),
+      [lamp("burns", true), w.red],
+    ],
+    method: [[w.order], [w.about], ...method(lang)],
+    usedAi: data.used_ai,
+  };
+}
 
-function method(lang: Lang): HTMLElement[] {
+const method = (lang: Lang): (Node | string)[][] => {
   const w = WORDS[lang];
   return [
-    el("p", {}, `${w.lines} ${w.signal}`),
-    el("p", {}, w.about),
-    el(
-      "p",
-      {},
+    [
       `${w.method(data.method.by, data.method.year)} `,
       out("Energy backcasting", data.method.url),
       `. ${w.idea}`,
-    ),
-    el("p", {}, `${w.also}:`),
-    el(
-      "ul",
-      {},
-      ...data.read.map((r) =>
-        el(
-          "li",
-          {},
-          out(r.name, r.url),
-          el("small", {}, `${r.by}, ${r.year}. ${r.for[lang]}.`),
-        ),
-      ),
-    ),
-    ...(data.used_ai ? [el("p", { class: "made" }, w.made)] : []),
+    ],
+    [
+      `${w.also} `,
+      ...data.read.flatMap((r, i) => [
+        ...(i > 0 ? ["; "] : []),
+        out(r.name, r.url),
+        ` (${r.by}, ${r.year}. ${r.for[lang]})`,
+      ]),
+      ".",
+    ],
   ];
-}
+};
 
 export function stopPanel(
   way: Way,
@@ -257,7 +248,7 @@ export function stopPanel(
   if (stop.at === "against")
     return [
       head(w.against),
-      stopCard(way.against, way, lang, title(way.against.short[lang])),
+      stopCard(way.against, way, lang, title(way.against.short[lang]), true),
       moves(w.next),
     ];
   const open = way.signs.filter((s) => s.light !== "burns");
@@ -265,7 +256,6 @@ export function stopPanel(
   return [
     head(w.today),
     title(w.look),
-    el("p", {}, w.lookLead),
     el(
       "div",
       { class: "futures", role: "group", "aria-label": w.look },
@@ -326,6 +316,14 @@ export function asText(lang: Lang): Node[] {
         el("p", { class: "tip" }, r.today[lang]),
       ),
     ),
-    el("section", {}, el("h2", {}, w.how), ...method(lang)),
+    el(
+      "section",
+      {},
+      el("h2", {}, w.how),
+      el("p", {}, `${w.lines} ${w.signal}`),
+      el("p", {}, w.about),
+      ...method(lang).map((m) => el("p", {}, ...m)),
+      data.used_ai && el("p", { class: "made" }, w.made),
+    ),
   ].filter((x): x is HTMLElement => Boolean(x));
 }

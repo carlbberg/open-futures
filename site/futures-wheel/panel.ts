@@ -1,6 +1,7 @@
 import type { Lang } from "../shared/lang";
 import { el, out } from "../shared/dom";
 import { describe, known, mark, signals } from "../shared/evidence";
+import type { Guide } from "../shared/guide";
 import { ways } from "../shared/ways";
 import { wheel, type Item, type Meeting } from "./data";
 import { INKS, type Spot } from "./pond";
@@ -123,6 +124,18 @@ export function meetPanel(
     actions(lang, acts),
   ];
 }
+
+/** What the guide says here. */
+export const explain = (lang: Lang): Guide => ({
+  steps: WORDS[lang].doing,
+  method: [
+    [
+      `${WORDS[lang].method(wheel.method.by, wheel.method.year)} `,
+      out(wheel.method.name, wheel.method.url),
+    ],
+  ],
+  usedAi: wheel.used_ai,
+});
 
 /** Everything at once, for a screen reader, for paper, or for whoever would rather read. */
 export function asText(lang: Lang): Node[] {

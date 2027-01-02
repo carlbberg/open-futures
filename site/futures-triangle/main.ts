@@ -3,9 +3,16 @@ import "./style.css";
 import { face, type Icon } from "../shared/options";
 import { arrived as pageArrived } from "../shared/arrive";
 import { el } from "../shared/dom";
+import { guide } from "../shared/guide";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { triangle } from "./data";
-import { asText, panel as panelOf, type Acts, type Tab } from "./panel";
+import {
+  asText,
+  explain,
+  panel as panelOf,
+  type Acts,
+  type Tab,
+} from "./panel";
 import {
   FORCES,
   REACH,
@@ -169,6 +176,7 @@ function show(): void {
     el(
       "nav",
       {},
+      guide(lang, () => explain(lang)),
       !failed &&
         flip(
           "read",
@@ -200,10 +208,7 @@ function show(): void {
       : []),
   );
   if (q) {
-    const open =
-      Boolean(panel.querySelector("details[open]")) && focus === "other";
     panel.replaceChildren(said, ...panelOf(q, tab, lang, acts));
-    if (open) panel.querySelector("details")?.setAttribute("open", "");
     tags.replaceChildren(
       ...FORCES.map((f) =>
         el(

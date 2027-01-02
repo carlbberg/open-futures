@@ -13,6 +13,9 @@
   font-display: swap;
 }
 :root {
+  --guide-paper: #07303b;
+  --guide-head: 400 23px var(--serif);
+  --guide-ink: var(--light);
   color-scheme: dark;
   --light: #f3f8f6;
   --soft: #d3e2e0;
@@ -216,12 +219,6 @@ button.main:hover {
   font-size: 20px;
   line-height: 1.4;
 }
-#home small {
-  color: var(--soft);
-  font-size: 14px;
-  line-height: 1.45;
-}
-
 .tag-name {
   position: fixed;
   z-index: 2;
@@ -312,13 +309,19 @@ button.main:hover {
   gap: 16px;
   /* Room for the ring around what has the focus. */
   margin-left: -6px;
-  padding: 20px 26px 22px 6px;
+  padding: 10px 26px 22px 6px;
   overflow: hidden auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--hair) transparent;
   -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
   mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+}
+/* The way out stands above the words, so it stays while they scroll. */
+#panel > .ways {
+  position: relative;
+  flex: none;
+  margin: 0 14px 0 0;
 }
 #panel .words > * {
   flex: none;
@@ -664,20 +667,8 @@ button.word:hover {
     max-width: 21em;
     font-size: 18px;
   }
-  #home small {
-    position: relative;
-    align-self: end;
-    font-size: 13px;
-  }
-  #home small::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: -26px -60px -60px;
-    background: linear-gradient(transparent, rgb(3 30 38 / 0.74) 30px);
-  }
   .tag-name.headline {
-    font-size: clamp(18px, 5.2vw, 30px);
+    font-size: clamp(15px, 5.2vw, 30px);
   }
   .tag-name:not(.headline) {
     width: max-content;
@@ -695,8 +686,11 @@ button.word:hover {
   .words {
     flex: 1 1 auto;
     gap: 12px;
-    padding-block: 10px 24px;
+    padding-block: 6px 24px;
     padding-right: 0;
+  }
+  #panel > .ways {
+    margin-right: -12px;
   }
   /* The names in the picture do the same. */
   .also,
@@ -755,9 +749,6 @@ button.word:hover {
     bottom: 14px;
     gap: 10px;
   }
-  #home small {
-    font-size: 12px;
-  }
   #panel {
     width: 48vw;
     gap: 11px;
@@ -774,9 +765,6 @@ button.word:hover {
   /* There is little room, so what it says comes before the choice. */
   #panel .words > * {
     order: 5;
-  }
-  #panel .words > .ways {
-    order: 1;
   }
   #panel .words > .tag {
     order: 2;

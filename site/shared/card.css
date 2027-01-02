@@ -1,16 +1,24 @@
 /* What the cards of every lens share. The colours come from the lens. */
 .whose-line {
-  position: relative;
-  width: 44px;
-  height: 0;
-  margin: 4px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 10px !important;
+  font:
+    600 14px/1.3 "Karla Variable",
+    system-ui,
+    sans-serif;
+}
+.whose-line > i {
+  flex: none;
+  width: 34px;
   border-top: 3px solid currentColor;
 }
-.whose-line.ours-line {
+.whose-line.ours-line > i {
   border-top-style: dashed;
 }
 /* For a screen reader. */
-.whose-line > span {
+.whose-line > .told {
   position: absolute;
   overflow: hidden;
   width: 1px;
