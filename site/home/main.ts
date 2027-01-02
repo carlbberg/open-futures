@@ -1,7 +1,7 @@
 import "@fontsource-variable/karla";
 import "@fontsource/young-serif";
 import "./style.css";
-import { face, type Icon } from "../shared/options";
+import { face, sign, type Icon } from "../shared/options";
 import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
 import { firstLang, keepLang } from "../shared/lang";
@@ -171,12 +171,12 @@ function about(l: Lens): HTMLElement[] {
         "a",
         {
           href: l.href,
-          class: "button",
+          class: "button signed",
           click: (e) => {
             enter(e as MouseEvent, l.href);
           },
         },
-        w.enter,
+        ...sign("next", w.enter),
       ),
       el("small", {}, el("b", {}, l.method[lang]), stateOf(l)),
     ),
@@ -286,7 +286,11 @@ function draw(): void {
               el("h2", {}, l.question[lang]),
               el("p", {}, l.line[lang]),
               el("p", {}, el("b", {}, l.method[lang]), `. ${stateOf(l)}.`),
-              el("a", { href: l.href, class: "button" }, w.enter),
+              el(
+                "a",
+                { href: l.href, class: "button signed" },
+                ...sign("next", w.enter),
+              ),
             ),
           ),
           el("p", {}, el("small", {}, w.foot)),

@@ -51,3 +51,43 @@
 #top button[hidden] {
   display: none;
 }
+
+/* A button below the words, with its drawing. See button() in options.ts. */
+.signed {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.signed > .icon,
+.leads-out > .icon {
+  flex: none;
+  padding: 0;
+  border: 0;
+}
+.signed > .icon svg,
+.leads-out > .icon svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2;
+}
+.icon[data-icon="github"] svg {
+  fill: currentColor;
+  stroke: none;
+}
+/* A link to another site says so before somebody touches it. The words may break, so the drawings go along in the line. */
+.leads-out > .icon {
+  display: inline-block;
+  vertical-align: -4px;
+}
+.leads-out > .icon[data-icon="github"] {
+  margin-right: 8px;
+}
+.leads-out > .icon[data-icon="out"] {
+  margin-left: 6px;
+  white-space: nowrap;
+}
+.leads-out > .icon[data-icon="out"] svg {
+  width: 16px;
+  height: 16px;
+}

@@ -1,14 +1,19 @@
 import { el, out } from "../shared/dom";
-import { describe, known, mark as line, signals } from "../shared/evidence";
+import {
+  describe,
+  known,
+  leave,
+  mark as line,
+  signals,
+} from "../shared/evidence";
 import type { Guide } from "../shared/guide";
+import { button } from "../shared/options";
 import { ways } from "../shared/ways";
 import type { Lang } from "../shared/lang";
 import { valley, type Item, type Seed } from "./data";
 import { HORIZONS, type Horizon } from "./time";
 import { READ, WORDS } from "./words";
 
-const button = (label: string, act: () => void, kind = ""): HTMLElement =>
-  el("button", { type: "button", class: kind, click: act }, label);
 const mark = (x: Item, lang: Lang): HTMLElement =>
   el(
     "p",
@@ -102,14 +107,14 @@ export function itemPanel(
         el(
           "p",
           { class: "signals" },
-          out(s.fact.title[lang] ?? s.fact.title.en, s.fact.url),
+          leave(s.fact.title[lang] ?? s.fact.title.en, s.fact.url),
         ),
     ),
     el(
       "div",
       { class: "acts" },
       x.prediction && signals(x.prediction, lang),
-      button(w.next, acts.next, "main"),
+      button("next", w.next, acts.next, "main"),
     ),
   ].filter((n): n is HTMLElement => Boolean(n));
 }
