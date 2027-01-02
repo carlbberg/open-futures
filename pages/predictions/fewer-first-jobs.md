@@ -56,6 +56,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[US recent college graduates saw no unusual unemployment spike in summer 2026](<https://www.nber.org/system/files/working_papers/w35796/w35796.pdf>)**\
   National Bureau of Economic Research (a non-profit research group. Its papers are early versions that other researchers haven't always checked), 2026-09-01. US college graduates aged 22 to 25 averaged 7.3% unemployment in summer 2026, down from 7.8% in 2024. Counting those outside the workforce who wanted jobs raised it to 10.4%, above 10.1% in 2024. Researchers found no clear link to AI exposure and a weak link to remote work options.\
   _In the source:_ "There is no evidence of any significant, widespread displacement or reduction in hiring of recent college graduates in absolute or relative levels."\
+  _Checked by:_ two AIs\
   _Why it's here:_ The study measured unemployment among recent graduates across occupations. It did not count new hires for entry-level office jobs.
 - **[Australian graduate job postings fell in AI-exposed roles but stayed above pre-pandemic levels](<https://hiringlab.indeed.com/au/blog/2026/04/22/nice-try-ai-australian-graduates-are-still-getting-hired/>)**\
   Indeed Hiring Lab (research arm of Indeed, a commercial job board), 2026-04-22. Australian graduate job postings fell almost 15% in 2025, then rose 6.4% in early 2026. High-AI-exposure graduate postings halved from their 2022 peak, yet low-exposure apprenticeships also fell 46% from 2023. In 2025, postings stayed 1.5 times 2019 levels, and high-exposure drops began in 2023.\
@@ -97,6 +98,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 3 of 11 source records. Last looked at on 2026-12-30.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 4 of 11 source records. Last looked at on 2026-12-30.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/fewer-first-jobs.json)

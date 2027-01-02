@@ -3,10 +3,10 @@
   "signal": "sig-20260901-j3gh",
   "ai": "Gemini",
   "company": "google",
-  "on": "2026-12-30",
-  "of": "bc6f2d94f58c",
-  "shows": "Fairlie and Wu (NBER Working Paper 35796, September 2026) analyzed US CPS data for recent college graduates aged 22 to 25 through August 2026, finding summer unemployment averaged 7.3% (versus 7.1% in 2022 and 7.8% in 2024), no significant rise even adding sidelined job-seekers or comparing with older graduates and non-college youth, insignificant AI-exposure interactions, and a marginally significant link with teleworkability.",
-  "predictions": [{ "id": "fewer-first-jobs", "effect": "weakens" }],
+  "on": "2027-01-02",
+  "of": "e5ac33e92e65",
+  "shows": "An NBER working paper using U.S. CPS data through August 2026 finds summer unemployment among recent college graduates averaged 7.3 percent, within the 2022-2025 range and not statistically higher than comparison groups even when including sidelined job seekers. Interactions with occupational AI exposure were positive but not statistically significant, while remote-work availability showed a positive, marginally significant link.",
+  "predictions": [{ "id": "fewer-first-jobs", "effect": "context" }],
   "agrees": true,
-  "why": "It found the signal and opened the page."
+  "why": "Opened the September 2026 NBER working paper w35796 and confirmed the exact quote on page 5, U.S. CPS coverage through August 2026, ages 22-25 summer 2026 unemployment of 7.3 percent versus 7.8 percent in 2024, expanded sidelined figures of 10.4 percent and 10.1 percent, no significant AI-exposure interaction, marginally significant remote-work link, and context link to fewer-first-jobs. Leaving out 2022/2023/2025 summer rates, slight rises in underemployment and mismatch, and working-paper status changes nothing important."
 }
