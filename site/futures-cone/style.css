@@ -1,0 +1,717 @@
+@font-face {
+  font-family: "Newsreader";
+  src: url("./fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("./fonts/newsreader-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("./fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --guide-paper: #0d1520;
+  --guide-head: 400 23px var(--serif);
+  --guide-ink: var(--pale);
+  color-scheme: dark;
+  --night: #070c14;
+  --glass: rgb(8 13 21 / 0.9);
+  --pale: #eef0ea;
+  --soft: #b9c2cb;
+  --lamp: #ffd9a0;
+  --line: rgb(238 240 234 / 0.26);
+  --fact: #9fe0b4;
+  --said: #cbb8ff;
+  --gap: 28px;
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Instrument Sans", system-ui, sans-serif;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--pale);
+  font: 16px/1.5 var(--sans);
+}
+body.reading {
+  overflow: auto;
+}
+#sea {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 1.8s;
+}
+.ready #sea {
+  cursor: none;
+}
+.ready.past #sea {
+  cursor: grab;
+}
+.ready.open #sea {
+  cursor: default;
+}
+.ready #sea {
+  opacity: 1;
+}
+.reading #sea {
+  display: none;
+}
+:focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: 3px;
+}
+#sea:focus-visible {
+  outline-offset: -4px;
+}
+h1:focus,
+h2:focus {
+  outline: none;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+button {
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: none;
+  color: inherit;
+  font: 500 15px/1.25 var(--sans);
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--pale);
+}
+button.main {
+  border-color: var(--lamp);
+  background: var(--lamp);
+  color: #17120a;
+}
+button.main:hover {
+  background: #ffe7c4;
+}
+
+#top {
+  position: fixed;
+  z-index: 3;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px calc(var(--gap) - 10px) 8px var(--gap);
+  font-size: 14px;
+  font-weight: 500;
+  text-shadow: 0 0 12px #000;
+  pointer-events: none;
+}
+#top a,
+#top nav {
+  pointer-events: auto;
+}
+#top a {
+  padding-block: 12px;
+  text-decoration: none;
+}
+#top a:hover {
+  text-decoration: underline;
+}
+#top nav {
+  display: flex;
+  align-items: center;
+}
+#top button {
+  padding-inline: 10px;
+  border-color: transparent;
+  font-size: 14px;
+  text-shadow: inherit;
+}
+#top button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.draft {
+  padding: 2px 10px;
+  color: var(--lamp);
+}
+
+#intro {
+  position: fixed;
+  z-index: 1;
+  top: 11vh;
+  right: var(--gap);
+  width: min(56vw, 780px);
+  pointer-events: none;
+}
+#intro h1 {
+  margin: 0;
+  font: 300 clamp(40px, 5.6vw, 88px) / 0.98 var(--serif);
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+#intro .lead {
+  max-width: 31em;
+  margin: 16px 0 0;
+  color: var(--pale);
+  font: 400 19px/1.42 var(--serif);
+  text-shadow: 0 0 14px var(--night);
+  transition: opacity 1.2s;
+}
+/* The names on the water need the room. */
+.moved:not(.past) #intro .lead {
+  opacity: 0;
+}
+.past #intro {
+  right: auto;
+  left: var(--gap);
+  width: min(40vw, 460px);
+}
+.past #intro .lead {
+  margin-top: 6px;
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.32;
+  animation: come 3s 1.6s both;
+}
+.story span {
+  display: block;
+}
+.story a {
+  display: inline-block;
+  margin-right: 12px;
+  padding-block: 10px;
+  color: var(--pale);
+  pointer-events: auto;
+}
+#intro .wait {
+  position: fixed;
+  inset: 50% 0 auto;
+  margin: 0;
+  color: var(--lamp);
+  font: italic 400 21px/1.4 var(--serif);
+  text-align: center;
+  animation: come 1s 0.6s both;
+}
+/* There is nothing to look past before the sea is there. */
+body:not(.ready) .turn {
+  visibility: hidden;
+}
+#intro .adapt {
+  margin: 0;
+  color: var(--soft);
+  font: italic 400 19px/1.4 var(--serif);
+  animation: come 1.2s 0.3s both;
+}
+@keyframes come {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Names on a sea chart are in italics when they belong to the water. */
+.label {
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: 190px;
+  min-height: 44px;
+  padding: 8px 13px 9px;
+  border: 1px solid rgb(255 226 180 / 0.75);
+  border-radius: 2px;
+  background: rgb(6 10 17 / 0.76);
+  font: italic 400 19px/1.14 var(--serif);
+  text-wrap: balance;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s;
+}
+.label::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: var(--stem, 50%);
+  width: 1px;
+  height: var(--drop, 14px);
+  background: linear-gradient(rgb(255 226 180 / 0.75), transparent);
+}
+.label.edge {
+  border-color: rgb(205 218 232 / 0.6);
+}
+/* What only we imagined has a broken edge. A prediction from the records is solid. */
+.label:not(.known) {
+  border: 1.5px dashed rgb(205 218 232 / 0.75);
+}
+.label.here {
+  opacity: 1;
+  pointer-events: auto;
+}
+.label.off,
+.label:not(.here):not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+.label:hover,
+.label:focus-visible {
+  background: var(--night);
+  border-color: var(--lamp);
+  color: #fff;
+}
+.label.wish::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #ffb45e;
+  box-shadow: 0 0 10px 3px rgb(255 160 70 / 0.7);
+}
+/* Where a name has no room, a ring shows that the thing opens. The name comes with the focus or the mouse. */
+.label.ring:not(:hover, :focus-visible) {
+  border-color: transparent;
+  background: none;
+  color: transparent;
+}
+.label.ring:not(:hover, :focus-visible)::after {
+  top: calc(50% - 9px);
+  left: calc(var(--stem, 50%) - 9px);
+  width: 18px;
+  height: 18px;
+  border: 2px dashed var(--pale);
+  border-radius: 50%;
+  background: rgb(6 10 17 / 0.55);
+}
+.label.ring:is(:hover, :focus-visible) {
+  z-index: 2;
+}
+.label.ring:is(:hover, :focus-visible)::after {
+  display: none;
+}
+.label.dark {
+  max-width: 142px;
+  transition: opacity 1.4s;
+}
+
+#helm {
+  position: fixed;
+  z-index: 2;
+  right: var(--gap);
+  bottom: 24px;
+  left: var(--gap);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-direction: row-reverse;
+  pointer-events: none;
+}
+#helm p {
+  display: grid;
+  max-width: 56em;
+  margin: 0;
+  color: var(--soft);
+  font-size: 13.5px;
+  line-height: 1.45;
+  background: rgb(6 10 17 / 0.6);
+  box-shadow: 0 0 22px 16px rgb(6 10 17 / 0.6);
+}
+#helm .deep,
+#helm .lead {
+  display: none;
+}
+#found {
+  margin-bottom: 4px;
+  color: var(--lamp);
+  font-weight: 500;
+}
+.turn {
+  flex: none;
+  padding: 13px 22px;
+  border-color: rgb(238 240 234 / 0.5);
+  background: rgb(6 10 17 / 0.72);
+  font: italic 400 20px/1.2 var(--serif);
+  pointer-events: auto;
+}
+.hint:not(.past) .turn {
+  border-color: var(--lamp);
+  color: var(--lamp);
+  animation: breathe 3.2s infinite;
+}
+@keyframes breathe {
+  50% {
+    box-shadow: 0 0 26px rgb(255 217 160 / 0.42);
+  }
+}
+
+#panel {
+  position: fixed;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: min(430px, 42vw);
+  padding: 66px 30px 30px;
+  --ways-top: 66px;
+  --ways-behind: rgb(10 15 23);
+  overflow: auto;
+  background: var(--glass);
+  overscroll-behavior: contain;
+  animation: come 0.6s both;
+}
+#panel.right {
+  right: 0;
+  border-left: 1px solid rgb(238 240 234 / 0.12);
+}
+#panel.left {
+  left: 0;
+  border-right: 1px solid rgb(238 240 234 / 0.12);
+}
+#panel h2 {
+  margin: 0;
+  font: 400 clamp(27px, 2.5vw, 36px) / 1.12 var(--serif);
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+#panel p {
+  margin: 14px 0 0;
+}
+.ways {
+  margin-block: 0 8px;
+}
+#panel .zone {
+  margin: 0;
+  color: var(--lamp);
+  font: italic 400 19px/1.3 var(--serif);
+}
+.whose {
+  width: fit-content;
+  padding: 5px 11px;
+  border: 1.5px dashed var(--soft);
+  border-radius: 2px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.whose.known {
+  border: 1px solid var(--soft);
+}
+blockquote.whose {
+  margin: 10px 0 26px;
+  padding: 12px 16px;
+  font: 400 20px/1.3 var(--serif);
+}
+.why {
+  font-size: 17px;
+}
+.stands {
+  color: var(--soft);
+}
+section.known {
+  margin-top: 18px;
+  padding: 13px 15px 8px;
+  border: 1px solid var(--soft);
+  border-radius: 2px;
+  font-size: 15px;
+}
+section.known > p {
+  margin: 0 !important;
+}
+section.known > a {
+  display: inline-block;
+  padding-block: 11px;
+}
+.kind,
+.mark {
+  font-weight: 600;
+}
+summary {
+  padding: 11px 0;
+  cursor: pointer;
+}
+section.known ul {
+  display: grid;
+  gap: 12px;
+  margin: 4px 0 10px;
+  padding: 0;
+  list-style: none;
+}
+section.known li {
+  display: grid;
+  line-height: 1.35;
+}
+.fact .mark {
+  color: var(--fact);
+}
+.quote .mark {
+  color: var(--said);
+}
+.quote a {
+  font-style: italic;
+}
+li small {
+  color: var(--soft);
+  font-size: 13.5px;
+}
+.acts {
+  position: sticky;
+  bottom: -30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 22px -30px -30px;
+  padding: 18px 30px 26px;
+  background: linear-gradient(transparent, #080d15 16px);
+}
+.wanted {
+  flex: 1 0 100%;
+  margin: 0 !important;
+  color: var(--lamp);
+  font: italic 400 18px/1.25 var(--serif);
+}
+.unseen {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+#text {
+  max-width: 41em;
+  margin: 0 auto;
+  padding: 92px var(--gap) 90px;
+  font-size: 17px;
+}
+.reading #top {
+  background: var(--night);
+  pointer-events: auto;
+}
+#text h2 {
+  margin: 0 0 14px;
+  font: 300 clamp(38px, 6vw, 60px) / 1.02 var(--serif);
+  letter-spacing: -0.02em;
+}
+#text h3 {
+  margin: 64px 0 0;
+  color: var(--lamp);
+  font: italic 400 30px/1.2 var(--serif);
+}
+#text h4 {
+  margin: 36px 0 0;
+  font: 500 23px/1.25 var(--serif);
+}
+#text p {
+  margin: 8px 0 0;
+}
+#text .says {
+  font: 400 19px/1.4 var(--serif);
+}
+#text .whose {
+  margin-top: 12px;
+}
+#text .method,
+#text small {
+  color: var(--soft);
+}
+#text .method {
+  margin-top: 60px;
+}
+#text .note {
+  margin: 0 0 32px;
+  padding: 12px 16px;
+  border: 1px solid var(--lamp);
+}
+#text > section > ul {
+  padding-left: 1.1em;
+}
+
+@media (max-width: 1080px) and (min-width: 760px) {
+  #intro .lead {
+    font-size: 17px;
+  }
+}
+@media (max-width: 759px) and (orientation: portrait) {
+  :root {
+    --gap: 18px;
+  }
+  #top {
+    padding: 2px 8px 2px var(--gap);
+  }
+  #intro,
+  .past #intro {
+    top: 54px;
+    right: var(--gap);
+    left: var(--gap);
+    width: auto;
+  }
+  #intro h1 {
+    font-size: clamp(36px, 11vw, 48px);
+  }
+  .label {
+    max-width: 168px;
+    font-size: 18px;
+  }
+  #helm {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px var(--gap) 12px;
+  }
+  .turn {
+    align-self: center;
+  }
+  #helm p {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  #found {
+    text-align: center;
+  }
+  /* The names need the sky, so the words go down to the water. */
+  #intro .lead {
+    display: none;
+  }
+  body:not(.moved) #helm .lead {
+    display: block;
+    color: var(--pale);
+    font: 400 17px/1.35 var(--serif);
+    text-align: center;
+  }
+  #helm .deep {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--pale);
+    font: 400 17px/1.3 var(--serif);
+  }
+  #panel {
+    top: auto;
+    width: 100%;
+    max-height: 50dvh;
+    padding: 6px var(--gap) 18px;
+    --ways-top: 6px;
+    border: 0 !important;
+    border-top: 1px solid rgb(238 240 234 / 0.16) !important;
+    background: rgb(8 13 21 / 0.96);
+  }
+  .open #sea {
+    height: 54dvh;
+  }
+  .open #top {
+    background: linear-gradient(rgb(6 10 17 / 0.86) 40%, transparent);
+  }
+  #panel h2 {
+    font-size: 24px;
+  }
+  #panel blockquote {
+    margin: 6px 0 14px;
+    padding: 7px 12px;
+    font-size: 17px;
+  }
+  .ways {
+    margin-block: 0;
+  }
+  #panel .zone {
+    font-size: 17px;
+  }
+  #panel p {
+    margin-top: 11px;
+  }
+  .acts {
+    bottom: -18px;
+    margin: 16px calc(-1 * var(--gap)) -18px;
+    padding: 18px var(--gap) 14px;
+  }
+  .acts button {
+    padding-inline: 13px;
+  }
+}
+/* A phone on its side. */
+@media (max-height: 480px) {
+  #intro {
+    top: 48px;
+  }
+  #intro h1 {
+    font-size: 34px;
+  }
+  #intro .lead {
+    margin-top: 6px;
+    font-size: 15px !important;
+  }
+  #helm {
+    bottom: 10px;
+  }
+  .past #intro {
+    width: 34vw;
+  }
+  #helm p {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  /* The page keeps its own line, and the words of the panel don't run through it. */
+  #panel {
+    top: 46px;
+    --ways-top: 10px;
+    padding-top: 10px;
+  }
+  .label {
+    padding: 6px 10px;
+    font-size: 16px;
+  }
+  .label.dark {
+    max-width: 116px;
+  }
+  .acts {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* In the guide: the light over a future with signals, and over one without. */
+.guide .spot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff4dc 10%,
+    #ffd9a0 35%,
+    transparent 72%
+  );
+}
+.guide .spot.dim {
+  opacity: 0.38;
+}

@@ -4,7 +4,7 @@
 
 **Level:** [speculative](../../docs/levels.md). 1 independent signal for it, 0 against it. To go up a level it needs 1 more independent signal.
 
-**When could this be common?** By 2026, say the sources that predict it.
+**When could this be common?** No source gives a date.
 
 ## Who predicts it
 
@@ -13,6 +13,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[In 2026, 58% of the world's workers will still have informal jobs](<https://unstats.un.org/sdgs/report/2025/goal-08/>)**\
   United Nations Statistics Division (reports on goals that its member countries agreed), 2025-01-01, forecast.\
   _In the source:_ "Although the rate is projected to dip slightly to 57.7 per cent by 2026, another 38 million are expected to enter informal employment"\
+  _Checked by:_ two AIs\
   _Compared with our sentence:_ Same thing, but it looks only as far as 2026.
 
 ## Points towards it
@@ -38,6 +39,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 2 source records. Last looked at on 2026-12-27.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/most-workers-without-contract.json)

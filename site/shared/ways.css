@@ -1,0 +1,52 @@
+/* The top of a card. See ways.ts. */
+.ways {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  margin: 0 -12px 2px 0;
+  /* The words scroll under it. Each lens says how much room its card has above this row, and what is behind it. */
+  position: sticky;
+  z-index: 2;
+  top: 0;
+}
+.ways::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--ways-top, 0px) - 1px) 0 -8px -8px;
+  background: linear-gradient(
+    var(--ways-behind, transparent) calc(100% - 8px),
+    transparent
+  );
+  pointer-events: none;
+}
+.ways > .what {
+  flex: 1;
+  align-self: center;
+}
+.ways > .what > * {
+  margin: 0 !important;
+}
+button.way-out,
+#panel button.way-out {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  box-shadow: none;
+}
+.way-out:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent) !important;
+}
+.way-out .icon svg {
+  width: 24px;
+  height: 24px;
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cards",
+  "description": "What every lens says about a prediction: one title, one summary, and the signals that the summary rests on. Never evidence.",
+  "type": "object",
+  "propertyNames": {
+    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+  },
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["title", "summary", "signals"],
+    "properties": {
+      "title": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["en", "pt-BR"],
+        "properties": {
+          "en": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 46
+          },
+          "pt-BR": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 46
+          }
+        }
+      },
+      "summary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["en", "pt-BR"],
+        "properties": {
+          "en": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 480
+          },
+          "pt-BR": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 480
+          }
+        }
+      },
+      "signals": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^sig-"
+        }
+      }
+    }
+  }
+}

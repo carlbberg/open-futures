@@ -1,0 +1,11 @@
+{
+  "id": "note-20261231-e33f",
+  "on": "2026-12-31",
+  "skill": "write-week",
+  "kind": "script",
+  "about": "week-2027-01-01",
+  "what": "The command week made a card for the branch fix-check-left-out, but pull request 58 had already put that change into draft as one squashed commit. Merging the branch now changes nothing. The script compares with the merge base, so a squashed branch looks like it still waits.",
+  "ai": "Claude",
+  "company": "anthropic",
+  "solved": null
+}

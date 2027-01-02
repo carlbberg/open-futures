@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260818-5mcb-google",
+  "signal": "sig-20260818-5mcb",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2026-12-30",
+  "of": "a29ed7bcaea8",
+  "shows": "Bank of Korea Issue Note 2026-19 reports South Korean youth jobs fell by 285,000 over four years with 268,000 (94%) in high-AI-exposure industries, driven by fewer new hires and more exits, while workers in their 50s grew there; drops were limited where AI augmented workers, and the bank cautions pandemic over-hiring, experienced-hire shifts, weaker internal training, and remote work may also be involved.",
+  "predictions": [{ "id": "fewer-first-jobs", "effect": "supports" }],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}

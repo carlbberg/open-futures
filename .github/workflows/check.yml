@@ -23,6 +23,9 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run check
       - run: npm run build
+      - run: npm --prefix site ci --ignore-scripts
+      - run: npm --prefix site run check
+      - run: npm --prefix site run build
       - name: Who must see this change
         if: github.event_name == 'pull_request'
         env:

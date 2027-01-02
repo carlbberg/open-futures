@@ -1,0 +1,46 @@
+{
+  "id": "backcasting",
+  "question": {
+    "en": "How would we know that it is coming?",
+    "pt-BR": "Como saberíamos que está chegando?"
+  },
+  "method": {
+    "name": "Backcasting",
+    "by": "John B. Robinson",
+    "year": 1982,
+    "url": "https://ideas.repec.org/a/eee/enepol/v10y1982i4p337-344.html"
+  },
+  "read": [
+    {
+      "name": "Backcasting for a sustainable future, pages 18 to 25",
+      "by": "Jaco Quist",
+      "year": 2007,
+      "url": "https://repository.tudelft.nl/file/File_f5801622-21ac-4765-a074-e13a371b47ee",
+      "for": {
+        "en": "What Robinson's method does, step by step",
+        "pt-BR": "O que o método de Robinson faz, passo a passo"
+      }
+    },
+    {
+      "name": "Assumption-Based Planning, pages 25 to 30",
+      "by": "James A. Dewar and others, RAND",
+      "year": 1993,
+      "url": "https://www.rand.org/pubs/monograph_reports/MR114.html",
+      "for": {
+        "en": "Signposts, and signs that point the other way",
+        "pt-BR": "Os sinais na estrada, e os que apontam para o outro lado"
+      }
+    }
+  ],
+  "limits": {
+    "roads": [3, 4],
+    "signs": [5, 6],
+    "scene": 110,
+    "short": 46,
+    "says": 100,
+    "because": 100,
+    "but": 90,
+    "today": 110,
+    "facts": 99
+  }
+}

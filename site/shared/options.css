@@ -1,0 +1,53 @@
+/* The options at the top of every lens. See options.ts. */
+#top button:has(> .icon) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+}
+#top button > .icon,
+#top button > .name {
+  padding: 0;
+  border: 0;
+}
+.icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 760px), (max-height: 480px) {
+  #top button:has(> .icon) {
+    padding-inline: 10px;
+  }
+  .icon svg {
+    width: 23px;
+    height: 23px;
+  }
+  #top button > .name {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+/* The smallest phones. Every option stays, and the word Draft goes. */
+@media (max-width: 359px) {
+  #top button:has(> .icon) {
+    min-width: 38px;
+    padding-inline: 6px;
+  }
+  #top .draft {
+    display: none;
+  }
+}
+#top button[hidden] {
+  display: none;
+}

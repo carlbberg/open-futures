@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260422-9qse-google",
+  "signal": "sig-20260422-9qse",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2026-12-30",
+  "of": "8f6fe958ce7a",
+  "shows": "Indeed Hiring Lab Australia reports graduate job postings fell almost 15% in 2025 (still 1.5 times 2019 levels) before rising 6.4% year-on-year in the March 2026 quarter; high-AI-exposure graduate postings halved from their 2022 peak, yet the decline began in 2023 before wide AI use and low-exposure apprenticeships fell 46% from their 2023 peak.",
+  "predictions": [{ "id": "fewer-first-jobs", "effect": "context" }],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}

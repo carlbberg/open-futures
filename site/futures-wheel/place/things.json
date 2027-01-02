@@ -1,0 +1,6 @@
+{
+  "box": [-0.25, 0.51, -0.47, 0.25],
+  "white": 1.9979,
+  "names": ["first-aid", "laptop", "ukulele", "cake", "bulb", "ball"],
+  "rows": 2
+}

@@ -1,0 +1,24 @@
+{
+  "id": "three-horizons",
+  "question": {
+    "en": "What is ending, and what is being born?",
+    "pt-BR": "O que está acabando, e o que está nascendo?"
+  },
+  "method": {
+    "name": "Three Horizons",
+    "by": "Bill Sharpe and Anthony Hodgson",
+    "year": 2006,
+    "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/300337/06-520-intelligent-infrastructure-technology.pdf"
+  },
+  "limits": {
+    "parts": [4, 5],
+    "each": [2, 3],
+    "name": 16,
+    "short": 46,
+    "says": 110,
+    "because": 170,
+    "miss": 90,
+    "question": 110,
+    "facts": 8
+  }
+}

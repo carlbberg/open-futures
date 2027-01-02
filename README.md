@@ -113,6 +113,7 @@ A person can also send an AI a link, and it goes through the same checks.
 | `trends/`, `predictions/`, `quotes/`, `signals/`, `sources/` | The records, one small file each                                            |
 | `skills/`, `answers/`                                        | What AIs do on a schedule, and what each one said about a signal or a quote |
 | `notes/`, `improvements/`                                    | What went wrong, and which rule changed because of it                       |
+| [docs/lenses.md](docs/lenses.md)                             | What we read into the predictions, and the interactive drawings of it       |
 | `pages/`                                                     | The same records as pages to read. The build writes them                    |
 | [docs/source-check.md](docs/source-check.md)                 | Which links open, and whether our quotes are really there                   |
 | [docs/weekly-loop.md](docs/weekly-loop.md)                   | How AIs and a person keep it up to date                                     |
@@ -125,6 +126,7 @@ npm ci
 npm run check   # types, style, formatting and tests
 npm run sources # opens every link and looks for our quotes
 npm run build   # writes dist/data/open-futures.json and pages/
+npm --prefix site ci && npm run site # the interactive drawings, in site/dist
 ```
 
 Node 22 or newer.
