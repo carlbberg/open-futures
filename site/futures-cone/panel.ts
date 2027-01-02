@@ -1,13 +1,11 @@
 import { el, out } from "../shared/dom";
 import { describe, known, mark, signals } from "../shared/evidence";
 import type { Guide } from "../shared/guide";
+import { button } from "../shared/options";
 import { ways } from "../shared/ways";
 import type { Lang } from "../shared/lang";
 import { cone, type Future, type Zone } from "./data";
 import { WORDS } from "./words";
-
-const button = (label: string, act: () => void, kind = ""): HTMLElement =>
-  el("button", { type: "button", class: kind, click: act }, label);
 
 export interface Acts {
   want: () => void;
@@ -79,9 +77,9 @@ export function futurePanel(
       f.prediction && signals(f.prediction, lang),
       wanted && el("p", { class: "wanted", role: "status" }, w.wanted),
       wanted
-        ? button(w.after, acts.after, "main")
-        : button(w.want, acts.want, "main"),
-      button(w.next, acts.next),
+        ? button("next", w.after, acts.after, "main")
+        : button("want", w.want, acts.want, "main"),
+      button("next", w.next, acts.next),
     ),
   ].filter((x): x is HTMLElement => Boolean(x));
 }
@@ -99,7 +97,7 @@ export function askPanel(f: Future, lang: Lang, acts: Acts): Node[] {
     ),
     el("h2", { tabindex: "-1" }, w.ask[f.zone]),
     el("p", { class: "stands" }, w.oursToSay),
-    el("div", { class: "acts" }, button(w.another, acts.back, "main")),
+    el("div", { class: "acts" }, button("back", w.back, acts.back, "main")),
   ];
 }
 

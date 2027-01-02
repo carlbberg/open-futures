@@ -1,5 +1,5 @@
 import "./style.css";
-import { face, type Icon } from "../shared/options";
+import { button, face, type Icon } from "../shared/options";
 import { el } from "../shared/dom";
 import { reached } from "../shared/count";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
@@ -276,18 +276,15 @@ function paint(): void {
   const roams = past && Math.abs(bounds()[1] - bounds()[0]) > 0.02;
   helm.replaceChildren(
     ...(past ? [] : [el("p", { class: "lead" }, w.lead)]),
-    el(
-      "button",
-      {
-        type: "button",
-        class: "turn",
-        click: () => {
-          turn(!past);
-          paint();
-          helm.querySelector("button")?.focus();
-        },
-      },
+    button(
+      past ? "lamp" : "dark",
       past ? w.lamp : w.past,
+      () => {
+        turn(!past);
+        paint();
+        helm.querySelector("button")?.focus();
+      },
+      "turn",
     ),
     el(
       "p",

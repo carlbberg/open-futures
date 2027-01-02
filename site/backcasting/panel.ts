@@ -1,7 +1,8 @@
 import type { Lang } from "../shared/lang";
 import { el, out } from "../shared/dom";
-import { describe, known, mark, signals } from "../shared/evidence";
+import { describe, known, leave, mark, signals } from "../shared/evidence";
 import type { Guide } from "../shared/guide";
+import { button } from "../shared/options";
 import { ways } from "../shared/ways";
 import { data, type Light, type Sign, type Way } from "./data";
 import type { Stop } from "./walk";
@@ -16,8 +17,6 @@ export interface Acts {
   watch: (id: string) => void;
   home: () => void;
 }
-const button = (label: string, act: () => void, kind = ""): HTMLElement =>
-  el("button", { type: "button", class: kind, click: act }, label);
 
 const LAMP = `<path class="post" d="M10 20v13M6.5 33h7M10 1v2.4"/><path class="glass" d="M6.8 5h6.4l2 8.6-2.4 4.6H7.2l-2.4-4.6z"/>`;
 /** The sign that says no has a form of its own, so that nobody needs to see red. */
@@ -93,7 +92,7 @@ function stopCard(
     ),
     el("p", { class: "says" }, describe(s.prediction, lang, s.says, s.because)),
     ...s.facts.map((f) =>
-      el("p", { class: "signals" }, out(f.title[lang] ?? f.title.en, f.url)),
+      el("p", { class: "signals" }, leave(f.title[lang] ?? f.title.en, f.url)),
     ),
     s.prediction
       ? signals(s.prediction, lang)
@@ -149,7 +148,7 @@ export function homePanel(chosen: number, lang: Lang, acts: Acts): Node[] {
       ),
     ),
     card(false, mark(false, lang), el("p", { class: "says" }, way.says[lang])),
-    button(w.start, acts.start, "main"),
+    button("next", w.start, acts.start, "main"),
   ];
 }
 
@@ -206,7 +205,7 @@ export function stopPanel(
     el(
       "div",
       { class: "moves" },
-      button(next, () => acts.go(at + 1), "main"),
+      button("next", next, () => acts.go(at + 1), "main"),
     );
   const head = (words: string): HTMLElement =>
     ways(
@@ -280,7 +279,7 @@ export function stopPanel(
         el("p", {}, w.chosen),
       ),
     el("p", { class: "tip" }, way.today[lang]),
-    el("div", { class: "moves" }, button(w.again, acts.home, "main")),
+    el("div", { class: "moves" }, button("back", w.again, acts.home, "main")),
   ].filter((x): x is HTMLElement => Boolean(x));
 }
 

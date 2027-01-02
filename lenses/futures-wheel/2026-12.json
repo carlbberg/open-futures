@@ -1133,8 +1133,8 @@
     {
       "stones": ["ai-first", "three-days-off"],
       "short": {
-        "en": "Only AI sees patients on Fridays",
-        "pt-BR": "Na sexta, só a IA atende pacientes"
+        "en": "Doctors rest on Fridays, and AI sees patients",
+        "pt-BR": "Médicos folgam na sexta, e a IA atende"
       },
       "says": {
         "en": "Family doctors take Fridays off. That day, the AI sees you alone.",
@@ -1148,8 +1148,8 @@
     {
       "stones": ["ai-first", "older-world"],
       "short": {
-        "en": "Older people get hospital care at home",
-        "pt-BR": "Idosos recebem cuidado de hospital em casa"
+        "en": "AI helps care for older people at home",
+        "pt-BR": "A IA ajuda a cuidar de idosos em casa"
       },
       "says": {
         "en": "Older people are treated at home, by machines that watch and neighbours who visit.",
@@ -1178,8 +1178,8 @@
     {
       "stones": ["ai-first", "no-feed"],
       "short": {
-        "en": "Teenagers tell AI their health secrets",
-        "pt-BR": "Adolescentes contam segredos de saúde à IA"
+        "en": "Teens without social media tell AI secrets",
+        "pt-BR": "Sem redes sociais, jovens se abrem com a IA"
       },
       "says": {
         "en": "Teenagers tell a health AI what they used to post, and nobody at home knows.",
@@ -1193,8 +1193,8 @@
     {
       "stones": ["no-first-job", "three-days-off"],
       "short": {
-        "en": "Beginners run offices on Fridays",
-        "pt-BR": "Iniciantes cuidam do escritório na sexta"
+        "en": "Beginners run offices on everyone's day off",
+        "pt-BR": "Iniciantes cuidam do escritório na folga"
       },
       "says": {
         "en": "Some offices open on Fridays too, with beginners in charge.",
@@ -1223,8 +1223,8 @@
     {
       "stones": ["no-first-job", "hungry-machines"],
       "short": {
-        "en": "First jobs are building power lines",
-        "pt-BR": "O primeiro emprego é construir redes elétricas"
+        "en": "First jobs move from offices to power lines",
+        "pt-BR": "Primeiro emprego vai para a rede elétrica"
       },
       "says": {
         "en": "The first job of a generation is building power lines.",
@@ -1238,8 +1238,8 @@
     {
       "stones": ["no-first-job", "no-feed"],
       "short": {
-        "en": "Young people start selling on social media",
-        "pt-BR": "Jovens começam a vender nas redes sociais"
+        "en": "First jobs start on social media",
+        "pt-BR": "O primeiro trabalho começa nas redes sociais"
       },
       "says": {
         "en": "On the same birthday, some open a social media account and start to sell.",
@@ -1253,8 +1253,8 @@
     {
       "stones": ["three-days-off", "older-world"],
       "short": {
-        "en": "The day off goes to caring for parents",
-        "pt-BR": "O dia livre vai para cuidar dos pais"
+        "en": "The day off goes to caring for older parents",
+        "pt-BR": "O dia livre vai para cuidar de pais idosos"
       },
       "says": {
         "en": "The free day becomes the day to look after an older parent.",
@@ -1283,8 +1283,8 @@
     {
       "stones": ["three-days-off", "no-feed"],
       "short": {
-        "en": "Families learn to be bored together",
-        "pt-BR": "Famílias aprendem a ficar sem fazer nada"
+        "en": "Families spend a day off without social media",
+        "pt-BR": "Família passa a folga sem redes sociais"
       },
       "says": {
         "en": "Parents and children have to learn how to be bored together.",
@@ -1298,8 +1298,8 @@
     {
       "stones": ["older-world", "hungry-machines"],
       "short": {
-        "en": "Cities open cool rooms for older people",
-        "pt-BR": "Cidades abrem salas frescas para idosos"
+        "en": "Data centres slow to keep older people cool",
+        "pt-BR": "Data centers desaceleram para refrescar idosos"
       },
       "says": {
         "en": "In hot weeks, cities open cool rooms for older people, and data centres slow down.",
@@ -1313,8 +1313,8 @@
     {
       "stones": ["older-world", "no-feed"],
       "short": {
-        "en": "Children and older people become friends",
-        "pt-BR": "Crianças e idosos ficam amigos"
+        "en": "Children off social media make older friends",
+        "pt-BR": "Sem redes, crianças e idosos viram amigos"
       },
       "says": {
         "en": "Children and older people keep each other company in the afternoon.",
@@ -1328,8 +1328,8 @@
     {
       "stones": ["hungry-machines", "no-feed"],
       "short": {
-        "en": "Social media switches off at dinner time",
-        "pt-BR": "As redes sociais desligam na hora do jantar"
+        "en": "Social media stops at dinner to save power",
+        "pt-BR": "Redes sociais param no jantar e poupam luz"
       },
       "says": {
         "en": "Every evening, social media switches off for an hour, for all ages.",

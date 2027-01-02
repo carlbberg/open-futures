@@ -53,7 +53,7 @@ const en = {
   stops: "Stops on the road",
   look: "Which step would you look out for this year?",
   chosen: "If you see this, tell somebody. We don't save what you choose.",
-  again: "Walk another road",
+  again: "Back to all futures",
   how: "How this works",
   about:
     "Backcasting starts in a future and works back to today. It usually starts from a future that people want. We start from predictions, wanted or not. Signposts are events that show which way things are going. We use both to ask what we would see on the way.",
@@ -113,7 +113,7 @@ const pt: typeof en = {
   stops: "Paradas da estrada",
   look: "Em qual passo você ficaria de olho este ano?",
   chosen: "Se você vir isso, conte para alguém. Não guardamos sua escolha.",
-  again: "Andar por outra estrada",
+  again: "Voltar a todos os futuros",
   how: "Como funciona",
   about:
     "O backcasting começa em um futuro e volta até hoje. Ele costuma partir de um futuro que as pessoas querem. Nós partimos de previsões, desejadas ou não. Os sinais são acontecimentos que mostrariam para onde vamos. Juntamos os dois para perguntar o que veríamos no caminho.",
