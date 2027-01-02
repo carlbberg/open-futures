@@ -8,15 +8,15 @@ A visitor should leave a little more fascinated by what may lie ahead, and still
 
 ## One question for each lens
 
-| Order | Method                      | Question                                | The world you enter                               | State |
-| ----- | --------------------------- | --------------------------------------- | ------------------------------------------------- | ----- |
-| 1     | **Futures Wheel**           | If this happens, what comes next?       | Drops of ink on water                             | Draft |
-| 2     | **Four futures** (the game) | Which kinds of future are there?        | Four doors                                        | Open  |
-| 3     | **Futures Cone**            | What could happen at all?               | A lighthouse at night, and the sea past its light | Draft |
-| 4     | **Backcasting**             | How would we know that it is coming?    | Lamps on a road, from a future back to today      | Draft |
-| 5     | **Futures Triangle**        | What pushes, what pulls, what holds on? | Three ropes that meet in one ring                 | Draft |
-| 6     | **Three Horizons**          | What is ending, and what is being born? | A valley that changes with the years              | Draft |
-| 7     | **Causal Layered Analysis** | What lies underneath?                   | A dive, from the headlines to the one sea floor   | Draft |
+| Order | Method                      | Question                                | The world you enter                              | State |
+| ----- | --------------------------- | --------------------------------------- | ------------------------------------------------ | ----- |
+| 1     | **Futures Wheel**           | If this happens, what comes next?       | Drops of ink on water                            | Draft |
+| 2     | **Four futures** (the game) | Which kinds of future are there?        | Four doors                                       | Open  |
+| 3     | **Futures Cone**            | What could happen at all?               | A lighthouse that finds things on a sea at night | Draft |
+| 4     | **Backcasting**             | How would we know that it is coming?    | Lamps on a spring road, from a future to today   | Draft |
+| 5     | **Futures Triangle**        | What pushes, what pulls, what holds on? | Three ropes that meet in one ring                | Draft |
+| 6     | **Three Horizons**          | What is ending, and what is being born? | A valley that changes with the years             | Draft |
+| 7     | **Causal Layered Analysis** | What lies underneath?                   | A dive, from the headlines to the one sea floor  | Draft |
 
 A draft works and was reviewed by AIs that didn't build it. Carlos hasn't approved its texts yet.
 
@@ -83,6 +83,10 @@ skills/lens-<method>/          how an AI brings this lens up to date
 8. **No page opens empty.** A soft, very small picture of the place stands in the page itself, with a line that shows how much has
    come. A drawing calls `arrived()` from `site/shared/arrive.ts` when it is on the page. If the place looks different or has
    other pictures, build the site and run `node site/art/first.mjs <lens>`.
+9. **The future is open, and it may not look grim.** Pictures shape what people expect. So a world is bright, or at least neutral,
+   and as beautiful as we can make it. The lighthouse is the one place at night, because its light has to find something.
+10. **What somebody sees is what the text talks about.** A thing in a picture belongs to its words: an office desk for the jobs, a
+    rocking chair for the care. Nothing stands there only because it looks good at sea.
 
 ## Once a month
 

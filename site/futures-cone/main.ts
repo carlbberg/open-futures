@@ -67,7 +67,7 @@ let pushed = 0;
 const hand = { x: 0.4, y: 0.665 };
 /** What the page shows now, on its way to where it should be. */
 const now = {
-  aim: aimAt(SCENE, SCENE.light.pinnace?.at ?? [0, 90]) as Aim,
+  aim: aimAt(SCENE, lit[0]?.slot.at ?? [0, 90]) as Aim,
   beam: 0,
   night: 0,
   dim: 1,
@@ -585,7 +585,7 @@ function hang(): void {
     const there =
       f.zone === "dark"
         ? past && now.night > 0.55
-        : !past && now.beam > 0.4 && reach(now.aim, aimAt(SCENE, s.at)) > 0.42;
+        : !past && now.beam > 0.4 && reach(now.aim, aimAt(SCENE, s.at)) > 0.3;
     if (there && f.zone !== "dark" && (!alone || less.matches)) found.add(f.id);
     b.classList.toggle("here", there);
     if (!there && !b.classList.contains("was") && b !== document.activeElement)

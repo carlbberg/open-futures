@@ -6,8 +6,8 @@ export type Zone = "light" | "edge" | "dark";
 export interface Future {
   id: string;
   zone: Zone;
-  /** What carries it in the dark. */
-  thing: string | null;
+  /** What carries it in the picture. */
+  thing: string;
   short: Words;
   says: Words;
   because: Words;

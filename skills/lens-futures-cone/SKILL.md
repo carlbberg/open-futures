@@ -5,7 +5,7 @@ description: Bring the Futures Cone up to date with the records. Rewrite only th
 
 # Update the Futures Cone
 
-The Futures Cone asks: **what could happen at all?** A lighthouse shines over a dark sea, and futures stand in the water.
+The Futures Cone asks: **what could happen at all?** A lighthouse shines over a dark sea, and its light finds things. Each one shows what its future talks about.
 The classic cone sorts futures by how probable they look. We have no probabilities, so here **the light is what we have found
 facts for.** `lenses/futures-cone/` holds our words, and the build adds the evidence and the place. You propose, and a person
 approves.
@@ -13,7 +13,8 @@ approves.
 Read `docs/lenses.md` first. Its rules are above this skill.
 
 You never write down a place. A prediction with at least one fact stands in the light, and one with "no signals yet" at its dim
-edge. What we imagined stands in the dark. When a level changes, the build moves the future. **A new edition never needs a new render.**
+edge. What we imagined stands in the dark. When a level changes, the page shows the right light at once. The thing itself moves
+with the next render.
 
 ## 1. See what moved
 
@@ -35,12 +36,14 @@ Titles are literal. Rule 2 in `docs/lenses.md` says what a card needs.
 2. For each prediction on the list, read it, its signals and its quotes. Then:
    - **The level changed:** it moved by itself. Check only that `because` is still true where it stands now.
    - **It was reworded:** do `short` and `because` still fit?
-   - **It was withdrawn:** the build left it out. Put another prediction in its place.
+   - **It was withdrawn:** the build left it out. Put another prediction in its place. It needs a `thing` of its own that
+     shows what it talks about. `lit` in `lens.json` lists what was painted. For a new one, add it to `THINGS` in
+     `site/art/futures-cone.py` and to `lit`, and render the sea again as `site/art/README.md` says. Without Blender, leave the
+     place empty and say so in the pull request.
 3. **Change only those passages.** Leave the dark alone, unless something there came into the records. Then it isn't ours
    any more: move it to `predictions`, and imagine a new one.
 4. Keep what this drawing holds. `npm run build` stops if something doesn't fit:
-   - Six to nine predictions, from different parts of life. Aim for four in the light and four at the edge. At most six fit in
-     one part before two share a thing.
+   - Six to nine predictions, from different parts of life, each on its own `thing`. Aim for four in the light and four at the edge.
    - Four or five imagined futures. Each stands on its own `thing`: `bed` (a bed adrift on a raft), `whale` (it swims through the
      air), `clock` (a tall clock on a rock), `moon` (moored on the water) or `tree` (full of lanterns).
 

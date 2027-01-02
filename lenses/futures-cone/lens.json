@@ -11,6 +11,16 @@
     "url": "https://thevoroscope.com/2017/02/24/the-futures-cone-use-and-history/"
   },
   "things": ["bed", "whale", "clock", "moon", "tree"],
+  "lit": [
+    "phone",
+    "desk",
+    "gate",
+    "bench",
+    "shirt",
+    "fire",
+    "ukulele",
+    "rocker"
+  ],
   "limits": {
     "predictions": [6, 9],
     "imagined": [4, 5],

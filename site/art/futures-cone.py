@@ -184,6 +184,104 @@ def raft(x, d, w, l, turn):
         for v in (-.3, .3): place(b, (*at(u * w, v * l), z - .1), turn, .95, (math.pi / 2, 0))
     return X, Y, z + .31
 
+# ---------- What the predictions talk about ----------
+# Each of these builds one thing at x, y, `k` times as large, and says how high and how wide it is. The sizes are those of a
+# wonder, not of a shop: large enough to find with a light and to touch with a finger.
+def stage(x, y, w, l, turn=0.0, k=1.0):
+    """Planks on barrels. Gives back the height of the deck, and a way to put things on it: in metres to the right, and to the back."""
+    z = float(sea(x, y)); wood = surface("weathered_planks", "2k", 1.6, bump=1.3, tint=(1.35, 1.25, 1.1)); c, s = math.cos(turn), math.sin(turn); r = np.random.default_rng(int(abs(x) * 10)); n = max(4, int(w / .42))
+    at = lambda u, v: (x + k * (c * u - s * v), y + k * (s * u + c * v))
+    for i in range(n):
+        u = (i + .5) / n * w - w / 2; bpy.ops.mesh.primitive_cube_add(size=1, location=(*at(u, r.normal(0, .08)), z + k * (.42 + r.normal(0, .012)))); o = bpy.context.object
+        o.scale = (k * w / n * .94, k * l * r.uniform(.95, 1.05), k * .1); o.rotation_euler = (0, 0, turn + r.normal(0, .01)); bpy.ops.object.transform_apply(location=False, rotation=False); o.data.materials.append(wood)
+    b = model("wine_barrel_01")
+    for u in np.linspace(-.38, .38, max(2, int(w / 2))):
+        for v in (-.32, .32): place(b, (*at(u * w, v * l), z - .12 * k), turn, 1.35 * k, (math.pi / 2, 0))
+    return z + .47 * k, at
+
+def rock(x, y, w, k=1.0, turn=0.0):
+    """A low, flat rock. Gives back where its top is."""
+    b = model("coast_rocks_05", "2k", "LOD1"); lo, hi = bounds(b); f = w * k / (hi - lo)[0]; place(b, (x, y, -.55 * (hi[2] - lo[2]) * f * .55), turn, (f, f * .8, f * .55)); return lambda u, v=0.0, r=.3: ground(x + u * k, y + v * k, r * k)
+
+def put(b, at, z, size, turn=0.0, axis=2, tilt=(0, 0), sink=0.0, **more):
+    """Stands a scan on something. `size` is its height, or its longest side if `axis` is None."""
+    b = clean(model(b, "2k", **more)) if isinstance(b, str) else b; lo, hi = bounds(b); f = size / ((hi - lo).max() if axis is None else (hi - lo)[axis]); m = (lo + hi) / 2 * f; c, s = math.cos(turn), math.sin(turn)
+    place(b, (at[0] - m[0] * c + m[1] * s, at[1] - m[0] * s - m[1] * c, z - lo[2] * f - sink), turn, f, tilt); return z + (hi[2] - lo[2]) * f
+
+def slab(size, mat, r, at=(0, 0, 0)):
+    import bmesh
+    b = bmesh.new(); bmesh.ops.create_cube(b, size=1)
+    for v in b.verts: v.co = Vector(v.co[i] * size[i] for i in range(3))
+    bmesh.ops.bevel(b, geom=b.edges[:], offset=r, segments=5, profile=.5, affect="EDGES", clamp_overlap=True); m = bpy.data.meshes.new("slab"); b.to_mesh(m); b.free(); m.materials.append(mat); m.shade_smooth(); o = bpy.data.objects.new("slab", m); o.location = at; return o
+
+def telephone(name, chat=True):
+    """A telephone, one metre and a half high, with a talk on its screen, or the small pictures of a network. No scan of one exists."""
+    b = bpy.data.collections.new(name); add = b.objects.link; add(slab((.74, .07, 1.5), plain("metal", (.62, .64, .68), .25, 1), .034)); add(slab((.70, .02, 1.46), plain("black glass", (.004, .004, .006), .06), .009, (0, -.030, 0)))
+    add(slab((.65, .006, 1.36), plain("screen", (.34, .39, .46), .3), .002, (0, -.040, 0))); blue, grey = plain("mine", (.01, .10, .55), .4), plain("yours", (.10, .13, .18), .4)
+    if chat:
+        for z, wide, side in ((.48, .36, -1), (.33, .46, -1), (.13, .34, 1), (-.03, .42, 1), (-.22, .48, -1), (-.37, .30, -1), (-.55, .38, 1)): add(slab((wide, .006, .105), grey if side < 0 else blue, .0029, (side * (.60 - wide) / 2, -.045, z)))
+    else:
+        tones = [(.85, .10, .16), (.95, .50, .05), (.10, .45, .80), (.10, .60, .32), (.50, .16, .66), (.95, .72, .10)]
+        for i in range(12): add(slab((.18, .006, .24), plain(f"tile{i % 6}", tones[i % 6], .4), .0029, ((i % 3 - 1) * .205, -.045, .48 - (i // 3) * .32)))
+    return b
+
+def thing_phone(x, y, k):
+    top = rock(x, y, 6.4, k, .3); z = top(-.3); h = put(telephone("phone"), (x - .3 * k, y), z, 5.0 * k, -.12, tilt=(-.07, 0), sink=.25 * k)
+    put("medical_box", (x + 1.85 * k, y - 1.0 * k), top(1.85, -1.0), 2.1 * k, -.35, None, tilt=(1.15, 0)); return h, .034
+def thing_desk(x, y, k):
+    z, at = stage(x, y, 6.2, 3.8, .12, k); t = put("metal_office_desk", at(0, .5), z, 2.15 * k, .12); put("classic_laptop", at(-.35, .3), t, 1.5 * k, .05, None); h = put("desk_lamp_arm_01", at(1.35, .6), t, 1.75 * k, 2.6)
+    put("SchoolChair_01", at(.3, -1.25), z, 2.3 * k, .55); return h, .036
+def thing_gate(x, y, k):
+    top = rock(x, y, 7.2, k, 1.9); z = min(top(-1.7), top(1.7)); h = put(repaint(clean(model("large_iron_gate", "2k")), "pale gate", .5, 6, .5, .45), (x, y), z, 4.9 * k, .10, sink=.1 * k); put(telephone("net", False), (x + .1 * k, y + 1.0 * k), z, 4.1 * k, .05)
+    put("football", (x - 1.5 * k, y - 1.3 * k), top(-1.5, -1.3), .95 * k, 0, part="football_inflated"); put("rubber_duck_toy", (x + 1.3 * k, y - 1.4 * k), top(1.3, -1.4), 1.25 * k, -.5); return h, .036
+def thing_bench(x, y, k):
+    z, at = stage(x, y, 6.0, 3.6, -.1, k); h = put("painted_wooden_bench", at(-.3, .5), z, 3.4 * k, -.1); put("rubber_boots", at(2.25, -.7), z, 1.6 * k, .35); put("wicker_basket_01", at(-1.1, -1.2), z, 1.5 * k, .25, None); return h, .035
+def shirt():
+    """A plain shirt on a hanger, two metres wide: two curved sheets with a few folds."""
+    line = [(-.17, .0), (-.10, -.06), (0, -.085), (.10, -.06), (.17, .0), (.42, -.10), (.80, -.42), (.60, -.60), (.43, -.47), (.43, -1.30), (-.43, -1.30), (-.43, -.47), (-.60, -.60), (-.80, -.42), (-.42, -.10)]
+    from mathutils.geometry import tessellate_polygon, delaunay_2d_cdt
+    n = len(line); edge = [Vector(a).lerp(Vector(b), t) for a, b in zip(line, line[1:] + line[:1]) for t in np.linspace(0, 1, 12, endpoint=False)]; g = [Vector((u, v)) for u in np.arange(-.8, .81, .035) for v in np.arange(-1.3, .01, .035)]
+    v, _, f, *_ = delaunay_2d_cdt(edge + g, [(i, (i + 1) % len(edge)) for i in range(len(edge))], [], 1, 1e-5); v = np.array([tuple(q) for q in v]); d = np.min([np.hypot(v[:, 0] - e.x, v[:, 1] - e.y) for e in edge], 0)
+    b = bpy.data.collections.new("shirt"); cloth = plain("cloth", (.62, .045, .02), .85)
+    for side in (-1, 1):
+        fold = .030 * np.sin(v[:, 0] * 17 + 1.5 * np.sin(v[:, 1] * 3)) * np.clip(-v[:, 1] - .2, 0, 1); q = [(a * .98, side * (.02 + .16 * math.sqrt(min(1, e / .30))) + w, c) for (a, c), e, w in zip(v, d, fold)]
+        m = bpy.data.meshes.new("shirt"); m.from_pydata(q, [], [list(t) for t in f]); m.materials.append(cloth); m.shade_smooth(); b.objects.link(bpy.data.objects.new("shirt", m))
+    return b
+def thing_shirt(x, y, k):
+    z, at = stage(x, y, 6.2, 3.0, .08, k); steel, wood = plain("steel", (.70, .71, .73), .25, 1), plain("hanger", (.55, .32, .14), .5); top = z + 4.5 * k; c = math.cos(.08)
+    for u in (-2.35, 2.35):
+        rod((*at(u, 0), z), (*at(u, 0), top), .07 * k, steel); rod((*at(u, -.9), z + .08 * k), (*at(u, .9), z + .08 * k), .07 * k, steel)
+    rod((*at(-2.6, 0), top), (*at(2.6, 0), top), .07 * k, steel)
+    for u in (-1.95, -1.5, -1.05, 1.15, 1.6, 2.0):  # Empty hangers wait for somebody to order.
+        px, py = at(u, 0); q = .9 + .1 * math.sin(u * 9); dx, dy = .30 * k * math.cos(q), .85 * k * math.sin(q); up = top - .42 * k; rod((px, py, top + .02 * k), (px, py, up), .022 * k, steel)
+        for e in (-1, 1): rod((px, py, up), (px + e * dx, py + e * dy, up - .36 * k), .045 * k, wood)
+        rod((px - dx, py - dy, up - .36 * k), (px + dx, py + dy, up - .36 * k), .032 * k, wood)
+    px, py = at(.05, 0); rod((px, py, top), (px, py, top - .45 * k), .025 * k, steel); place(shirt(), (px, py, top - .42 * k), .12, 2.1 * k); return top, .037
+def flame(x, y, z, h):
+    """Tongues of fire: thin, bright and a little crooked."""
+    m = bpy.data.materials.get("fire") or plain("fire", (1, .42, .09), .5); r = np.random.default_rng(4)
+    for i in range(9):
+        a, q = r.uniform(0, math.tau), r.uniform(0, .26) * h; f = h * r.uniform(.5, 1) * (1 - q / h); lean = r.normal(0, .12, 2); n = 14; v, fs = [], []
+        for j in range(n):
+            t = j / (n - 1); w = .17 * h * math.sin(math.pi * min(1, t * .8 + .2)) ** 1.2 * (1 - t) ** .6 + .004; bx, by = lean * t * h + .05 * h * np.array([math.sin(t * 6 + i), math.cos(t * 5 + i)]) * t
+            v += [(bx + w * math.cos(b), by + w * math.sin(b), f * t) for b in np.linspace(0, math.tau, 10, endpoint=False)]
+        for j in range(n - 1): fs += [(j * 10 + b, j * 10 + (b + 1) % 10, (j + 1) * 10 + (b + 1) % 10, (j + 1) * 10 + b) for b in range(10)]
+        me = bpy.data.meshes.new("fire"); me.from_pydata(v, [], fs); me.shade_smooth(); me.materials.append(m); o = bpy.data.objects.new("fire", me); o.location = (x + q * math.cos(a), y + q * math.sin(a), z); o.visible_shadow = False; bpy.context.scene.collection.objects.link(o)
+FIRE = []
+def thing_fire(x, y, k):
+    z, at = stage(x, y, 7.0, 5.0, .05, k); t = put("stone_fire_pit", at(0, 0), z, .78 * k, .2); flame(*at(0, 0), z + .45 * k, 1.9 * k); FIRE.append(light("POINT", (*at(0, -.1), z + 1.5 * k), 45 * k * k, (1, .46, .16), radius=.5 * k))
+    for b, u, v, size, a in (("painted_wooden_chair_01", -2.35, .5, 2.7, 1.25), ("painted_wooden_chair_01", 2.35, .6, 2.7, -1.25), ("wooden_stool_01", -1.55, -1.55, 1.35, .4), ("wooden_stool_01", 1.6, -1.5, 1.35, 1.0), ("painted_wooden_chair_01", .1, 1.9, 2.7, 0.0)): put(repaint(clean(model(b, "2k")), b + " dim", .5, .32, 1.1) if "chair" in b else b, at(u, v), z, size * k, a)
+    return z + 2.9 * k, .040
+def thing_ukulele(x, y, k):
+    z, at = stage(x, y, 6.0, 3.6, -.12, k); b = clean(model("Ukulele_01", "2k")); lo, hi = bounds(b); long = int(np.argmax(hi - lo)); print("ukulele", (hi - lo).round(2), flush=True)
+    h = put(b, at(-.9, .6), z, 4.9 * k, -.1) if long == 2 else put(b, at(-.9, .6), z, 4.9 * k, 0, None)
+    put("football", at(1.1, -.7), z, 1.35 * k, .4, part="football_inflated"); t = put("wooden_stool_01", at(1.75, .9), z, 1.5 * k, .2); put("chess_set", at(1.75, .9), t, 1.7 * k, .5, None); return h, .035
+def thing_rocker(x, y, k):
+    z, at = stage(x, y, 6.6, 3.8, .06, k); h = put("Rockingchair_01", at(-1.35, .2), z, 3.5 * k, .55); put("GreenChair_01", at(1.65, .3), z, 3.3 * k, -.55); t = put("wooden_stool_01", at(.2, -.6), z, 1.25 * k, .3); put("tea_set_01", at(.2, -.6), t, 1.15 * k, .4, None)
+    put("vintage_crutches_01", at(-2.75, .5), z, 3.0 * k, .5, tilt=(-.1, .12)); return h, .038
+THINGS = {"phone": thing_phone, "desk": thing_desk, "gate": thing_gate, "bench": thing_bench, "shirt": thing_shirt, "fire": thing_fire, "ukulele": thing_ukulele, "rocker": thing_rocker}
+SEEN = {}
+
 def sheet(out, names):
     """All layers on one page, to look at."""
     from PIL import Image
@@ -232,10 +330,19 @@ def shoot_shape(out):
     return a
 
 # ---------- Where things are ----------
-# Every one of these is a slot. The data decides which future stands there, so none of them means one future.
+# Every prediction has a thing of its own, which shows what its text talks about. Its level says where that thing stands, so
+# this script reads the newest data. When a level changes, the page still shows the right light, and a new render moves the thing.
 # x is where it shows in the picture, d is how far from us, and top is how high it stands, for the words above it.
-NEAR = {"buoy": (.262, 60, 6.2), "pinnace": (.375, 118, 21), "pier": (.215, 84, 3.4), "stack": (.318, 96, 9), "barrels": (.305, 45, 1.9), "bell": (.455, 86, 6)}
-EDGE = {"ship": (.505, 172, 23), "chest": (.405, 34, 1.6), "teeth": (.60, 108, 7), "mark": (.572, 58, 5.2), "ring": (.487, 29, 1.2), "wreck": (.64, 74, 3)}
+LIT = [f for f in json.loads((HERE.parents[1] / "dist/data/lenses/futures-cone.json").read_text())["futures"] if f["zone"] != "dark"]
+
+def slots():
+    """One row near us and one farther away. The highest level gets the place nearest to the lamp, and no fact means farther out."""
+    n = len(LIT); light = sum(f["zone"] == "light" for f in LIT); xs = [.232 + (.634 - .232) * i / max(1, n - 1) for i in range(n)]; out = {}
+    at = [(round(x, 3), 57 if i % 2 == 0 else 88) for i, x in enumerate(xs)]; near = lambda p: math.dist(spot(*p), LAMP_AT)
+    for part, zone in ((at[:light], "light"), (at[light:], "edge")):
+        for f, p in zip([f for f in LIT if f["zone"] == zone], sorted(part, key=near)): out[f["thing"]] = (*p, zone)
+    return out
+
 DARK = {"bed": (.706, 21, 2.2), "whale": (.757, 80, 13.5), "clock": (.815, 28, 3.3), "moon": (.876, 210, 24), "tree": (.952, 60, 8.8)}
 
 def build():
@@ -245,25 +352,11 @@ def build():
     place(boulder, (X + 1, Y + 1, -1.3), .4, (7.6, 6.8, 5.6)); place(jag, (X + 2, Y - 7, -1.0), .1, 2.3); place(jag, (X - 14, Y + 2, -1.0), 2.0, 2.6); place(jag, (X + 15, Y + 1, -1.7), 3.3, 2.0); place(teeth, (X - 4, Y - 6, -.6), 1.1, 1.9)
     G["lens"], G["window"] = lighthouse(LAMP_AT, 1.7)
 
-    # In the reach of the lamp, near it.
-    buoy = model("ocean_buoy", "2k"); at = lambda t: t[:2]
-    afloat(buoy, *at(NEAR["buoy"]), .5, 2.3, .1, (.05, -.09)); afloat(repaint(buoy, "green buoy", .86, .8, .8), *at(NEAR["bell"]), 2.2, 2.3, .1, (-.06, .07))
-    afloat(clean(model("ship_pinnace", "2k")), *at(NEAR["pinnace"]), 2.45, .52)
-    x, y = spot(*at(NEAR["pier"]))
-    for k, part in enumerate(("section_05", "section_03", "section_02", "section_04")): place(model("modular_wooden_pier", "2k", part), (x - 3.4 * k * .9, y + 3.4 * k * .43, -.9), math.radians(64), 1.0)
-    x, y = spot(*at(NEAR["stack"])); place(teeth, (x, y, -1.6), 2.3, (1.25, 1.25, 8.0)); place(teeth, (x + 3.5, y + 1, -1.4), .4, (.9, .9, 4.6)); place(jag, (x - 1, y - 3, -.9), .5, 1.3)
-    x, y = spot(*at(NEAR["barrels"])); barrel = model("wine_barrel_01", "1k")
-    for dx, dy, t, tilt in ((0, 0, .3, 1.35), (1.25, .5, 1.7, 1.5), (.5, 1.5, 2.6, .5)): place(barrel, (x + dx, y + dy, float(sea(x, y)) - .22), t, 1.5, (tilt, 0))
-
-    # As far as the lamp reaches.
-    afloat(clean(model("dutch_ship_medium", "2k")), *at(EDGE["ship"]), -1.05, 1.0)
-    x, y, z = raft(*at(EDGE["chest"]), 2.6, 2.2, .35); place(model("treasure_chest", "1k"), (x, y, z), .5, 1.35)
-    x, y = spot(*at(EDGE["teeth"])); place(teeth, (x, y, -.7), 2.7, 3.0); place(jag, (x + 6, y + 6, -1.2), .4, 2.0)
-    x, y = spot(*at(EDGE["mark"])); pole = model("modular_wooden_pier", "2k", "poles"); place(pole, (x, y, .2), .4, 1.5); place(model("lifebuoy", "1k"), (x + .05, y - .75, 3.0), .1, 1.2)
-    x, y = spot(*at(EDGE["ring"])); place(model("lifebuoy", "1k"), (x, y, float(sea(x, y)) + .08), .9, 2.0, (1.32, .1))
-    x, y = spot(*at(EDGE["wreck"])); place(model("dead_tree_trunk_02", "1k"), (x, y, -.4), .9, 2.2)
+    global SEEN
+    SEEN = {k: (x, d, *THINGS[k](*spot(x, d), d / 57), zone) for k, (x, d, zone) in slots().items()}
 
     # Where the lamp never shines.
+    at = lambda t: t[:2]; buoy = model("ocean_buoy", "2k")
     x, y, z = raft(*at(DARK["bed"]), 3.5, 2.4, -.25); place(model("vintage_day_bed", "2k"), (x - .25, y + .3, z), -.25, 1.42)
     G["bed"] = [lantern(x + 1.05, y - .95, z, 60, 1.2), light("POINT", (x - 1.6, y - 3.2, 1.7), 26, (1, .66, .36), radius=.5)]
     x, y = spot(*at(DARK["whale"])); whale = biggest(model("bronze_whale_statue", "2k"), "whale"); wet = alive(repaint(whale, "wet whale", .5, 1.5, .3)); place(wet, (x, y, 1.5), -1.15, 11.5, (.06, -.1))
@@ -348,20 +441,22 @@ def pack_all(out):
         x, d, top = t; X, Y = spot(x, d); y = lambda z: HORIZON - (z - EYE[2]) / d * ASPECT / (2 * HALF)
         return {"x": x, "top": round(y(top), 4), "foot": round(y(0), 4), "at": [round(X, 2), round(Y, 2)]}
     (HERE / "place/place.json").write_text(json.dumps({"white": white, "aspect": ASPECT, "half": round(HALF, 5), "horizon": HORIZON, "eye": EYE[2], "lamp": [round(x, 3) for x in LAMP], "az": AZ, "far": FAR, "near": CLOSE,
-        "light": {k: seen(v) for k, v in NEAR.items()}, "edge": {k: seen(v) for k, v in EDGE.items()}, "dark": {k: seen(v) for k, v in DARK.items()}}, indent=2) + "\n")
+        **{z: {k: {**seen(v[:3]), "half": v[3]} for k, v in json.loads((out / "seen.json").read_text()).items() if v[4] == z} for z in ("light", "edge")}, "dark": {k: seen(v) for k, v in DARK.items()}}, indent=2) + "\n")
     print(sum(f.stat().st_size for f in HERE.joinpath("place").iterdir()) // 1000, "KB")
 
 if __name__ == "__main__":
     out, w, h, samples = Path(sys.argv[1]), *map(int, sys.argv[2:5]); what = sys.argv[5] if len(sys.argv) > 5 else "look"; out.mkdir(parents=True, exist_ok=True)
     if what == "pack": pack_all(out); sys.exit()
-    s = start(w, h, max(1, samples)); G = build()
+    s = start(w, h, max(1, samples)); G = build(); (out / "seen.json").write_text(json.dumps({k: [float(x) if not isinstance(x, str) else x for x in v] for k, v in SEEN.items()}))
     c = camera(EYE, (0, 100, EYE[2]), LENS); c.data.shift_y = (HORIZON - .5) / ASPECT
     lamp = light("POINT", LAMP, 90000, (1, .86, .66), radius=.45); lamp.visible_glossy = False
+    # Light that the wet air sends back from our side. Only what stands in the beam gets it, because the page cuts it out too.
+    fill = light("SUN", (0, 0, 50), .95, (1, .88, .72), look=(14, 70, 22), radius=.5); fill.visible_glossy = False
     near = light("POINT", LAMP, 700, (1, .72, .42), radius=.6)
     sun = light("SUN", (0, 0, 50), 2.5, look=(40, 60, 0), radius=.1)
     # What the eyes find once they are used to the dark: a little light from the whole sky, from behind us.
     stars = light("SUN", (0, 0, 50), .16, (.62, .76, 1), look=(38, 60, 16), radius=.9); stars.visible_glossy = False
-    layers = {"lamp": ([lamp], {}), "room": ([near], {G["lens"]: 60, G["window"]: 6}), "sky": (["sky"], {}), "moon": ([G["moonlight"], stars, *G["whale"]], {G["moon"]: 3}), "glow": ([*G["bed"], *G["clock"], *G["tree"]], {bpy.data.materials["flame"]: 24}), "work": (["sky", sun], {})}
+    layers = {"lamp": ([lamp, fill, *FIRE], {m: 1.7 for m in bpy.data.materials if m.name == "fire"}), "room": ([near], {G["lens"]: 60, G["window"]: 6}), "sky": (["sky"], {}), "moon": ([G["moonlight"], stars, *G["whale"]], {G["moon"]: 3}), "glow": ([*G["bed"], *G["clock"], *G["tree"]], {bpy.data.materials["flame"]: 24}), "work": (["sky", sun], {})}
     for name in ([k for k in layers if k != "work"] + ["map", "shape"] if what == "look" else what.split("+")):
         if name == "shape": shoot_shape(out); continue
         if name == "map": shoot_map(out); continue

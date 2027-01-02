@@ -286,14 +286,14 @@ function all(): void {
 
 const eye: [number, number] = [0, 0];
 const eyeTo: [number, number] = [0, 0];
-/** Each future has an evening of its own. The lamps say the same in all of them. */
-const DUSKS: [number, number, number][] = [
+/** Each future has a morning of its own. The lamps say the same in all of them. */
+const MORNINGS: [number, number, number][] = [
   [1, 1, 1],
-  [0.84, 0.97, 1.16],
-  [1.05, 0.97, 1.05],
-  [0.92, 1.03, 1.02],
+  [0.95, 1, 1.07],
+  [1.06, 1, 0.96],
+  [0.98, 1.03, 1],
 ];
-const dusk: [number, number, number] = [1, 1, 1];
+const dawn: [number, number, number] = [1, 1, 1];
 
 function lights(): { lamps: Light[]; no: Light } {
   const way = data.roads[chosen];
@@ -342,10 +342,10 @@ function frame(at: number): void {
   for (const i of [0, 1] as const)
     eye[i] +=
       ((still.matches ? 0 : eyeTo[i]) - eye[i]) * (1 - Math.exp(-dt * 3));
-  const evening = DUSKS[chosen % DUSKS.length] ?? [1, 1, 1];
+  const morning = MORNINGS[chosen % MORNINGS.length] ?? [1, 1, 1];
   for (const i of [0, 1, 2] as const)
-    dusk[i] +=
-      (evening[i] - dusk[i]) * (still.matches ? 1 : 1 - Math.exp(-dt * 1.5));
+    dawn[i] +=
+      (morning[i] - dawn[i]) * (still.matches ? 1 : 1 - Math.exp(-dt * 1.5));
   const list = stops();
   drawn = long
     ? stroll(
@@ -360,7 +360,7 @@ function frame(at: number): void {
     layers: drawn,
     way: chosen,
     eye,
-    dusk,
+    dawn,
     time: t,
     still: still.matches,
   });
