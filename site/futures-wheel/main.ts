@@ -341,10 +341,16 @@ function floaters(): void {
         ),
     );
     const fresh = spot.parent && !spot.open && pond.busyUntil() > t;
+    // On the first view, a name comes up with its stone.
+    const drop = view.at === "home" ? fell + 0.5 + i * 0.24 : 0;
     return {
       spot,
       node,
-      from: still.matches ? 0 : fresh ? t + 0.9 + i * 0.2 : t + 0.1,
+      from: still.matches
+        ? 0
+        : fresh
+          ? t + 0.9 + i * 0.2
+          : Math.max(drop, t + 0.1),
     };
   });
   meeting =
@@ -962,10 +968,10 @@ function frame(): void {
   float(t);
 }
 
+start = performance.now();
 size();
 cam = target();
 draw();
-start = performance.now();
 const asked = location.hash.slice(1);
 if (wheel.stones.some((s) => s.id === asked)) choose(asked);
 frame();
