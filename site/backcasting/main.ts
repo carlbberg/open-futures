@@ -3,6 +3,7 @@ import "./style.css";
 import { face, type Icon } from "../shared/options";
 import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
+import { reached } from "../shared/count";
 import { guide } from "../shared/guide";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { data, type Light } from "./data";
@@ -100,7 +101,8 @@ const acts: Acts = {
     if (watched) said.textContent = WORDS[lang].chosen;
   },
   home() {
-    if (stop !== null && stop < stops().length - 2) move(stops().length - 1);
+    if (stop !== null && stop < stops().length - 2)
+      move(stops().length - 1, false);
     stop = null;
     watched = null;
     show(true);
@@ -108,9 +110,18 @@ const acts: Acts = {
 };
 /** How many steps in one go are still small steps. */
 const NEAR = 1.3;
-function move(to: number): void {
+const PLACES = {
+  end: "future",
+  sign: "lamp",
+  against: "warning",
+  today: "today",
+} as const;
+/** Who goes home is only led past today, so that isn't a step of theirs. */
+function move(to: number, theirs = true): void {
   const last = stops().length - 1;
   stop = Math.min(last, Math.max(0, to));
+  if (theirs)
+    reached(PLACES[stops()[stop]?.at ?? "today"], `${chosen} ${stop}`);
   const steps = Math.abs(stop - s);
   if (road && drawn.length > 0 && !still.matches && (long || steps > NEAR)) {
     const from = poseFrom(world(road), drawn);

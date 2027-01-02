@@ -502,3 +502,4 @@ draw();
 size();
 frame();
 setTimeout(() => void fill(), still.matches ? 0 : 120);
+if (!glass) arrived();

@@ -3,6 +3,7 @@ import "./style.css";
 import { face } from "../shared/options";
 import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
+import { reached } from "../shared/count";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { guide } from "../shared/guide";
 import { Plate } from "../shared/plate";
@@ -403,6 +404,7 @@ function choose(h: Horizon, i: number, quiet = false): void {
   const item = part?.[h][i];
   if (!item) return;
   begun = true;
+  reached("light read", `${part?.name.en ?? ""} ${h} ${i}`);
   open = { h, i };
   panel.className = h;
   panel.replaceChildren(
@@ -443,6 +445,8 @@ function travel(to: number, tell = true): void {
   // A card belongs to its time, and goes when that is over.
   if (open && horizonAt(goal) !== open.h) close();
   if (goal > 0.3) begun = true;
+  const there = horizonAt(goal);
+  if (there !== "first") reached(`${there} horizon`);
   if (tell) range.value = String(Math.round(goal));
   range.setAttribute(
     "aria-valuetext",

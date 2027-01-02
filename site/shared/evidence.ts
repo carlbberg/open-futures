@@ -80,6 +80,7 @@ const en = {
   broken: "Imagined by us",
   sure: "Nothing here is certain.",
   behind: "About the method",
+  privacy: "Privacy",
   /** Whose words a card holds, in one or two words next to its line. */
   brief: { known: "Prediction", ours: "Imagined" },
   lines:
@@ -132,6 +133,7 @@ const pt: typeof en = {
   broken: "Imaginado por nós",
   sure: "Nada aqui é certo.",
   behind: "Sobre o método",
+  privacy: "Privacidade (em inglês)",
   brief: { known: "Previsão", ours: "Imaginado" },
   lines:
     "Linha cheia: previsão dos nossos registros. Linha tracejada: imaginado por nós. Nada aqui é certo.",

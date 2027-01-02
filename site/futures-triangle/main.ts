@@ -3,6 +3,7 @@ import "./style.css";
 import { face, type Icon } from "../shared/options";
 import { arrived as pageArrived } from "../shared/arrive";
 import { el } from "../shared/dom";
+import { reached } from "../shared/count";
 import { guide } from "../shared/guide";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { triangle } from "./data";
@@ -238,6 +239,7 @@ function show(): void {
 const acts: Acts = {
   tab: (t) => {
     tab = t;
+    if (t !== "prediction") reached("rope", `${question?.id ?? ""} ${t}`);
     show();
     panel.scrollTop = 0;
     // A small screen shows the words of the rope first, and not the question again.
@@ -300,6 +302,8 @@ function arrived(): void {
   errand = null;
   if (question) left.set(question.id, { ...ropes.ring });
   at = placeOf(ropes.ring, at);
+  // Only that it was pulled. Where to is nobody's business.
+  if (at.at !== "middle") reached("ring", question?.id);
   sayPlace();
 }
 /** A rope that somebody chose is pulled a little, so it is clear which one it is. */

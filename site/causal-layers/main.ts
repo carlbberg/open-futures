@@ -3,6 +3,7 @@ import "./style.css";
 import { face, type Icon } from "../shared/options";
 import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
+import { reached } from "../shared/count";
 import { guide } from "../shared/guide";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { layers, type Dive } from "./data";
@@ -113,8 +114,18 @@ canvas.addEventListener("webglcontextrestored", () => {
 // ---------- Going up and down ----------
 
 /** The part of the panel that scrolls. The buttons below it always stay in sight. */
-const words = (): Element => panel.firstElementChild ?? panel;
+const words = (): Element => panel.querySelector(".words") ?? panel;
+const DEPTHS = ["surface", "systems", "ways of seeing", "story"] as const;
 function show(focus = true): void {
+  if (dive)
+    reached(
+      other
+        ? goal
+          ? "other story"
+          : "new headline"
+        : (DEPTHS[goal] ?? "story"),
+      `${dive.id} ${String(goal)}`,
+    );
   draw();
   words().scrollTop = 0;
   if (!focus) return;

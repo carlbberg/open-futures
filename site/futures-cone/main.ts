@@ -1,6 +1,7 @@
 import "./style.css";
 import { face, type Icon } from "../shared/options";
 import { el } from "../shared/dom";
+import { reached } from "../shared/count";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { guide } from "../shared/guide";
 import { Plate } from "../shared/plate";
@@ -118,6 +119,7 @@ function show(id: string | null, focus = true): void {
   const p = by(id);
   if (p) {
     alone = false;
+    reached(`future: ${p.future.zone}`, p.future.id);
     if ((p.future.zone === "dark") !== past) turn(p.future.zone === "dark");
     if (p.future.zone !== "dark") found.add(p.future.id);
     setPan(p.slot.x);
@@ -133,6 +135,7 @@ function show(id: string | null, focus = true): void {
 function turn(off: boolean): void {
   past = off;
   alone = false;
+  if (off) reached("light off");
   setPan(off ? 1 : 0.35);
   if (!off) {
     hand.x = 0.42;
@@ -659,6 +662,7 @@ function hang(): void {
     foundBefore = found.size;
     if (!alone && !document.body.classList.contains("moved")) {
       document.body.classList.add("moved");
+      reached("light moved");
       measure = true;
     }
     const n = document.getElementById("found");
