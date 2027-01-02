@@ -31,6 +31,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[Most UK universities still used online exams from home in 2024](<https://www.timeshighereducation.com/news/ban-all-remote-unsupervised-tests-immediately-urges-report>)**\
   Times Higher Education (earns money from subscriptions, adverts and services to universities), 2026-08-18. Researchers asked 120 universities for the facts under freedom of information law. 78% relied on remote online exams for marks that count. Only 10% watched students online in all of them.\
   _In the source:_ "with 78 per cent of them relying on online, remote exams for summative assessment"\
+  _Checked by:_ two AIs\
   _Why it's here:_ Most universities in one rich country still gave marks for tests done from home.
 
 ## Adds context, but doesn't count
@@ -64,6 +65,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-27.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 6 source records. Last looked at on 2026-12-27.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/tests-in-person-for-diplomas.json)

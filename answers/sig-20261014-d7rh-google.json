@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261014-d7rh-google",
+  "signal": "sig-20261014-d7rh",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2027-01-02",
+  "of": "22de6fd7042f",
+  "shows": "Agencia Senado reports that Brazil's Senate approved PEC 221/2019 in both rounds by 75 votes to 1, sending it to promulgation after Chamber approval in May. It ends the 6x1 schedule, guarantees two paid rest days weekly without pay cuts, and reduces maximum weekly hours from 44 to 40, with progressive implementation and sector regulation still to come; opposition senators noted reservations and competing proposals like PEC 12/2026.",
+  "predictions": [{ "id": "shorter-week", "effect": "supports" }],
+  "agrees": false,
+  "why": "The figures (44 to 40 hours, two days off, same pay, 75 votes to 1, October 14, 2026) match the Agencia Senado page, though the summary leaves out that some changes phase in progressively and that opposition senators floated competing proposals. The link shorter-week is marked context because it does not reach 35 hours, but 35 is only in our test; cutting the legal maximum from 44 to 40 hours directly supports shorter-week. work-shared-by-law:context is fair."
+}

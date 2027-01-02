@@ -36,6 +36,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[AI programs failed to finish two real research projects alone](<https://arxiv.org/abs/2607.27191>)**\
   arXiv (a free archive of papers that other researchers haven't always checked), 2026-07-29. Researchers gave AI programs the main question of two unpublished papers, six days and a lot of computer time. The programs did all the technical work. They made little progress on the questions, and the original authors rejected both papers. The test is small, and the authors knew that AI wrote the papers.\
   _In the source:_ "could not make substantial progress towards answering the research questions"\
+  _Checked by:_ two AIs\
   _Why it's here:_ AI did the technical part of the research, but not the thinking part.
 
 ## How we would check this
@@ -62,6 +63,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 5 source records. Last looked at on 2026-12-29.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 2 of 5 source records. Last looked at on 2026-12-29.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/ai-does-ai-research.json)

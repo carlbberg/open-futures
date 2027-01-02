@@ -1,0 +1,15 @@
+{
+  "id": "sig-20260812-k4tx-google",
+  "signal": "sig-20260812-k4tx",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2027-01-02",
+  "of": "1861ca139323",
+  "shows": "A revised Stanford Digital Economy Lab summary of ADP payroll data through June 2026 finds no widespread economy-wide job displacement linked to AI and no comparable gap for experienced workers. Employment for workers aged 22 to 25 in highly AI-exposed occupations sits about 19 percent below less-exposed peers (11 percent fall versus 10 percent growth), mainly from reduced hiring, though the authors stress these are descriptive patterns, not causal estimates, with caveats on education controls and survey benchmarks.",
+  "predictions": [
+    { "id": "fewer-first-jobs", "effect": "supports" },
+    { "id": "fewer-jobs-overall", "effect": "weakens" }
+  ],
+  "agrees": true,
+  "why": "Compared the 19 percent gap, ages 22 to 25, absence of widespread economy-wide displacement, no comparable gap for experienced workers, and the non-causal framing; all match the August 12, 2026 Stanford page (ADP data through June 2026). Left out that the gap grew from 15 percent, reflects reduced hiring (down 11 percent versus up 10 percent), shrinks with education controls, and is larger than national survey benchmarks; the summary already frames it as descriptive rather than causal. Link fewer-first-jobs:supports and experts-run-short:context are fair; fewer-jobs-overall:weakens could also be linked."
+}

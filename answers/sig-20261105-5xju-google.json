@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261105-5xju-google",
+  "signal": "sig-20261105-5xju",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2027-01-02",
+  "of": "4dda73f774ce",
+  "shows": "This November 2026 commentary in Medical Devices proposes a clinical connectivity dependency profile and produces no new dataset. As background, it cites Tully et al. 2025 showing that after the July 2024 CrowdStrike update, 759 (34.0 percent) of 2232 US hospitals stopped responding to internet scanning and 239 (21.8 percent) of 1098 affected network services were directly patient-facing, while warning that the study did not measure failure of individual connected medical devices.",
+  "predictions": [{ "id": "one-fault-many-hospitals", "effect": "supports" }],
+  "agrees": true,
+  "why": "Compared the July 19, 2024 date, faulty CrowdStrike update, 759 of 2,232 US hospitals stopping responding to internet scanning, and patient-monitoring outages among 239 directly patient-facing network services; all match the November 5, 2026 commentary. Left out that the page is a secondary commentary citing Tully et al. 2025 (already noted in date_note) and did not measure individual connected medical device failure, which matches our wording about online services. Link one-fault-many-hospitals:supports is fair."
+}

@@ -17,6 +17,7 @@ We haven't found anyone else who predicts it.
 - **[One faulty update hit services at a third of US hospitals studied](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13747825/>)**\
   Dove Medical Press (commercial publisher. Authors pay to publish), 2026-11-05. On 19 July 2024, a security company sent out a bad update. Researchers saw 759 of 2,232 hospitals lose at least one online service. Some of those services watched over patients.\
   _In the source:_ "759 (34.0%) of 2232 hospitals in the United States stopped responding to internet scanning"\
+  _Checked by:_ two AIs\
   _Why it's here:_ One company's mistake reached hundreds of hospitals on the same day.
 - **[Three firms hold 61% of the world cloud market](<https://www.srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion>)**\
   Synergy Research Group, part of TechInsights (sells market data. We have not seen its full method), 2026-10-29. Synergy puts Amazon at 26%, Microsoft at 19% and Google at 16% of what companies spent on cloud infrastructure in the third quarter of 2026. Smaller firms that rent out AI computers are growing fast.\
@@ -55,6 +56,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 3 source records. Last looked at on 2026-12-26.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/one-fault-many-hospitals.json)

@@ -1,0 +1,14 @@
+{
+  "id": "sig-20261029-d4cu-google",
+  "signal": "sig-20261029-d4cu",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2027-01-02",
+  "of": "40326ea495e1",
+  "shows": "Synergy Research Group reports that Q3 2026 cloud infrastructure revenues jumped 55 percent year over year to 167.7 billion dollars (around 168 billion dollars), with AI-specific services around one third of the market. Amazon, Microsoft, and Google held 26, 19, and 16 percent worldwide market share respectively, while rapidly growing neoclouds and AI labs are eroding the share of many established providers.",
+  "predictions": [
+    { "id": "largest-companies-get-larger", "effect": "context" }
+  ],
+  "agrees": false,
+  "why": "The Q3 2026 shares (Amazon 26 percent, Microsoft 19 percent, Google 16 percent) match the October 29, 2026 Synergy release, though the summary leaves out that neoclouds are eroding established providers' share rather than only growing. The link one-fault-many-hospitals:supports is wrong because the page reports cloud spending and says nothing about hospitals or faults; it is context at most. three-companies-health-records:context is fair."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "sig-20260818-v7kx-google",
+  "signal": "sig-20260818-v7kx",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2027-01-02",
+  "of": "1b3c7411c10d",
+  "shows": "Times Higher Education reports on a Policy Exchange think tank study urging UK universities to end unsupervised remote exams immediately. Based on 2024 FOI requests to 120 UK universities, 78 percent relied on online remote exams for summative assessment, only 10 percent used online invigilation for all such tests, and 70 percent planned to continue using unsupervised online exams.",
+  "predictions": [
+    { "id": "tests-in-person-for-diplomas", "effect": "weakens" }
+  ],
+  "agrees": true,
+  "why": "Compared the 120 UK universities, 2024 FOI timing, 78 percent using remote online exams for summative assessment, and 10 percent using online invigilation for all such tests; all match the August 18, 2026 article. Left out that Policy Exchange is a think tank urging an immediate ban, that 70 percent plan to continue unsupervised online exams, and that about a third of policies omit generative AI; none changes the direction. Link tests-in-person-for-diplomas:weakens is fair."
+}
