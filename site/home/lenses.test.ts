@@ -9,7 +9,9 @@ const LANGS = ["en", "pt-BR"] as const;
 
 describe("the index", () => {
   it("opens every lens that is built", () => {
-    for (const id of readdirSync(from("../../lenses"))) {
+    for (const { name: id } of readdirSync(from("../../lenses"), {
+      withFileTypes: true,
+    }).filter((d) => d.isDirectory())) {
       const lens = LENSES.find((l) => l.id === id);
       expect(lens?.href, `${id} has no way in`).toBe(`./${id}/`);
       expect(existsSync(from(`../${id}/index.html`))).toBe(true);
@@ -23,9 +25,7 @@ describe("the index", () => {
   });
 
   it("has a world for each one, and each only once", () => {
-    expect(LENSES.map((l) => l.id).sort()).toEqual(
-      ["futures-wheel", ...Object.keys(PHOTOS)].sort(),
-    );
+    expect(LENSES.map((l) => l.id).sort()).toEqual(Object.keys(PHOTOS).sort());
   });
 
   it("asks one question each, in sentences of at most 18 words", () => {

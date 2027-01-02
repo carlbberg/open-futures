@@ -29,18 +29,8 @@ export interface Put {
 /** Where the beam meets the water, as seen from the lamp: which way in radians, and how far in metres. */
 export type Aim = readonly [way: number, far: number];
 
-/** The things that a future takes first, so that a few of them spread over the whole sea. */
-const FIRST: Record<Exclude<Zone, "dark">, string[]> = {
-  light: ["pinnace", "buoy", "bell", "stack", "pier", "barrels"],
-  edge: ["ship", "chest", "mark", "wreck", "ring", "teeth"],
-};
-/** How far the wide things reach to each side of their middle, as they show in the picture. */
+/** How far the wide things in the dark reach to each side of their middle, as they show in the picture. */
 const SIZE: Record<string, { half: number; low?: number }> = {
-  pinnace: { half: 0.045 },
-  stack: { half: 0.045 },
-  ship: { half: 0.055 },
-  teeth: { half: 0.05 },
-  chest: { half: 0.04 },
   bed: { half: 0.062 },
   whale: { half: 0.06, low: 0.54 },
   moon: { half: 0.047 },
@@ -76,30 +66,16 @@ export const aimAt = (s: Scene, at: readonly number[]): Aim => {
   return [Math.atan2(y, x), Math.hypot(x, y)];
 };
 
-/** Gives every future a thing to stand at. The data says which part of the sea, so a new level moves it. */
+/**
+ * Finds the thing that carries each future. It shows what the text talks about, so it belongs to one future only. When a
+ * level has changed since the last render, the thing still stands where it stood, and the light on it already tells the truth.
+ */
 export function put(futures: Future[], s: Scene): Put[] {
-  const zone = (z: "light" | "edge"): Put[] => {
-    const all = futures.filter((f) => f.zone === z);
-    const free = FIRST[z].flatMap((n) => {
-      const slot = s[z][n];
-      return slot ? [{ ...slot, ...SIZE[n] }] : [];
-    });
-    const used = free.slice(0, all.length);
-    // Futures come with the highest level first, and that one gets the place nearest to the lamp.
-    used.sort((a, b) => aimAt(s, a.at)[1] - aimAt(s, b.at)[1]);
-    return all.flatMap((future, i) => {
-      const slot = used[i % used.length];
-      return slot ? [{ future, slot }] : [];
-    });
-  };
-  const dark = futures.flatMap((future) => {
-    const slot =
-      future.zone === "dark" ? s.dark[future.thing ?? ""] : undefined;
-    return slot
-      ? [{ future, slot: { ...slot, ...SIZE[future.thing ?? ""] } }]
-      : [];
+  return futures.flatMap((future) => {
+    const { thing: t, zone } = future;
+    const slot = zone === "dark" ? s.dark[t] : (s.light[t] ?? s.edge[t]);
+    return slot ? [{ future, slot: { ...slot, ...SIZE[t] } }] : [];
   });
-  return [...zone("light"), ...zone("edge"), ...dark];
 }
 
 /** The place on the water behind a point of the picture. Near the horizon it stops, because light does too. */

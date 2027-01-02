@@ -13,11 +13,14 @@
   font-display: swap;
 }
 :root {
+  --guide-paper: #07303b;
+  --guide-head: 400 23px var(--serif);
+  --guide-ink: var(--light);
   color-scheme: dark;
   --light: #f3f8f6;
   --soft: #d3e2e0;
   /* The water right in front of the eye, for the shade behind the header. */
-  --near: 6 54 66;
+  --near: 8 74 88;
   --deep: #04171f;
   /* What is lit by a lamp: whatever somebody touches. */
   --lamp: #ffd9a0;
@@ -27,13 +30,13 @@
   --swim: cubic-bezier(0.22, 0.7, 0.2, 1);
 }
 [data-layer="1"] {
-  --near: 5 44 38;
+  --near: 6 72 86;
 }
 [data-layer="2"] {
-  --near: 5 34 66;
+  --near: 6 48 104;
 }
 [data-layer="3"] {
-  --near: 3 6 11;
+  --near: 8 62 74;
 }
 * {
   box-sizing: border-box;
@@ -58,28 +61,19 @@ body {
     system-ui,
     sans-serif;
 }
-/* A shade behind the words only, so that the sun stays whole. */
-#top > * {
-  position: relative;
-}
-#top > *::before {
+/* One soft shade over the whole width, so that the words stand out and nothing looks like a stain. */
+#top::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -34px -64px -26px;
-  background: radial-gradient(
-    closest-side,
-    rgb(var(--near) / 0.84),
-    rgb(var(--near) / 0.7) 50%,
-    rgb(var(--near) / 0.2) 80%,
-    transparent
-  );
+  inset: 0 0 -34px;
+  background: linear-gradient(rgb(var(--near) / 0.62), transparent);
   pointer-events: none;
 }
 .reading #top {
   background: #0b3a44;
 }
-.reading #top > *::before {
+.reading #top::before {
   display: none;
 }
 body.reading {
@@ -225,12 +219,6 @@ button.main:hover {
   font-size: 20px;
   line-height: 1.4;
 }
-#home small {
-  color: var(--soft);
-  font-size: 14px;
-  line-height: 1.45;
-}
-
 .tag-name {
   position: fixed;
   z-index: 2;
@@ -240,7 +228,7 @@ button.main:hover {
   white-space: nowrap;
   border: 0;
   border-radius: 2px;
-  background: rgb(3 24 32 / 0.58);
+  background: rgb(var(--near) / 0.78);
   font: 400 19px/1.2 var(--serif);
   text-align: center;
   text-shadow: 0 0 10px rgb(4 23 31 / 0.6);
@@ -321,13 +309,19 @@ button.main:hover {
   gap: 16px;
   /* Room for the ring around what has the focus. */
   margin-left: -6px;
-  padding: 20px 26px 22px 6px;
+  padding: 10px 26px 22px 6px;
   overflow: hidden auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--hair) transparent;
   -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
   mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+}
+/* The way out stands above the words, so it stays while they scroll. */
+#panel > .ways {
+  position: relative;
+  flex: none;
+  margin: 0 14px 0 0;
 }
 #panel .words > * {
   flex: none;
@@ -534,15 +528,6 @@ button.word:hover {
   width: 1px;
   background: var(--hair);
 }
-/* A soft shade behind it, for when the sun stands there. */
-#line::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 -8px 0 auto;
-  width: 54px;
-  background: radial-gradient(closest-side, rgb(3 24 32 / 0.6), transparent);
-}
 #line button {
   position: relative;
   display: flex;
@@ -578,7 +563,7 @@ button.word:hover {
   opacity: 0;
   transition: opacity 0.4s;
 }
-#line .on span,
+/* The words say where somebody is. The names come for whoever looks for another layer. */
 #line:hover span,
 #line:focus-within span {
   opacity: 1;
@@ -682,23 +667,16 @@ button.word:hover {
     max-width: 21em;
     font-size: 18px;
   }
-  #home small {
-    position: relative;
-    align-self: end;
-    font-size: 13px;
-  }
-  #home small::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: -26px -60px -60px;
-    background: linear-gradient(transparent, rgb(3 30 38 / 0.74) 30px);
-  }
   .tag-name.headline {
-    font-size: clamp(23px, 6.2vw, 34px);
+    font-size: clamp(15px, 5.2vw, 30px);
   }
   .tag-name:not(.headline) {
-    font-size: 16px;
+    width: max-content;
+    max-width: 41vw;
+    padding: 7px 9px;
+    white-space: normal;
+    font-size: 15px;
+    text-wrap: balance;
   }
   #panel {
     width: 100%;
@@ -708,8 +686,11 @@ button.word:hover {
   .words {
     flex: 1 1 auto;
     gap: 12px;
-    padding-block: 10px 24px;
+    padding-block: 6px 24px;
     padding-right: 0;
+  }
+  #panel > .ways {
+    margin-right: -12px;
   }
   /* The names in the picture do the same. */
   .also,
@@ -768,9 +749,6 @@ button.word:hover {
     bottom: 14px;
     gap: 10px;
   }
-  #home small {
-    font-size: 12px;
-  }
   #panel {
     width: 48vw;
     gap: 11px;
@@ -787,9 +765,6 @@ button.word:hover {
   /* There is little room, so what it says comes before the choice. */
   #panel .words > * {
     order: 5;
-  }
-  #panel .words > .layer {
-    order: 1;
   }
   #panel .words > .tag {
     order: 2;

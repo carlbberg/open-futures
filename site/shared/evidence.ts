@@ -1,3 +1,4 @@
+import "./card.css";
 import { el, out } from "./dom";
 import type { Lang, Words } from "./lang";
 
@@ -13,6 +14,9 @@ export interface Shown {
 /** A prediction of Open Futures, as the records have it today. */
 export interface About {
   id: string;
+  /** The title and the summary are the same in every lens. See lenses/cards.json. */
+  title: Words | null;
+  summary: Words | null;
   level: string;
   contested: boolean;
   signals_for: number;
@@ -49,10 +53,10 @@ const en = {
   } as Record<string, string>,
   counts: (yes: number, no: number) =>
     yes + no === 0
-      ? "We haven't found a fact for or against it yet."
-      : `Independent facts for it: ${yes}. Against it: ${no}.`,
+      ? "We haven't found a signal for or against it yet."
+      : `Independent signals for it: ${yes}. Against it: ${no}.`,
   seen: "What two AIs or a person have checked",
-  fact: "Fact",
+  fact: "Signal",
   quote: "Someone's view",
   effects: {
     supports: "points to it",
@@ -68,8 +72,22 @@ const en = {
     (counted ? " The numbers above may include them." : ""),
   none: "None of it has been checked by two AIs or a person yet.",
   all: "See all the evidence",
+  signals: "See the signals",
+  /** The guide of every lens says these. See guide.ts. */
+  guide: "How to read",
+  shut: "Close",
+  solid: "A prediction from our records",
+  broken: "Imagined by us",
+  sure: "Nothing here is certain.",
+  behind: "About the method",
+  privacy: "Privacy",
+  /** Whose words a card holds, in one or two words next to its line. */
+  brief: { known: "Prediction", ours: "Imagined" },
+  lines:
+    "Solid line: a prediction from our records. Broken line: imagined by us. Nothing here is certain.",
+  signal: "A signal is something that already happened or was measured.",
   level: "Level",
-  contested: "there are facts against it",
+  contested: "there are signals against it",
   of: "of",
   inEnglish: "",
   known: "A prediction from the Open Futures records",
@@ -90,10 +108,10 @@ const pt: typeof en = {
   },
   counts: (yes, no) =>
     yes + no === 0
-      ? "Ainda não achamos um fato a favor nem contra."
-      : `Fatos independentes a favor: ${yes}. Contra: ${no}.`,
+      ? "Ainda não achamos um sinal a favor nem contra."
+      : `Sinais independentes a favor: ${yes}. Contra: ${no}.`,
   seen: "O que duas IAs ou uma pessoa já checaram",
-  fact: "Fato",
+  fact: "Sinal",
   quote: "Opinião de alguém",
   effects: {
     supports: "aponta para isso",
@@ -108,8 +126,20 @@ const pt: typeof en = {
     (counted ? " Os números acima podem incluir esses registros." : ""),
   none: "Nada disso foi checado por duas IAs ou por uma pessoa ainda.",
   all: "Ver todas as evidências (em inglês)",
+  signals: "Ver os sinais (em inglês)",
+  guide: "Como ler",
+  shut: "Fechar",
+  solid: "Uma previsão dos nossos registros",
+  broken: "Imaginado por nós",
+  sure: "Nada aqui é certo.",
+  behind: "Sobre o método",
+  privacy: "Privacidade (em inglês)",
+  brief: { known: "Previsão", ours: "Imaginado" },
+  lines:
+    "Linha cheia: previsão dos nossos registros. Linha tracejada: imaginado por nós. Nada aqui é certo.",
+  signal: "Um sinal é algo que já aconteceu ou que alguém mediu.",
   level: "Nível",
-  contested: "há fatos contra",
+  contested: "há sinais contra",
   of: "de",
   inEnglish: "em inglês",
   known: "Uma previsão dos registros do Open Futures",
@@ -123,13 +153,46 @@ const pt: typeof en = {
 /** The words that every lens uses for the same thing, so that nobody has to learn them twice. */
 export const SAYS: Record<Lang, typeof en> = { en, "pt-BR": pt };
 
-/** What the records say. A fact, a quote and our own words never look the same. */
+/**
+ * Whose words these are, for a card: a solid line for a prediction from the records, a broken one for what we
+ * imagined. One or two words say it next to the line, and a screen reader hears the whole sentence.
+ */
+export const mark = (
+  ours: boolean,
+  lang: Lang,
+  say = ours ? SAYS[lang].ours : SAYS[lang].known,
+  brief = SAYS[lang].brief[ours ? "ours" : "known"],
+): HTMLElement =>
+  el(
+    "div",
+    { class: ours ? "whose-line ours-line" : "whose-line" },
+    el("i", {}),
+    el("span", { "aria-hidden": "true" }, brief),
+    el("span", { class: "told" }, say),
+  );
+/** The one link of a card. The page behind it has the level, the counts and every source. */
+export const signals = (p: About, lang: Lang): HTMLElement =>
+  el("p", { class: "signals" }, out(SAYS[lang].signals, p.page));
+/** What a card says under its title: the shared summary of a prediction, or our own sentences. */
+export const describe = (
+  p: About | null,
+  lang: Lang,
+  ...own: (Words | null | undefined)[]
+): string =>
+  p?.summary?.[lang] ??
+  own
+    .filter((x): x is Words => Boolean(x))
+    .map((x) => x[lang])
+    .join(" ");
+
+/** Everything that the records say, for the text view. A fact, a quote and our own words never look the same. */
 export function known(p: About, lang: Lang, named = true): HTMLElement {
   const w = SAYS[lang];
   return el(
     "section",
     { class: "known" },
     named && el("p", { class: "kind" }, w.known),
+    p.summary && el("p", {}, p.summary[lang]),
     el(
       "p",
       {},

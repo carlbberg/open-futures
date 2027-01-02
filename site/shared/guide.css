@@ -1,0 +1,142 @@
+/* How to read a lens. See guide.ts. On a phone it comes up from below, and on a large page it hangs under its option. */
+dialog.guide {
+  position: fixed;
+  inset: 64px 20px auto auto;
+  width: min(430px, calc(100vw - 40px));
+  max-width: none;
+  max-height: calc(100dvh - 84px);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: var(--guide-paper, #fffdf8);
+  color: var(--guide-ink, #1d1f24);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.35);
+  font-size: 16px;
+  line-height: 1.45;
+  text-shadow: none;
+  white-space: normal;
+}
+dialog.guide[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog.guide::backdrop {
+  background: rgb(10 14 20 / 0.45);
+}
+/* The title and the way out stand still, and only the words below them scroll. */
+.guide .ways {
+  position: relative;
+  top: 0;
+  flex: none;
+  margin: 0;
+  padding: 10px 10px 6px 22px;
+}
+.guide .ways::before {
+  display: none;
+}
+.guide h2 {
+  margin: 0;
+  font: var(--guide-head, inherit);
+  font-size: 23px;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.guide .inside {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 2px 22px max(20px, env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.guide ol {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 0 1.25em;
+  list-style: decimal;
+}
+.guide li {
+  display: list-item;
+  margin: 0;
+  padding: 0 0 0 2px;
+}
+.guide dl {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 9px 14px;
+  align-items: center;
+  margin: 16px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+.guide dt {
+  display: grid;
+  place-items: center;
+}
+.guide dd {
+  margin: 0;
+}
+.guide p {
+  margin: 14px 0 0;
+  color: inherit;
+  font-size: inherit;
+}
+.guide details {
+  margin: 8px 0 0;
+}
+.guide summary {
+  padding: 11px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.guide details p {
+  margin: 0 0 10px;
+}
+.guide .made {
+  margin-top: 4px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+.key-line {
+  display: block;
+  width: 34px;
+  border-top: 3px solid currentColor;
+}
+.key-line.broken {
+  border-top-style: dashed;
+}
+.key-line.double {
+  border-top: 6px double currentColor;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  dialog.guide {
+    inset: auto 0 0;
+    width: 100%;
+    max-height: 84dvh;
+    border-radius: 18px 18px 0 0;
+  }
+}
+@media (max-height: 480px) {
+  dialog.guide {
+    inset: 8px 8px 8px auto;
+    max-height: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.guide {
+    animation: guide-in 0.28s ease-out;
+  }
+  @keyframes guide-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+}
+@media print {
+  dialog.guide {
+    display: none !important;
+  }
+}

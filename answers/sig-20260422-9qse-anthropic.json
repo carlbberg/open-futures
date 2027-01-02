@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260422-9qse-anthropic",
+  "signal": "sig-20260422-9qse",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "8f6fe958ce7a",
+  "shows": "Indeed job adverts for Australian graduates fell almost 15% in 2025 and 35% from their 2023 peak, but were still 1.5 times the 2019 number and rose 6.4% in early 2026. Adverts in jobs highly exposed to AI halved from 2022 and were almost 30% below 2019, and the author says the timing doesn't point to AI.",
+  "predictions": [{ "id": "fewer-first-jobs", "effect": "context" }],
+  "agrees": true,
+  "why": "Compared the 15% fall, the 6.4% rise, the halving since 2022, the 46% fall in apprenticeships, 1.5 times 2019 and the 2023 start: all match. We leave out that adverts in AI-exposed jobs also rose in early 2026, and that Victoria was below 2019. Neither changes the mixed story, so context is right."
+}

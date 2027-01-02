@@ -10,8 +10,8 @@
     {
       "id": "doctor",
       "short": {
-        "en": "AI sees you first",
-        "pt-BR": "Primeiro, a IA te atende"
+        "en": "People ask AI before they see a doctor",
+        "pt-BR": "As pessoas consultam a IA antes do médico"
       },
       "surface": {
         "prediction": "visits-without-doctor",
@@ -22,8 +22,8 @@
           "id": "far-from-a-doctor",
           "prediction": "ai-clinics-for-rural-areas",
           "short": {
-            "en": "Too far from a doctor",
-            "pt-BR": "Longe de qualquer médico"
+            "en": "AI and robots do first exams in rural clinics",
+            "pt-BR": "IA e robôs fazem o primeiro exame no interior"
           },
           "because": {
             "en": "If rural clinics start with a machine, the rest of us could get used to it.",
@@ -34,8 +34,8 @@
           "id": "more-to-care-for",
           "prediction": "many-more-older-people",
           "short": {
-            "en": "More people to look after",
-            "pt-BR": "Mais gente para cuidar"
+            "en": "Many more older people in the world",
+            "pt-BR": "Muito mais idosos no mundo"
           },
           "because": {
             "en": "If more people grow old, there could be more visits than doctors to do them.",
@@ -45,8 +45,8 @@
         {
           "id": "short-visits",
           "short": {
-            "en": "Short visits",
-            "pt-BR": "Consultas curtas"
+            "en": "Clinics are paid for each visit",
+            "pt-BR": "Clínicas ganham por consulta"
           },
           "says": {
             "en": "A clinic could be paid for each visit, and not for how you feel afterwards.",
@@ -62,8 +62,8 @@
         {
           "id": "body-as-machine",
           "short": {
-            "en": "Find the broken part",
-            "pt-BR": "Achar a peça quebrada"
+            "en": "Illness is a fault that needs fixing",
+            "pt-BR": "A doença é um defeito a consertar"
           },
           "says": {
             "en": "Some of us think that being ill is a fault. Whoever finds it fastest is the best doctor.",
@@ -77,12 +77,12 @@
         {
           "id": "ask-the-driver",
           "short": {
-            "en": "Ask the driver",
-            "pt-BR": "Pergunte ao dono"
+            "en": "Patients know their own body best",
+            "pt-BR": "O paciente conhece melhor o próprio corpo"
           },
           "says": {
-            "en": "Some of us think the driver knows the car best. Ask them before you open the hood.",
-            "pt-BR": "Tem gente que acha que o dono conhece o carro. Pergunte antes de abrir o capô."
+            "en": "Some of us think that patients notice things that no doctor or machine can see.",
+            "pt-BR": "Tem gente que acha que o paciente percebe coisas que nenhum médico ou máquina vê."
           },
           "because": {
             "en": "Seen like this, a quick answer may miss what only you noticed.",
@@ -119,23 +119,31 @@
           {
             "id": "health-between-us",
             "short": {
-              "en": "Health is between us",
-              "pt-BR": "A saúde está entre nós"
+              "en": "Good neighbours keep people healthy",
+              "pt-BR": "Bons vizinhos fazem bem à saúde"
             },
             "says": {
               "en": "A street where people know each other could be as much a part of health as a pill.",
               "pt-BR": "Uma rua onde todo mundo se conhece pode fazer parte da saúde tanto quanto um remédio."
+            },
+            "because": {
+              "en": "Neighbours who know you may notice early when something is wrong.",
+              "pt-BR": "Vizinhos que te conhecem podem notar cedo quando algo não vai bem."
             }
           },
           {
             "id": "you-know-the-soil",
             "short": {
-              "en": "You know the soil",
-              "pt-BR": "Você conhece a terra"
+              "en": "Doctors learn from what patients know",
+              "pt-BR": "Médicos aprendem com o que o paciente sabe"
             },
             "says": {
-              "en": "The doctor may know plants, but you know the ground they grow in.",
-              "pt-BR": "O médico pode entender de planta, mas quem conhece a terra é você."
+              "en": "A doctor knows about illness. You know how you sleep, eat and live.",
+              "pt-BR": "O médico entende de doença. Você sabe como dorme, come e vive."
+            },
+            "because": {
+              "en": "If both share what they know, they could find a treatment that fits your life.",
+              "pt-BR": "Se os dois dividem o que sabem, podem achar um tratamento que caiba na sua vida."
             }
           }
         ],
@@ -144,8 +152,8 @@
             "id": "a-walk-on-prescription",
             "prediction": "doctors-prescribe-company",
             "short": {
-              "en": "A walk on prescription",
-              "pt-BR": "Caminhada com receita"
+              "en": "Doctors prescribe walks, clubs and visits",
+              "pt-BR": "Médicos receitam caminhadas, clubes e visitas"
             },
             "because": {
               "en": "If health grows between people, a doctor could send you to meet some.",
@@ -155,12 +163,16 @@
           {
             "id": "ai-pulls-weeds",
             "short": {
-              "en": "AI pulls the weeds",
-              "pt-BR": "A IA tira o mato"
+              "en": "AI does small checks so nurses can visit",
+              "pt-BR": "A IA faz checagens, e enfermeiros visitam"
             },
             "says": {
-              "en": "AI could watch the small things every day, so nurses may have time to visit.",
-              "pt-BR": "A IA poderia cuidar das coisas pequenas todo dia. Aí sobraria tempo para a enfermagem visitar."
+              "en": "AI could check small things every day, such as sleep and blood pressure.",
+              "pt-BR": "A IA poderia checar coisas pequenas todo dia, como o sono e a pressão."
+            },
+            "because": {
+              "en": "Then nurses may have more time to sit down with people at home.",
+              "pt-BR": "Assim, enfermeiros talvez tenham mais tempo para visitar as pessoas em casa."
             }
           }
         ],
@@ -180,8 +192,8 @@
     {
       "id": "work",
       "short": {
-        "en": "“So, what do you do?”",
-        "pt-BR": "“E você, faz o quê?”"
+        "en": "Fewer adults have a job because of AI",
+        "pt-BR": "Menos adultos têm emprego por causa da IA"
       },
       "surface": {
         "prediction": "fewer-jobs-overall"
@@ -191,8 +203,8 @@
           "id": "first-step-gone",
           "prediction": "fewer-first-jobs",
           "short": {
-            "en": "The first step is missing",
-            "pt-BR": "Falta o primeiro degrau"
+            "en": "Fewer office jobs for beginners",
+            "pt-BR": "Menos vagas de escritório para iniciantes"
           },
           "because": {
             "en": "If beginners can't get in, fewer people could have a job later on.",
@@ -203,8 +215,8 @@
           "id": "robots-on-the-floor",
           "prediction": "human-shaped-robots-at-work",
           "short": {
-            "en": "Robots on the factory floor",
-            "pt-BR": "Robôs no chão de fábrica"
+            "en": "Human-shaped robots work in factories",
+            "pt-BR": "Robôs com forma humana trabalham em fábricas"
           },
           "because": {
             "en": "If a robot can do the tasks, some employers may not replace people who leave.",
@@ -214,16 +226,16 @@
         {
           "id": "money-through-jobs",
           "short": {
-            "en": "Money comes through jobs",
-            "pt-BR": "Dinheiro só com emprego"
+            "en": "Most people need a job to get money",
+            "pt-BR": "Quase todo mundo precisa de emprego para viver"
           },
           "says": {
-            "en": "In many places, a wage may be the only door to a share of what everybody makes.",
-            "pt-BR": "Em muitos lugares, o salário pode ser a única porta para uma parte do que todos produzem."
+            "en": "In many places, a wage may be the only way to get a share of what everybody makes.",
+            "pt-BR": "Em muitos lugares, o salário pode ser o único jeito de ter uma parte do que todos produzem."
           },
           "because": {
-            "en": "So when jobs move, everything that hangs on them could move too.",
-            "pt-BR": "Então, quando o emprego muda, tudo que depende dele pode mudar junto."
+            "en": "So if jobs disappear, people could lose their income, and not only their work.",
+            "pt-BR": "Então, se os empregos somem, as pessoas podem perder a renda, e não só o trabalho."
           }
         }
       ],
@@ -231,8 +243,8 @@
         {
           "id": "work-gives-worth",
           "short": {
-            "en": "Work makes you someone",
-            "pt-BR": "Trabalho faz de você alguém"
+            "en": "People value themselves by their work",
+            "pt-BR": "As pessoas se medem pelo trabalho que têm"
           },
           "says": {
             "en": "Some of us think that a person without a job has lost their place.",
@@ -246,12 +258,12 @@
         {
           "id": "closer-to-the-worm",
           "short": {
-            "en": "Some birds live closer",
-            "pt-BR": "A largada é desigual"
+            "en": "Some people start life with more advantages",
+            "pt-BR": "Algumas pessoas já nascem com vantagem"
           },
           "says": {
-            "en": "Some of us think the worm was never shared fairly. Some birds start closer to it.",
-            "pt-BR": "Tem gente que acha que acordar cedo não basta. Quem mora longe sai sempre atrás."
+            "en": "Some of us think that success depends on money, school and family, and not only on effort.",
+            "pt-BR": "Tem gente que acha que o sucesso depende de dinheiro, escola e família, e não só de esforço."
           },
           "because": {
             "en": "Seen like this, losing a job may say more about the start than about you.",
@@ -288,23 +300,31 @@
           {
             "id": "you-already-count",
             "short": {
-              "en": "You already count",
-              "pt-BR": "Você já tem valor"
+              "en": "People have value without a job",
+              "pt-BR": "As pessoas têm valor mesmo sem emprego"
             },
             "says": {
               "en": "People could count from the day they are born, and not from their first job.",
               "pt-BR": "As pessoas poderiam ter valor desde que nascem, e não só depois do primeiro emprego."
+            },
+            "because": {
+              "en": "Then losing a job would not mean losing respect, or the money to live.",
+              "pt-BR": "Assim, perder o emprego não seria perder o respeito, nem o dinheiro para viver."
             }
           },
           {
             "id": "care-is-work",
             "short": {
-              "en": "Care is work too",
-              "pt-BR": "Cuidar também é trabalho"
+              "en": "Caring for others counts as work",
+              "pt-BR": "Cuidar dos outros conta como trabalho"
             },
             "says": {
               "en": "Raising a child or sitting with a sick friend may be worth as much as a salary.",
               "pt-BR": "Criar um filho ou ficar com um amigo doente pode valer tanto quanto um salário."
+            },
+            "because": {
+              "en": "Today much of this care is unpaid, so it is easy to overlook.",
+              "pt-BR": "Hoje, boa parte desse cuidado não é paga, e por isso é fácil não notar."
             }
           }
         ],
@@ -313,8 +333,8 @@
             "id": "a-share-each",
             "prediction": "basic-income",
             "short": {
-              "en": "A share for everyone",
-              "pt-BR": "Uma parte para cada um"
+              "en": "A monthly income for every adult",
+              "pt-BR": "Uma renda mensal para todo adulto"
             },
             "because": {
               "en": "If everyone has a seat, everyone could also get a plate, with no questions asked.",
@@ -325,8 +345,8 @@
             "id": "ask-about-the-choir",
             "prediction": "group-matters-more-than-job",
             "short": {
-              "en": "Ask about the choir",
-              "pt-BR": "Pergunte do coral"
+              "en": "Hobbies define people more than jobs do",
+              "pt-BR": "Hobbies definem as pessoas mais que o emprego"
             },
             "because": {
               "en": "If a job doesn't buy your seat, what you love could say more about you.",
@@ -336,12 +356,16 @@
           {
             "id": "days-for-others",
             "short": {
-              "en": "Days for other people",
-              "pt-BR": "Dias para os outros"
+              "en": "Helping neighbours counts for a pension",
+              "pt-BR": "Ajudar vizinhos conta para a aposentadoria"
             },
             "says": {
               "en": "Time spent on a neighbour could count for your pension, like time at an office.",
               "pt-BR": "O tempo dedicado a um vizinho poderia contar para a aposentadoria, como o do escritório."
+            },
+            "because": {
+              "en": "People could then help others without losing money when they are old.",
+              "pt-BR": "Assim, as pessoas poderiam ajudar os outros sem perder dinheiro na velhice."
             }
           }
         ],
@@ -361,8 +385,8 @@
     {
       "id": "company",
       "short": {
-        "en": "A robot for Grandma",
-        "pt-BR": "Um robô para a vovó"
+        "en": "Health services pay for robot companions",
+        "pt-BR": "Saúde pública paga por robôs de companhia"
       },
       "surface": {
         "prediction": "companion-robots",
@@ -373,8 +397,8 @@
           "id": "long-days",
           "prediction": "many-more-older-people",
           "short": {
-            "en": "More long days at home",
-            "pt-BR": "Mais dias longos em casa"
+            "en": "Many more older people in the world",
+            "pt-BR": "Muito mais idosos no mundo"
           },
           "because": {
             "en": "If more people live to be old, more of them could spend long days alone.",
@@ -385,8 +409,8 @@
           "id": "small-families",
           "prediction": "few-relatives-to-care",
           "short": {
-            "en": "Fewer relatives nearby",
-            "pt-BR": "Menos parentes por perto"
+            "en": "Fewer relatives to care for older Europeans",
+            "pt-BR": "Menos parentes para cuidar dos idosos europeus"
           },
           "because": {
             "en": "Somebody has to come by, and there may be fewer people to ask.",
@@ -396,8 +420,8 @@
         {
           "id": "everyone-is-busy",
           "short": {
-            "en": "Everyone is busy",
-            "pt-BR": "Todo mundo ocupado"
+            "en": "Relatives are too busy to visit",
+            "pt-BR": "Os parentes não têm tempo de visitar"
           },
           "says": {
             "en": "The ones who would visit may be at work, in another city, or both.",
@@ -413,8 +437,8 @@
         {
           "id": "a-leak-to-stop",
           "short": {
-            "en": "Loneliness has a fix",
-            "pt-BR": "Solidão tem conserto"
+            "en": "Loneliness can be solved with a tool",
+            "pt-BR": "A solidão se resolve com uma ferramenta"
           },
           "says": {
             "en": "Some of us think that loneliness is a problem like any other. A good tool could solve it.",
@@ -428,8 +452,8 @@
         {
           "id": "a-duty",
           "short": {
-            "en": "It is a family's duty",
-            "pt-BR": "É dever da família"
+            "en": "Children must care for their parents",
+            "pt-BR": "Os filhos devem cuidar dos pais"
           },
           "says": {
             "en": "Some of us think that good children look after their parents, and that a robot is a disgrace.",
@@ -470,23 +494,31 @@
           {
             "id": "bench-by-the-door",
             "short": {
-              "en": "The bench by the door",
-              "pt-BR": "O banco da calçada"
+              "en": "Neighbours meet at an older person's home",
+              "pt-BR": "Vizinhos se reúnem na casa de um idoso"
             },
             "says": {
               "en": "Some streets could meet at an older neighbour's door, because the stories are there.",
               "pt-BR": "A rua poderia se encontrar na porta de uma vizinha antiga, porque é lá que estão as histórias."
+            },
+            "because": {
+              "en": "Older people would have company, and the young would hear how the street used to be.",
+              "pt-BR": "Os idosos teriam companhia, e os jovens saberiam como a rua era antes."
             }
           },
           {
             "id": "last-flood",
             "short": {
-              "en": "Who remembers the flood?",
-              "pt-BR": "Quem lembra da enchente?"
+              "en": "Older people's memories help the street",
+              "pt-BR": "A memória dos idosos ajuda a rua"
             },
             "says": {
               "en": "Somebody who remembers the last flood could be the first person a street asks.",
               "pt-BR": "Quem se lembra da última enchente pode ser a primeira pessoa que a rua procura."
+            },
+            "because": {
+              "en": "They may know which streets fill with water first, and what helped last time.",
+              "pt-BR": "Eles podem saber que ruas enchem primeiro, e o que ajudou da última vez."
             }
           }
         ],
@@ -495,8 +527,8 @@
             "id": "people-come-by",
             "prediction": "people-still-do-the-caring",
             "short": {
-              "en": "People come by",
-              "pt-BR": "As pessoas aparecem"
+              "en": "People still give most care to older people",
+              "pt-BR": "Pessoas ainda cuidam mais dos idosos que robôs"
             },
             "because": {
               "en": "If people want the shade, they could come by themselves.",
@@ -506,12 +538,16 @@
           {
             "id": "one-kitchen",
             "short": {
-              "en": "One kitchen for both",
-              "pt-BR": "Uma cozinha para dois"
+              "en": "Schools and care homes share a kitchen",
+              "pt-BR": "Escola e lar de idosos dividem a cozinha"
             },
             "says": {
               "en": "A school and a home for older people could share a kitchen and a garden.",
               "pt-BR": "Uma escola e um lar de idosos poderiam dividir a cozinha e o quintal."
+            },
+            "because": {
+              "en": "Children and older people would meet every day, and not only on special visits.",
+              "pt-BR": "Crianças e idosos se encontrariam todo dia, e não só em visitas especiais."
             }
           }
         ],
@@ -531,8 +567,8 @@
     {
       "id": "cheating",
       "short": {
-        "en": "Is that cheating?",
-        "pt-BR": "Isso é cola?"
+        "en": "Universities return to exams in person",
+        "pt-BR": "Universidades voltam às provas presenciais"
       },
       "surface": {
         "prediction": "tests-in-person-for-diplomas",
@@ -543,8 +579,8 @@
           "id": "experts-forget",
           "prediction": "skills-lost-to-ai",
           "short": {
-            "en": "Even experts can forget",
-            "pt-BR": "Até quem sabe esquece"
+            "en": "Workers lose skills when they rely on AI",
+            "pt-BR": "Quem depende da IA perde habilidades"
           },
           "because": {
             "en": "If even experts lose a skill, some teachers may fear that students never build it.",
@@ -555,8 +591,8 @@
           "id": "few-first-jobs",
           "prediction": "fewer-first-jobs",
           "short": {
-            "en": "Few places to start",
-            "pt-BR": "Poucas vagas para começar"
+            "en": "Fewer office jobs for beginners",
+            "pt-BR": "Menos vagas de escritório para iniciantes"
           },
           "because": {
             "en": "When few beginners get in, every grade can seem to decide a life.",
@@ -566,16 +602,16 @@
         {
           "id": "one-exam",
           "short": {
-            "en": "One exam, one door",
-            "pt-BR": "Uma prova, uma porta"
+            "en": "One exam decides who gets in",
+            "pt-BR": "Uma única prova decide quem entra"
           },
           "says": {
             "en": "A single exam could decide who gets in, so some people do anything to pass it.",
             "pt-BR": "Uma única prova pode decidir quem entra. Então tem gente que faz de tudo para passar."
           },
           "because": {
-            "en": "The narrower the door, the better a shortcut may look.",
-            "pt-BR": "Quanto mais estreita a porta, mais bonito pode parecer o atalho."
+            "en": "The more one exam decides, the more tempting it may be to cheat.",
+            "pt-BR": "Quanto mais uma prova decide, maior pode ser a tentação de colar."
           }
         }
       ],
@@ -583,8 +619,8 @@
         {
           "id": "test-shows-worth",
           "short": {
-            "en": "A test shows who you are",
-            "pt-BR": "A prova mostra quem você é"
+            "en": "Exams prove what a student can do",
+            "pt-BR": "A prova mostra o que o aluno sabe"
           },
           "says": {
             "en": "Some of us think that a grade is proof. So any help makes it a lie.",
@@ -598,8 +634,8 @@
         {
           "id": "just-a-tool",
           "short": {
-            "en": "It is only a tool",
-            "pt-BR": "É só uma ferramenta"
+            "en": "AI is a normal tool, like a calculator",
+            "pt-BR": "A IA é uma ferramenta, como a calculadora"
           },
           "says": {
             "en": "Some of us think that AI is like a calculator. What everybody uses can't be cheating.",
@@ -640,23 +676,31 @@
           {
             "id": "wrong-notes",
             "short": {
-              "en": "Wrong notes help",
-              "pt-BR": "Errar ajuda"
+              "en": "Students learn from their mistakes",
+              "pt-BR": "Os alunos aprendem com os erros"
             },
             "says": {
-              "en": "A wrong note could be the best part of the day, because that is when someone helps.",
-              "pt-BR": "A nota errada pode ser a melhor parte do dia, porque é aí que alguém ajuda."
+              "en": "In this view, a mistake is useful, because that is when someone helps you.",
+              "pt-BR": "Nesta visão, o erro é útil, porque é aí que alguém te ajuda."
+            },
+            "because": {
+              "en": "If mistakes cost nothing, nobody would have a reason to cheat.",
+              "pt-BR": "Se errar não custa nada, ninguém teria motivo para colar."
             }
           },
           {
             "id": "ai-plays-along",
             "short": {
-              "en": "AI plays along",
-              "pt-BR": "A IA toca junto"
+              "en": "Students learn together with AI",
+              "pt-BR": "Os alunos aprendem junto com a IA"
             },
             "says": {
-              "en": "AI may be one more player in the room, and not a way out of it.",
-              "pt-BR": "A IA pode ser mais um músico na sala, e não um jeito de fugir dela."
+              "en": "AI may be one more member of the group, and not a way to avoid the work.",
+              "pt-BR": "A IA pode ser mais um membro do grupo, e não um jeito de fugir do trabalho."
+            },
+            "because": {
+              "en": "Students could ask it questions, and still do the thinking themselves.",
+              "pt-BR": "Os alunos poderiam fazer perguntas a ela e continuar pensando por conta própria."
             }
           }
         ],
@@ -665,8 +709,8 @@
             "id": "someone-who-hears",
             "prediction": "teachers-stay-with-ai",
             "short": {
-              "en": "Someone hears who is lost",
-              "pt-BR": "Alguém percebe quem se perdeu"
+              "en": "Schools use AI and keep their teachers",
+              "pt-BR": "Escolas usam IA e mantêm os professores"
             },
             "because": {
               "en": "A band needs a person who hears who has stopped playing.",
@@ -676,12 +720,16 @@
           {
             "id": "exam-as-show",
             "short": {
-              "en": "The exam is a show",
-              "pt-BR": "A prova vira um show"
+              "en": "Students show their work to an audience",
+              "pt-BR": "Os alunos mostram o trabalho a uma plateia"
             },
             "says": {
               "en": "Students could show what they made, and answer questions from the audience.",
               "pt-BR": "Os alunos poderiam mostrar o que fizeram e responder às perguntas da plateia."
+            },
+            "because": {
+              "en": "It is hard to fake an answer when people ask you questions face to face.",
+              "pt-BR": "É difícil fingir que sabe quando as pessoas perguntam cara a cara."
             }
           }
         ],
@@ -701,8 +749,8 @@
     {
       "id": "phone",
       "short": {
-        "en": "A phone in a small hand",
-        "pt-BR": "Celular na mão da criança"
+        "en": "More countries ban social media for children",
+        "pt-BR": "Mais países proíbem redes sociais a menores"
       },
       "surface": {
         "prediction": "no-social-media-under-15",
@@ -713,8 +761,8 @@
           "id": "rules-at-school",
           "prediction": "school-bans-on-ai-devices",
           "short": {
-            "en": "School makes the rule",
-            "pt-BR": "A escola faz a regra"
+            "en": "More countries ban AI glasses at school",
+            "pt-BR": "Mais países proíbem óculos de IA na escola"
           },
           "because": {
             "en": "Where a school rule works, parents may ask for one that covers every app.",
@@ -725,8 +773,8 @@
           "id": "everyone-is-there",
           "prediction": "nine-in-ten-online",
           "short": {
-            "en": "Everyone is there",
-            "pt-BR": "Todo mundo está lá"
+            "en": "Almost everyone in the world is online",
+            "pt-BR": "Quase todo mundo está na internet"
           },
           "because": {
             "en": "When nearly everyone is online, a child who isn't could feel left out.",
@@ -736,8 +784,8 @@
         {
           "id": "time-is-money",
           "short": {
-            "en": "Your time is their money",
-            "pt-BR": "Seu tempo é o lucro deles"
+            "en": "Apps earn more when children stay longer",
+            "pt-BR": "Aplicativos ganham quando a criança fica"
           },
           "says": {
             "en": "Some apps may earn more the longer a child stays.",
@@ -753,8 +801,8 @@
         {
           "id": "behind-a-wall",
           "short": {
-            "en": "Children need a wall",
-            "pt-BR": "Criança precisa de muro"
+            "en": "Children are safest when kept away",
+            "pt-BR": "A criança fica mais segura longe do perigo"
           },
           "says": {
             "en": "Some of us think that a child is safest where danger can't get in.",
@@ -768,16 +816,16 @@
         {
           "id": "know-the-wolf",
           "short": {
-            "en": "Learn what a wolf looks like",
-            "pt-BR": "Como é a cara do lobo"
+            "en": "Children should learn about online dangers",
+            "pt-BR": "A criança deve aprender sobre os perigos"
           },
           "says": {
-            "en": "Some of us think that a child should learn early what a wolf looks like.",
-            "pt-BR": "Tem gente que acha que a criança deve aprender cedo a reconhecer o lobo."
+            "en": "Some of us think that children should learn early how to spot danger online.",
+            "pt-BR": "Tem gente que acha que a criança deve aprender cedo a reconhecer o perigo na internet."
           },
           "because": {
-            "en": "Seen like this, a ban could only move the first meeting to a later day.",
-            "pt-BR": "Visto assim, proibir pode só deixar o primeiro encontro para mais tarde."
+            "en": "Seen like this, a ban could only delay the moment when they meet it.",
+            "pt-BR": "Visto assim, proibir só adiaria o momento em que ela encontra o perigo."
           }
         }
       ],
@@ -810,23 +858,31 @@
           {
             "id": "a-bit-of-a-parent",
             "short": {
-              "en": "Everyone raises a little",
-              "pt-BR": "Todo mundo cria um pouco"
+              "en": "The whole community helps raise children",
+              "pt-BR": "Toda a comunidade ajuda a criar as crianças"
             },
             "says": {
               "en": "Neighbours, coaches and the people who make games could all help to raise a child.",
               "pt-BR": "Vizinhos, treinadores e quem faz jogos poderiam ajudar a criar uma criança."
+            },
+            "because": {
+              "en": "If more adults pay attention, parents wouldn't have to protect a child alone.",
+              "pt-BR": "Se mais adultos prestam atenção, os pais não precisam proteger a criança sozinhos."
             }
           },
           {
             "id": "children-know",
             "short": {
-              "en": "Children know the forest",
-              "pt-BR": "A criança conhece a floresta"
+              "en": "Children help to write the rules",
+              "pt-BR": "As crianças ajudam a escrever as regras"
             },
             "says": {
-              "en": "Children may write better rules, because they know the way around.",
-              "pt-BR": "As crianças podem escrever regras melhores, porque conhecem o caminho."
+              "en": "Children may write better rules, because they know how these apps are really used.",
+              "pt-BR": "As crianças talvez escrevam regras melhores, porque sabem como esses aplicativos são usados."
+            },
+            "because": {
+              "en": "They may also follow a rule more easily if they helped to make it.",
+              "pt-BR": "Elas também podem seguir melhor uma regra que ajudaram a criar."
             }
           }
         ],
@@ -835,8 +891,8 @@
             "id": "small-groups",
             "prediction": "small-social-networks",
             "short": {
-              "en": "Small groups, known faces",
-              "pt-BR": "Grupos pequenos, gente conhecida"
+              "en": "More time in small groups than on big networks",
+              "pt-BR": "Mais tempo em grupos que nas grandes redes"
             },
             "because": {
               "en": "In a small group, somebody may notice when a child goes quiet.",
@@ -846,12 +902,16 @@
           {
             "id": "key-to-the-gym",
             "short": {
-              "en": "The key to the gym",
-              "pt-BR": "A chave da quadra"
+              "en": "Gyms stay open for children after school",
+              "pt-BR": "Quadras abertas para crianças depois da aula"
             },
             "says": {
               "en": "A gym could stay open until dinner, and the children could hold the key.",
               "pt-BR": "A quadra poderia ficar aberta até a hora do jantar, e a chave ficaria com as crianças."
+            },
+            "because": {
+              "en": "Children would then have a place to meet that isn't a screen.",
+              "pt-BR": "Assim, as crianças teriam um lugar para se encontrar que não é uma tela."
             }
           }
         ],

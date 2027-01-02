@@ -1,0 +1,14 @@
+{
+  "id": "sig-20250101-a6yk-anthropic",
+  "signal": "sig-20250101-a6yk",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-31",
+  "of": "efe7c7e769b6",
+  "shows": "The UN page says that 57.8 per cent of workers had informal jobs in 2024, and expects 57.7 per cent in 2026.",
+  "predictions": [
+    { "id": "most-workers-without-contract", "effect": "expects" }
+  ],
+  "agrees": true,
+  "why": "The words match the page. I removed the year 2026 from by. The page gives the share for that year, and most workers already had informal jobs before."
+}

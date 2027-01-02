@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  cardWarnings,
   lensPages,
   lensProblems,
   lensRelease,
@@ -39,6 +40,41 @@ const without = (id: string) => {
 const ids = (items: { id: string; next: unknown[] }[]): string[] =>
   items.flatMap((x) => [x.id, ...ids(x.next as typeof items)]);
 
+describe("the cards", () => {
+  const cards = all.cards ?? {};
+  const [id, card] = Object.entries(cards)[0] ?? [];
+  if (!id || !card) throw new Error("no card to test with");
+
+  it("rest on their signals, in both languages", () => {
+    for (const [x, c] of Object.entries(cards))
+      expect(cardWarnings(x, c, now)).toEqual([]);
+  });
+
+  it("are read again when a number has no source or a signal is gone", () => {
+    const wrong = structuredClone(card);
+    wrong.summary.en += " It was 98765.";
+    wrong.signals.push("sig-19990101-none");
+    const said = cardWarnings(id, wrong, now).join("\n");
+    expect(said).toContain("none of its signals says 98765");
+    expect(said).toContain("the two languages have different numbers");
+    expect(said).toContain("sig-19990101-none is gone");
+  });
+
+  it("give a prediction one title and one summary in every lens", () => {
+    const w = { ...copy(), cards: structuredClone(cards) };
+    expect(lensProblems(w, now)).toEqual([]);
+    const stone = newest(w).stones[0];
+    if (!stone) throw new Error("no stone");
+    expect(
+      lensRelease(w, now, futuresWheel).stones[0]?.prediction?.summary,
+    ).toEqual(cards[stone.prediction]?.summary);
+    stone.short.en = "Another name";
+    expect(lensProblems(w, now).join("\n")).toContain("isn't the title of");
+    Reflect.deleteProperty(w.cards, stone.prediction);
+    expect(lensProblems(w, now).join("\n")).toContain("has no card");
+  });
+});
+
 describe("the futures wheel", () => {
   it("has no problems", () => {
     expect(lensProblems(all, now)).toEqual([]);
@@ -61,6 +97,18 @@ describe("the futures wheel", () => {
       ["the drawing takes 4 to 6 stones", (e) => e.stones.splice(3)],
       ["the drawing takes 3 next to it", (e) => e.stones[0]?.next.pop()],
       ["needs exactly one text", (e) => e.together.pop()],
+      [
+        "the picture has no whale",
+        (e) => {
+          if (e.stones[0]) e.stones[0].thing = "whale";
+        },
+      ],
+      [
+        "two stones with one laptop",
+        (e) => {
+          if (e.stones[0]) e.stones[0].thing = "laptop";
+        },
+      ],
       [
         "is used twice",
         (e) => {

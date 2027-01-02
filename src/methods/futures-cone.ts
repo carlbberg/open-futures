@@ -16,6 +16,8 @@ import { LEVELS } from "../level.js";
 export interface Foreseen {
   id: string;
   prediction: string;
+  /** What the light finds there. It shows what the text talks about. */
+  thing: string;
   short: Words;
   because: Words;
 }
@@ -34,10 +36,12 @@ export interface ConeEdition extends Edition {
 export interface ConeLens extends Lens {
   /** What was painted in the dark. Each one carries at most one future. */
   things: string[];
+  /** What was painted where the lamp shines. Each one carries at most one prediction. */
+  lit: string[];
   limits: {
     predictions: Range;
     imagined: Range;
-    /** How many places the picture has in the light, and at its edge. */
+    /** How many things look good in the light, and at its edge. */
     places: number;
     short: number;
     says: number;
@@ -56,8 +60,8 @@ export const zoneOf = (p: Pick<About, "level">): Zone =>
 export interface Future {
   id: string;
   zone: Zone;
-  /** Only in the dark. */
-  thing: string | null;
+  /** What carries it in the picture. */
+  thing: string;
   short: Words;
   says: Words;
   because: Words;
@@ -78,12 +82,12 @@ const HEADS: [Zone, string, string][] = [
   [
     "light",
     "In the light",
-    "Predictions with at least one fact for them, checked or not. The higher the level, the nearer to the lamp.",
+    "Predictions with at least one signal for them, checked or not. The higher the level, the nearer to the lamp.",
   ],
   [
     "edge",
     "At the edge of the light",
-    "Predictions that somebody expects, and that we have no fact for yet.",
+    "Predictions that somebody expects, and that we have no signal for yet.",
   ],
   [
     "dark",
@@ -96,7 +100,7 @@ const HEADS: [Zone, string, string][] = [
 export const futuresCone: Method<ConeEdition, ConeLens, Drawing> = {
   used: (e) => e.predictions.map((p) => p.prediction),
 
-  problems(e, { limits: max, things }) {
+  problems(e, { limits: max, things, lit }) {
     const bad: string[] = [];
     if (!within(e.predictions.length, max.predictions))
       bad.push(`the drawing takes ${span(max.predictions)} predictions`);
@@ -107,7 +111,12 @@ export const futuresCone: Method<ConeEdition, ConeLens, Drawing> = {
     ];
     for (const id of twice(e.predictions.map((p) => p.prediction)))
       bad.push(`${id} stands in two places`);
-    for (const x of twice(e.imagined.map((i) => i.thing)))
+    for (const p of e.predictions)
+      if (!lit.includes(p.thing))
+        bad.push(`${p.id}: the picture has no ${p.thing}`);
+    for (const x of twice(
+      [...e.imagined, ...e.predictions].map((i) => i.thing),
+    ))
       bad.push(`two futures on one ${x}`);
     for (const i of e.imagined) {
       if (!things.includes(i.thing))
@@ -135,7 +144,7 @@ export const futuresCone: Method<ConeEdition, ConeLens, Drawing> = {
             {
               id: p.id,
               zone: zoneOf(prediction),
-              thing: null,
+              thing: p.thing,
               short: p.short,
               says: is.statement as Words,
               because: p.because,
@@ -176,13 +185,13 @@ export const futuresCone: Method<ConeEdition, ConeLens, Drawing> = {
       ...(edge === 0 ? ["nothing stands at the edge any more"] : []),
       ...(Math.max(light, edge) > max.places
         ? [
-            `more than ${String(max.places)} futures in one part of the light, so some share a place`,
+            `more than ${String(max.places)} futures in one part of the light, so it gets crowded`,
           ]
         : []),
     ];
   },
 
-  note: "It asks what could happen at all. The classic cone asks how possible or likely a future looks. We changed that: here the light is what we have found facts for, and it doesn't mean likely.",
+  note: "It asks what could happen at all. The classic cone asks how possible or likely a future looks. We changed that: here the light is what we have found signals for, and it doesn't mean likely.",
 
   page: ({ futures }) =>
     HEADS.flatMap(([zone, title, says]) => [

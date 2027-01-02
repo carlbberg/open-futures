@@ -1,5 +1,6 @@
 import { el, out } from "../shared/dom";
-import { known } from "../shared/evidence";
+import { describe, known, mark as line, signals } from "../shared/evidence";
+import { line as stroke, type Guide } from "../shared/guide";
 import type { Lang } from "../shared/lang";
 import { triangle, type Question, type Rope, type Strand } from "./data";
 import { FORCES, type Force } from "./rope";
@@ -22,7 +23,7 @@ const button = (
   el("button", { type: "button", ...props, click: act }, label, ...more);
 
 /** One strand of a rope. Whatever is from the records says so, and so does whatever is ours. */
-function strand(s: Strand, lang: Lang, open: boolean): HTMLElement {
+function strand(s: Strand, lang: Lang): HTMLElement {
   const w = WORDS[lang];
   const r = s.record;
   const mark = r
@@ -48,15 +49,27 @@ function strand(s: Strand, lang: Lang, open: boolean): HTMLElement {
         )
       : el("p", {}, s.says?.[lang]),
     el("p", { class: "why" }, el("b", {}, w.reads), ` ${s.because[lang]}`),
-    s.prediction &&
-      (open
-        ? known(s.prediction, lang, false)
-        : el(
-            "details",
-            {},
-            el("summary", {}, w.records),
-            known(s.prediction, lang, false),
-          )),
+    s.prediction && known(s.prediction, lang, false),
+  );
+}
+/** The same strand as a card: what it is, one description, and a link to the signal. */
+function card(s: Strand, lang: Lang): HTMLElement {
+  const w = WORDS[lang];
+  const r = s.record;
+  const ours = !r && !s.prediction;
+  const kind = r?.kind === "fact" ? w.fact : w.quote;
+  return el(
+    "li",
+    { class: r ? r.kind : ours ? "ours" : "record" },
+    r ? line(false, lang, kind, kind) : line(ours, lang),
+    el("h3", {}, s.short[lang]),
+    el(
+      "p",
+      {},
+      r ? s.because[lang] : describe(s.prediction, lang, s.says, s.because),
+    ),
+    r && el("p", { class: "signals" }, out(r.title[lang] ?? r.title.en, r.url)),
+    s.prediction && signals(s.prediction, lang),
   );
 }
 const list = (r: Rope, lang: Lang, open = false): Node[] => {
@@ -66,10 +79,12 @@ const list = (r: Rope, lang: Lang, open = false): Node[] => {
       ? el(
           "ul",
           { class: "strands" },
-          ...r.strands.map((s) => strand(s, lang, open)),
+          ...r.strands.map((s) => (open ? strand(s, lang) : card(s, lang))),
         )
       : el("p", {}, w.empty),
-    ...(r.waiting > 0 ? [el("p", { class: "waits" }, w.waits(r.waiting))] : []),
+    ...(open && r.waiting > 0
+      ? [el("p", { class: "waits" }, w.waits(r.waiting))]
+      : []),
   ];
 };
 
@@ -120,11 +135,11 @@ export function panel(q: Question, tab: Tab, lang: Lang, acts: Acts): Node[] {
           el(
             "div",
             { class: "record main" },
-            el("span", { class: "mark" }, w.known),
-            el("p", { class: "says" }, q.says[lang]),
-            known(q.prediction, lang, false),
+            line(false, lang),
+            q.prediction.title && el("h3", {}, q.prediction.title[lang]),
+            el("p", {}, describe(q.prediction, lang, q.says)),
+            signals(q.prediction, lang),
           ),
-          el("p", { class: "quiet" }, w.fair),
           el("h3", { class: "others" }, w.others),
           el(
             "div",
@@ -137,18 +152,9 @@ export function panel(q: Question, tab: Tab, lang: Lang, acts: Acts): Node[] {
                 }),
               ),
           ),
-          el("p", { class: "quiet" }, w.key),
-          el(
-            "p",
-            { class: "quiet" },
-            `${w.method(triangle.method.by, triangle.method.year)} `,
-            out(triangle.method.name, triangle.method.url),
-          ),
-          triangle.used_ai && el("p", { class: "quiet" }, w.made),
         ]
       : [
           el("p", { class: "asks" }, w.asks[tab]),
-          el("p", { class: "quiet" }, w.about[tab]),
           ...list(q[tab], lang),
           button(
             w.letWin(tab),
@@ -159,6 +165,23 @@ export function panel(q: Question, tab: Tab, lang: Lang, acts: Acts): Node[] {
           ),
         ]),
   ].filter((x): x is HTMLElement => Boolean(x));
+}
+
+/** What the guide says here. */
+export function explain(lang: Lang): Guide {
+  const w = WORDS[lang];
+  return {
+    steps: w.steps,
+    keys: [[stroke("double"), w.quote]],
+    method: [
+      [w.fair],
+      [
+        `${w.method(triangle.method.by, triangle.method.year)} `,
+        out(triangle.method.name, triangle.method.url),
+      ],
+    ],
+    usedAi: triangle.used_ai,
+  };
 }
 
 /** Everything at once, for a screen reader, for paper, or for whoever would rather read. */

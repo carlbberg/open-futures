@@ -2,7 +2,7 @@
 
 > Companies hire far fewer beginners for office jobs.
 
-**Level:** [early signs, contested](../../docs/levels.md). 3 independent signals for it, 1 against it. To go up a level it needs 1 more independent signal.
+**Level:** [plausible, contested](../../docs/levels.md). 4 independent signals for it, 1 against it.
 
 **When could this be common?** By 2027, say the sources that predict it.
 
@@ -26,6 +26,11 @@ The sentence at the top is our wording. These sources say it in their own words.
 
 ## Points towards it
 
+- **[South Korean youth jobs fell sharply in AI-exposed industries](<https://www.bok.or.kr/portal/bbs/P0002353/view.do?menuNo=200433&nttId=11063845>)**\
+  Bank of Korea (south Korea's central bank), 2026-08-18. Over four years, South Korean youth jobs fell 285,000, with 94% in AI-exposed industries. Employment for people in their 50s grew there; fewer hires and more exits cut youth jobs. Drops were smaller where AI assisted workers, and over-hiring, remote work, or training shifts also mattered.\
+  _In the source:_ "지난 4년간 청년층 일자리는 28.5만개 감소하였으며, 이 가운데 26.8만개(기여율 94%)가 AI 고노출 업종이다."\
+  _Checked by:_ two AIs\
+  _Why it's here:_ South Korean youth jobs dropped sharply in AI-exposed office industries while workers in their 50s grew, though the bank says other causes also mattered.
 - **[Young workers in AI-exposed jobs fall further behind in the US](<https://digitaleconomy.stanford.edu/news/canariesaug26/>)**\
   Stanford Digital Economy Lab (university researchers. A striking result brings attention), 2026-08-12. Employment of 22 to 25 year olds in the jobs most exposed to AI is about 19% below where it would be if it had followed less exposed jobs. The authors find no loss of jobs across the whole economy, and older workers show no such gap. They present this as an early description, not as proof of a cause.\
   _In the source:_ "Experienced workers show no comparable gap."\
@@ -49,6 +54,16 @@ The sentence at the top is our wording. These sources say it in their own words.
 
 ## Adds context, but doesn't count
 
+- **[US recent college graduates saw no unusual unemployment spike in summer 2026](<https://www.nber.org/system/files/working_papers/w35796/w35796.pdf>)**\
+  National Bureau of Economic Research (a non-profit research group. Its papers are early versions that other researchers haven't always checked), 2026-09-01. US college graduates aged 22 to 25 averaged 7.3% unemployment in summer 2026, down from 7.8% in 2024. Counting those outside the workforce who wanted jobs raised it to 10.4%, above 10.1% in 2024. Researchers found no clear link to AI exposure and a weak link to remote work options.\
+  _In the source:_ "There is no evidence of any significant, widespread displacement or reduction in hiring of recent college graduates in absolute or relative levels."\
+  _Checked by:_ two AIs\
+  _Why it's here:_ The study measured unemployment among recent graduates across occupations. It did not count new hires for entry-level office jobs.
+- **[Australian graduate job postings fell in AI-exposed roles but stayed above pre-pandemic levels](<https://hiringlab.indeed.com/au/blog/2026/04/22/nice-try-ai-australian-graduates-are-still-getting-hired/>)**\
+  Indeed Hiring Lab (research arm of Indeed, a commercial job board), 2026-04-22. Australian graduate job postings fell almost 15% in 2025, then rose 6.4% in early 2026. High-AI-exposure graduate postings halved from their 2022 peak, yet low-exposure apprenticeships also fell 46% from 2023. In 2025, postings stayed 1.5 times 2019 levels, and high-exposure drops began in 2023.\
+  _In the source:_ "While graduate opportunities in jobs highly exposed to AI have declined more than average, the timing suggests that AI adoption is not the primary driver."\
+  _Checked by:_ two AIs\
+  _Why it's here:_ It shows Australian high-AI-exposure graduate postings halved from 2022, yet overall postings stayed above 2019 levels and low-exposure apprenticeships fell sharply too.
 - **[In Finland, a study found no clear harm from AI to young workers](<https://www.etla.fi/wp-content/uploads/ETLA-Working-Papers-135.pdf>)**\
   ETLA Economic Research (a Finnish research institute. This work was supported by Business Finland, a government agency), 2026-01-27. Researchers repeated a US study with data on almost all workers in Finland. Jobs for people who are starting out fell a little. The authors say this comes from changes in the age of workers, not from AI.\
   _In the source:_ "we find no systematic displacement effects linked to AI exposure among youth in Finland"\
@@ -78,11 +93,12 @@ These numbers are ours, not the sources'.
 ## Seen, but not counted
 
 - US employers planned to hire 5.6% more new graduates in 2026 than the year before. [National Association of Colleges and Employers](<https://www.naceweb.org/job-outlook/>) _(not opened: we only saw this in search results)_
+- Permanent contract hires in the occupational quintile most exposed to AI were around 28% below their November 2022 level in March 2026. [Banque de France](<https://www.banque-france.fr/en/publications-and-statistics/publications/generative-ai-first-changes-labour-market-are-affecting-young-people>) _(not opened: we only saw this in search results)_
 
-**Last search for evidence:** for it, not yet; against it, 2026-12-29.
+**Last search for evidence:** for it, 2026-12-30; against it, 2026-12-29.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 2 of 8 source records. Last looked at on 2026-12-29.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 5 of 11 source records. Last looked at on 2026-12-30.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/fewer-first-jobs.json)

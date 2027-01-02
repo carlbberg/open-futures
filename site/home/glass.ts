@@ -1,4 +1,4 @@
-import { DROPS, PHOTO, TALL, WHEEL, type Photo, type World } from "./worlds";
+import { PHOTO, TALL, type World } from "./worlds";
 
 export interface Shot {
   world: World;
@@ -18,8 +18,6 @@ export interface Shot {
   thick: number;
   /** Only this far from the glass, in pixels. A new world spreads out from there. */
   reach: number;
-  /** The ink of the futures wheel: x, y, size, and which ink. */
-  drops: Float32Array;
   /** Keeps words readable: the fog is thicker on this part of the page (x, y, w, h). */
   words: [number, number, number, number];
 }
@@ -30,7 +28,7 @@ in vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
 const HEAD = `#version 300 es
 precision highp float; precision highp int;
 uniform vec2 size; uniform vec3 glass; uniform vec2 look; uniform float zoom; uniform float T;
-uniform vec3 fogTop, fogLow; uniform float thick; uniform float sharp; uniform float reach; uniform vec4 words;
+uniform vec3 fogTop, fogLow; uniform float thick; uniform float reach; uniform vec4 words;
 out vec4 color; float E;
 float hash(vec2 p){ p = fract(p*vec2(.1031,.1030)); p += dot(p, p.yx+33.33); return fract((p.x+p.y)*p.x*7.13+p.y); }
 float noise(vec2 p){ vec2 i = floor(p), g = fract(p); g = g*g*(3.-2.*g);
@@ -77,12 +75,9 @@ const need = <T>(x: T | null): T => {
 
 export class Glass {
   private gl: WebGL2RenderingContext;
-  private made = new Map<string, WebGLProgram>();
-  private photos = new Map<Photo, { texture: WebGLTexture; aspect: number }>();
-  constructor(
-    private canvas: HTMLCanvasElement,
-    private palette: number[],
-  ) {
+  private made: WebGLProgram | null = null;
+  private photos = new Map<World, { texture: WebGLTexture; aspect: number }>();
+  constructor(private canvas: HTMLCanvasElement) {
     const gl = need(
       canvas.getContext("webgl2", { alpha: false, antialias: false }),
     );
@@ -100,15 +95,13 @@ export class Glass {
   }
 
   /** Made when it is first needed, as a phone takes a moment for it. */
-  make(world: World): WebGLProgram {
-    const kind = world === "futures-wheel" ? "ink" : "photo";
-    const old = this.made.get(kind);
-    if (old) return old;
+  make(): WebGLProgram {
+    if (this.made) return this.made;
     const gl = this.gl;
     const program = need(gl.createProgram());
     for (const [type, code] of [
       [gl.VERTEX_SHADER, VERTEX],
-      [gl.FRAGMENT_SHADER, HEAD + (kind === "ink" ? WHEEL : PHOTO) + MAIN],
+      [gl.FRAGMENT_SHADER, HEAD + PHOTO + MAIN],
     ] as const) {
       const shader = need(gl.createShader(type));
       gl.shaderSource(shader, code);
@@ -118,16 +111,18 @@ export class Glass {
         !gl.getShaderParameter(shader, gl.COMPILE_STATUS) &&
         !gl.isContextLost()
       )
-        throw new Error(`${world}: ${gl.getShaderInfoLog(shader) ?? ""}`);
+        throw new Error(
+          gl.getShaderInfoLog(shader) ?? "The glass didn't start.",
+        );
     }
     gl.bindAttribLocation(program, 0, "p");
     gl.linkProgram(program);
-    this.made.set(kind, program);
+    this.made = program;
     return program;
   }
 
   /** A picture has come. Until then, its world is only fog. */
-  show(world: Photo, image: HTMLImageElement): void {
+  show(world: World, image: HTMLImageElement): void {
     const gl = this.gl;
     const texture = need(gl.createTexture());
     gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -195,7 +190,7 @@ export class Glass {
   ): void {
     const gl = this.gl;
     gl.viewport(0, 0, width, height);
-    const program = this.make(s.world);
+    const program = this.make();
     gl.useProgram(program);
     const at = (n: string) => gl.getUniformLocation(program, n);
     gl.uniform2f(at("size"), width, height);
@@ -206,23 +201,16 @@ export class Glass {
     gl.uniform3fv(at("fogTop"), s.fog[0]);
     gl.uniform3fv(at("fogLow"), s.fog[1]);
     gl.uniform1f(at("thick"), s.thick);
-    gl.uniform1f(at("sharp"), scale > 1.6 ? 1 : 0);
     gl.uniform1f(at("reach"), Math.min(1e6, s.reach * scale));
     gl.uniform4fv(
       at("words"),
       s.words.map((n) => n * scale),
     );
-    if (s.world === "futures-wheel") {
-      gl.uniform4fv(at("drops"), s.drops);
-      gl.uniform1i(at("count"), Math.min(DROPS, s.drops.length / 4));
-      gl.uniform3fv(at("palette"), this.palette);
-    } else {
-      const photo = this.photos.get(s.world);
-      gl.bindTexture(gl.TEXTURE_2D, photo?.texture ?? null);
-      gl.uniform1i(at("photo"), 0);
-      gl.uniform2f(at("shape"), TALL * (photo?.aspect ?? 1), TALL);
-      gl.uniform1f(at("there"), photo ? s.there : 0);
-    }
+    const photo = this.photos.get(s.world);
+    gl.bindTexture(gl.TEXTURE_2D, photo?.texture ?? null);
+    gl.uniform1i(at("photo"), 0);
+    gl.uniform2f(at("shape"), TALL * (photo?.aspect ?? 1), TALL);
+    gl.uniform1f(at("there"), photo ? s.there : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 }

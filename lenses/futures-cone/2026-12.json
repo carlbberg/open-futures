@@ -10,9 +10,10 @@
     {
       "id": "ai-first",
       "prediction": "visits-without-doctor",
+      "thing": "phone",
       "short": {
-        "en": "AI before the doctor",
-        "pt-BR": "IA antes do médico"
+        "en": "People ask AI before they see a doctor",
+        "pt-BR": "As pessoas consultam a IA antes do médico"
       },
       "because": {
         "en": "A phone answers in the middle of the night. Most clinics don't.",
@@ -22,9 +23,10 @@
     {
       "id": "first-job",
       "prediction": "fewer-first-jobs",
+      "thing": "desk",
       "short": {
-        "en": "Fewer first jobs",
-        "pt-BR": "Menos primeiros empregos"
+        "en": "Fewer office jobs for beginners",
+        "pt-BR": "Menos vagas de escritório para iniciantes"
       },
       "because": {
         "en": "The simple tasks that beginners learn from may be the first ones that AI does.",
@@ -34,9 +36,10 @@
     {
       "id": "no-feed",
       "prediction": "no-social-media-under-15",
+      "thing": "gate",
       "short": {
-        "en": "Feeds banned for children",
-        "pt-BR": "Feed proibido para crianças"
+        "en": "More countries ban social media for children",
+        "pt-BR": "Mais países proíbem redes sociais a menores"
       },
       "because": {
         "en": "When one country says no, it may get easier for the next one.",
@@ -46,9 +49,10 @@
     {
       "id": "walk",
       "prediction": "doctors-prescribe-company",
+      "thing": "bench",
       "short": {
-        "en": "A walk on prescription",
-        "pt-BR": "Caminhada com receita médica"
+        "en": "Doctors prescribe walks, clubs and visits",
+        "pt-BR": "Médicos receitam caminhadas, clubes e visitas"
       },
       "because": {
         "en": "Loneliness and illness often go together, and no pill keeps you company.",
@@ -58,9 +62,10 @@
     {
       "id": "shirt",
       "prediction": "clothes-made-after-order",
+      "thing": "shirt",
       "short": {
-        "en": "A shirt that waits for you",
-        "pt-BR": "A camisa que espera por você"
+        "en": "Many clothes are made only after you order",
+        "pt-BR": "Muitas roupas feitas só depois do pedido"
       },
       "because": {
         "en": "If one shirt costs no more to make than one of a thousand, nobody has to guess.",
@@ -70,9 +75,10 @@
     {
       "id": "small-groups",
       "prediction": "small-social-networks",
+      "thing": "fire",
       "short": {
-        "en": "Back to small groups",
-        "pt-BR": "De volta aos grupos pequenos"
+        "en": "More time in small groups than on big networks",
+        "pt-BR": "Mais tempo em grupos que nas grandes redes"
       },
       "because": {
         "en": "It may be easier to be yourself with a few friends than in front of everyone.",
@@ -82,9 +88,10 @@
     {
       "id": "hobby",
       "prediction": "group-matters-more-than-job",
+      "thing": "ukulele",
       "short": {
-        "en": "Your hobby says who you are",
-        "pt-BR": "Seu hobby diz quem você é"
+        "en": "Hobbies define people more than jobs do",
+        "pt-BR": "Hobbies definem as pessoas mais que o emprego"
       },
       "because": {
         "en": "If jobs change all the time, people may look for something steadier to belong to.",
@@ -94,9 +101,10 @@
     {
       "id": "hands",
       "prediction": "people-still-do-the-caring",
+      "thing": "rocker",
       "short": {
-        "en": "People still do the caring",
-        "pt-BR": "Gente ainda cuida de gente"
+        "en": "People still give most care to older people",
+        "pt-BR": "Pessoas ainda cuidam mais dos idosos que robôs"
       },
       "because": {
         "en": "A hand to hold may be the last thing that we want from a machine.",
@@ -109,8 +117,8 @@
       "id": "dream",
       "thing": "bed",
       "short": {
-        "en": "Meet me in a dream",
-        "pt-BR": "Te encontro no sonho"
+        "en": "Friends meet in a shared dream",
+        "pt-BR": "Amigos se encontram no mesmo sonho"
       },
       "says": {
         "en": "Friends could visit each other in a dream, and talk about it at breakfast.",
@@ -125,8 +133,8 @@
       "id": "whale-vote",
       "thing": "whale",
       "short": {
-        "en": "The whales have a say",
-        "pt-BR": "As baleias dão palpite"
+        "en": "Whales help to decide where ships go",
+        "pt-BR": "Baleias ajudam a decidir a rota dos navios"
       },
       "says": {
         "en": "Whales could help to decide where ships may go.",
@@ -141,8 +149,8 @@
       "id": "job-word",
       "thing": "clock",
       "short": {
-        "en": "What was a job?",
-        "pt-BR": "O que era um emprego?"
+        "en": "Children don't know what a job is",
+        "pt-BR": "Crianças não sabem o que é um emprego"
       },
       "says": {
         "en": "Children could ask what a job was, and adults might struggle to explain it.",
@@ -157,8 +165,8 @@
       "id": "moon-born",
       "thing": "moon",
       "short": {
-        "en": "Born on the Moon",
-        "pt-BR": "Nascido na Lua"
+        "en": "People are born and live on the Moon",
+        "pt-BR": "Pessoas nascem e vivem na Lua"
       },
       "says": {
         "en": "Some people could call the Moon home, and find the Earth far too heavy.",
@@ -173,8 +181,8 @@
       "id": "grown-house",
       "thing": "tree",
       "short": {
-        "en": "A house that grows",
-        "pt-BR": "Uma casa que cresce"
+        "en": "Houses that grow like trees",
+        "pt-BR": "Casas que crescem como árvores"
       },
       "says": {
         "en": "You could plant a house, and move in when it has grown.",

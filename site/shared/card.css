@@ -1,0 +1,42 @@
+/* What the cards of every lens share. The colours come from the lens. */
+.whose-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 10px !important;
+  font:
+    600 14px/1.3 "Karla Variable",
+    system-ui,
+    sans-serif;
+}
+.whose-line > i {
+  flex: none;
+  width: 34px;
+  border-top: 3px solid currentColor;
+}
+.whose-line.ours-line > i {
+  border-top-style: dashed;
+}
+/* For a screen reader. */
+.whose-line > .told {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.signals a {
+  display: inline-block;
+  padding-block: 11px;
+}
+/* Next to the buttons it stays in sight, however long the description is. */
+.acts {
+  flex-wrap: wrap;
+}
+.acts .signals {
+  flex: 1 0 100%;
+  margin: 0 !important;
+}
+.acts .signals a {
+  padding-block: 4px;
+}

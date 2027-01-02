@@ -11,6 +11,8 @@ export interface Item {
   next: Item[];
 }
 export interface Stone extends Item {
+  /** What stands in its drop. */
+  thing: string;
   question: Words;
 }
 export interface Meeting {

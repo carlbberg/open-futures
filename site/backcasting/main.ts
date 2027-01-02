@@ -1,9 +1,20 @@
 import "@fontsource-variable/karla/index.css";
 import "./style.css";
+import { face, type Icon } from "../shared/options";
+import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
+import { reached } from "../shared/count";
+import { guide } from "../shared/guide";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { data, type Light } from "./data";
-import { asText, homePanel, lamp, stopPanel, type Acts } from "./panel";
+import {
+  asText,
+  explain,
+  homePanel,
+  lamp,
+  stopPanel,
+  type Acts,
+} from "./panel";
 import { Road } from "./road";
 import {
   LAMPS,
@@ -90,7 +101,8 @@ const acts: Acts = {
     if (watched) said.textContent = WORDS[lang].chosen;
   },
   home() {
-    if (stop !== null && stop < stops().length - 2) move(stops().length - 1);
+    if (stop !== null && stop < stops().length - 2)
+      move(stops().length - 1, false);
     stop = null;
     watched = null;
     show(true);
@@ -98,9 +110,18 @@ const acts: Acts = {
 };
 /** How many steps in one go are still small steps. */
 const NEAR = 1.3;
-function move(to: number): void {
+const PLACES = {
+  end: "future",
+  sign: "lamp",
+  against: "warning",
+  today: "today",
+} as const;
+/** Who goes home is only led past today, so that isn't a step of theirs. */
+function move(to: number, theirs = true): void {
   const last = stops().length - 1;
   stop = Math.min(last, Math.max(0, to));
+  if (theirs)
+    reached(PLACES[stops()[stop]?.at ?? "today"], `${chosen} ${stop}`);
   const steps = Math.abs(stop - s);
   if (road && drawn.length > 0 && !still.matches && (long || steps > NEAR)) {
     const from = poseFrom(world(road), drawn);
@@ -113,8 +134,17 @@ function move(to: number): void {
 
 function heading(): void {
   const w = WORDS[lang];
-  const swap = (label: string, act: () => void, props = {}): HTMLElement =>
-    el("button", { type: "button", click: act, ...props }, label);
+  const swap = (
+    icon: Icon,
+    label: string,
+    act: () => void,
+    props = {},
+  ): HTMLElement =>
+    el(
+      "button",
+      { type: "button", click: act, ...props },
+      ...face(icon, label),
+    );
   top.replaceChildren(
     el(
       "a",
@@ -126,18 +156,24 @@ function heading(): void {
       "div",
       {},
       ...(data.draft ? [el("span", { class: "draft" }, w.draft)] : []),
+      guide(lang, () => explain(lang)),
       ...(road
         ? [
-            swap(reading ? w.asView : w.asText, () => {
-              reading = !reading;
-              all();
-              (reading ? text : panel)
-                .querySelector<HTMLElement>("h1, h2")
-                ?.focus();
-            }),
+            swap(
+              reading ? "view" : "text",
+              reading ? w.asView : w.asText,
+              () => {
+                reading = !reading;
+                all();
+                (reading ? text : panel)
+                  .querySelector<HTMLElement>("h1, h2")
+                  ?.focus();
+              },
+            ),
           ]
         : []),
       swap(
+        "language",
         w.other,
         () => {
           lang = lang === "en" ? "pt-BR" : "en";
@@ -270,14 +306,14 @@ function all(): void {
 
 const eye: [number, number] = [0, 0];
 const eyeTo: [number, number] = [0, 0];
-/** Each future has an evening of its own. The lamps say the same in all of them. */
-const DUSKS: [number, number, number][] = [
+/** Each future has a morning of its own. The lamps say the same in all of them. */
+const MORNINGS: [number, number, number][] = [
   [1, 1, 1],
-  [0.84, 0.97, 1.16],
-  [1.05, 0.97, 1.05],
-  [0.92, 1.03, 1.02],
+  [0.95, 1, 1.07],
+  [1.06, 1, 0.96],
+  [0.98, 1.03, 1],
 ];
-const dusk: [number, number, number] = [1, 1, 1];
+const dawn: [number, number, number] = [1, 1, 1];
 
 function lights(): { lamps: Light[]; no: Light } {
   const way = data.roads[chosen];
@@ -326,10 +362,10 @@ function frame(at: number): void {
   for (const i of [0, 1] as const)
     eye[i] +=
       ((still.matches ? 0 : eyeTo[i]) - eye[i]) * (1 - Math.exp(-dt * 3));
-  const evening = DUSKS[chosen % DUSKS.length] ?? [1, 1, 1];
+  const morning = MORNINGS[chosen % MORNINGS.length] ?? [1, 1, 1];
   for (const i of [0, 1, 2] as const)
-    dusk[i] +=
-      (evening[i] - dusk[i]) * (still.matches ? 1 : 1 - Math.exp(-dt * 1.5));
+    dawn[i] +=
+      (morning[i] - dawn[i]) * (still.matches ? 1 : 1 - Math.exp(-dt * 1.5));
   const list = stops();
   drawn = long
     ? stroll(
@@ -344,7 +380,7 @@ function frame(at: number): void {
     layers: drawn,
     way: chosen,
     eye,
-    dusk,
+    dawn,
     time: t,
     still: still.matches,
   });
@@ -500,6 +536,7 @@ function noRoad(e: unknown): void {
   console.warn(e);
   road = null;
   reading = true;
+  arrived();
   all();
 }
 async function begin(): Promise<void> {
@@ -517,6 +554,7 @@ async function begin(): Promise<void> {
   road = r;
   began = performance.now();
   document.body.classList.add("ready");
+  arrived();
   heading();
   wake();
   setTimeout(loadRest, 600);

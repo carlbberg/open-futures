@@ -1,5 +1,7 @@
 import { el, out } from "../shared/dom";
-import { known } from "../shared/evidence";
+import { describe, known, mark, signals } from "../shared/evidence";
+import type { Guide } from "../shared/guide";
+import { ways } from "../shared/ways";
 import type { Lang } from "../shared/lang";
 import { cone, type Future, type Zone } from "./data";
 import { WORDS } from "./words";
@@ -16,21 +18,11 @@ export interface Acts {
 
 /** Where it stands, and the way back to the sea. */
 const head = (label: string, lang: Lang, acts: Acts): HTMLElement =>
-  el(
-    "div",
-    { class: "head" },
-    el("p", { class: "zone" }, label),
-    el(
-      "button",
-      {
-        type: "button",
-        class: "close",
-        "aria-label": WORDS[lang].back,
-        click: acts.back,
-      },
-      "\u00d7",
-    ),
-  );
+  ways(el("p", { class: "zone" }, label), {
+    icon: "close",
+    name: WORDS[lang].back,
+    act: acts.back,
+  });
 
 /** The mark that says whose words these are: a solid edge or a broken one. */
 const whose = (f: Future, lang: Lang): HTMLElement =>
@@ -78,16 +70,13 @@ export function futurePanel(
   const w = WORDS[lang];
   return [
     head(w.zones[f.zone], lang, acts),
-    el("h2", { tabindex: "-1" }, f.says[lang]),
-    whose(f, lang),
-    reason(f, lang),
-    el("p", { class: "stands" }, w.stands[f.zone]),
-    f.zone === "dark" &&
-      el("details", {}, el("summary", {}, w.storyTitle), story(lang)),
-    f.prediction && known(f.prediction, lang, false),
+    mark(!f.prediction, lang),
+    el("h2", { tabindex: "-1" }, f.short[lang]),
+    el("p", { class: "why" }, describe(f.prediction, lang, f.says, f.because)),
     el(
       "div",
       { class: "acts" },
+      f.prediction && signals(f.prediction, lang),
       wanted && el("p", { class: "wanted", role: "status" }, w.wanted),
       wanted
         ? button(w.after, acts.after, "main")
@@ -112,6 +101,30 @@ export function askPanel(f: Future, lang: Lang, acts: Acts): Node[] {
     el("p", { class: "stands" }, w.oursToSay),
     el("div", { class: "acts" }, button(w.another, acts.back, "main")),
   ];
+}
+
+/** A spot of light, as strong as the light over such a future. */
+const spot = (kind: string): HTMLElement => el("i", { class: `spot ${kind}` });
+/** What the guide says here. */
+export function explain(lang: Lang): Guide {
+  const w = WORDS[lang];
+  return {
+    steps: w.steps,
+    keys: [
+      [spot("bright"), w.bright],
+      [spot("dim"), w.dim],
+    ],
+    method: [
+      [w.chance],
+      [
+        `${w.method(cone.method.by, cone.method.year)} ${w.changed} `,
+        out(cone.method.name, cone.method.url),
+      ],
+      [el("b", {}, w.storyTitle)],
+      [story(lang)],
+    ],
+    usedAi: cone.used_ai,
+  };
 }
 
 /** Everything at once, for a screen reader, for paper, or for whoever would rather read. */

@@ -19,6 +19,13 @@ First read `docs/lenses.md`. Its rules come first.
    `git log --since=<written_on> --diff-filter=A --name-only --format= -- predictions`. If none would make a clearly better
    dive than the weakest one here, stop.
 
+**Pictures.** Every dive has four scenes of its own, from `site/art/causal-dives.py`. A new dive, or a story with another image,
+needs new ones. Without them the page shows only the surface. A test fails until they are there.
+
+**Cards.** Each prediction has one title and one summary for all lenses, in `lenses/cards.json`. When `npm run lenses` says
+"card", read its signals again and rewrite it there, in both languages. Copy a new title to `short` in every lens that uses it.
+Titles are literal. Rule 2 in `docs/lenses.md` says what a card needs.
+
 ## 2. Write the new edition
 
 1. Copy the newest `lenses/causal-layers/<year>-<month>.json` to a file for this month. Change `id` and `written_on`, say who

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SAYS } from "../shared/evidence";
-import type { Future, Zone } from "./data";
+import { cone, type Future, type Zone } from "./data";
 import scene from "./place/place.json";
 import {
   aim,
@@ -17,9 +17,9 @@ import { WORDS } from "./words";
 
 const s: Scene = scene;
 const words = { en: "x", "pt-BR": "x" };
-const make = (zone: Zone, n: number, thing: string | null = null): Future[] =>
-  Array.from({ length: n }, (_, i) => ({
-    id: `${zone}-${String(i)}`,
+const make = (zone: Zone, things: string[]): Future[] =>
+  things.map((thing) => ({
+    id: thing,
     zone,
     thing,
     short: words,
@@ -30,31 +30,27 @@ const make = (zone: Zone, n: number, thing: string | null = null): Future[] =>
 const far = (at: number[]): number => aimAt(s, at)[1];
 
 describe("the sea", () => {
-  it("has room for every part that the data can ask for", () => {
-    for (let light = 0; light <= 9; light++) {
-      const all = [...make("light", light), ...make("edge", 9 - light)];
-      const got = put(all, s);
-      expect(got).toHaveLength(9);
-      const [near, edge] = (["light", "edge"] as const).map((z) =>
-        got.filter((p) => p.future.zone === z).map((p) => far(p.slot.at)),
-      ) as [number[], number[]];
-      // Whatever has a fact for it stands nearer to the lamp than whatever hasn't.
-      if (near.length && edge.length)
-        expect(Math.max(...near)).toBeLessThan(Math.min(...edge));
-      if (light <= 6) expect(new Set(near).size).toBe(light);
-    }
+  it("has a thing for every future, and no thing carries two", () => {
+    const got = put(cone.futures, s);
+    expect(got.map((p) => p.future.id)).toEqual(cone.futures.map((f) => f.id));
+    expect(new Set(got.map((p) => p.slot.x)).size).toBe(got.length);
   });
 
-  it("puts the highest level nearest to the lamp", () => {
-    const at = put(make("light", 5), s).map((p) => far(p.slot.at));
-    expect(at).toEqual([...at].sort((a, b) => a - b));
+  it("was painted with whatever has a signal nearer to the lamp", () => {
+    const at = (z: Record<string, { at: number[] }>): number[] =>
+      Object.values(z).map((t) => far(t.at));
+    expect(Math.max(...at(s.light))).toBeLessThan(Math.min(...at(s.edge)));
   });
 
-  it("carries what we imagined on its own thing, and leaves out what isn't painted", () => {
-    const got = put(
-      [...make("dark", 1, "moon"), ...make("dark", 1, "duck")],
-      s,
-    );
+  it("keeps the thing of a future whose level has changed since", () => {
+    const [name = ""] = Object.keys(s.edge);
+    const [got] = put(make("light", [name]), s);
+    expect(got?.slot.x).toBe(s.edge[name]?.x);
+    expect(got && strength(aimAt(s, got.slot.at), s, [got])).toBe(1);
+  });
+
+  it("leaves out what isn't painted", () => {
+    const got = put(make("dark", ["moon", "duck"]), s);
     expect(got).toHaveLength(1);
     expect(got[0]?.slot).toMatchObject(s.dark.moon ?? {});
   });
@@ -66,13 +62,19 @@ describe("the sea", () => {
       expect(reach(beam, aimAt(s, slot.at)), String(slot.x)).toBeGreaterThan(
         0.8,
       );
-      const lit = slots.filter((o) => reach(beam, aimAt(s, o.at)) > 0.42);
+      const lit = slots.filter((o) => reach(beam, aimAt(s, o.at)) > 0.3);
       expect(lit.length).toBeLessThanOrEqual(3);
     }
   });
 
   it("is weaker on a future without a fact than on one with a fact", () => {
-    const all = put([...make("light", 4), ...make("edge", 4)], s);
+    const all = put(
+      [
+        ...make("light", Object.keys(s.light)),
+        ...make("edge", Object.keys(s.edge)),
+      ],
+      s,
+    );
     for (const p of all) {
       const much = strength(aimAt(s, p.slot.at), s, all);
       if (p.future.zone === "light") expect(much).toBe(1);

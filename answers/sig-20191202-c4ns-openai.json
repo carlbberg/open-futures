@@ -3,10 +3,10 @@
   "signal": "sig-20191202-c4ns",
   "ai": "Codex",
   "company": "openai",
-  "on": "2026-12-30",
-  "of": "57fa011941da",
-  "shows": "The author reviewed empirical research and concluded that reducing hours did not increase employment or solve persistent unemployment. The abstract does not measure adoption of permanent laws.",
-  "predictions": [],
+  "on": "2027-01-01",
+  "of": "e30ee8f4a2c4",
+  "shows": "Tsoukatou reviews working time reductions including statutory cuts and finds no overall employment gain. The paper estimates a 0.25% to 0.55% decline in employment per 1% cut in hours, though individual studies differ.",
+  "predictions": [{ "id": "work-shared-by-law", "effect": "weakens" }],
   "agrees": false,
-  "why": "The December 2019 review finds no employment gain from shorter hours. It does not show governments abandoning permanent work-sharing laws or explain their decisions. The proposed political response is an inference, so this is context."
+  "why": "The December 2019 review concludes no overall gain, but the summary implies none of the studies found gains. One French study attributed a 3.4% employment increase to shorter hours, with a subsidy caveat. The context label is fair on reflection because the prediction tests adoption of laws, not their success."
 }

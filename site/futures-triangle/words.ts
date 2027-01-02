@@ -28,14 +28,13 @@ const en = {
     pull: "Which picture of the future draws people?",
     weight: "What holds it back, and what does that protect?",
   } as Record<Force, string>,
-  about: {
-    push: "This rope is the present: what happens now, and changes that may have begun already.",
-    pull: "This rope is the future. It pulls with a picture that somebody expects or wishes for.",
-    weight:
-      "This rope is the past. Some of its weight is only habit, and some protects what we love.",
-  } as Record<Force, string>,
   prediction: "Prediction",
   lead: "Three forces pull at this prediction. Grab the ring, and put it where you think it will go.",
+  steps: [
+    "Touch a rope to read what pulls there.",
+    "Grab the ring, and put it where you think it will go.",
+    "Use the arrows above the question for the next one.",
+  ],
   fair: "Why is the ring in the middle, and why are all ropes equally thick? Because nobody has measured which force is stronger. We haven't either.",
   number: (i: number, n: number) => `Question ${i} of ${n}`,
   before: "The question before",
@@ -57,7 +56,6 @@ const en = {
   elsewhere: "from our records about another prediction",
   known: "Prediction from our records",
   mine: "Imagined by us",
-  records: "What the records say",
   waits: (n: number) =>
     n === 1
       ? "One more record belongs here. It shows when it has been fully checked."
@@ -80,14 +78,13 @@ const pt: typeof en = {
     pull: "Que imagem do futuro atrai as pessoas?",
     weight: "O que segura, e o que isso protege?",
   },
-  about: {
-    push: "Esta corda é o presente: o que acontece agora, e mudanças que talvez já tenham começado.",
-    pull: "Esta corda é o futuro. Ela puxa com uma imagem que alguém espera ou deseja.",
-    weight:
-      "Esta corda é o passado. Parte do peso é só costume, e parte protege o que a gente ama.",
-  },
   prediction: "Previsão",
   lead: "Três forças puxam esta previsão. Pegue a argola e leve até onde você acha que ela vai parar.",
+  steps: [
+    "Toque em uma corda para ler o que puxa ali.",
+    "Pegue a argola e leve até onde você acha que ela vai parar.",
+    "Use as setas acima da pergunta para ir à próxima.",
+  ],
   fair: "Por que a argola começa no meio, e por que as cordas têm a mesma grossura? Porque ninguém mediu qual força é maior. Nem a gente.",
   number: (i, n) => `Pergunta ${i} de ${n}`,
   before: "Pergunta anterior",
@@ -109,7 +106,6 @@ const pt: typeof en = {
   elsewhere: "dos nossos registros sobre outra previsão",
   known: "Previsão dos nossos registros",
   mine: "Imaginado por nós",
-  records: "O que dizem os registros",
   waits: (n) =>
     n === 1
       ? "Mais um registro é daqui. Ele aparece quando a checagem estiver completa."

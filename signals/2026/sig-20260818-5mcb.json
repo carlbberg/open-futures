@@ -1,0 +1,28 @@
+{
+  "id": "sig-20260818-5mcb",
+  "status": "proposed",
+  "title": "South Korean youth jobs fell sharply in AI-exposed industries",
+  "summary": "Over four years, South Korean youth jobs fell 285,000, with 94% in AI-exposed industries. Employment for people in their 50s grew there; fewer hires and more exits cut youth jobs. Drops were smaller where AI assisted workers, and over-hiring, remote work, or training shifts also mattered.",
+  "url": "https://www.bok.or.kr/portal/bbs/P0002353/view.do?menuNo=200433&nttId=11063845",
+  "source": "bank-of-korea",
+  "published": "2026-08-18",
+  "opened_on": "2026-12-30",
+  "places": ["KR"],
+  "language": "ko",
+  "type": "study",
+  "origin_id": "bok-issue-note-2026-19",
+  "data_until": "2026-08-18",
+  "quote": "지난 4년간 청년층 일자리는 28.5만개 감소하였으며, 이 가운데 26.8만개(기여율 94%)가 AI 고노출 업종이다.",
+  "factors": ["ai", "economy"],
+  "predictions": [
+    {
+      "id": "fewer-first-jobs",
+      "effect": "supports",
+      "why": "South Korean youth jobs dropped sharply in AI-exposed office industries while workers in their 50s grew, though the bank says other causes also mattered."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

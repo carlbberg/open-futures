@@ -70,10 +70,14 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "prediction", "short", "question", "next"],
+        "required": ["id", "prediction", "thing", "short", "question", "next"],
         "properties": {
           "id": { "$ref": "#/$defs/id" },
           "prediction": { "$ref": "#/$defs/id" },
+          "thing": {
+            "$ref": "#/$defs/id",
+            "description": "What stands in its drop: something that the text talks about. `things` in lens.json lists what the picture has."
+          },
           "short": { "$ref": "#/$defs/words" },
           "question": { "$ref": "#/$defs/words" },
           "next": {

@@ -11,19 +11,19 @@
       "id": "shorter-week-road",
       "prediction": "shorter-week",
       "short": {
-        "en": "A shorter week",
-        "pt-BR": "Uma semana mais curta"
+        "en": "Full-time workers work fewer hours",
+        "pt-BR": "Menos horas no trabalho em tempo integral"
       },
       "scene": {
-        "en": "It could be Thursday evening. Your work for the week may already be done.",
-        "pt-BR": "Pode ser quinta à noite, e a sua semana de trabalho talvez já tenha acabado."
+        "en": "It could be Friday morning. Your work for the week may already be done.",
+        "pt-BR": "Pode ser sexta de manhã, e a sua semana de trabalho talvez já tenha acabado."
       },
       "signs": [
         {
           "id": "ads-standard",
           "short": {
-            "en": "Job ads offer it",
-            "pt-BR": "As vagas já oferecem"
+            "en": "Job ads promise a shorter work week",
+            "pt-BR": "Vagas já prometem uma semana mais curta"
           },
           "says": {
             "en": "Some job ads could offer shorter hours as the standard, and not as an extra.",
@@ -37,8 +37,8 @@
         {
           "id": "services-shift",
           "short": {
-            "en": "Schools and banks adapt",
-            "pt-BR": "Escolas e bancos se adaptam"
+            "en": "Schools and banks change their hours",
+            "pt-BR": "Escolas e bancos mudam de horário"
           },
           "says": {
             "en": "Some schools, banks and public offices could change their hours to fit shorter weeks.",
@@ -53,8 +53,8 @@
           "id": "four-days",
           "prediction": "four-day-week",
           "short": {
-            "en": "Four days become common",
-            "pt-BR": "Quatro dias viram costume"
+            "en": "A four-day week with full pay",
+            "pt-BR": "Semana de quatro dias com salário integral"
           },
           "because": {
             "en": "Schools and banks may only change once many families live by the new week.",
@@ -64,8 +64,8 @@
         {
           "id": "law-vote",
           "short": {
-            "en": "A large country votes for it",
-            "pt-BR": "Um país grande vota"
+            "en": "A large country votes for a shorter week",
+            "pt-BR": "Um país grande vota por uma semana mais curta"
           },
           "says": {
             "en": "Lawmakers in a large country could vote to cut the longest legal week.",
@@ -89,8 +89,8 @@
         {
           "id": "one-country",
           "short": {
-            "en": "Most workers in one country",
-            "pt-BR": "A maioria, em um país"
+            "en": "Most workers in one country win shorter hours",
+            "pt-BR": "Em um país, a maioria conquista menos horas"
           },
           "says": {
             "en": "In one country, most workers could win shorter hours, or the right to them.",
@@ -114,8 +114,8 @@
         {
           "id": "trial-stays",
           "short": {
-            "en": "The test ends, the day stays",
-            "pt-BR": "O teste acaba, a folga fica"
+            "en": "Companies keep four days after a trial",
+            "pt-BR": "Empresas mantêm os quatro dias após o teste"
           },
           "says": {
             "en": "Most companies in a test could still have the four-day week a year later.",
@@ -140,8 +140,8 @@
       "against": {
         "id": "week-grows",
         "short": {
-          "en": "The week grows again",
-          "pt-BR": "A semana volta a crescer"
+          "en": "Governments allow longer working weeks",
+          "pt-BR": "Governos permitem semanas mais longas"
         },
         "says": {
           "en": "Some governments could let companies ask for more hours a week, and not fewer.",
@@ -161,8 +161,8 @@
       "id": "antibiotic-road",
       "prediction": "ai-finds-new-antibiotics",
       "short": {
-        "en": "A new antibiotic",
-        "pt-BR": "Um antibiótico novo"
+        "en": "Doctors prescribe antibiotics found with AI",
+        "pt-BR": "Médicos receitam antibióticos achados com IA"
       },
       "scene": {
         "en": "An infection that once won could be gone in a week. AI may have helped to find the cure.",
@@ -172,8 +172,8 @@
         {
           "id": "somebody-pays",
           "short": {
-            "en": "Somebody pays for it",
-            "pt-BR": "Alguém paga a conta"
+            "en": "Health services pay for the new antibiotic",
+            "pt-BR": "A saúde pública paga pelo novo antibiótico"
           },
           "says": {
             "en": "Some health services could agree to pay for the new drug, even if few people need it.",
@@ -187,8 +187,8 @@
         {
           "id": "agency-yes",
           "short": {
-            "en": "An agency says yes",
-            "pt-BR": "A agência diz sim"
+            "en": "A medicines agency approves it",
+            "pt-BR": "Uma agência de remédios aprova o antibiótico"
           },
           "says": {
             "en": "A medicines agency could approve an antibiotic that AI helped to find.",
@@ -202,8 +202,8 @@
         {
           "id": "cures-patients",
           "short": {
-            "en": "It cures patients",
-            "pt-BR": "Ele cura pacientes"
+            "en": "The antibiotic cures patients in a large test",
+            "pt-BR": "O antibiótico cura pacientes em teste grande"
           },
           "says": {
             "en": "In a large test, it could cure people whom older antibiotics no longer help.",
@@ -217,8 +217,8 @@
         {
           "id": "volunteers",
           "short": {
-            "en": "The first volunteers",
-            "pt-BR": "Os primeiros voluntários"
+            "en": "Healthy volunteers test if it is safe",
+            "pt-BR": "Voluntários saudáveis testam se é seguro"
           },
           "says": {
             "en": "A few healthy volunteers could take it, so that doctors can see if it is safe.",
@@ -232,8 +232,8 @@
         {
           "id": "mice",
           "short": {
-            "en": "It works in mice",
-            "pt-BR": "Funciona em camundongos"
+            "en": "An antibiotic found by AI cures mice",
+            "pt-BR": "Um antibiótico achado por IA cura camundongos"
           },
           "says": {
             "en": "An antibiotic that AI found could save mice from an infection.",
@@ -257,8 +257,8 @@
         {
           "id": "ai-candidates",
           "short": {
-            "en": "AI finds new candidates",
-            "pt-BR": "A IA acha candidatos"
+            "en": "AI finds possible new antibiotics",
+            "pt-BR": "A IA acha possíveis antibióticos novos"
           },
           "says": {
             "en": "AI could help to find or design compounds, and some could beat resistant bacteria.",
@@ -283,8 +283,8 @@
       "against": {
         "id": "fails-in-people",
         "short": {
-          "en": "It fails in people",
-          "pt-BR": "Falha em pessoas"
+          "en": "The antibiotic fails in people",
+          "pt-BR": "O antibiótico falha em pessoas"
         },
         "says": {
           "en": "An antibiotic that AI found could fail its first tests in people.",
@@ -304,8 +304,8 @@
       "id": "robot-road",
       "prediction": "companion-robots",
       "short": {
-        "en": "A robot for company",
-        "pt-BR": "Um robô de companhia"
+        "en": "Health services pay for robot companions",
+        "pt-BR": "Saúde pública paga por robôs de companhia"
       },
       "scene": {
         "en": "A robot could ask your grandmother how her day was. The health service may pay for it.",
@@ -315,8 +315,8 @@
         {
           "id": "more-countries",
           "short": {
-            "en": "More countries pay",
-            "pt-BR": "Mais países pagam"
+            "en": "More countries pay for companion robots",
+            "pt-BR": "Mais países pagam por robôs de companhia"
           },
           "says": {
             "en": "Health services in several countries could pay for a robot, and not only test one.",
@@ -330,8 +330,8 @@
         {
           "id": "less-lonely",
           "short": {
-            "en": "A study finds less loneliness",
-            "pt-BR": "Um estudo vê menos solidão"
+            "en": "A study finds robots reduce loneliness",
+            "pt-BR": "Um estudo mostra que robôs reduzem a solidão"
           },
           "says": {
             "en": "A careful study could find that people with a robot feel less lonely.",
@@ -345,8 +345,8 @@
         {
           "id": "health-pays",
           "short": {
-            "en": "Health money pays for one",
-            "pt-BR": "A saúde pública paga um"
+            "en": "A public health programme pays for a robot",
+            "pt-BR": "Um programa de saúde pública paga um robô"
           },
           "says": {
             "en": "A public health programme could pay for an AI robot in somebody's home.",
@@ -370,8 +370,8 @@
         {
           "id": "city-rent",
           "short": {
-            "en": "A city helps to rent one",
-            "pt-BR": "Uma cidade ajuda a alugar"
+            "en": "A city helps older people to rent a robot",
+            "pt-BR": "Uma cidade ajuda idosos a alugar um robô"
           },
           "says": {
             "en": "A city could help older people to rent a companion robot.",
@@ -395,8 +395,8 @@
         {
           "id": "moves-in",
           "short": {
-            "en": "Robots move in for a test",
-            "pt-BR": "Robôs se mudam para um teste"
+            "en": "Older people test a robot at home",
+            "pt-BR": "Idosos testam um robô em casa"
           },
           "says": {
             "en": "Some older people could live with a robot for months, in a test with public money.",
@@ -421,8 +421,8 @@
           "id": "fewer-relatives",
           "prediction": "few-relatives-to-care",
           "short": {
-            "en": "Fewer relatives around",
-            "pt-BR": "Menos parentes por perto"
+            "en": "Fewer relatives to care for older Europeans",
+            "pt-BR": "Menos parentes para cuidar dos idosos europeus"
           },
           "because": {
             "en": "If somebody from the family came every day, few people might want a robot.",
@@ -433,8 +433,8 @@
       "against": {
         "id": "no-clear-help",
         "short": {
-          "en": "No clear help for loneliness",
-          "pt-BR": "Sem efeito claro na solidão"
+          "en": "Studies find robots don't ease loneliness",
+          "pt-BR": "Estudos não veem efeito dos robôs na solidão"
         },
         "says": {
           "en": "Studies could find no clear effect of robots on loneliness.",
@@ -464,8 +464,8 @@
       "id": "glasses-road",
       "prediction": "school-bans-on-ai-devices",
       "short": {
-        "en": "No AI glasses at school",
-        "pt-BR": "Sem óculos com IA na escola"
+        "en": "More countries ban AI glasses at school",
+        "pt-BR": "Mais países proíbem óculos de IA na escola"
       },
       "scene": {
         "en": "At the school gate, your AI glasses could go into a box, next to your phone.",
@@ -475,8 +475,8 @@
         {
           "id": "first-country",
           "short": {
-            "en": "A first country says no",
-            "pt-BR": "O primeiro país proíbe"
+            "en": "A whole country bans AI glasses at school",
+            "pt-BR": "Um país inteiro proíbe óculos de IA na escola"
           },
           "says": {
             "en": "A first whole country could ban AI glasses in all of its schools.",
@@ -490,8 +490,8 @@
         {
           "id": "exceptions",
           "short": {
-            "en": "The rule gets exceptions",
-            "pt-BR": "A regra ganha exceções"
+            "en": "Some students may keep their AI glasses",
+            "pt-BR": "Alguns alunos podem continuar com os óculos"
           },
           "says": {
             "en": "A rule could say who may keep them, such as students with a health condition.",
@@ -515,8 +515,8 @@
         {
           "id": "state-bans",
           "short": {
-            "en": "A state bans them",
-            "pt-BR": "Um estado proíbe"
+            "en": "A state bans AI glasses in its schools",
+            "pt-BR": "Um estado proíbe óculos de IA nas escolas"
           },
           "says": {
             "en": "A state or region could ban smart glasses in its public schools.",
@@ -540,8 +540,8 @@
         {
           "id": "schools-report",
           "short": {
-            "en": "Schools report trouble",
-            "pt-BR": "As escolas dão o alerta"
+            "en": "Schools report problems with AI glasses",
+            "pt-BR": "Escolas relatam problemas com óculos de IA"
           },
           "says": {
             "en": "Some schools could report that students used AI glasses to cheat, or to film in secret.",
@@ -555,8 +555,8 @@
         {
           "id": "in-class",
           "short": {
-            "en": "The glasses come to class",
-            "pt-BR": "Os óculos entram na sala"
+            "en": "Students wear AI glasses in class",
+            "pt-BR": "Alunos usam óculos de IA na aula"
           },
           "says": {
             "en": "Some students could wear AI glasses in class, and the teacher may not notice.",
@@ -570,8 +570,8 @@
         {
           "id": "phones-first",
           "short": {
-            "en": "First, the phones go",
-            "pt-BR": "Primeiro saem os celulares"
+            "en": "Many countries ban phones at school",
+            "pt-BR": "Muitos países proíbem celulares na escola"
           },
           "says": {
             "en": "Many countries could ban phones at school.",
@@ -596,8 +596,8 @@
       "against": {
         "id": "school-buys",
         "short": {
-          "en": "Schools hand them out",
-          "pt-BR": "A escola distribui"
+          "en": "Schools give AI glasses to students",
+          "pt-BR": "Escolas dão óculos de IA aos alunos"
         },
         "says": {
           "en": "Some countries could buy AI glasses for their students.",

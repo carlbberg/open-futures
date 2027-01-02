@@ -34,13 +34,20 @@ Carlos asks, and never answer for Carlos.
 
 Aim for 20 minutes, and stop after an hour. What has no answer is `later`, and comes back next week.
 
+## With a page
+
+The skill `show-week` makes a page for the phone, and Carlos pastes all the answers at once. Those answers are typed by Carlos, so they count.
+Take the job as in "Before", and write them down with `decide` and `sample`. Don't show the cards again. For a change that isn't in the
+file of the week, the yes goes in with `merge`. "sem resposta" and "depois" mean `later`, and "não abri" leaves the sample empty. A yes to publishing is the one yes of step 3 below. Without it,
+bring in what was approved, and don't publish.
+
 ## After
 
 1. For a card about a prediction that could be likely, a yes means
    `npm run -s work -- approve <prediction> --by "Carlos Rosemberg"`.
 2. `npm run build`, then `npm run check`. Commit, then `npm run -s work -- finish`. It leaves you on `draft`.
 3. **Ask for one yes for everything.** Read back the yes answers and what was ready but waited. Say that it all goes
-   into the public version too. After a yes, for each branch, and last for `week-<date>`: `npm run -s work -- merge <job> --approved --by "Carlos Rosemberg"`.
+   into the public version too, and onto carlosrosemberg.com/open-futures, which follows by itself. After a yes, for each branch, and last for `week-<date>`: `npm run -s work -- merge <job> --approved --by "Carlos Rosemberg"`.
    This also approves the trend texts on that branch. When all are in, run
    `npm run -s work -- publish --approved --by "Carlos Rosemberg"`.
 4. **For each no, and each change to undo,** take the job `fix-<name of the branch>`. Undo what Carlos refused, and keep the search log.

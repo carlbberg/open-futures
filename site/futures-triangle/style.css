@@ -18,6 +18,9 @@
   font-display: swap;
 }
 :root {
+  --guide-paper: #211710;
+  --guide-head: 500 23px var(--head);
+  --guide-ink: var(--cream);
   --night: #17100b;
   --cream: #f6ead6;
   --sand: #d6c3a4;
@@ -783,4 +786,20 @@ body:not(.ready) :is(#stage, #place) {
   #view {
     transition: none;
   }
+}
+/* The side of a card already has the line, so here the mark is only the word. */
+.whose-line {
+  margin: 0 !important;
+  opacity: 0.8;
+}
+.whose-line > i {
+  display: none;
+}
+.record.main h3 {
+  margin: 1px 0 5px;
+  font: 500 19px/1.3 var(--head);
+}
+.strands .signals,
+.record.main .signals {
+  margin-top: 4px;
 }

@@ -147,6 +147,14 @@ describe("the futures cone", () => {
         (e) => e.imagined.forEach((i) => (i.thing = "whale")),
       ],
       [
+        "two futures on one phone",
+        (e) => e.predictions.forEach((p) => (p.thing = "phone")),
+      ],
+      [
+        "the picture has no whale",
+        (e) => e.predictions.forEach((p) => (p.thing = "whale")),
+      ],
+      [
         "the picture has no duck",
         (e) => e.imagined.forEach((i) => (i.thing = "duck")),
       ],
@@ -171,7 +179,7 @@ describe("the futures cone", () => {
       ],
       [
         "won't fit",
-        (e) => e.predictions.forEach((p) => (p.short.en = "x".repeat(40))),
+        (e) => e.predictions.forEach((p) => (p.short.en = "x".repeat(60))),
       ],
       ["an approval needs both", (e) => (e.approved_by = "Somebody")],
     ];
@@ -189,6 +197,7 @@ describe("the futures cone", () => {
         "id",
         "prediction",
         "short",
+        "thing",
       ]);
   });
 

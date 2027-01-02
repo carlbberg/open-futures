@@ -170,10 +170,13 @@ What already went in is only a list, and a person can ask to undo any of it.
 What waits for an answer comes first, and what more predictions and trends rest on comes before the rest. One AI
 writes why each change makes sense. An AI from another company writes the best argument against it.
 
-The human editor opens any of the apps and says "Use the weekly-hour skill". The page is also in `pages/weeks/`. The
+On Friday, the skill `show-week` turns it into a private page for the phone. Each decision is one card with a few buttons. The
+human editor copies all the answers at once and pastes them into the same conversation. Then the AI does what they say.
+The skill `weekly-hour` does the same one card at a time, in any of the apps. The page is also in `pages/weeks/`. The
 repository is public, and so are the answers and notes.
 
-**One yes at the end publishes the week.** The command `publish` then makes `main` the same as `draft`. If the human
+**One yes at the end publishes the week.** The command `publish` then makes `main` the same as `draft`. The lenses on
+carlosrosemberg.com/open-futures follow `main` by themselves, so the same yes counts for them. If the human
 editor skips a week, the cards wait and the rest goes on.
 
 ## How it gets better
@@ -266,6 +269,7 @@ search less often first. The old signals need checks more than we need new ones.
 | Merge what goes in by itself                   | Any              | Every day, 12:10     |             | `merge-ready`                      |
 | Write the cards and the changed trend passages | Claude           | Thu, 14:10           | 5 cards     | `write-week`                       |
 | Argue against each card                        | Codex            | Thu, 18:10           | 5 cards     | `argue-against`                    |
+| Make the page for the phone                    | Claude           | Fri, 12:40           | 8 cards     | `show-week`                        |
 | **Decide, read, think and publish**            | **Human editor** | **Friday, one hour** | **5 cards** | `weekly-hour`, never on a schedule |
 | Review predictions and trends                  | Claude           | Wed, 13:10           | 2 changes   | `review-predictions`               |
 | Find a pattern, and change one rule            | Claude           | Wed, 15:10           | 1 change    | `improve-skills`                   |

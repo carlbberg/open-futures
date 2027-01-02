@@ -1,4 +1,7 @@
 :root {
+  --guide-paper: var(--paper);
+  --guide-head: 400 23px "Young Serif", Georgia, serif;
+  --guide-ink: var(--ink);
   color-scheme: light;
   --ink: #17181d;
   --soft: #4a4f55;
@@ -6,6 +9,8 @@
   --water: #fbf3e6;
   /* Not quite solid. Chromium leaves out parts of a canvas that lies under something solid. */
   --veil: color-mix(in srgb, var(--water) 98%, transparent);
+  /* The edge of the pool. */
+  --stone: #ddd7ce;
   --line: #d9d4c8;
   /* The same three colours as the diagrams of the project. */
   --fact: #12683a;
@@ -26,7 +31,7 @@ body {
 body {
   margin: 0;
   overflow: hidden;
-  background: var(--water);
+  background: var(--stone);
   color: var(--ink);
   font:
     17px/1.5 "Karla Variable",
@@ -35,6 +40,7 @@ body {
 }
 body.reading {
   overflow: auto;
+  background: var(--water);
 }
 #water {
   position: fixed;
@@ -43,6 +49,11 @@ body.reading {
   height: 100%;
   touch-action: none;
   cursor: crosshair;
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+.arrived #water {
+  opacity: 1;
 }
 h1,
 h2,
@@ -72,16 +83,21 @@ button,
   text-decoration: none;
   cursor: pointer;
 }
-button:hover,
-.button:hover {
+/* After a touch, a phone would keep it. */
+@media (hover: hover) {
+  button:hover,
+  .button:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+button.main,
+.button.main {
   background: var(--ink);
   color: var(--paper);
 }
-button.main {
-  background: var(--ink);
-  color: var(--paper);
-}
-button.main:hover {
+button.main:hover,
+.button.main:hover {
   background: var(--soft);
 }
 :focus-visible {
@@ -138,30 +154,22 @@ body:not(.home, .reading) #top nav {
   left: var(--gap);
   right: var(--gap);
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   gap: 4px 40px;
-  align-items: end;
+  align-items: start;
   pointer-events: none;
 }
+/* One line where it fits, so that the pool can begin high up. */
 #intro h1 {
-  grid-row: span 2;
-  align-self: start;
-  max-width: 13em;
-  font-size: clamp(34px, 4.6vw, 68px);
+  font-size: clamp(30px, 3.2vw, 56px);
 }
 #intro p {
+  grid-column: 1 / -1;
   margin: 0;
-  max-width: 28em;
   font-size: 19px;
   line-height: 1.35;
 }
-#intro small {
-  max-width: 34em;
-  color: var(--soft);
-  font-size: 14px;
-  line-height: 1.4;
-}
-
 .label {
   position: fixed;
   touch-action: none;
@@ -195,12 +203,12 @@ body:not(.home, .reading) #top nav {
   outline-offset: -1.5px;
 }
 .label.stone {
-  max-width: 236px;
-  padding: 9px 15px 10px;
+  max-width: 250px;
+  padding: 7px 13px 8px;
   background: var(--paper);
   outline: 0;
   font:
-    400 20px/1.15 "Young Serif",
+    400 18px/1.15 "Young Serif",
     Georgia,
     serif;
 }
@@ -237,6 +245,8 @@ body:not(.home, .reading) #top nav {
   left: 0;
   width: min(430px, 44vw);
   padding: 76px 28px 28px var(--gap);
+  --ways-top: 76px;
+  --ways-behind: var(--paper);
   overflow: auto;
   background: var(--paper);
   overscroll-behavior: contain;
@@ -250,23 +260,79 @@ body:not(.home, .reading) #top nav {
 .why {
   font-size: 18px;
 }
-.way {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 6px;
-  margin: 0 0 12px -8px;
+/* The drops that led here, as steps that go down to the title. A thread joins each one to the next. */
+.trail ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.way button {
-  padding-inline: 8px;
+.trail li {
+  display: block !important;
+  position: relative;
+  padding-left: calc(var(--level) * 12px);
+}
+.trail button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 34px;
+  padding: 2px 0;
   border: 0;
+  background: none;
   color: var(--soft);
   font-size: 15px;
+  line-height: 1.25;
   text-align: left;
+}
+.trail button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
   text-underline-offset: 3px;
 }
-.way button:hover {
-  color: var(--paper);
+.trail button:hover {
+  background: none;
+  color: var(--ink);
+}
+.drop {
+  position: relative;
+  flex: none;
+  width: 19px;
+  height: 19px;
+}
+.drop::before {
+  content: "";
+  position: absolute;
+  inset: calc((19px - var(--size)) / 2);
+  border: calc(var(--size) * 0.24) solid var(--light);
+  border-radius: 50%;
+  outline: 1.5px solid var(--dark);
+  background: var(--dark);
+}
+/* From the middle of the drop before, down and then across to this one. */
+.trail li + li::before,
+.trail + .here::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: calc((var(--level) - 1) * 12px + 9px);
+  width: 9px;
+  height: 25px;
+  border: solid color-mix(in srgb, var(--ink) 45%, transparent);
+  border-width: 0 0 1.5px 1.5px;
+  border-bottom-left-radius: 8px;
+}
+.trail + .here {
+  position: relative;
+  display: flex;
+  gap: 9px;
+  padding: 4px 0 0 calc(var(--level) * 12px);
+}
+.trail + .here .drop {
+  margin-top: 0.14em;
 }
 .ours {
   padding: 9px 13px;
@@ -379,8 +445,8 @@ li small {
   padding: 80px var(--gap) 80px;
 }
 @media (max-width: 760px) and (orientation: portrait) {
-  #top {
-    background: var(--veil);
+  body:not(.home) #top {
+    background: color-mix(in srgb, var(--stone) 98%, transparent);
   }
 }
 body.reading #water {
@@ -415,6 +481,8 @@ body.reading #top {
 }
 
 dialog {
+  --ways-top: 24px;
+  --ways-behind: var(--water);
   width: min(560px, calc(100vw - 24px));
   max-height: calc(100dvh - 24px);
   padding: 24px;
@@ -428,6 +496,12 @@ dialog::backdrop {
 }
 dialog h2 {
   font-size: 30px;
+}
+/* A link that looks like a button has its words in the middle too. */
+a.button {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }
 dialog p {
   margin: 8px 0 14px;
@@ -456,40 +530,32 @@ dialog img {
     padding-inline: 6px;
     font-size: 14px;
   }
+  /* With one more button, there is no room for this word. */
+  #top:has(#clean:not([hidden])) .draft {
+    display: none;
+  }
   #intro {
     top: 50px;
     right: 0;
     left: 0;
     display: block;
     padding: 2px var(--gap) 6px;
-    background: var(--veil);
   }
   #intro h1 {
-    font-size: clamp(28px, 8.4vw, 38px);
+    font-size: clamp(27px, 8vw, 36px);
   }
   #intro p {
     margin-top: 8px;
     font-size: 17px;
-  }
-  #intro small {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    max-width: none;
-    padding: 7px var(--gap) 8px;
-    background: var(--veil);
-    font-size: 13px;
-    line-height: 1.3;
   }
   .label {
     max-width: 136px;
     font-size: 15px;
   }
   .label.stone {
-    max-width: min(42vw, 166px);
-    padding: 6px 10px 7px;
-    font-size: 16px;
+    max-width: min(44vw, 176px);
+    padding: 5px 9px 6px;
+    font-size: 15px;
   }
   .label.met {
     max-width: 170px;
@@ -509,6 +575,7 @@ dialog img {
     width: 100%;
     max-height: 48dvh;
     padding: 18px var(--gap) 18px;
+    --ways-top: 18px;
     border-radius: 18px 18px 0 0;
   }
   #panel h2 {
@@ -525,21 +592,23 @@ dialog img {
 }
 /* A phone on its side. */
 @media (max-height: 480px) {
+  #intro {
+    top: 46px;
+    gap: 2px 24px;
+  }
   #intro h1 {
-    font-size: 28px;
+    font-size: 26px;
   }
   #intro p {
-    font-size: 16px;
-  }
-  #intro small {
-    font-size: 12.5px;
-  }
-  .label.stone {
-    max-width: min(30vw, 210px);
-    padding: 5px 10px;
     font-size: 15px;
   }
+  .label.stone {
+    max-width: 21vw;
+    padding: 5px 9px;
+    font-size: 14px;
+  }
   #panel {
+    --ways-top: 54px;
     padding-top: 54px;
   }
   #panel .acts {

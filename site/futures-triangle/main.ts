@@ -1,9 +1,19 @@
 import { num } from "./num";
 import "./style.css";
+import { face, type Icon } from "../shared/options";
+import { arrived as pageArrived } from "../shared/arrive";
 import { el } from "../shared/dom";
+import { reached } from "../shared/count";
+import { guide } from "../shared/guide";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { triangle } from "./data";
-import { asText, panel as panelOf, type Acts, type Tab } from "./panel";
+import {
+  asText,
+  explain,
+  panel as panelOf,
+  type Acts,
+  type Tab,
+} from "./panel";
 import {
   FORCES,
   REACH,
@@ -148,8 +158,13 @@ function show(): void {
   document.documentElement.lang = lang;
   document.title = triangle.question[lang];
   document.body.classList.toggle("reading", reading);
-  const flip = (id: string, label: string, act: () => void): HTMLElement =>
-    el("button", { type: "button", id, click: act }, label);
+  const flip = (
+    id: string,
+    icon: Icon,
+    label: string,
+    act: () => void,
+  ): HTMLElement =>
+    el("button", { type: "button", id, click: act }, ...face(icon, label));
   const focus = document.activeElement?.id;
   top.replaceChildren(
     el(
@@ -162,14 +177,20 @@ function show(): void {
     el(
       "nav",
       {},
+      guide(lang, () => explain(lang)),
       !failed &&
-        flip("read", reading ? w.asRopes : w.asText, () => {
-          reading = !reading;
-          show();
-          scrollTo(0, 0);
-          wake();
-        }),
-      flip("other", w.other, () => {
+        flip(
+          "read",
+          reading ? "view" : "text",
+          reading ? w.asRopes : w.asText,
+          () => {
+            reading = !reading;
+            show();
+            scrollTo(0, 0);
+            wake();
+          },
+        ),
+      flip("other", "language", w.other, () => {
         lang = lang === "en" ? "pt-BR" : "en";
         keepLang(lang);
         show();
@@ -188,10 +209,7 @@ function show(): void {
       : []),
   );
   if (q) {
-    const open =
-      Boolean(panel.querySelector("details[open]")) && focus === "other";
     panel.replaceChildren(said, ...panelOf(q, tab, lang, acts));
-    if (open) panel.querySelector("details")?.setAttribute("open", "");
     tags.replaceChildren(
       ...FORCES.map((f) =>
         el(
@@ -221,6 +239,7 @@ function show(): void {
 const acts: Acts = {
   tab: (t) => {
     tab = t;
+    if (t !== "prediction") reached("rope", `${question?.id ?? ""} ${t}`);
     show();
     panel.scrollTop = 0;
     // A small screen shows the words of the rope first, and not the question again.
@@ -283,6 +302,8 @@ function arrived(): void {
   errand = null;
   if (question) left.set(question.id, { ...ropes.ring });
   at = placeOf(ropes.ring, at);
+  // Only that it was pulled. Where to is nobody's business.
+  if (at.at !== "middle") reached("ring", question?.id);
   sayPlace();
 }
 /** A rope that somebody chose is pulled a little, so it is clear which one it is. */
@@ -637,6 +658,7 @@ async function open(): Promise<void> {
     scene = null;
     failed = reading = true;
   }
+  pageArrived();
   show();
   size();
   // Somebody may have pulled before the ropes were there.
