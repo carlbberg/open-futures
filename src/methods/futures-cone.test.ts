@@ -147,6 +147,14 @@ describe("the futures cone", () => {
         (e) => e.imagined.forEach((i) => (i.thing = "whale")),
       ],
       [
+        "two futures on one phone",
+        (e) => e.predictions.forEach((p) => (p.thing = "phone")),
+      ],
+      [
+        "the picture has no whale",
+        (e) => e.predictions.forEach((p) => (p.thing = "whale")),
+      ],
+      [
         "the picture has no duck",
         (e) => e.imagined.forEach((i) => (i.thing = "duck")),
       ],
@@ -189,6 +197,7 @@ describe("the futures cone", () => {
         "id",
         "prediction",
         "short",
+        "thing",
       ]);
   });
 

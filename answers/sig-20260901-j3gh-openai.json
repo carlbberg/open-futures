@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260901-j3gh-openai",
+  "signal": "sig-20260901-j3gh",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "e5ac33e92e65",
+  "shows": "In summer 2026, US graduates aged 22 to 25 had 7.3% unemployment by the official measure and 10.4% by the broader measure. Neither showed a statistically significant unusual rise.",
+  "predictions": [{ "id": "fewer-first-jobs", "effect": "context" }],
+  "agrees": true,
+  "why": "Figures 2a and 2b show opposite comparisons with 2024. I separated the rates and changed the link to context because unemployment across occupations does not measure entry-level office hiring."
+}

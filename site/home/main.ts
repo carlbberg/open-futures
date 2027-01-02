@@ -1,13 +1,13 @@
 import "@fontsource-variable/karla";
 import "@fontsource/young-serif";
 import "./style.css";
+import { face, type Icon } from "../shared/options";
+import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
 import { firstLang, keepLang } from "../shared/lang";
-import { isDrop, rosette, sizeAt, type Drop } from "../futures-wheel/marble";
-import { PALETTE, first } from "../futures-wheel/pond";
 import { Glass, type Shot } from "./glass";
 import { LENSES, WORDS, type Lens } from "./lenses";
-import { DROPS, PHOTOS } from "./worlds";
+import { PHOTOS } from "./worlds";
 
 const get = (id: string): HTMLElement => {
   const e = document.getElementById(id);
@@ -36,8 +36,8 @@ const framed = window.self !== window.top;
 
 let glass: Glass | null = null;
 try {
-  glass = new Glass(canvas, PALETTE.slice(0, 60));
-  glass.make(LENSES[0].id);
+  glass = new Glass(canvas);
+  glass.make();
 } catch (e) {
   console.warn(e);
   glass = null;
@@ -75,7 +75,6 @@ let touched = false;
 /** The world that was there before. The new one spreads out over it. */
 let old: Shot | null = null;
 let since = -99;
-let ink: Drop[] = [];
 let moved = true;
 let covered: [number, number, number, number] = [0, 0, 0, 0];
 
@@ -85,24 +84,6 @@ function start(i: number): void {
   look = { x, y };
   aim = { x, y };
   since = now();
-  // Six drops of the real thing, in the water of the futures wheel.
-  ink = [
-    [0.02, 0.05, 0.78],
-    [-1.05, 0.5, 0.66],
-    [1.05, 0.42, 0.66],
-    [-0.72, -0.74, 0.68],
-    [0.7, -0.8, 0.66],
-    [2.1, -0.4, 0.7],
-    [-2.1, -0.3, 0.7],
-  ].flatMap(([dx = 0, dy = 0, r = 0], k) =>
-    rosette(
-      { x: dx, y: dy },
-      r,
-      first(k % 6),
-      still.matches ? -99 : since + 0.1 + k * 0.22,
-      1.6,
-    ),
-  );
   moved = true;
 }
 /** When each picture came, so that it can come out of the fog slowly. */
@@ -111,14 +92,6 @@ const thereOf = (l: Lens, t: number): number => {
   const s = clamp((t - (came.get(l.id) ?? Infinity)) / 0.9, 0, 1);
   return still.matches && came.has(l.id) ? 1 : s * s * (3 - 2 * s);
 };
-const drops = (t: number): Float32Array =>
-  new Float32Array(
-    ink
-      .filter(isDrop)
-      .slice(0, DROPS)
-      .flatMap((d) => [d.x, d.y, sizeAt(d, t), d.ink * 2 + d.full]),
-  );
-
 function shot(t: number): Shot {
   const l = lens();
   const far = Math.hypot(innerWidth, innerHeight);
@@ -136,7 +109,6 @@ function shot(t: number): Shot {
     thick: 1,
     there: thereOf(l, t),
     reach: Infinity,
-    drops: drops(t),
     words: covered,
   };
 }
@@ -249,20 +221,30 @@ function draw(): void {
   const heldId = top.contains(document.activeElement)
     ? document.activeElement?.id
     : undefined;
-  const flip = (id: string, label: string, act: () => void): HTMLElement =>
-    el("button", { type: "button", id, click: act }, label);
+  const flip = (
+    id: string,
+    icon: Icon,
+    label: string,
+    act: () => void,
+  ): HTMLElement =>
+    el("button", { type: "button", id, click: act }, ...face(icon, label));
   top.replaceChildren(
     el("span", {}, "Open Futures"),
     el(
       "nav",
       {},
       glass &&
-        flip("read", reading ? w.asView : w.asText, () => {
-          reading = !reading;
-          draw();
-          scrollTo(0, 0);
-        }),
-      flip("other", w.other, () => {
+        flip(
+          "read",
+          reading ? "view" : "text",
+          reading ? w.asView : w.asText,
+          () => {
+            reading = !reading;
+            draw();
+            scrollTo(0, 0);
+          },
+        ),
+      flip("other", "language", w.other, () => {
         lang = lang === "en" ? "pt-BR" : "en";
         keepLang(lang);
         draw();
@@ -450,6 +432,7 @@ function frame(): void {
       (spread * spread * (3 - 2 * spread));
   } else old = null;
   glass.draw(s, scale);
+  arrived();
 }
 
 const loaded = new Map<string, HTMLImageElement>();
@@ -460,16 +443,13 @@ async function fill(): Promise<void> {
   if (!l || !glass) return;
   const { id } = l;
   try {
-    if (id !== "futures-wheel") {
-      const image = new Image();
-      image.src = PHOTOS[id];
-      await image.decode();
-      loaded.set(id, image);
-      glass.show(id, image);
-      came.set(id, now());
-    }
+    const image = new Image();
+    image.src = PHOTOS[id];
+    await image.decode();
+    loaded.set(id, image);
+    glass.show(id, image);
+    came.set(id, now());
     const [x, y] = l.start;
-    const kept = [which, ink] as const;
     pictures.set(
       id,
       glass.snap(
@@ -484,13 +464,11 @@ async function fill(): Promise<void> {
           time: 11,
           there: 1,
           fog: [rgb(l.fog[0]), rgb(l.fog[1])],
-          drops: drops(Infinity),
           words: [0, 0, 0, 0],
         },
         SIDE,
       ),
     );
-    [which, ink] = kept;
     const b = tray.children[LENSES.indexOf(l)];
     if (b) paint(b, l);
   } catch (e) {
@@ -508,7 +486,7 @@ canvas.addEventListener("webglcontextlost", (e) => {
 });
 canvas.addEventListener("webglcontextrestored", () => {
   try {
-    glass = new Glass(canvas, PALETTE.slice(0, 60));
+    glass = new Glass(canvas);
     for (const [id, image] of loaded)
       if (id in PHOTOS) glass.show(id as keyof typeof PHOTOS, image);
   } catch {
@@ -524,3 +502,4 @@ draw();
 size();
 frame();
 setTimeout(() => void fill(), still.matches ? 0 : 120);
+if (!glass) arrived();

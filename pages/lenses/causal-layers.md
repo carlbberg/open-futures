@@ -46,7 +46,7 @@ An imagined headline, not news: **Imagine: Clinic gives out seeds with every che
 
 ### The systems
 
-- **Fewer office jobs for beginners.** Companies hire far fewer beginners for office jobs. _How it holds the headline up:_ If beginners can't get in, fewer people could have a job later on. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs, and there are facts against it)
+- **Fewer office jobs for beginners.** Companies hire far fewer beginners for office jobs. _How it holds the headline up:_ If beginners can't get in, fewer people could have a job later on. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), plausible, and there are facts against it)
 - **Human-shaped robots work in factories.** Many robots with a human shape work in factories and warehouses. _How it holds the headline up:_ If a robot can do the tasks, some employers may not replace people who leave. ([Human shaped robots at work](<../predictions/human-shaped-robots-at-work.md>), no signals yet)
 - **Most people need a job to get money.** In many places, a wage may be the only way to get a share of what everybody makes. _How it holds the headline up:_ So if jobs disappear, people could lose their income, and not only their work.
 
@@ -116,7 +116,7 @@ A checked signal about something below, “Workers lose skills when they rely on
 ### The systems
 
 - **Workers lose skills when they rely on AI.** Experienced workers lose skills when they lean on AI. _How it holds the headline up:_ If even experts lose a skill, some teachers may fear that students never build it. ([Skills lost to AI](<../predictions/skills-lost-to-ai.md>), speculative, and there are facts against it)
-- **Fewer office jobs for beginners.** Companies hire far fewer beginners for office jobs. _How it holds the headline up:_ When few beginners get in, every grade can seem to decide a life. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs, and there are facts against it)
+- **Fewer office jobs for beginners.** Companies hire far fewer beginners for office jobs. _How it holds the headline up:_ When few beginners get in, every grade can seem to decide a life. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), plausible, and there are facts against it)
 - **One exam decides who gets in.** A single exam could decide who gets in, so some people do anything to pass it. _How it holds the headline up:_ The more one exam decides, the more tempting it may be to cheat.
 
 ### Ways of seeing

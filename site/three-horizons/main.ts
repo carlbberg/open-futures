@@ -1,10 +1,14 @@
 import "@fontsource-variable/karla/index.css";
 import "./style.css";
+import { face } from "../shared/options";
+import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
+import { reached } from "../shared/count";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
+import { guide } from "../shared/guide";
 import { Plate } from "../shared/plate";
 import { valley, type Item } from "./data";
-import { asText, itemPanel } from "./panel";
+import { asText, explain, itemPanel } from "./panel";
 import { sides, type Box, type Name, type Side } from "./labels";
 import { files, GAIN, PLACES, spots, type Pictures } from "./place";
 import {
@@ -86,7 +90,11 @@ const letDown = (c: HTMLCanvasElement): void => {
 /** Every set of pictures gets a canvas of its own, so that the old one and its memory can go. */
 async function show(p: Pictures, small: boolean): Promise<void> {
   const mine = ++loading;
-  const fresh = el("canvas", { "aria-hidden": "true", class: p.name });
+  // Not to be seen before it is drawn: until then it is black.
+  const fresh = el("canvas", {
+    "aria-hidden": "true",
+    class: `${p.name} coming`,
+  });
   canvas.before(fresh);
   const next = await Plate.open(fresh, {
     lights: files(p.name, small),
@@ -101,6 +109,7 @@ async function show(p: Pictures, small: boolean): Promise<void> {
     letDown(fresh);
     return;
   }
+  if (!plate) fresh.classList.add("first");
   const old = canvas;
   canvas = fresh;
   plate = next;
@@ -111,6 +120,8 @@ async function show(p: Pictures, small: boolean): Promise<void> {
     void begin();
   });
   paint();
+  fresh.classList.remove("coming");
+  arrived();
   old.classList.add("gone");
   setTimeout(
     () => {
@@ -139,6 +150,7 @@ async function begin(): Promise<void> {
     wanted = null;
     console.warn(e);
     if (plate) return;
+    arrived();
     document.body.classList.add("blind");
     read(true);
   }
@@ -222,15 +234,7 @@ function drawSky(force = false): void {
   sign = now;
   const w = WORDS[lang];
   const parts = intro
-    ? [
-        el("h1", { tabindex: "-1" }, valley.question[lang]),
-        el("p", {}, w.lead),
-        el(
-          "small",
-          { class: "about" },
-          `${w.signal}${valley.used_ai ? ` ${w.made}` : ""}`,
-        ),
-      ]
+    ? [el("h1", { tabindex: "-1" }, valley.question[lang]), el("p", {}, w.lead)]
     : [
         el("h2", {}, w.horizons[h].sky),
         el("p", {}, w.horizons[h].more),
@@ -400,6 +404,7 @@ function choose(h: Horizon, i: number, quiet = false): void {
   const item = part?.[h][i];
   if (!item) return;
   begun = true;
+  reached("light read", `${part?.name.en ?? ""} ${h} ${i}`);
   open = { h, i };
   panel.className = h;
   panel.replaceChildren(
@@ -440,6 +445,8 @@ function travel(to: number, tell = true): void {
   // A card belongs to its time, and goes when that is over.
   if (open && horizonAt(goal) !== open.h) close();
   if (goal > 0.3) begun = true;
+  const there = horizonAt(goal);
+  if (there !== "first") reached(`${there} horizon`);
   if (tell) range.value = String(Math.round(goal));
   range.setAttribute(
     "aria-valuetext",
@@ -556,7 +563,6 @@ function drawDock(): void {
     ),
     el("div", { class: "track" }, curves(), head, range),
     el("div", { class: "stops" }, ...stops.map(([, b]) => b)),
-    el("small", {}, `${w.legend} `, el("span", {}, w.higher)),
   );
 }
 
@@ -658,11 +664,12 @@ function drawTop(): void {
         { href: "../#three-horizons", "aria-label": w.lenses },
         "Open Futures",
       ),
-      valley.draft && el("span", {}, w.draft),
+      valley.draft && el("span", { class: "draft" }, w.draft),
     ),
     el(
       "nav",
       {},
+      guide(lang, () => explain(lang)),
       // Without a picture, there is no valley to go back to.
       !document.body.classList.contains("blind") &&
         el(
@@ -674,7 +681,7 @@ function drawTop(): void {
               read(!reading);
             },
           },
-          reading ? w.asView : w.asText,
+          ...face(reading ? "view" : "text", reading ? w.asView : w.asText),
         ),
       el(
         "button",
@@ -688,7 +695,7 @@ function drawTop(): void {
             top.querySelector<HTMLElement>("nav button:last-child")?.focus();
           },
         },
-        w.other,
+        ...face("language", w.other),
       ),
     ),
   );
@@ -705,7 +712,7 @@ function read(on: boolean): void {
     scrollTo(0, 0);
     text.querySelector("h1")?.focus({ preventScroll: true });
   } else {
-    top.querySelector("button")?.focus();
+    top.querySelector<HTMLElement>("[aria-pressed]")?.focus();
     last = 0;
     wake();
   }

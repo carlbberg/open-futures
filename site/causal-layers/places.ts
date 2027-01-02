@@ -1,12 +1,11 @@
-import meta from "./place/places.json";
+import surface from "./place/places.json";
+import dives from "./place/dives.json";
 import type { Three } from "./sea";
 
 export interface Light {
-  name: string;
   url: string;
   /** What the brightest value of the picture stands for. */
   white: number;
-  tint: Three;
 }
 export interface Place {
   lights: Light[];
@@ -15,8 +14,6 @@ export interface Place {
   clear: string;
   /** The same distance with more steps, where a net of light lies on the ground. */
   exact: string | null;
-  /** True where the only light is a lamp. */
-  dark: boolean;
   aspect: number;
   haze: number;
   /** How far away the closest thing is, in metres. */
@@ -37,8 +34,8 @@ export interface Place {
   beam: [number, number];
   /** How fine the net of light on the ground is. */
   net: number;
-  /** Where the other story shines, in the pictures. */
-  mouth: Three;
+  /** True where nothing stands on anything, so everything drifts a little. */
+  open: boolean;
   /** How many fish, with the old story and with the other one. */
   fish: [number, number];
   /** The middle of the school on the page, where it starts, and how large a fish is. */
@@ -75,33 +72,29 @@ const unit = (a: Three): Three => {
   return [a[0] / n, a[1] / n, a[2] / n];
 };
 
-type Name = keyof typeof meta;
 interface Made {
   white: Record<string, number>;
   haze: number;
   near: number;
-  size: [number, number];
+  size: number[];
   at: Three;
   look: Three;
   lens: number;
   ray: Three;
+  tags?: [number, number, number][];
 }
-type Own = Pick<
-  Place,
-  "at" | "beam" | "net" | "mouth" | "fish" | "school" | "before" | "tags"
+type Own = Pick<Place, "at" | "beam" | "net" | "fish" | "school" | "before">;
+const MADE = { ...surface, ...dives } as unknown as Record<
+  string,
+  Made | undefined
 >;
 
-const TINTS: Record<string, Three> = {
-  left: [1, 0.93, 0.8],
-  middle: [1, 0.93, 0.8],
-  right: [1, 0.93, 0.8],
-  story: [1.35, 0.72, 0.27],
-};
-function place(name: Name, own: Own): Place {
-  const m = meta[name] as unknown as Made;
+function place(name: string, own: Own): Place {
+  const m = MADE[name];
+  if (!m) throw new Error(`no place ${name}`);
   const ahead = unit(minus(m.look, m.at));
   const right = unit(cross(ahead, [0, 0, 1]));
-  const [w, h] = m.size;
+  const [w = 1, h = 1] = m.size;
   const wide = 36 / m.lens / Math.max(w, h);
   return {
     ...own,
@@ -109,13 +102,8 @@ function place(name: Name, own: Own): Place {
     lights: [
       ...Object.entries(m.white),
       ...("mirror" in m.white ? [["mirrored", 1] as const] : []),
-    ].map(([k, white]) => ({
-      name: k,
-      url: url(`${name}-${k}`),
-      white,
-      tint: TINTS[k] ?? [1, 1, 1],
-    })),
-    dark: "story" in m.white,
+    ].map(([k, white]) => ({ url: url(`${name}-${k}`), white })),
+    open: /-(systems|ways)/.test(name),
     far: url(`${name}-depth`),
     clear: url(`${name}-clear`),
     exact: urls[`./place/${name}-exact.webp`] ?? null,
@@ -130,109 +118,114 @@ function place(name: Name, own: Own): Place {
       lens: [w * wide, h * wide],
     },
     ray: m.ray,
+    tags: m.tags ?? [],
   };
 }
 
-/** The four places, one set for wide pages and one for phones. */
-export const placesFor = (tall: boolean): Place[] => (tall ? TALL : WIDE);
-
-const WIDE: Place[] = [
-  place("1", {
-    at: [0.5, 0.5],
-    beam: [0.7, -0.35],
-    net: 1.6,
-    mouth: [0, 0, 0],
-    fish: [0, 46],
-    school: [0.62, 0.7, 0.2, 0.012],
-    before: 0.25,
-    tags: [],
-  }),
-  place("2", {
-    at: [0.5, 0.5],
-    beam: [0.62, -0.4],
-    net: 1.5,
-    mouth: [0, 0, 0],
-    fish: [9, 60],
-    school: [0.66, 0.42, 0.6, 0.013],
-    before: 0.45,
-    tags: [
-      [0.5, 0.24, 0.3],
-      [0.62, 0.36, 0.2],
-      [0.78, 0.6, 0.4],
-    ],
-  }),
-  place("3", {
-    at: [0.5, 0.5],
-    beam: [0.38, -0.4],
-    net: 0.55,
-    mouth: [0, 0, 0],
-    fish: [14, 70],
-    school: [0.55, 0.5, 1.2, 0.011],
-    before: 0.55,
-    tags: [
-      [0.42, 0.25, 0.2],
-      [0.8, 0.13, 0.4],
-      [0.6, 0.6, 0.3],
-    ],
-  }),
-  place("4", {
-    at: [0.5, 0.5],
-    beam: [0.5, -0.4],
-    net: 1,
-    mouth: [0.53, 0.56, 0.6],
-    fish: [0, 16],
-    school: [0.55, 0.32, 0.4, 0.009],
-    before: 0.5,
-    tags: [],
-  }),
+const AT: [number, number] = [0.5, 0.5];
+/** How each scene of a dive lies in the water, on a wide page and on a phone. */
+const SCENES: [scene: string, wide: Own, tall: Own][] = [
+  [
+    "systems",
+    {
+      at: AT,
+      beam: [0.68, -0.4],
+      net: 1,
+      fish: [10, 40],
+      school: [0.7, 0.3, 0.3, 0.009],
+      before: 0.72,
+    },
+    {
+      at: AT,
+      beam: [0.6, -0.25],
+      net: 1,
+      fish: [8, 30],
+      school: [0.55, 0.24, 0.5, 0.009],
+      before: 0.72,
+    },
+  ],
+  [
+    "ways",
+    {
+      at: AT,
+      beam: [0.6, -0.4],
+      net: 1,
+      fish: [14, 50],
+      school: [0.66, 0.4, 1.2, 0.008],
+      before: 0.72,
+    },
+    {
+      at: AT,
+      beam: [0.5, -0.25],
+      net: 1,
+      fish: [10, 36],
+      school: [0.5, 0.25, 1.2, 0.007],
+      before: 0.72,
+    },
+  ],
+  [
+    "story",
+    {
+      at: AT,
+      beam: [0.66, -0.4],
+      net: 1.15,
+      fish: [12, 40],
+      school: [0.68, 0.2, 0.4, 0.008],
+      before: 0.55,
+    },
+    {
+      at: AT,
+      beam: [0.55, -0.25],
+      net: 1.15,
+      fish: [9, 30],
+      school: [0.5, 0.11, 0.4, 0.008],
+      before: 0.55,
+    },
+  ],
+  [
+    "other",
+    {
+      at: AT,
+      beam: [0.66, -0.4],
+      net: 1.15,
+      fish: [20, 60],
+      school: [0.68, 0.2, 0.4, 0.008],
+      before: 0.55,
+    },
+    {
+      at: AT,
+      beam: [0.55, -0.25],
+      net: 1.15,
+      fish: [14, 46],
+      school: [0.5, 0.11, 0.4, 0.008],
+      before: 0.55,
+    },
+  ],
 ];
-const TALL: Place[] = [
-  place("1t", {
-    at: [0.5, 0.5],
-    beam: [0.6, -0.25],
-    net: 1.6,
-    mouth: [0, 0, 0],
-    fish: [0, 40],
-    school: [0.5, 0.42, 0.2, 0.011],
-    before: 0.25,
-    tags: [],
-  }),
-  place("2t", {
-    at: [0.5, 0.5],
-    beam: [0.55, -0.25],
-    net: 1.5,
-    mouth: [0, 0, 0],
-    fish: [8, 46],
-    school: [0.55, 0.24, 0.6, 0.011],
-    before: 0.45,
-    tags: [
-      [0.3, 0.15, 0.3],
-      [0.73, 0.23, 0.2],
-      [0.28, 0.36, 0.4],
-    ],
-  }),
-  place("3t", {
-    at: [0.5, 0.5],
-    beam: [0.4, -0.25],
-    net: 0.55,
-    mouth: [0, 0, 0],
-    fish: [12, 56],
-    school: [0.45, 0.25, 1.2, 0.008],
-    before: 0.55,
-    tags: [
-      [0.27, 0.45, 0.2],
-      [0.62, 0.15, 0.4],
-      [0.5, 0.42, 0.3],
-    ],
-  }),
-  place("4t", {
-    at: [0.5, 0.5],
-    beam: [0.5, -0.3],
-    net: 1,
-    mouth: [0.5, 0.26, 0.6],
-    fish: [0, 12],
-    school: [0.5, 0.2, 0.4, 0.009],
-    before: 0.5,
-    tags: [],
-  }),
-];
+/** Every dive begins at the same surface. Its own scenes lie below it, and only the bottom has a floor. */
+export function placesFor(tall: boolean, dive: string | null): Place[] {
+  const top = tall
+    ? place("1t", {
+        at: AT,
+        beam: [0.6, -0.25],
+        net: 1.6,
+        fish: [0, 40],
+        school: [0.5, 0.42, 0.2, 0.011],
+        before: 0.25,
+      })
+    : place("1", {
+        at: AT,
+        beam: [0.7, -0.35],
+        net: 1.6,
+        fish: [0, 46],
+        school: [0.62, 0.7, 0.2, 0.012],
+        before: 0.25,
+      });
+  if (dive === null || !(`${dive}-systems` in MADE)) return [top];
+  return [
+    top,
+    ...SCENES.map(([scene, wide, high]) =>
+      place(`${dive}-${scene}${tall ? "-t" : ""}`, tall ? high : wide),
+    ),
+  ];
+}

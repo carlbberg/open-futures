@@ -7,6 +7,11 @@ const en = {
   second: "Now touch another one, and see where the two meet.",
   about:
     "Some steps are predictions from our records. The rest is imagined. Nothing here is certain.",
+  doing: [
+    "Touch a drop. Its rings show what could follow.",
+    "Touch a name in the rings to go one step further.",
+    "Open another drop, and see where the two meet.",
+  ],
   clean: "Clear",
   cleanLong: "Clear the water and start again",
   sound: "Sound",
@@ -18,10 +23,12 @@ const en = {
   noPrint:
     "This browser couldn't make the picture. Try again after closing other pages.",
   back: "Back",
+  trail: "Where this comes from",
   another: "Another drop",
   keep: "Keep print",
   print: "Your print",
-  printHint: "It shows the steps you took.",
+  printHint: "It keeps these words and the steps you took.",
+  steps: "You also opened:",
   hold: "To save it, hold a finger on the picture, or click it with the right button.",
   share: "Share",
   save: "Save the picture",
@@ -38,6 +45,11 @@ const pt: typeof en = {
   second: "Agora toque em outra e veja onde as duas se encontram.",
   about:
     "Alguns passos são previsões dos nossos registros. O resto é imaginado. Nada aqui é certo.",
+  doing: [
+    "Toque em uma gota. Os anéis mostram o que pode vir depois.",
+    "Toque em um nome nos anéis para ir um passo além.",
+    "Abra outra gota e veja onde as duas se encontram.",
+  ],
   clean: "Limpar",
   cleanLong: "Limpar a água e começar de novo",
   sound: "Som",
@@ -49,10 +61,12 @@ const pt: typeof en = {
   noPrint:
     "Este navegador não conseguiu fazer a imagem. Feche outras páginas e tente de novo.",
   back: "Voltar",
+  trail: "De onde isto vem",
   another: "Outra gota",
   keep: "Guardar estampa",
   print: "Sua estampa",
-  printHint: "Ela mostra os passos que você deu.",
+  printHint: "Ela guarda este texto e os passos que você deu.",
+  steps: "Você também abriu:",
   hold: "Para salvar, segure o dedo sobre a imagem ou clique nela com o botão direito.",
   share: "Compartilhar",
   save: "Salvar a imagem",

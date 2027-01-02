@@ -10,6 +10,7 @@
     {
       "id": "ai-first",
       "prediction": "visits-without-doctor",
+      "thing": "phone",
       "short": {
         "en": "People ask AI before they see a doctor",
         "pt-BR": "As pessoas consultam a IA antes do médico"
@@ -22,6 +23,7 @@
     {
       "id": "first-job",
       "prediction": "fewer-first-jobs",
+      "thing": "desk",
       "short": {
         "en": "Fewer office jobs for beginners",
         "pt-BR": "Menos vagas de escritório para iniciantes"
@@ -34,6 +36,7 @@
     {
       "id": "no-feed",
       "prediction": "no-social-media-under-15",
+      "thing": "gate",
       "short": {
         "en": "More countries ban social media for children",
         "pt-BR": "Mais países proíbem redes sociais a menores"
@@ -46,6 +49,7 @@
     {
       "id": "walk",
       "prediction": "doctors-prescribe-company",
+      "thing": "bench",
       "short": {
         "en": "Doctors prescribe walks, clubs and visits",
         "pt-BR": "Médicos receitam caminhadas, clubes e visitas"
@@ -58,6 +62,7 @@
     {
       "id": "shirt",
       "prediction": "clothes-made-after-order",
+      "thing": "shirt",
       "short": {
         "en": "Many clothes are made only after you order",
         "pt-BR": "Muitas roupas feitas só depois do pedido"
@@ -70,6 +75,7 @@
     {
       "id": "small-groups",
       "prediction": "small-social-networks",
+      "thing": "fire",
       "short": {
         "en": "More time in small groups than on big networks",
         "pt-BR": "Mais tempo em grupos que nas grandes redes"
@@ -82,6 +88,7 @@
     {
       "id": "hobby",
       "prediction": "group-matters-more-than-job",
+      "thing": "ukulele",
       "short": {
         "en": "Hobbies define people more than jobs do",
         "pt-BR": "Hobbies definem as pessoas mais que o emprego"
@@ -94,6 +101,7 @@
     {
       "id": "hands",
       "prediction": "people-still-do-the-caring",
+      "thing": "rocker",
       "short": {
         "en": "People still give most care to older people",
         "pt-BR": "Pessoas ainda cuidam mais dos idosos que robôs"

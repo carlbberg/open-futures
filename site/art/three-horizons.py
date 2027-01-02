@@ -12,7 +12,7 @@ import json, sys
 from kit import *
 
 STEPS = ["0", "1", "2", "3", "4", "5", "5.5", "6", "6.5", "7"]  # Every picture, in the order of time.
-GLASS = "6", .16, 0, .78  # For the first page: the moment, the left and top edge of the cut, and its width.
+GLASS = "7", .16, 0, .78  # For the first page: the moment, the left and top edge of the cut, and its width.
 if sys.argv[2] == "pack":
     from PIL import Image
     HERE = Path(__file__).parents[1] / "three-horizons"; small = lambda a, w, h: np.stack([np.asarray(Image.fromarray(a[..., c].astype(np.float32)).resize((w, h), Image.LANCZOS)) for c in range(3)], -1).clip(0)

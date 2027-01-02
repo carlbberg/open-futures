@@ -8,15 +8,15 @@ A visitor should leave a little more fascinated by what may lie ahead, and still
 
 ## One question for each lens
 
-| Order | Method                      | Question                                | The world you enter                               | State |
-| ----- | --------------------------- | --------------------------------------- | ------------------------------------------------- | ----- |
-| 1     | **Futures Wheel**           | If this happens, what comes next?       | Drops of ink on water                             | Draft |
-| 2     | **Four futures** (the game) | Which kinds of future are there?        | Four doors                                        | Open  |
-| 3     | **Futures Cone**            | What could happen at all?               | A lighthouse at night, and the sea past its light | Draft |
-| 4     | **Backcasting**             | How would we know that it is coming?    | Lamps on a road, from a future back to today      | Draft |
-| 5     | **Futures Triangle**        | What pushes, what pulls, what holds on? | Three ropes that meet in one ring                 | Draft |
-| 6     | **Three Horizons**          | What is ending, and what is being born? | A valley that changes with the years              | Draft |
-| 7     | **Causal Layered Analysis** | What lies underneath?                   | A dive, from the headlines down to a wreck        | Draft |
+| Order | Method                      | Question                                | The world you enter                              | State |
+| ----- | --------------------------- | --------------------------------------- | ------------------------------------------------ | ----- |
+| 1     | **Futures Wheel**           | If this happens, what comes next?       | A garden pool, with ink on the water             | Draft |
+| 2     | **Four futures** (the game) | Which kinds of future are there?        | Four doors                                       | Open  |
+| 3     | **Futures Cone**            | What could happen at all?               | A lighthouse that finds things on a sea at night | Draft |
+| 4     | **Backcasting**             | How would we know that it is coming?    | Lamps on a spring road, from a future to today   | Draft |
+| 5     | **Futures Triangle**        | What pushes, what pulls, what holds on? | Three ropes that meet in one ring                | Draft |
+| 6     | **Three Horizons**          | What is ending, and what is being born? | A valley that changes with the years             | Draft |
+| 7     | **Causal Layered Analysis** | What lies underneath?                   | A dive, from the headlines to the one sea floor  | Draft |
 
 A draft works and was reviewed by AIs that didn't build it. Carlos hasn't approved its texts yet.
 
@@ -52,13 +52,15 @@ skills/lens-<method>/          how an AI brings this lens up to date
 - **The index** takes the word lens as it is. The future is fog, and each glass shows a world in it. A new lens
   gets its entry in `site/home/lenses.ts` and its picture in `site/<method>/glass.webp`. A test fails if one is missing. The
   pictures in the index hold no evidence.
+- **The lenses count nobody.** They only tell the page around them what somebody did, and never what somebody chose. A site that
+  hosts them can listen. See [counting.md](counting.md).
 - A withdrawn prediction leaves the drawing in the next build, with the steps that rested on it.
 
 ## Rules
 
 1. **Our words are marked as ours,** every time. A solid line is a prediction from the records. A broken line is our own
-   words, or something that we imagined. The opening screen says what the lines mean. A card shows only the line, and a screen
-   reader says it in words.
+   words, or something that we imagined. A card shows the line with one or two words, and a screen
+   reader hears the whole sentence. The guide says what the lines mean.
 2. **A card has a title, one description and one link to the signals,** and nothing else. The level, the counts and what waits
    for a check stand in the text view and on the page behind the link.
    - **The title is literal.** Somebody who reads only the title knows what would happen. No metaphors, no riddles and no "it".
@@ -67,17 +69,31 @@ skills/lens-<method>/          how an AI brings this lens up to date
    - A prediction has the same title and description in every lens. They stand in `lenses/cards.json`, with the signals that
      they rest on. They may use a signal that still waits for its check, because the link shows what was checked.
      `npm run lenses` says when a signal is gone, or when a number isn't in any of them.
-   - We say **signal** and not "fact". The opening screen explains the word once.
+   - We say **signal** and not "fact". The guide explains the word.
    - A lamp, a seed or a strand that shows one signal by itself still needs a checked one.
+   - **The ways out stand in the corner of the card,** as icons: close, back, up. Close is always the last one, at the top right,
+     and it stays there while the words scroll. The buttons below the words are only for what somebody can do next.
+     `site/shared/ways.ts` makes the top of every card. A lens sets `--ways-top` and `--ways-behind` for it.
 3. **No percentages and no scores of our own.** A level is about evidence. It isn't a chance. A card may give a percentage that
    a signal reports.
 4. **No year as if a source had said it.**
 5. **It says "draft"** until Carlos has read the edition and `approved_by` holds his name. Nobody else fills that in. The word stands
-   in the header and on the picture that people keep. That AI helped is said once, on the opening screen: neither
+   in the header and on the picture that people keep. That AI helped is said once, in the guide: neither
    "an AI wrote it" nor silence would be fair.
 6. **English and Portuguese from the start,** written for a 17-year-old.
 7. **Everybody can get in.** Each drawing works with a keyboard and on a phone, stays still for people who ask for less
    motion, and has all of its content as text.
+8. **No page opens empty.** A soft, very small picture of the place stands in the page itself, with a line that shows how much has
+   come. A drawing calls `arrived()` from `site/shared/arrive.ts` when it is on the page. If the place looks different or has
+   other pictures, build the site and run `node site/art/first.mjs <lens>`.
+9. **The future is open, and it may not look grim.** Pictures shape what people expect. So a world is bright, or at least neutral,
+   and as beautiful as we can make it. The lighthouse is the one place at night, because its light has to find something.
+10. **What somebody sees is what the text talks about.** A thing in a picture belongs to its words: an office desk for the jobs, a
+    birthday cake with many candles for the longer lives. Nothing stands there only because it looks good at sea.
+11. **A lens opens with its question and one short line.** Everything else that explains it is one touch away, in "How to read":
+    three steps, what each mark means, and the method for those who want more. `site/shared/guide.ts` makes it for every lens,
+    in the same place. Nothing that somebody needs to know goes into small print on the picture.
+12. **Nothing may look broken.** A lamp that stays dark because we have no signal says so, next to the lamp.
 
 ## Once a month
 
@@ -112,5 +128,5 @@ npm run site                 # the finished pages, in site/dist
 2. Five people who don't work with foresight try the lenses, without help. Afterwards, each one says what they remember, and
    which parts were facts. If they mix up the two, the drawing changes.
 3. Somebody decides who runs the skills, and how often.
-4. `carlosrosemberg.com/open-futures/` always shows the newest copy of `site/dist`. Today a person pulls it. It should follow by
-   itself.
+4. `carlosrosemberg.com/open-futures/` follows by itself. Once a day, the portfolio repository builds the lenses from `draft` and
+   opens a pull request if something changed. Carlos merges it.

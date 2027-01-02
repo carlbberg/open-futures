@@ -60,7 +60,7 @@ _If this one won:_ Five days might stay, and so might the doors that are open wh
 
 ## Will it be harder to get your first job?
 
-**Companies hire far fewer beginners for office jobs.** ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs, and there are facts against it)
+**Companies hire far fewer beginners for office jobs.** ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), plausible, and there are facts against it)
 
 ### What pushes: the present
 

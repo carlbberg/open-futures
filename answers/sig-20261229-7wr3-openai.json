@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261229-7wr3-openai",
+  "signal": "sig-20261229-7wr3",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-31",
+  "of": "c32f758f48d7",
+  "shows": "In his own 15 Predictions for AI in 2027, Suleyman calls for reversing US labor and software tax rates. He expects debate over tax relief to settle by 2028 without predicting enactment of a tax on AI work.",
+  "predictions": [{ "id": "tax-on-ai-work", "effect": "context" }],
+  "agrees": false,
+  "why": "X returned 403. The original essay at https://mustafa-suleyman.ai/15-predictions-for-ai-in-2027 proposes reversing the 25% and 5% rates. The 2028 comment follows tax relief for the bottom half. It does not clearly predict a token tax or its enactment. The null year is appropriate."
+}

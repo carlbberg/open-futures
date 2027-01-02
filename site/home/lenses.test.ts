@@ -25,9 +25,7 @@ describe("the index", () => {
   });
 
   it("has a world for each one, and each only once", () => {
-    expect(LENSES.map((l) => l.id).sort()).toEqual(
-      ["futures-wheel", ...Object.keys(PHOTOS)].sort(),
-    );
+    expect(LENSES.map((l) => l.id).sort()).toEqual(Object.keys(PHOTOS).sort());
   });
 
   it("asks one question each, in sentences of at most 18 words", () => {

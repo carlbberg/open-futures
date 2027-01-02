@@ -22,7 +22,7 @@ Edition 2026-12. The method is [Futures Wheel](<https://mcguinnessinstitute.org/
 
 ## What if offices hired far fewer beginners?
 
-**Companies hire far fewer beginners for office jobs.** ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs, and there are facts against it)
+**Companies hire far fewer beginners for office jobs.** ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), plausible, and there are facts against it)
 
 - **Companies run short of experienced experts.** Companies can't find enough experienced experts, because they stopped hiring beginners. _Why:_ People who never start can't become experts. ([Experts run short](<../predictions/experts-run-short.md>), speculative)
   - **Retired experts are paid to teach.** Companies pay retired workers to teach what nobody else knows. _Why:_ They may be the last ones who learned the work from the beginning.

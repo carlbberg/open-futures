@@ -1,5 +1,7 @@
 import { el, out } from "../shared/dom";
 import { describe, known, mark, signals } from "../shared/evidence";
+import type { Guide } from "../shared/guide";
+import { ways } from "../shared/ways";
 import type { Lang } from "../shared/lang";
 import { layers, type Dive, type Story, type Thing } from "./data";
 import { BOTTOM, thingsIn } from "./dive";
@@ -14,8 +16,9 @@ export interface Acts {
 type Kid = Node | false | null;
 const kids = (...all: Kid[]): Node[] =>
   all.filter((x): x is Node => Boolean(x));
-/** The words scroll if they have to. The buttons stay where they are. */
-const board = (acts: HTMLElement, ...all: Kid[]): Node[] => [
+/** The words scroll if they have to. The way out above them and the buttons below them stay where they are. */
+const board = (acts: HTMLElement, head: HTMLElement, ...all: Kid[]): Node[] => [
+  head,
   el("div", { class: "words" }, ...kids(...all)),
   acts,
 ];
@@ -41,11 +44,24 @@ export function layerPanel(
   const here = w.layers[layer];
   const things = thingsIn(d, layer, other);
   const thing = things[at] ?? things[0];
-  const head = el(
-    "p",
-    { class: "layer" },
-    el("b", {}, here?.name ?? ""),
-    ` ${here?.asks ?? ""}`,
+  const last = layer === 0 && other;
+  const head = ways(
+    el(
+      "p",
+      { class: "layer" },
+      el("b", {}, here?.name ?? ""),
+      ` ${here?.asks ?? ""}`,
+    ),
+    // With another story, to swim up is what happens next, so there it is a button below.
+    layer > 0 &&
+      !other && {
+        icon: "up",
+        name: w.up,
+        act: () => {
+          acts.go(layer - 1);
+        },
+      },
+    !last && { icon: "close", name: w.topics, act: acts.home },
   );
   // As soon as there are two stories, every layer can be seen with either of them.
   const which =
@@ -74,16 +90,7 @@ export function layerPanel(
       ),
     );
   const moves = (...extra: Kid[]): HTMLElement =>
-    el(
-      "div",
-      { class: "acts" },
-      ...extra,
-      layer > 0 && !(layer === BOTTOM && other)
-        ? button(w.up, () => {
-            acts.go(layer - 1);
-          })
-        : null,
-    );
+    el("div", { class: "acts" }, ...extra);
   const down = (words: string): Node =>
     button(
       words,
@@ -106,7 +113,6 @@ export function layerPanel(
           moves(
             signals(d.surface.prediction, lang),
             down(w.dive),
-            button(w.topics, acts.home),
             el("small", { class: "hint" }, w.hint),
             el("small", { class: "hint finger" }, w.hintTouch),
           ),
@@ -142,7 +148,9 @@ export function layerPanel(
       ),
       head,
       which,
-      mark(true, lang, s.known ? w.proverb : w.image),
+      s.known
+        ? mark(true, lang, w.proverb, w.saying)
+        : mark(true, lang, w.image),
       el("h2", { tabindex: "-1", class: "story" }, s.image[lang]),
       el("p", { class: "tells" }, s.says[lang]),
     );
@@ -220,6 +228,18 @@ function nearby(d: Dive, lang: Lang): HTMLElement {
     ),
   );
 }
+
+/** What the guide says here. */
+export const explain = (lang: Lang): Guide => ({
+  steps: WORDS[lang].steps,
+  method: [
+    [
+      `${WORDS[lang].method(layers.method.by, layers.method.year)} `,
+      out(layers.method.name, layers.method.url),
+    ],
+  ],
+  usedAi: layers.used_ai,
+});
 
 /** Everything at once, for a screen reader, for paper, or for whoever would rather read. */
 export function asText(lang: Lang): Node[] {

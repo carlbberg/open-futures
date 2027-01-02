@@ -1,5 +1,7 @@
 import { el, out } from "../shared/dom";
 import { describe, known, mark as line, signals } from "../shared/evidence";
+import type { Guide } from "../shared/guide";
+import { ways } from "../shared/ways";
 import type { Lang } from "../shared/lang";
 import { valley, type Item, type Seed } from "./data";
 import { HORIZONS, type Horizon } from "./time";
@@ -82,8 +84,12 @@ export function itemPanel(
 ): Node[] {
   const w = WORDS[lang];
   return [
-    el("p", { class: "kicker" }, w.horizons[h].name),
-    line(!x.prediction, lang, x.prediction ? undefined : w.ours),
+    ways(el("p", { class: "kicker" }, w.horizons[h].name), {
+      icon: "close",
+      name: w.close,
+      act: acts.close,
+    }),
+    x.prediction ? line(false, lang) : line(true, lang, w.ours, w.mine),
     el("h2", { tabindex: "-1" }, x.short[lang]),
     el(
       "p",
@@ -104,9 +110,41 @@ export function itemPanel(
       { class: "acts" },
       x.prediction && signals(x.prediction, lang),
       button(w.next, acts.next, "main"),
-      button(w.close, acts.close),
     ),
   ].filter((n): n is HTMLElement => Boolean(n));
+}
+
+/** Who made the method, and what else we read about it. */
+const method = (lang: Lang): (Node | string)[][] => {
+  const w = WORDS[lang];
+  return [
+    [
+      `${w.method(valley.method.by, valley.method.year)} `,
+      out(valley.method.name, valley.method.url),
+      ". ",
+      w.methodMore,
+    ],
+    [
+      `${w.methodLinks} `,
+      ...READ.flatMap(([name, url], i) => [
+        ...(i > 0 ? [", "] : []),
+        out(name, url),
+      ]),
+      ".",
+    ],
+  ];
+};
+/** What the guide says here. */
+export function explain(lang: Lang): Guide {
+  const w = WORDS[lang];
+  const wave = el("i", { class: "wave" });
+  wave.innerHTML = `<svg viewBox="0 0 34 18"><path d="M1 16C10 16 12 3 18 3s8 13 15 13"/></svg>`;
+  return {
+    steps: w.steps,
+    keys: [[wave, w.higher]],
+    method: [[w.inLife], ...method(lang)],
+    usedAi: valley.used_ai,
+  };
 }
 
 /** Everything at once, for a screen reader, for paper, or for whoever would rather read. */
@@ -150,24 +188,7 @@ export function asText(lang: Lang): Node[] {
     el(
       "footer",
       {},
-      el(
-        "p",
-        {},
-        `${w.method(valley.method.by, valley.method.year)} `,
-        out(valley.method.name, valley.method.url),
-        ". ",
-        w.methodMore,
-      ),
-      el(
-        "p",
-        {},
-        `${w.methodLinks} `,
-        ...READ.flatMap(([name, url], i) => [
-          i > 0 && ", ",
-          out(name, url),
-        ]).filter((x): x is HTMLElement | string => Boolean(x)),
-        ".",
-      ),
+      ...method(lang).map((m) => el("p", {}, ...m)),
       valley.used_ai && el("p", {}, el("small", {}, w.made)),
     ),
   ];

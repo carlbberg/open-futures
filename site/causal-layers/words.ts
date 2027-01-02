@@ -8,7 +8,12 @@ interface Layer {
   who: string;
 }
 const en = {
-  lead: "Pick a headline and dive to the story underneath. Then change the story, and see what floats up.",
+  lead: "Pick a headline, and dive to the story underneath.",
+  steps: [
+    "Pick a headline, and read what it says.",
+    "Dive. Swipe the picture up, scroll, or use the button.",
+    "At the bottom, change the story. Then swim up, and see what floats on top now.",
+  ],
   about:
     "Some of this is a prediction from our records. The rest is imagined. Nothing here is certain.",
   layers: [
@@ -50,6 +55,7 @@ const en = {
   image: "An image that we chose for the bottom.",
   proverb:
     "Many people know this saying or tale. What we read into it is ours.",
+  saying: "A known saying, and our reading of it",
   fact: (effect: string) => `A checked signal, ${effect}.`,
   factBelow: (what: string) =>
     `A checked signal about something below: “${what}”.`,
@@ -62,8 +68,6 @@ const en = {
   asSea: "Dive",
   method: (by: string, year: number) =>
     `The method is Causal Layered Analysis, by ${by}, ${year}. Other people would find other layers.`,
-  imagined:
-    "Solid line: a prediction from our records. Broken line: imagined by us.",
   noSea: "This browser can't draw the sea, so here is everything as text.",
   seaGone:
     "The picture stopped, so here is everything as text. It may come back.",
@@ -72,7 +76,12 @@ const en = {
   theirs: "prediction",
 };
 const pt: typeof en = {
-  lead: "Escolha uma manchete e mergulhe até a história lá embaixo. Depois troque a história e veja o que boia.",
+  lead: "Escolha uma manchete e mergulhe até a história lá embaixo.",
+  steps: [
+    "Escolha uma manchete e leia o que ela diz.",
+    "Mergulhe. Deslize a imagem para cima, role a página ou use o botão.",
+    "No fundo, troque a história. Depois suba e veja o que boia agora.",
+  ],
   about:
     "Uma parte são previsões dos nossos registros. O resto é imaginado. Nada aqui é certo.",
   layers: [
@@ -114,6 +123,7 @@ const pt: typeof en = {
   image: "Uma imagem que nós escolhemos para o fundo.",
   proverb:
     "Muita gente conhece esse ditado ou conto. A leitura que fazemos dele é nossa.",
+  saying: "Um ditado conhecido, e a nossa leitura",
   fact: (effect) => `Um sinal checado, ${effect}.`,
   factBelow: (what) => `Um sinal checado sobre algo mais abaixo: “${what}”.`,
   next: "Também aqui:",
@@ -125,8 +135,6 @@ const pt: typeof en = {
   asSea: "Mergulho",
   method: (by, year) =>
     `O método é a Causal Layered Analysis (análise causal em camadas), de ${by}, ${year}. Outras pessoas achariam outras camadas.`,
-  imagined:
-    "Linha cheia: previsão dos nossos registros. Linha tracejada: imaginado por nós.",
   noSea:
     "Este navegador não consegue desenhar o mar, então aqui está tudo em texto.",
   seaGone: "A imagem parou, então aqui está tudo em texto. Ela pode voltar.",

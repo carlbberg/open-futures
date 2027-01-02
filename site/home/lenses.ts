@@ -92,8 +92,7 @@ export const LENSES: [Lens, ...Lens[]] = [
     },
     href: "./backcasting/",
     state: { en: "Open, first draft", "pt-BR": "Aberta, em rascunho" },
-    fog: ["#33265c", "#8d4a6b"],
-    dark: true,
+    fog: ["#cfe3f3", "#f6d9d5"],
     roam: [1, 0.45, 0.4],
     start: [0, 0.02],
   },
@@ -130,7 +129,7 @@ export const LENSES: [Lens, ...Lens[]] = [
     state: { en: "Open, first draft", "pt-BR": "Aberta, em rascunho" },
     fog: ["#d9ecc0", "#97c583"],
     roam: [1.6, 0.25, 0.35],
-    start: [0, 0.05],
+    start: [0.5, 0.05],
   },
   {
     id: "causal-layers",
@@ -146,10 +145,9 @@ export const LENSES: [Lens, ...Lens[]] = [
     },
     href: "./causal-layers/",
     state: { en: "Open, first draft", "pt-BR": "Aberta, em rascunho" },
-    fog: ["#1a6f7c", "#06283f"],
-    dark: true,
+    fog: ["#bdeaea", "#f3e6c4"],
     roam: [1, 1.15, 0.5],
-    start: [0.1, 0.3],
+    start: [0.2, 0.12],
   },
 ];
 

@@ -73,7 +73,16 @@ const en = {
   none: "None of it has been checked by two AIs or a person yet.",
   all: "See all the evidence",
   signals: "See the signals",
-  /** These three are said once, where a lens opens. */
+  /** The guide of every lens says these. See guide.ts. */
+  guide: "How to read",
+  shut: "Close",
+  solid: "A prediction from our records",
+  broken: "Imagined by us",
+  sure: "Nothing here is certain.",
+  behind: "About the method",
+  privacy: "Privacy",
+  /** Whose words a card holds, in one or two words next to its line. */
+  brief: { known: "Prediction", ours: "Imagined" },
   lines:
     "Solid line: a prediction from our records. Broken line: imagined by us. Nothing here is certain.",
   signal: "A signal is something that already happened or was measured.",
@@ -118,6 +127,14 @@ const pt: typeof en = {
   none: "Nada disso foi checado por duas IAs ou por uma pessoa ainda.",
   all: "Ver todas as evidências (em inglês)",
   signals: "Ver os sinais (em inglês)",
+  guide: "Como ler",
+  shut: "Fechar",
+  solid: "Uma previsão dos nossos registros",
+  broken: "Imaginado por nós",
+  sure: "Nada aqui é certo.",
+  behind: "Sobre o método",
+  privacy: "Privacidade (em inglês)",
+  brief: { known: "Previsão", ours: "Imaginado" },
   lines:
     "Linha cheia: previsão dos nossos registros. Linha tracejada: imaginado por nós. Nada aqui é certo.",
   signal: "Um sinal é algo que já aconteceu ou que alguém mediu.",
@@ -138,13 +155,20 @@ export const SAYS: Record<Lang, typeof en> = { en, "pt-BR": pt };
 
 /**
  * Whose words these are, for a card: a solid line for a prediction from the records, a broken one for what we
- * imagined. The opening screen says what the lines mean. Somebody who can't see them hears it here.
+ * imagined. One or two words say it next to the line, and a screen reader hears the whole sentence.
  */
-export const mark = (ours: boolean, lang: Lang, say?: string): HTMLElement =>
+export const mark = (
+  ours: boolean,
+  lang: Lang,
+  say = ours ? SAYS[lang].ours : SAYS[lang].known,
+  brief = SAYS[lang].brief[ours ? "ours" : "known"],
+): HTMLElement =>
   el(
     "div",
     { class: ours ? "whose-line ours-line" : "whose-line" },
-    el("span", {}, say ?? (ours ? SAYS[lang].ours : SAYS[lang].known)),
+    el("i", {}),
+    el("span", { "aria-hidden": "true" }, brief),
+    el("span", { class: "told" }, say),
   );
 /** The one link of a card. The page behind it has the level, the counts and every source. */
 export const signals = (p: About, lang: Lang): HTMLElement =>

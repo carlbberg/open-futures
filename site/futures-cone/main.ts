@@ -1,9 +1,13 @@
 import "./style.css";
+import { face, type Icon } from "../shared/options";
 import { el } from "../shared/dom";
+import { reached } from "../shared/count";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
+import { guide } from "../shared/guide";
 import { Plate } from "../shared/plate";
 import { cone } from "./data";
-import { asText, askPanel, futurePanel, story, type Acts } from "./panel";
+import { asText, askPanel, explain, futurePanel, type Acts } from "./panel";
+import { arrived } from "../shared/arrive";
 import { PLACE, SCENE, WEIGHTS } from "./place";
 import {
   aim,
@@ -65,7 +69,7 @@ let pushed = 0;
 const hand = { x: 0.4, y: 0.665 };
 /** What the page shows now, on its way to where it should be. */
 const now = {
-  aim: aimAt(SCENE, SCENE.light.pinnace?.at ?? [0, 90]) as Aim,
+  aim: aimAt(SCENE, lit[0]?.slot.at ?? [0, 90]) as Aim,
   beam: 0,
   night: 0,
   dim: 1,
@@ -115,6 +119,7 @@ function show(id: string | null, focus = true): void {
   const p = by(id);
   if (p) {
     alone = false;
+    reached(`future: ${p.future.zone}`, p.future.id);
     if ((p.future.zone === "dark") !== past) turn(p.future.zone === "dark");
     if (p.future.zone !== "dark") found.add(p.future.id);
     setPan(p.slot.x);
@@ -130,6 +135,7 @@ function show(id: string | null, focus = true): void {
 function turn(off: boolean): void {
   past = off;
   alone = false;
+  if (off) reached("light off");
   setPan(off ? 1 : 0.35);
   if (!off) {
     hand.x = 0.42;
@@ -212,23 +218,24 @@ function paint(): void {
   document.body.classList.toggle("reading", reading);
   document.body.classList.toggle("past", past);
   document.body.classList.toggle("open", Boolean(open) && !reading);
-  const small = (label: string, act: () => void, long = label): HTMLElement =>
-    el("button", { type: "button", "aria-label": long, click: act }, label);
+  const small = (icon: Icon, label: string, act: () => void): HTMLElement =>
+    el("button", { type: "button", click: act }, ...face(icon, label));
   top.replaceChildren(
     el("a", { href: "../", "aria-label": w.lenses }, "Open Futures"),
     el(
       "nav",
       {},
       cone.draft && el("span", { class: "draft" }, w.draft),
+      guide(lang, () => explain(lang)),
       !broken &&
-        small(reading ? w.asSea : w.asText, () => {
+        small(reading ? "view" : "text", reading ? w.asSea : w.asText, () => {
           reading = !reading;
           open = null;
           paint();
           scrollTo(0, 0);
           (reading ? text.querySelector<HTMLElement>("h2") : canvas)?.focus();
         }),
-      small(w.other, () => {
+      small("language", w.other, () => {
         lang = lang === "en" ? "pt-BR" : "en";
         keepLang(lang);
         makeLabels();
@@ -246,7 +253,6 @@ function paint(): void {
       ? [
           el("p", { class: "adapt" }, w.adapt),
           el("p", { class: "lead", role: "status" }, w.dark),
-          story(lang),
         ]
       : [
           el("h1", {}, cone.question[lang]),
@@ -291,17 +297,7 @@ function paint(): void {
         { id: "found" },
         past ? (roams ? w.drag : "") : w.found(found.size, lit.length),
       ),
-      past
-        ? el("span", { class: "deep" }, w.dark)
-        : el("span", { class: "legend" }, `${w.legend} ${w.chance}`),
-      el("span", { class: "line" }, w.lines),
-      el(
-        "span",
-        { class: "method" },
-        w.method(cone.method.by, cone.method.year),
-      ),
-      el("span", { class: "changed" }, w.changed),
-      el("span", {}, `${w.signal}${cone.used_ai ? ` ${w.made}` : ""}`),
+      past && el("span", { class: "deep" }, w.dark),
     ),
   );
   if (!plate) intro.append(el("p", { class: "wait", role: "status" }, w.wait));
@@ -559,7 +555,7 @@ function hang(): void {
   if (measure) {
     measure = false;
     written = [
-      ...intro.querySelectorAll("h1, .adapt, .story, .lead"),
+      ...intro.querySelectorAll("h1, .adapt, .lead"),
       ...helm.querySelectorAll(".turn, p"),
     ]
       .filter((e) => !e.matches(".moved:not(.past) .lead"))
@@ -583,7 +579,7 @@ function hang(): void {
     const there =
       f.zone === "dark"
         ? past && now.night > 0.55
-        : !past && now.beam > 0.4 && reach(now.aim, aimAt(SCENE, s.at)) > 0.42;
+        : !past && now.beam > 0.4 && reach(now.aim, aimAt(SCENE, s.at)) > 0.3;
     if (there && f.zone !== "dark" && (!alone || less.matches)) found.add(f.id);
     b.classList.toggle("here", there);
     if (!there && !b.classList.contains("was") && b !== document.activeElement)
@@ -666,6 +662,7 @@ function hang(): void {
     foundBefore = found.size;
     if (!alone && !document.body.classList.contains("moved")) {
       document.body.classList.add("moved");
+      reached("light moved");
       measure = true;
     }
     const n = document.getElementById("found");
@@ -687,12 +684,14 @@ async function light(): Promise<void> {
     setPan(pan);
     now.x = pan;
     document.body.classList.add("ready");
+    arrived();
     intro.querySelector(".wait")?.remove();
     measure = true;
   } catch (e) {
     broken =
       e instanceof Error && /picture/.test(e.message) ? "picture" : "view";
     reading = true;
+    arrived();
     paint();
   }
 }
