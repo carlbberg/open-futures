@@ -289,12 +289,12 @@
             {
               "id": "teen-boss",
               "short": {
-                "en": "Teenagers run companies with AI as staff",
-                "pt-BR": "Adolescentes têm empresas tocadas por IA"
+                "en": "Teenagers start small companies with AI",
+                "pt-BR": "Adolescentes abrem pequenas empresas com IA"
               },
               "says": {
-                "en": "A teenager runs a small company, with AI as the whole staff.",
-                "pt-BR": "Um adolescente toca uma pequena empresa, e a equipe inteira é IA."
+                "en": "Some teenagers could start a small company, and let AI do part of the work.",
+                "pt-BR": "Alguns adolescentes poderiam abrir uma pequena empresa e deixar parte do trabalho com a IA."
               },
               "because": {
                 "en": "If AI can do a beginner's work, a beginner can use it too.",
@@ -760,8 +760,8 @@
         "pt-BR": "Data centers usam muito mais eletricidade"
       },
       "question": {
-        "en": "What if computers got hungry for power?",
-        "pt-BR": "E se os computadores tivessem fome de energia?"
+        "en": "What if data centres used much more electricity?",
+        "pt-BR": "E se os data centers usassem muito mais eletricidade?"
       },
       "next": [
         {
@@ -840,16 +840,16 @@
             {
               "id": "machines-move",
               "short": {
-                "en": "Data centres move to poorer countries",
-                "pt-BR": "Data centers vão para países mais pobres"
+                "en": "Data centres move to countries without limits",
+                "pt-BR": "Data centers vão para países sem limites"
               },
               "says": {
-                "en": "Data centres move to poorer countries, where some homes still have no electricity.",
-                "pt-BR": "Data centers vão para países mais pobres, onde algumas casas ainda não têm luz."
+                "en": "Some companies could build their next data centre in a country that has no such limit.",
+                "pt-BR": "Algumas empresas poderiam construir o próximo data center em um país sem esse limite."
               },
               "because": {
-                "en": "If one country sets a limit, the companies look for one that doesn't.",
-                "pt-BR": "Se um país põe um limite, as empresas procuram outro que não põe."
+                "en": "If one country sets a limit, a company may look for one that doesn't.",
+                "pt-BR": "Se um país põe um limite, uma empresa pode procurar outro que não põe."
               }
             },
             {
@@ -859,12 +859,12 @@
                 "pt-BR": "Países decidem para que a IA será usada"
               },
               "says": {
-                "en": "Each year, a country decides what its AI is for: medicine, adverts or war.",
-                "pt-BR": "Todo ano, um país decide para que serve sua IA: medicina, anúncios ou guerra."
+                "en": "Some countries could decide each year what AI does first: medicine, research or adverts.",
+                "pt-BR": "Alguns países poderiam decidir todo ano o que a IA faz primeiro: medicina, pesquisa ou anúncios."
               },
               "because": {
-                "en": "If there isn't enough for everything, someone has to choose.",
-                "pt-BR": "Se não dá para tudo, alguém tem que escolher."
+                "en": "If there is a limit, somebody has to choose what comes first.",
+                "pt-BR": "Se existe um limite, alguém precisa escolher o que vem primeiro."
               },
               "next": [
                 {
@@ -898,18 +898,6 @@
             "pt-BR": "Se ninguém põe um limite, há espaço para colocar IA em cada vez mais coisas."
           },
           "next": [
-            {
-              "id": "home-waits",
-              "prediction": "home-electricity-limits",
-              "short": {
-                "en": "Limits on home electricity at busy hours",
-                "pt-BR": "Limite de luz em casa nos horários de pico"
-              },
-              "because": {
-                "en": "If there isn't enough power, homes may have to use less at busy hours.",
-                "pt-BR": "Se não há energia para todos, as casas podem ter que usar menos nos horários de pico."
-              }
-            },
             {
               "id": "heat-comes-back",
               "short": {
@@ -1024,12 +1012,12 @@
             {
               "id": "no-more-anonymous",
               "short": {
-                "en": "No one can be anonymous online",
-                "pt-BR": "Ninguém consegue ser anônimo na internet"
+                "en": "It gets harder to be anonymous online",
+                "pt-BR": "Fica mais difícil ser anônimo na internet"
               },
               "says": {
-                "en": "Fewer people dare to say what they think.",
-                "pt-BR": "Menos gente tem coragem de dizer o que pensa."
+                "en": "Some people could think twice before they say what they think.",
+                "pt-BR": "Algumas pessoas poderiam pensar duas vezes antes de dar a sua opinião."
               },
               "because": {
                 "en": "If a site knows who you are, others may find out.",
@@ -1163,16 +1151,16 @@
     {
       "stones": ["ai-first", "hungry-machines"],
       "short": {
-        "en": "Power cuts stop AI health visits",
-        "pt-BR": "Falta de luz interrompe consultas com IA"
+        "en": "Clinics get batteries to keep AI running",
+        "pt-BR": "Clínicas têm baterias para a IA não parar"
       },
       "says": {
-        "en": "When the power fails, the first visit stops too.",
-        "pt-BR": "Quando a luz cai, a primeira consulta para também."
+        "en": "Some clinics could have batteries, so that AI visits go on during a power cut.",
+        "pt-BR": "Algumas clínicas poderiam ter baterias, e a consulta com IA continuaria sem luz."
       },
       "because": {
-        "en": "The first visit now runs on electricity, and many more machines want the same power.",
-        "pt-BR": "A primeira consulta agora depende de luz, e muito mais máquinas querem a mesma energia."
+        "en": "AI needs electricity. If a clinic relies on it, somebody has to plan for a power cut.",
+        "pt-BR": "A IA precisa de eletricidade. Se a clínica depende dela, alguém precisa se preparar para a falta de luz."
       }
     },
     {
@@ -1223,16 +1211,16 @@
     {
       "stones": ["no-first-job", "hungry-machines"],
       "short": {
-        "en": "First jobs move from offices to power lines",
-        "pt-BR": "Primeiro emprego vai para a rede elétrica"
+        "en": "Some beginners find first jobs on power lines",
+        "pt-BR": "Iniciantes acham emprego na rede elétrica"
       },
       "says": {
-        "en": "The first job of a generation is building power lines.",
-        "pt-BR": "O primeiro emprego de uma geração é construir linhas de energia."
+        "en": "Some beginners could learn a trade by building and repairing power lines.",
+        "pt-BR": "Alguns iniciantes poderiam aprender uma profissão construindo e consertando linhas de energia."
       },
       "because": {
-        "en": "Office jobs for beginners shrink, and the grid may need more hands.",
-        "pt-BR": "Vagas de escritório para iniciantes encolhem, e a rede elétrica pode precisar de mais braços."
+        "en": "If offices hire fewer beginners and the grid grows, some could start there instead.",
+        "pt-BR": "Se os escritórios contratam menos iniciantes e a rede cresce, alguns podem começar por lá."
       }
     },
     {
@@ -1268,16 +1256,16 @@
     {
       "stones": ["three-days-off", "hungry-machines"],
       "short": {
-        "en": "Empty offices leave power for data centres",
-        "pt-BR": "Escritório vazio deixa energia a data centers"
+        "en": "Data centres work harder when offices close",
+        "pt-BR": "Data centers trabalham mais na folga geral"
       },
       "says": {
-        "en": "One day a week, offices go dark and the machines take the power.",
-        "pt-BR": "Um dia por semana, o escritório apaga e as máquinas ficam com a energia."
+        "en": "Data centres could do some of their biggest jobs on the day when offices are closed.",
+        "pt-BR": "Data centers poderiam fazer parte do trabalho pesado no dia em que os escritórios fecham."
       },
       "because": {
-        "en": "What people stop using, data centres are ready to take.",
-        "pt-BR": "O que as pessoas deixam de usar, os data centers estão prontos para pegar."
+        "en": "Some of this work can wait for a day when offices use less electricity.",
+        "pt-BR": "Parte desse trabalho pode esperar um dia em que os escritórios usam menos eletricidade."
       }
     },
     {
@@ -1298,16 +1286,16 @@
     {
       "stones": ["older-world", "hungry-machines"],
       "short": {
-        "en": "Data centres slow to keep older people cool",
-        "pt-BR": "Data centers desaceleram para refrescar idosos"
+        "en": "Retired electricians help connect data centres",
+        "pt-BR": "Aposentados ajudam a ligar data centers"
       },
       "says": {
-        "en": "In hot weeks, cities open cool rooms for older people, and data centres slow down.",
-        "pt-BR": "Em semanas quentes, cidades abrem salas frescas para idosos, e data centers reduzem o ritmo."
+        "en": "Some retired electricians could work a few days a month to connect new data centres.",
+        "pt-BR": "Alguns eletricistas aposentados poderiam trabalhar uns dias por mês ligando novos data centers."
       },
       "because": {
-        "en": "Heat is more dangerous with age, and there may not be power for both.",
-        "pt-BR": "O calor é mais perigoso com a idade, e pode não haver energia para os dois."
+        "en": "There could be more to connect, and more people with experience who are retired.",
+        "pt-BR": "Pode haver mais para ligar, e mais gente com experiência que já se aposentou."
       }
     },
     {
@@ -1328,16 +1316,16 @@
     {
       "stones": ["hungry-machines", "no-feed"],
       "short": {
-        "en": "Social media stops at dinner to save power",
-        "pt-BR": "Redes sociais param no jantar e poupam luz"
+        "en": "Children visit data centres after school",
+        "pt-BR": "Crianças visitam data centers depois da aula"
       },
       "says": {
-        "en": "Every evening, social media switches off for an hour, for all ages.",
-        "pt-BR": "Toda noite, as redes sociais desligam por uma hora, para todas as idades."
+        "en": "Some children could visit a data centre, and see the computers behind their games.",
+        "pt-BR": "Algumas crianças poderiam visitar um data center e ver os computadores por trás dos jogos."
       },
       "because": {
-        "en": "Parents want the table back, and homes use a lot of power in the evening.",
-        "pt-BR": "Os pais querem a mesa de volta, e as casas gastam muita energia à noite."
+        "en": "Without social media, they may have a free afternoon. And there could be more data centres to visit.",
+        "pt-BR": "Sem redes sociais, pode sobrar uma tarde livre. E pode haver mais data centers para visitar."
       }
     }
   ],
@@ -1368,7 +1356,6 @@
     "fewer-first-jobs": "early signs, contested | Companies hire far fewer beginners for office jobs.",
     "four-day-week": "speculative | A four-day week with full pay becomes common.",
     "group-matters-more-than-job": "no signals yet | A group or a hobby says more about people than their job does.",
-    "home-electricity-limits": "speculative | Rich countries limit how much electricity homes can use at busy hours.",
     "many-more-older-people": "speculative | There are many more older people in the world.",
     "no-social-media-under-15": "early signs | More countries ban social media for children.",
     "pension-age-70": "speculative | More countries raise the pension age to seventy or more.",

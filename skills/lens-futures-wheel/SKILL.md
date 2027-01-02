@@ -47,6 +47,8 @@ Titles are literal. Rule 2 in `docs/lenses.md` says what a card needs.
 
 - **It follows from the step before it,** and `because` says how, in one sentence. If you can leave out the step before and
   it still makes sense, it doesn't belong there.
+- **Where two drops meet, don't make them fight.** "More of this, so less for them" needs a signal that says so. `docs/tone.md`
+  has the rule on doom and hype. A prediction isn't the cause of another one just because both fit the drop.
 - **Look for a prediction first.** If one of ours says it, use `prediction`, and leave out `says`. Only write `says` for
   something that we imagine. It uses "could", "may" or "some", and never a source, a number or a year.
 - **Surprise beats completeness.** Of three steps, one should make the reader stop. Not all three may be bad news.
