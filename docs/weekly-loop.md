@@ -175,7 +175,8 @@ human editor copies all the answers at once and pastes them into the same conver
 The skill `weekly-hour` does the same one card at a time, in any of the apps. The page is also in `pages/weeks/`. The
 repository is public, and so are the answers and notes.
 
-**One yes at the end publishes the week.** The command `publish` then makes `main` the same as `draft`. If the human
+**One yes at the end publishes the week.** The command `publish` then makes `main` the same as `draft`. The lenses on
+carlosrosemberg.com/open-futures follow `main` by themselves, so the same yes counts for them. If the human
 editor skips a week, the cards wait and the rest goes on.
 
 ## How it gets better
