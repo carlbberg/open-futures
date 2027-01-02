@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260603-n4vc-openai",
+  "signal": "sig-20260603-n4vc",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-31",
+  "of": "836a93874d28",
+  "shows": "In 5,013 colonoscopies by 13 endoscopists, detection of polyps at least 5 mm improved only for novices during computer assistance. After removal neither group showed significant skill gains or losses on this measure.",
+  "predictions": [{ "id": "skills-lost-to-ai", "effect": "weakens" }],
+  "agrees": true,
+  "why": "The June 3 paper confirms 13 doctors and 5,013 exams at three Norwegian clinics. The temporary benefit for novices during use does not alter the result after removal. No significant change appeared in either group on detection of polyps of at least 5 mm."
+}

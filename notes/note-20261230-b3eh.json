@@ -1,0 +1,11 @@
+{
+  "id": "note-20261230-b3eh",
+  "on": "2026-12-30",
+  "skill": "check-signals",
+  "kind": "script",
+  "about": "check-2026-12-30-anthropic",
+  "what": "The queue gave anthropic sig-20260128-r3hx, a paper by authors who work at Anthropic. The rule says that this never happens. I did not answer it, so another company should check it.",
+  "ai": "Claude",
+  "company": "anthropic",
+  "solved": null
+}

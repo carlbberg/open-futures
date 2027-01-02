@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260601-vk8a-openai",
+  "signal": "sig-20260601-vk8a",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-31",
+  "of": "66492804d87e",
+  "shows": "Norwegian employment grew 0.1% in the most AI-exposed occupations versus 0.3% in the least exposed since October 2022. The full quintile comparison for young workers found no clear relative decline and did not directly measure first office hires.",
+  "predictions": [{ "id": "fewer-first-jobs", "effect": "context" }],
+  "agrees": false,
+  "why": "The February 2026 cutoff, uncertain quintile comparison and late gap for ages 22 to 25 match. Employment stocks by AI exposure do not measure hiring of beginners for office jobs, so this is context."
+}

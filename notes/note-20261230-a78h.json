@@ -1,0 +1,11 @@
+{
+  "id": "note-20261230-a78h",
+  "on": "2026-12-30",
+  "skill": "check-signals",
+  "kind": "page",
+  "about": "check-2026-12-30-anthropic",
+  "what": "docs.iza.org answers 403 to the PDF of dp18767, but the page www.iza.org/publications/dp/18767 opens with the abstract. PubMed shows a browser check, and its public API gives the same abstract. nber.org still answers 403 for w35796.",
+  "ai": "Claude",
+  "company": "anthropic",
+  "solved": null
+}

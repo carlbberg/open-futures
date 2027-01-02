@@ -31,6 +31,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[More than half of countries now ban phones at school](<https://world-education-blog.org/2026/03/19/phone-bans-in-schools-are-spreading-worldwide-as-the-policy-debate-rages-on/>)**\
   UNESCO, Global Education Monitoring Report (United Nations report that argued for limits on phones in class), 2026-03-19. UNESCO counted 114 education systems with a national ban in March 2026. In June 2023, it was fewer than one in four countries.\
   _In the source:_ "114 education systems now have a national ban on mobile phones in schools, representing 58% of countries worldwide"\
+  _Checked by:_ two AIs\
   _Why it's here:_ It is about phones. It shows how fast such rules can spread.
 - **[Forty percent of education systems ban phones at school](<https://world-education-blog.org/2025/01/23/to-ban-or-not-to-ban-monitoring-countries-regulations-on-smartphone-use-in-school/>)**\
   UNESCO, Global Education Monitoring Report (United Nations report that argued for limits on phones in class), 2025-01-23. UNESCO counted 79 education systems with a ban on smartphones at school in their laws or policies at the end of 2024, up from 60 a year before.\
@@ -64,6 +65,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 5 source records. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 2 of 5 source records. Last looked at on 2026-12-26.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/school-bans-on-ai-devices.json)

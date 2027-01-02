@@ -42,6 +42,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[In Sweden, young workers lose ground in AI-exposed jobs](<https://www.oru.se/globalassets/oru-sv/institutioner/hh/workingpapers/workingpapers2026/wp-2-2026.pdf>)**\
   Örebro University (a public university in Sweden. This is an early version that other researchers haven't always checked), 2026-03-16. In the same companies, jobs for people aged 22 to 25 fell 5.5% in work exposed to AI, compared with other work. Jobs for people over 50 grew 1.3%. The authors say the general fall in job adverts came from higher interest rates, and not from AI.\
   _In the source:_ "with the adjustment burden falling disproportionately on entry-level workers"\
+  _Checked by:_ two AIs\
   _Why it's here:_ Swedish companies have fewer young workers in the jobs most exposed to AI.
 
 ## Points against it
@@ -98,6 +99,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 4 of 11 source records. Last looked at on 2026-12-30.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 5 of 11 source records. Last looked at on 2026-12-30.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/fewer-first-jobs.json)

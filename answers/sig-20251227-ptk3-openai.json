@@ -1,0 +1,12 @@
+{
+  "id": "sig-20251227-ptk3-openai",
+  "signal": "sig-20251227-ptk3",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-31",
+  "of": "dd81fb3a23bd",
+  "shows": "In a manufacturer-supported study without a control group, the proportion of 278 older participants at high risk of depression fell 45% after six months with Hyodol. Loneliness and medication adherence also improved.",
+  "predictions": [{ "id": "companion-robots", "effect": "context" }],
+  "agrees": false,
+  "why": "The six months, 278 participants, public grant and lack of a comparison group match. The study also discloses support from Hyodol itself. Funding research does not show public health services paying for routine home robot care."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sig-20251227-ptk3-anthropic",
+  "signal": "sig-20251227-ptk3",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "dd81fb3a23bd",
+  "shows": "278 older people in poorly served areas of South Korea used the Hyodol robot for about six months, and those at high risk of depression fell from 92 to 51, with small gains in loneliness. There was no control group, they also got home care and remote interviews, and the maker supported the project.",
+  "predictions": [{ "id": "companion-robots", "effect": "context" }],
+  "agrees": false,
+  "why": "278 people, six months, the fall and the missing comparison group match. But we leave out that the maker of the robot supported the project, and that people also got home care and remote interviews. The page shows a ministry research grant, not a health service paying for robots at home, so the link is context."
+}

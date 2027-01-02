@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260406-g6tw-anthropic",
+  "signal": "sig-20260406-g6tw",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "12d78dfe5327",
+  "shows": "In three randomised online experiments with 1,222 people, those who had used AI for a few minutes solved fewer problems and mostly skipped more once it was taken away. The effect came from people who asked for direct answers, and the tests were short, on fractions and reading, not on workers' skills.",
+  "predictions": [{ "id": "skills-lost-to-ai", "effect": "context" }],
+  "agrees": false,
+  "why": "The three tests, the people in the United States and the lower scores without AI match. But we leave out that the loss came mainly from people who asked AI for direct answers, and that giving up more often was not significant in the second test. The people were not experienced workers and the tasks were fractions and reading, so the link is context. The page gives 13 to 15 minutes for the whole study."
+}

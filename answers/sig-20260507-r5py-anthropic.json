@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260507-r5py-anthropic",
+  "signal": "sig-20260507-r5py",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "5aa72b6d6476",
+  "shows": "A review of eight randomised trials with 611 older people found a small fall in depression with AI talking agents and robots, but no significant effect on loneliness, which only three trials measured. Agents meant for company showed no significant effect on depression, while those with mental training did.",
+  "predictions": [{ "id": "companion-robots", "effect": "context" }],
+  "agrees": false,
+  "why": "Eight trials, 611 people and no clear effect on loneliness match. But we write that an AI companion eased depression, and the page says the opposite for that group: agents meant for company had no significant effect, and only those with mental training did. Only three trials measured loneliness."
+}

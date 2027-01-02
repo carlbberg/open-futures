@@ -64,9 +64,10 @@ _If this one won:_ Five days might stay, and so might the doors that are open wh
 
 ### What pushes: the present
 
+- **Young workers in Sweden are losing ground.** [In Sweden, young workers lose ground in AI-exposed jobs](<https://www.oru.se/globalassets/oru-sv/institutioner/hh/workingpapers/workingpapers2026/wp-2-2026.pdf>) (a signal, points to it) _Why:_ In Sweden, jobs for young people fell in work that AI can do. The same AI tools are sold in many countries.
 - **People plan software, and AI writes the code.** AI writes the code, and people decide what it should do. ([AI writes all code](<../predictions/ai-writes-all-code.md>), early signs) _Why:_ Beginners often learn on simple tasks. AI may take those first.
 - **Busy teams have no time to teach beginners.** Showing somebody how it works could cost hours that a busy team doesn't have. _Why:_ Asking an AI may look faster than teaching a person.
-- 2 more records wait for a full check.
+- 1 more record waits for a full check.
 
 _If this one won:_ You could look for a long time, because every team already has its AI.
 

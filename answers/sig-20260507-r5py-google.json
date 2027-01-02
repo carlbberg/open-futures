@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260507-r5py-google",
+  "signal": "sig-20260507-r5py",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2027-01-02",
+  "of": "5aa72b6d6476",
+  "shows": "A meta-analysis of eight randomized trials with 611 older adults found AI conversational and socially assistive agents significantly reduced depressive symptoms overall, especially in cognitive-focused programs, but had no statistically significant effect on loneliness across three trials (190 participants, high heterogeneity) or in companionship-focused depression trials. The study evaluated clinical outcomes rather than whether public health services fund home companion robots.",
+  "predictions": [{ "id": "companion-robots", "effect": "context" }],
+  "agrees": false,
+  "why": "Opened BMC Geriatrics PMC13321516 (2026-05-07) and confirmed 8 RCTs, 611 older adults, data through 2025-11-15, exact loneliness quote, and context link to companion-robots. However, the summary says fewer signs of depression were found among those who used an AI companion, which misleads: the review pooled cognitive-training apps and robots with companion robots, and subgroup analysis found only cognitive-focused AI significantly reduced depression (g = -0.40), while companionship-focused AI had no significant effect (g = -0.07). It also omits that only 3 trials measured loneliness."
+}
