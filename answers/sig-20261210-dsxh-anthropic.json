@@ -1,0 +1,15 @@
+{
+  "id": "sig-20261210-dsxh-anthropic",
+  "signal": "sig-20261210-dsxh",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2027-01-02",
+  "of": "7360cad1b0ea",
+  "shows": "Eurostat figures for the EU: the share of people aged 20 to 64 with a job was 67.3 percent in 2009, fell to 66.7 in 2013, dipped in 2020, and reached 76.1 percent in 2025, the highest in the series.",
+  "predictions": [
+    { "id": "fewer-jobs-overall", "effect": "weakens" },
+    { "id": "jobs-change-not-vanish", "effect": "context" }
+  ],
+  "agrees": false,
+  "why": "The figures match the table: 76.1 in 2025, 66.9 in 2012, 73.0 in 2021, and 2025 is the highest since the series starts in 2009. Weakens for fewer-jobs-overall is right. But supports for jobs-change-not-vanish needs the tasks to be different, and the table says nothing about tasks. Our own reason admits this, so that link should be context."
+}

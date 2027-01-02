@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261214-a2ay-anthropic",
+  "signal": "sig-20261214-a2ay",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2027-01-02",
+  "of": "7d9f95b48148",
+  "shows": "A contributed article about a report by the security company Bloom, based on more than 10,000 computers of its own customers. One AI agent session in five ran with permission prompts switched off, and nearly one in three among non-technical staff.",
+  "predictions": [{ "id": "ai-acts-without-asking", "effect": "supports" }],
+  "agrees": true,
+  "why": "Compared one in five, nearly one in three for non-technical staff, more than 10,000 computers, and that they belong to customers of Bloom. Left out: it is a contributed article about a report by a company that sells security, and Bloom says its customers may not be typical. The summary names the company and its customers, so nothing that changes the story."
+}

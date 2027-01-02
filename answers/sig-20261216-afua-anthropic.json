@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261216-afua-anthropic",
+  "signal": "sig-20261216-afua",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2027-01-02",
+  "of": "5f89bb024aa0",
+  "shows": "World Bank figures: people aged 65 and over in the world rose from 421 million in 2000 to 855 million in 2025, going up every year.",
+  "predictions": [{ "id": "many-more-older-people", "effect": "supports" }],
+  "agrees": true,
+  "why": "Compared 732.9 million in 2020 and 854.8 million in 2025, a gain of 121.9 million. Left out: the number rose every year since 2000. The table itself does not name the United Nations estimates, which is a detail about the source. Nothing important."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "sig-20261125-5hjj-anthropic",
+  "signal": "sig-20261125-5hjj",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2027-01-02",
+  "of": "1908bb3d0fda",
+  "shows": "The University of Sydney says assessments in online units will have to be supervised in person from 2027, as part of its response to generative AI. In 2026 it still uses supervised online exams.",
+  "predictions": [
+    { "id": "tests-in-person-for-diplomas", "effect": "supports" }
+  ],
+  "agrees": true,
+  "why": "Compared the year 2027, in-person supervision, and the reason, which the page gives as the wide availability of generative AI. Left out: supervised online exams continued in 2026, and in-person places can include partner universities and exam centres. Unsupervised open assessments also continue. Nothing that changes the story."
+}

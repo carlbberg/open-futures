@@ -1,0 +1,14 @@
+{
+  "id": "sig-20261127-42zq-anthropic",
+  "signal": "sig-20261127-42zq",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2027-01-02",
+  "of": "7e9a780dee1e",
+  "shows": "The Swiss cyber agency confirmed five attacks that used AI agents. Three were on critical infrastructure operators and two of those succeeded; attackers got in four times in all. There were no major outages.",
+  "predictions": [
+    { "id": "ai-fault-or-attack-stops-services", "effect": "supports" }
+  ],
+  "agrees": true,
+  "why": "The figures match: five cases, three on critical infrastructure operators, two of those succeeded, no major outages. I chose supports, but the record is right to use context, because no service stopped and it was one country. Left out: attackers got in four times out of five in all, and an earlier advisory said every attack worked. Nothing that changes the story."
+}
