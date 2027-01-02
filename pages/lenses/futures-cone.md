@@ -8,8 +8,8 @@ Edition 2026-12. The method is [Futures Cone](<https://thevoroscope.com/2017/02/
 
 Predictions with at least one signal for them, checked or not. The higher the level, the nearer to the lamp.
 
+- **Fewer office jobs for beginners.** Companies hire far fewer beginners for office jobs. _Why it could happen:_ The simple tasks that beginners learn from may be the first ones that AI does. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), plausible, and there are facts against it)
 - **People ask AI before they see a doctor.** For common illnesses, people see AI first and not a doctor. _Why it could happen:_ A phone answers in the middle of the night. Most clinics don't. ([Visits without doctor](<../predictions/visits-without-doctor.md>), early signs)
-- **Fewer office jobs for beginners.** Companies hire far fewer beginners for office jobs. _Why it could happen:_ The simple tasks that beginners learn from may be the first ones that AI does. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs, and there are facts against it)
 - **More countries ban social media for children.** More countries ban social media for children. _Why it could happen:_ When one country says no, it may get easier for the next one. ([No social media under 15](<../predictions/no-social-media-under-15.md>), early signs)
 - **Doctors prescribe walks, clubs and visits.** Doctors prescribe a club, a walk or a visit, and the health service pays. _Why it could happen:_ Loneliness and illness often go together, and no pill keeps you company. ([Doctors prescribe company](<../predictions/doctors-prescribe-company.md>), speculative)
 

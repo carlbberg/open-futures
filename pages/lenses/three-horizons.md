@@ -9,7 +9,7 @@ Edition 2026-12. The method is [Three Horizons](<https://assets.publishing.servi
 ### The way we do it now, and why it may be losing its fit
 
 - **Working five full days a week.** _Our own words:_ Some people build their whole week around five full days of work. _Why:_ Everybody knows the rhythm, so it is easy to plan a life around it. It fits less well when children or parents need you by day. _What people could miss:_ The weekend that nearly everybody shares.
-- **Fewer office jobs for beginners.** _The prediction:_ Companies hire far fewer beginners for office jobs. _Why:_ Many people learned a job by doing its small tasks. If AI does those, the first step into a job could be missing. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), early signs, and there are facts against it) _What people could miss:_ Somebody older who had time to show you how.
+- **Fewer office jobs for beginners.** _The prediction:_ Companies hire far fewer beginners for office jobs. _Why:_ Many people learned a job by doing its small tasks. If AI does those, the first step into a job could be missing. ([Fewer first jobs](<../predictions/fewer-first-jobs.md>), plausible, and there are facts against it) _What people could miss:_ Somebody older who had time to show you how.
 
 ### What people try now
 

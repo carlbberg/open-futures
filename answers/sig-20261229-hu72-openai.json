@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261229-hu72-openai",
+  "signal": "sig-20261229-hu72",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-31",
+  "of": "aea8809633a0",
+  "shows": "Suleyman predicts intense pressure to remove humans from AI research loops. He does not specify when AI will perform most research at the largest firms.",
+  "predictions": [{ "id": "ai-does-ai-research", "effect": "context" }],
+  "agrees": false,
+  "why": "X returned 403. In https://mustafa-suleyman.ai/15-predictions-for-ai-in-2027 the pressure and regulation warning match, but competitive pressure in 2027 does not predict that AI will perform most research at the biggest labs. The null year is appropriate."
+}
