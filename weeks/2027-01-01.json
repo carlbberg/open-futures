@@ -21,8 +21,8 @@
       "changes": ["skills/check-signals/SKILL.md: a rule, a tool or a text"],
       "reason": "This rule is already in use. Pull request 58 put it into the draft on 30 December. The script still lists the old branch, so it shows up here. A yes changes nothing. A no means that somebody has to take the rule out again.",
       "against": "The old rule already told checkers to reject summaries that left out a crucial fact. A checker can now write “nothing important” without naming a single result they checked. A yes here would leave that weakness in place.",
-      "answer": null,
-      "note": ""
+      "answer": "yes",
+      "note": "The human editor said yes to this rule on 30 December 2026, and it is in use since then. The card was not asked again."
     },
     {
       "id": 2,
@@ -38,7 +38,7 @@
       "changes": ["less-practice-at-skilled-work: trend changed"],
       "reason": "The old text said that people used AI for about ten minutes. The study is by Grace Liu and others, on arXiv. It saw the effect after a session of 10 to 15 minutes. That includes the part without AI. A yes puts the new sentence in and approves the whole text again.",
       "against": "The new sentence still puts Liu’s volunteers alongside experienced doctors. Liu’s team tested people immediately after removing AI and could not say whether the effect lasted even hours. A brief drop in performance tells us little about experts losing skills over time.",
-      "answer": null,
+      "answer": "later",
       "note": ""
     }
   ],
@@ -47,17 +47,17 @@
   "sample": [
     {
       "signal": "sig-20160413-b9fm",
-      "answer": null,
+      "answer": "right",
       "note": ""
     },
     {
       "signal": "sig-20210601-z74d",
-      "answer": null,
+      "answer": "right",
       "note": ""
     },
     {
       "signal": "sig-20260527-9rhp",
-      "answer": null,
+      "answer": "right",
       "note": ""
     }
   ],
