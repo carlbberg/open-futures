@@ -71,8 +71,17 @@ const en = {
   /** In this lens, our own words can also describe what is already there. */
   ours: "Our own words, not from the records. Some of this may already exist.",
   prediction: "The prediction:",
-  higher: "Higher line: more of it around us. All three are here today.",
-  legend: "Solid edge: a recorded prediction. Broken: our own words.",
+  steps: [
+    "Drag right to move through the night.",
+    "Touch a light to read it.",
+    "Choose another part of life in the row below the valley.",
+  ],
+  higher:
+    "The higher a line, the more of it is around us. All three are here today",
+  /** In this lens, our own words are not always imagined. */
+  mine: "Our own words",
+  inLife:
+    "In the picture the old tree always falls. In life, an old way can also stay.",
   method: (by: string, year: number) =>
     `The method is Three Horizons. ${by} described it in ${year}, for the British government:`,
   methodMore:
@@ -140,8 +149,16 @@ const pt: typeof en = {
   next: "Próxima luz",
   ours: "Palavras nossas, não dos registros. Parte disso talvez já exista.",
   prediction: "A previsão:",
-  higher: "Linha mais alta: mais presente. As três já existem hoje.",
-  legend: "Borda cheia: previsão dos registros. Tracejada: palavras nossas.",
+  steps: [
+    "Arraste para a direita e atravesse a noite.",
+    "Toque em uma luz para ler.",
+    "Escolha outra parte da vida na fila abaixo do vale.",
+  ],
+  higher:
+    "Quanto mais alta a linha, mais presente ela está. As três já existem hoje",
+  mine: "Palavras nossas",
+  inLife:
+    "Na imagem a árvore velha sempre cai. Na vida, um jeito antigo também pode ficar.",
   method: (by, year) =>
     `O método se chama Three Horizons (três horizontes). ${by.replace(" and ", " e ")} o descreveram em ${year}, para o governo britânico:`,
   methodMore:

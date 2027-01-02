@@ -4,6 +4,13 @@ import type { Zone } from "./data";
 
 const en = {
   lead: "Move the light over the water, and see which futures stand there.",
+  steps: [
+    "Move the light over the water. Touch a name to read it.",
+    "Look past the light, into the dark, for what we only imagined.",
+    "Choose the future that you would want.",
+  ],
+  bright: "In bright light: we found signals for it",
+  dim: "In dim light: somebody expects it, and we found no signal yet",
   legend:
     "Bright: we found signals for it. Dim: somebody expects it, and we found no signal yet.",
   chance: "Bright doesn't mean likely. A dim future could come true first.",
@@ -74,6 +81,13 @@ const en = {
 };
 const pt: typeof en = {
   lead: "Leve a luz pela água e veja que futuros aparecem.",
+  steps: [
+    "Leve a luz pela água. Toque em um nome para ler.",
+    "Olhe além da luz, no escuro, para ver o que só imaginamos.",
+    "Escolha o futuro que você queria.",
+  ],
+  bright: "Na luz forte: achamos sinais a favor",
+  dim: "Na luz fraca: alguém espera, e ainda não achamos um sinal",
   legend:
     "Luz forte: achamos sinais a favor. Luz fraca: alguém espera, e ainda não achamos nenhum.",
   chance:

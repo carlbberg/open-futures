@@ -1,5 +1,6 @@
 import { el, out } from "../shared/dom";
 import { describe, known, mark, signals } from "../shared/evidence";
+import type { Guide } from "../shared/guide";
 import { ways } from "../shared/ways";
 import type { Lang } from "../shared/lang";
 import { layers, type Dive, type Story, type Thing } from "./data";
@@ -15,8 +16,9 @@ export interface Acts {
 type Kid = Node | false | null;
 const kids = (...all: Kid[]): Node[] =>
   all.filter((x): x is Node => Boolean(x));
-/** The words scroll if they have to. The buttons stay where they are. */
-const board = (acts: HTMLElement, ...all: Kid[]): Node[] => [
+/** The words scroll if they have to. The way out above them and the buttons below them stay where they are. */
+const board = (acts: HTMLElement, head: HTMLElement, ...all: Kid[]): Node[] => [
+  head,
   el("div", { class: "words" }, ...kids(...all)),
   acts,
 ];
@@ -146,7 +148,9 @@ export function layerPanel(
       ),
       head,
       which,
-      mark(true, lang, s.known ? w.proverb : w.image),
+      s.known
+        ? mark(true, lang, w.proverb, w.saying)
+        : mark(true, lang, w.image),
       el("h2", { tabindex: "-1", class: "story" }, s.image[lang]),
       el("p", { class: "tells" }, s.says[lang]),
     );
@@ -224,6 +228,18 @@ function nearby(d: Dive, lang: Lang): HTMLElement {
     ),
   );
 }
+
+/** What the guide says here. */
+export const explain = (lang: Lang): Guide => ({
+  steps: WORDS[lang].steps,
+  method: [
+    [
+      `${WORDS[lang].method(layers.method.by, layers.method.year)} `,
+      out(layers.method.name, layers.method.url),
+    ],
+  ],
+  usedAi: layers.used_ai,
+});
 
 /** Everything at once, for a screen reader, for paper, or for whoever would rather read. */
 export function asText(lang: Lang): Node[] {

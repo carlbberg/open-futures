@@ -288,7 +288,7 @@ export function flame(light: Light, t: number, seed: number): number {
   const n = (f: number): number => Math.sin(t * f + seed * 7.3);
   if (light === "burns") return 1 + 0.03 * n(2.1) + 0.02 * n(5.3);
   const catches = Math.max(0, 0.45 * n(0.9) + 0.35 * n(2.3) + 0.2 * n(6.1));
-  return 0.05 + 0.3 * catches ** 1.4;
+  return 0.16 + 0.23 * catches ** 1.4;
 }
 /** The same for somebody who wants no motion. */
-export const STILL: Record<Light, number> = { burns: 1, waits: 0.16, dark: 0 };
+export const STILL: Record<Light, number> = { burns: 1, waits: 0.3, dark: 0 };

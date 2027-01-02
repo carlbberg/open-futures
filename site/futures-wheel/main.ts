@@ -6,10 +6,11 @@ import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { describe } from "../shared/evidence";
+import { guide } from "../shared/guide";
 import { ways } from "../shared/ways";
 import { wheel, type Meeting, type Stone } from "./data";
 import type { Point } from "./marble";
-import { asText, meetPanel, spotPanel, type Acts } from "./panel";
+import { asText, explain, meetPanel, spotPanel, type Acts } from "./panel";
 import { PALETTE, Pond, pairOf, type Spot } from "./pond";
 import { Pool, placeFor, shapeOf, shores, type Place } from "./pool";
 import { makePrint, type Said } from "./print";
@@ -77,16 +78,14 @@ function fill(): void {
 function room(): [aspect: number, top: number, bottom: number] {
   const y = (px: number): number => (px / innerHeight) * 2 - 1;
   const lead = intro.querySelector("p")?.getBoundingClientRect().bottom ?? 0;
-  const note = intro.querySelector("small")?.getBoundingClientRect();
   const title = intro.querySelector("h1")?.getBoundingClientRect().bottom ?? 0;
-  const below = note && note.top > innerHeight / 2;
-  const top = Math.max(lead, title, below ? 0 : (note?.bottom ?? 0));
+  const top = Math.max(lead, title);
   const aspect = innerWidth / innerHeight;
   const [from, to] = pool ? shores(aspect) : [-1, 1];
   return [
     aspect,
     Math.max(y(top + 10), from + 0.05),
-    Math.min(y(below ? note.top - 8 : innerHeight - 14), to),
+    Math.min(y(innerHeight - 14), to),
   ];
 }
 /** The words are part of the layout, so the letters have to be there first. */
@@ -642,11 +641,6 @@ function introduce(): void {
   intro.replaceChildren(
     el("h1", { tabindex: "-1" }, wheel.question[lang]),
     el("p", {}, last ? w.second : w.lead(wheel.stones.length)),
-    el(
-      "small",
-      {},
-      `${w.lines} ${w.signal}${wheel.used_ai ? ` ${w.made}` : ""}`,
-    ),
   );
 }
 const cleaner = (): HTMLElement =>
@@ -685,7 +679,7 @@ function draw(): void {
         { href: "../#futures-wheel", "aria-label": w.lenses },
         "Open Futures",
       ),
-      wheel.draft && `. ${w.draft}`,
+      wheel.draft && el("span", { class: "draft" }, `. ${w.draft}`),
     ),
     el(
       "nav",
@@ -707,6 +701,7 @@ function draw(): void {
           },
           ...face(sound ? "soundOn" : "soundOff", w.sound),
         ),
+      guide(lang, () => explain(lang)),
       water &&
         flip(
           "read",
