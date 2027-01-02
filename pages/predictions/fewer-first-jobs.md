@@ -38,6 +38,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[43% of company leaders say they are cutting junior jobs](<https://www.techtarget.com/searchcio/feature/Survey-finds-CEOs-cutting-junior-roles>)**\
   TechTarget (earns money from technology companies that want customers), 2026-06-04. Oliver Wyman Forum and the New York Stock Exchange asked 415 chief executives. A year before, the figure was 17%. Companies that earn the most from AI hired more juniors than the others.\
   _In the source:_ "43% of companies are cutting junior roles, up from 17% in 2025"\
+  _Checked by:_ two AIs\
   _Why it's here:_ More companies cut the jobs where people start.
 - **[In Sweden, young workers lose ground in AI-exposed jobs](<https://www.oru.se/globalassets/oru-sv/institutioner/hh/workingpapers/workingpapers2026/wp-2-2026.pdf>)**\
   Örebro University (a public university in Sweden. This is an early version that other researchers haven't always checked), 2026-03-16. In the same companies, jobs for people aged 22 to 25 fell 5.5% in work exposed to AI, compared with other work. Jobs for people over 50 grew 1.3%. The authors say the general fall in job adverts came from higher interest rates, and not from AI.\
@@ -98,6 +99,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 4 of 11 source records. Last looked at on 2026-12-30.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 5 of 11 source records. Last looked at on 2026-12-30.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/fewer-first-jobs.json)

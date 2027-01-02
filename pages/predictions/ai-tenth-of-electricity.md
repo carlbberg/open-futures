@@ -24,14 +24,17 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[AI used about 0.5% of the world's electricity in 2025](<https://ourworldindata.org/how-much-energy-do-data-centers-and-artificial-intelligence-use>)**\
   Our World in Data (non-profit that uses figures from Ember, which campaigns for clean electricity), 2026-07-20. The author worked it out from figures by the International Energy Agency. Data centres made for AI used about a third of the electricity of all data centres.\
   _In the source:_ "I estimate that AI consumed around 0.5% of the world’s electricity in 2025"\
+  _Checked by:_ two AIs\
   _Why it's here:_ It is the starting point. The prediction needs a share twenty times as large.
 - **[Data centres went from 5% to 23% of Ireland's electricity in ten years](<https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/>)**\
   Central Statistics Office Ireland (national statistics office, paid for by the state), 2026-07-07. Their use grew every year from 2015 to 2025, and tripled from 2019 to 2025. In 2025 it grew by 10%, while everyone else used 2% more.\
   _In the source:_ "The percentage share of total metered electricity consumption used by data centres rose to 23% in 2025 from 5% in 2015"\
+  _Checked by:_ two AIs\
   _Why it's here:_ It counts all data centres in one country, and not AI alone.
 - **[Data centres went from 1.0% to 1.5% of the world's electricity in five years](<https://ourworldindata.org/grapher/data-centers-share-electricity-demand.csv>)**\
   Our World in Data (non-profit that uses figures from Ember, which campaigns for clean electricity), 2026-06-30. The share grew from 2020 to 2025. It also grew in the United States, from 2.6% to 4.9%, and in China, from 0.8% to 1.1%. The figures are estimates, and they cover all data centres, not only AI.\
   _No quote:_ the link opens a table of figures.\
+  _Checked by:_ two AIs\
   _Why it's here:_ It counts all data centres, and not AI alone.
 - **[Data centres used more than 4% of US electricity in 2024](<https://www.pewresearch.org/short-reads/2025/10/24/what-we-know-about-energy-use-at-us-data-centers-amid-the-ai-boom/>)**\
   Pew Research Center (non-profit polling organisation that takes no policy positions), 2025-10-24. The International Energy Agency puts it at 183 terawatt-hours, about as much as Pakistan uses in a year.\
@@ -76,6 +79,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-28.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 3 of 8 source records. Last looked at on 2026-12-28.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/ai-tenth-of-electricity.json)

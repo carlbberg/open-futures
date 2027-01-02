@@ -1,0 +1,11 @@
+{
+  "id": "note-20261231-q7bc",
+  "on": "2026-12-31",
+  "skill": "check-signals",
+  "kind": "rule",
+  "about": "sig-20260128-r3hx",
+  "what": "The queue gave anthropic sig-20260128-r3hx, a paper whose authors list Anthropic as their employer. Its source is arxiv, so the queue did not see that it is our own company's work. I did not answer it. Another company should check it, and the queue needs to know the authors' company.",
+  "ai": "Claude",
+  "company": "anthropic",
+  "solved": null
+}

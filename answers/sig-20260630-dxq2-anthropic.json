@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260630-dxq2-anthropic",
+  "signal": "sig-20260630-dxq2",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-31",
+  "of": "d5d8cbe5cf69",
+  "shows": "In a survey of developers at over 400 companies, 51.9% of code was AI-authored on average in the second quarter of 2026, up from 27.4% in the first-quarter analysis. The figure is self-reported, and DX reads it as the share of coding work given to AI, not a literal measure of code. Median pull requests grew from 44 to 72 lines.",
+  "predictions": [{ "id": "ai-writes-all-code", "effect": "supports" }],
+  "agrees": true,
+  "why": "The 51.9% average, over 400 companies and April to June 2026 match, and we say it is what people report. We leave out the 27.4% of the first-quarter analysis, which points the same way, and that DX reads the figure as coding work given to AI, not a literal measure of code. Our last sentence covers that limit. Larger pull requests are about quality and change nothing here."
+}

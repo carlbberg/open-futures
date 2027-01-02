@@ -20,6 +20,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[Australia bans under-16s from social media, but most still have an account](<https://www.techradar.com/vpn/vpn-privacy-security/australias-social-media-ban-shows-uk-child-safety-measures-are-bound-to-fail-and-its-not-because-of-vpns>)**\
   TechRadar (earns money from adverts and shop links), 2026-06-19. The law has applied since December 2025. In March 2026, the regulator found that about seven in ten under-16s still had an active account.\
   _In the source:_ "around seven in 10 under-16s still have an active account on major platforms"\
+  _Checked by:_ two AIs\
   _Why it's here:_ The first country has the law in force. It also shows that a law is not the same as a result.
 - **[The UK plans to keep under-16s off social media from 2027](<https://www.techradar.com/computing/social-media/how-will-the-uks-social-media-ban-actually-work-heres-the-full-list-of-affected-apps-and-5-things-you-need-to-know>)**\
   TechRadar (earns money from adverts and shop links), 2026-06-16. The government announced the ban in June 2026 and plans to start it in spring 2027. It still has to pass detailed rules.\
@@ -31,6 +32,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[Most US adults support a social media ban for under-16s](<https://www.pewresearch.org/short-reads/2026/07/01/majority-of-americans-support-banning-social-media-for-kids-under-16/>)**\
   Pew Research Center (non-profit polling organisation that takes no policy positions), 2026-07-01. In a survey from mid-2026, 56% were for it, 21% against and 23% not sure.\
   _In the source:_ "Nearly 6 in 10 Americans support a social media ban for those under 16"\
+  _Checked by:_ two AIs\
   _Why it's here:_ A poll shows what people want. It doesn't show that a law is changing.
 - **[More than half of countries now ban phones at school](<https://world-education-blog.org/2026/03/19/phone-bans-in-schools-are-spreading-worldwide-as-the-policy-debate-rages-on/>)**\
   UNESCO, Global Education Monitoring Report (United Nations report that argued for limits on phones in class), 2026-03-19. UNESCO counted 114 education systems with a national ban in March 2026. In June 2023, it was fewer than one in four countries.\
@@ -68,6 +70,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 2 of 5 source records. Last looked at on 2026-12-26.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/no-social-media-under-15.json)

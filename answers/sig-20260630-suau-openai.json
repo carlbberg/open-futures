@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260630-suau-openai",
+  "signal": "sig-20260630-suau",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2027-01-01",
+  "of": "07365acfc956",
+  "shows": "Data centres rose from 1.007% of world electricity demand in 2020 to 1.526% in 2025. In the US their share rose from 2.64% to 4.94%.",
+  "predictions": [{ "id": "data-centres-double", "effect": "supports" }],
+  "agrees": true,
+  "why": "The 2020 and 2025 rows round to 1.0% and 1.5% worldwide, 2.6% and 4.9% in the US and 0.8% and 1.1% in China. The June 30 metadata matches. These are all centres, so the AI link is only context. Nothing material is omitted."
+}

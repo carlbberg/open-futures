@@ -24,6 +24,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[43% of company leaders say they are cutting junior jobs](<https://www.techtarget.com/searchcio/feature/Survey-finds-CEOs-cutting-junior-roles>)**\
   TechTarget (earns money from technology companies that want customers), 2026-06-04. Oliver Wyman Forum and the New York Stock Exchange asked 415 chief executives. A year before, the figure was 17%. Companies that earn the most from AI hired more juniors than the others.\
   _In the source:_ "43% of companies are cutting junior roles, up from 17% in 2025"\
+  _Checked by:_ two AIs\
   _Why it's here:_ Fewer beginners is the cause that the prediction names, and it is getting stronger. It doesn't show a lack of experts yet.
 
 ## Adds context, but doesn't count
@@ -76,6 +77,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 7 source records. Last looked at on 2026-12-29.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 2 of 7 source records. Last looked at on 2026-12-29.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/experts-run-short.json)

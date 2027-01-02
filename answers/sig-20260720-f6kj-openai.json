@@ -1,0 +1,15 @@
+{
+  "id": "sig-20260720-f6kj-openai",
+  "signal": "sig-20260720-f6kj",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2027-01-01",
+  "of": "26c7427ce0cd",
+  "shows": "Our World in Data estimates AI used 0.5% of world electricity in 2025, around a third of data centre consumption. The split is uncertain and the IEA base case for 2030 is a projection.",
+  "predictions": [
+    { "id": "ai-tenth-of-electricity", "effect": "context" },
+    { "id": "data-centres-double", "effect": "context" }
+  ],
+  "agrees": true,
+  "why": "The July 20 article estimates 0.5% of global electricity in 2025 from the IEA breakdown, about a third of data centre demand. The uncertain division is conveyed by the estimate. The separate 2030 scenario does not alter this baseline."
+}

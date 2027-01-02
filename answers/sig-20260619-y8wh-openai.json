@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260619-y8wh-openai",
+  "signal": "sig-20260619-y8wh",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2027-01-01",
+  "of": "adf0f42f5bf2",
+  "shows": "TechRadar reports that around seven in ten under-16s still had active accounts after the Australian ban. This concerns enforcement within one country rather than the number adopting bans.",
+  "predictions": [{ "id": "no-social-media-under-15", "effect": "context" }],
+  "agrees": true,
+  "why": "The June 19 report confirms the December 2025 law and March finding of about seven in ten still holding accounts. My initial assessment focused on compliance. The law itself directly supports adoption, and the summary includes the enforcement failure."
+}

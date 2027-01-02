@@ -64,9 +64,10 @@ _If this one won:_ Five days might stay, and so might the doors that are open wh
 
 ### What pushes: the present
 
+- **Some company leaders are cutting junior jobs.** [43% of company leaders say they are cutting junior jobs](<https://www.techtarget.com/searchcio/feature/Survey-finds-CEOs-cutting-junior-roles>) (a signal, points to it) _Why:_ In a survey, many chief executives said they are cutting junior jobs. Other companies may do the same.
 - **People plan software, and AI writes the code.** AI writes the code, and people decide what it should do. ([AI writes all code](<../predictions/ai-writes-all-code.md>), early signs) _Why:_ Beginners often learn on simple tasks. AI may take those first.
 - **Busy teams have no time to teach beginners.** Showing somebody how it works could cost hours that a busy team doesn't have. _Why:_ Asking an AI may look faster than teaching a person.
-- 2 more records wait for a full check.
+- 1 more record waits for a full check.
 
 _If this one won:_ You could look for a long time, because every team already has its AI.
 
@@ -119,8 +120,8 @@ _If this one won:_ Somebody could still come by, sit down, and stay for coffee.
 ### What pushes: the present
 
 - **Many schools have already banned phones.** [Forty percent of education systems ban phones at school](<https://world-education-blog.org/2025/01/23/to-ban-or-not-to-ban-monitoring-countries-regulations-on-smartphone-use-in-school/>) (a signal, from another prediction) _Why:_ Many countries already ban phones in class. After that, a wider ban may feel like a smaller step.
+- **Australia has already banned it by law.** [Australia bans under-16s from social media, but most still have an account](<https://www.techradar.com/vpn/vpn-privacy-security/australias-social-media-ban-shows-uk-child-safety-measures-are-bound-to-fail-and-its-not-because-of-vpns>) (a signal, points to it) _Why:_ Australia bans under-sixteens from social media. Other countries may follow, but they can also see what is hard.
 - **Parents want the law to end fights at home.** Some parents could be glad to say that the law decides, and not them. _Why:_ A fight may end sooner when everybody's child has the same rule.
-- 1 more record waits for a full check.
 
 _If this one won:_ The app could ask your age and shut the door. Some would look for a window.
 

@@ -1,0 +1,15 @@
+{
+  "id": "sig-20260630-suau-anthropic",
+  "signal": "sig-20260630-suau",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-31",
+  "of": "07365acfc956",
+  "shows": "The table gives data centres' share of electricity demand. For the world it rose from 1.0% in 2020 to 1.5% in 2025, and in the United States from 2.6% to 4.9%. It covers all data centres and does not separate AI.",
+  "predictions": [
+    { "id": "data-centres-double", "effect": "supports" },
+    { "id": "ai-tenth-of-electricity", "effect": "context" }
+  ],
+  "agrees": true,
+  "why": "I compared the rows for 2020 and 2025: world 1.01 to 1.53, United States 2.64 to 4.94, China 0.80 to 1.11. All match after rounding. The description of the data says it covers all data centres and cannot separate AI, as we do. We leave out that the share in Central and South America barely changed, which is nothing important for a claim about the world."
+}

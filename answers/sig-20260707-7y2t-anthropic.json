@@ -1,0 +1,14 @@
+{
+  "id": "sig-20260707-7y2t-anthropic",
+  "signal": "sig-20260707-7y2t",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-31",
+  "of": "53eb767fc08c",
+  "shows": "KLAS counted 189 hospital decisions to buy electronic health records in 2025, for 447 hospitals and over 81,000 beds. 35 different vendors in 33 countries and territories were selected, and purchases were among the lowest in five years. It counts one year's purchases, not who holds most records.",
+  "predictions": [
+    { "id": "three-companies-health-records", "effect": "context" }
+  ],
+  "agrees": false,
+  "why": "The 189 decisions, 35 vendors and 33 countries and territories match. The link is wrong. The page counts one year of purchases around the world, not who stores most records in rich countries, and our own summary says so. Many vendors winning contracts does not show that the concentration fails, stops or shrinks, so it is context and not weakens. We also leave out that purchases were among the lowest in five years."
+}
