@@ -135,4 +135,5 @@ npm run site                 # the finished pages, in site/dist
 3. Somebody decides who runs the skills, and how often.
 4. `carlosrosemberg.com/open-futures/` follows by itself. The portfolio repository builds the lenses from `main` once a day, and
    every two hours on Friday afternoon. If something changed, it goes live when the checks pass. So a yes to publishing counts for the
-   site too, and what is only in `draft` never shows there.
+   site too, and what is only in `draft` never shows there. A change to how the lenses look or work doesn't have to wait for that. It has
+   its own way into `main`, see [the weekly loop](weekly-loop.md#structure-doesnt-wait-for-the-week).
