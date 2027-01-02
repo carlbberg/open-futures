@@ -30,6 +30,7 @@ import {
 } from "./improve.js";
 import { type Job, jobs, KINDS, type Links, type OpenWork } from "./jobs.js";
 import { explain, judge } from "./lane.js";
+import { content } from "./structure.js";
 import type { Effect } from "./level.js";
 import { approve, merge, publish } from "./merge.js";
 import {
@@ -61,6 +62,7 @@ const HELP = `npm run -s work -- <command>
   answer  <signal> --ai Codex --company openai --shows "..." --predictions "id:supports,id:context" (or none)
   agree   <signal> --yes | --no  --why "..."
   lane    [--base origin/draft]             who must see the changes since then
+  structure                                 says if this branch may go straight into main
   merge                                     brings in what goes in by itself, if loop.json allows it
   week    --company anthropic               prepares the page for the weekly hour
   ready   [--argued]                        says what the page still lacks
@@ -352,6 +354,15 @@ const commands: Record<string, () => void> = {
     console.log(
       explain(judge(release(recordsAt(base)), release(load(".")), files)),
     );
+  },
+  structure() {
+    const base = git("merge-base", "origin/main", "HEAD").trim();
+    const stays = content([...filesSince(base), ...newFiles()]);
+    if (stays.length > 0)
+      throw new Error(
+        `This is content, and it goes through draft:\n${stays.map((f) => `- ${f}`).join("\n")}`,
+      );
+    console.log("No content. It can go into main after a yes from Carlos.");
   },
   merge() {
     const open = openWork();

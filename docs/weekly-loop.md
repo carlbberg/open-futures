@@ -179,6 +179,25 @@ repository is public, and so are the answers and notes.
 carlosrosemberg.com/open-futures follow `main` by themselves, so the same yes counts for them. If the human
 editor skips a week, the cards wait and the rest goes on.
 
+## Structure doesn't wait for the week
+
+A clearer button has nothing to do with new evidence, so neither waits for the other.
+
+|                    | Structure                                                          | Content                                                                   |
+| ------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| **What**           | How things look and work: `site/`, `docs/`, `src/`, `skills/`      | Predictions, signals, quotes, sources, trends, and the texts in `lenses/` |
+| **Who says yes**   | Carlos, for that change                                            | The human editor, once a week                                             |
+| **How it gets in** | A branch from `main`, a pull request into `main`, and then `draft` | `draft`, and then `publish`                                               |
+
+1. `git fetch origin`, then start a branch from `origin/main`. Never from `draft`, because that would bring its content along.
+2. Before the pull request, `npm run -s work -- structure` says if any content came in. The checks on GitHub ask the same.
+3. After a yes from Carlos, merge it into `main`.
+4. **Bring it into `draft` at once:** start a branch from `origin/draft`, run `git merge origin/main`, and open a pull request into
+   `draft`. Until then, `publish` refuses to work.
+
+The words on a button are structure. The title and the description of an idea are content. If a change needs both, the structure goes
+first, and it has to work with the content that is already in `main`.
+
 ## How it gets better
 
 The same loop works on its own instructions. **AIs propose a change, and a person decides.**
