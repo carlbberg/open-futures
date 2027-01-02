@@ -40,6 +40,7 @@ Titles are literal. Rule 2 in `docs/lenses.md` says what a card needs.
 4. Keep what this drawing needs. `npm run build` tells you if something doesn't fit:
    - Four to six drops, each with its own `thing`, three first steps for each, and one or two steps after those. No step is deeper than three.
    - One text in `together` for each pair of drops: what could happen where the two meet.
+     Its `short` shows something of both, so that nobody takes it for a step of only one of them.
    - The drops come from different parts of life. At least one is good news.
 
 ## 3. Rules for a good step

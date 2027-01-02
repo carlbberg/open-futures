@@ -224,6 +224,15 @@ body:not(.home, .reading) #top nav {
     serif;
   text-align: center;
 }
+/* It belongs to both drops, and to neither alone. */
+.label.met small {
+  display: block;
+  margin-bottom: 4px;
+  font:
+    600 14px/1.2 "Karla Variable",
+    system-ui,
+    sans-serif;
+}
 .label:hover {
   background: var(--ink);
   color: var(--paper);

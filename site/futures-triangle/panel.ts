@@ -1,6 +1,13 @@
 import { el, out } from "../shared/dom";
-import { describe, known, mark as line, signals } from "../shared/evidence";
+import {
+  describe,
+  known,
+  leave,
+  mark as line,
+  signals,
+} from "../shared/evidence";
 import { line as stroke, type Guide } from "../shared/guide";
+import { button as does, icon } from "../shared/options";
 import type { Lang } from "../shared/lang";
 import { triangle, type Question, type Rope, type Strand } from "./data";
 import { FORCES, type Force } from "./rope";
@@ -14,8 +21,9 @@ export interface Acts {
 }
 type Kids = Parameters<typeof el>[2][];
 
+/** A name to pick from a list, or an arrow. */
 const button = (
-  label: string,
+  label: string | Node,
   act: () => void,
   props: Record<string, string | boolean> = {},
   ...more: Kids
@@ -68,7 +76,8 @@ function card(s: Strand, lang: Lang): HTMLElement {
       {},
       r ? s.because[lang] : describe(s.prediction, lang, s.says, s.because),
     ),
-    r && el("p", { class: "signals" }, out(r.title[lang] ?? r.title.en, r.url)),
+    r &&
+      el("p", { class: "signals" }, leave(r.title[lang] ?? r.title.en, r.url)),
     s.prediction && signals(s.prediction, lang),
   );
 }
@@ -112,7 +121,7 @@ export function panel(q: Question, tab: Tab, lang: Lang, acts: Acts): Node[] {
       "div",
       { class: "which" },
       button(
-        "‹",
+        icon("back"),
         () => {
           acts.go(to(-1));
         },
@@ -120,7 +129,7 @@ export function panel(q: Question, tab: Tab, lang: Lang, acts: Acts): Node[] {
       ),
       el("p", {}, w.number(i + 1, all.length)),
       button(
-        "›",
+        icon("next"),
         () => {
           acts.go(to(1));
         },
@@ -156,12 +165,14 @@ export function panel(q: Question, tab: Tab, lang: Lang, acts: Acts): Node[] {
       : [
           el("p", { class: "asks" }, w.asks[tab]),
           ...list(q[tab], lang),
-          button(
+          does(
+            "ring",
             w.letWin(tab),
             () => {
               acts.pull(tab);
             },
-            { id: "pull", class: "main" },
+            "main",
+            { id: "pull" },
           ),
         ]),
   ].filter((x): x is HTMLElement => Boolean(x));

@@ -45,7 +45,6 @@ const en = {
   after: "What does my choice say?",
   next: "Next",
   back: "Back to the sea",
-  another: "Choose another one",
   yours: "Your lamp",
   chose: "You would want this one:",
   ask: {
@@ -122,7 +121,6 @@ const pt: typeof en = {
   after: "O que minha escolha diz?",
   next: "Próximo",
   back: "Voltar ao mar",
-  another: "Escolher outro",
   yours: "Sua luzinha",
   chose: "Este é o futuro que você escolheu:",
   ask: {

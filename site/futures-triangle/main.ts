@@ -1,6 +1,6 @@
 import { num } from "./num";
 import "./style.css";
-import { face, type Icon } from "../shared/options";
+import { button, face, type Icon } from "../shared/options";
 import { arrived as pageArrived } from "../shared/arrive";
 import { el } from "../shared/dom";
 import { reached } from "../shared/count";
@@ -86,17 +86,15 @@ function sayPlace(): void {
   const q = question;
   if (!q) return;
   const held = hand !== null;
-  const back = el(
-    "button",
-    {
-      type: "button",
-      id: "reset",
-      click: () => {
-        send({ x: 0, y: 0 });
-        ring.focus({ preventScroll: true });
-      },
-    },
+  const back = button(
+    "again",
     w.reset,
+    () => {
+      send({ x: 0, y: 0 });
+      ring.focus({ preventScroll: true });
+    },
+    "",
+    { id: "reset" },
   );
   const focus = document.activeElement?.id === "reset";
   const mark = el(
