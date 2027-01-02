@@ -34,6 +34,13 @@ Carlos asks, and never answer for Carlos.
 
 Aim for 20 minutes, and stop after an hour. What has no answer is `later`, and comes back next week.
 
+## With a page
+
+The skill `show-week` makes a page for the phone, and Carlos pastes all the answers at once. Those answers are typed by Carlos, so they count.
+Take the job as in "Before", and write them down with `decide` and `sample`. Don't show the cards again. For a change that isn't in the
+file of the week, the yes goes in with `merge`. "sem resposta" and "depois" mean `later`, and "não abri" leaves the sample empty. A yes to publishing is the one yes of step 3 below. Without it,
+bring in what was approved, and don't publish.
+
 ## After
 
 1. For a card about a prediction that could be likely, a yes means
