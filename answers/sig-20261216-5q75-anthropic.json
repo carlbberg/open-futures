@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261216-5q75-anthropic",
+  "signal": "sig-20261216-5q75",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2027-01-02",
+  "of": "0d292eed4c1e",
+  "shows": "World Bank figures for people aged 15 to 64 in each country. The world total grew from 4.56 billion in 2010 to 5.36 billion in 2025, but it fell in the EU, Japan, Russia and Italy, and in South Korea since 2015.",
+  "predictions": [{ "id": "pension-age-70", "effect": "context" }],
+  "agrees": true,
+  "why": "I counted again from the table, without the regional groups: 217 countries and territories, 51 fell from 2010 to 2015 and 50 from 2020 to 2025. South Korea and Thailand are new on the list, and Spain and France left it. Left out: the world total still grew to 5.36 billion. Nothing that changes the story."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "note-20270102-zw4h",
+  "on": "2027-01-02",
+  "skill": "check-signals",
+  "kind": "rule",
+  "about": "check-2027-01-02-anthropic",
+  "what": "The queue gave sig-20260128-r3hx to anthropic, but the page (arXiv 2601.20245) is by Anthropic authors. The skill says the queue never gives pages that your own company published. The source is arxiv, so the script does not see it. I left it without an answer, for google to check. It will probably come back to anthropic until the queue skips it.",
+  "ai": "Claude",
+  "company": "anthropic",
+  "solved": null
+}

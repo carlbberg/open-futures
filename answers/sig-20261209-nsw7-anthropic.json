@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261209-nsw7-anthropic",
+  "signal": "sig-20261209-nsw7",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2027-01-02",
+  "of": "7c2be2fa303d",
+  "shows": "New South Wales announced on 9 December 2026 that smart glasses will be banned in public schools and at school events from Term 1, 2027, with exemptions for medical or disability reasons. Western Australia and Victoria announced similar bans earlier.",
+  "predictions": [{ "id": "school-bans-on-ai-devices", "effect": "supports" }],
+  "agrees": true,
+  "why": "Compared the state, public schools only, Term 1 2027, and the bans in Western Australia and Victoria. Left out: exemptions for medical or disability reasons, and no details yet on enforcement or on visitors. Nothing important. I read the page through a fetch tool, because a direct download was refused."
+}

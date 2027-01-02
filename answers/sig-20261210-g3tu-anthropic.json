@@ -1,0 +1,15 @@
+{
+  "id": "sig-20261210-g3tu-anthropic",
+  "signal": "sig-20261210-g3tu",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2027-01-02",
+  "of": "b633fb45b09b",
+  "shows": "Eurostat population figures for the EU: people aged 80 and over rose from 14.5 million in 2001 to 27.9 million in 2025, while people aged 45 to 64 rose from about 104.6 to 125.8 million. That is about 7.2 people aged 45 to 64 for each person over 80 in 2001, and 4.5 in 2025.",
+  "predictions": [
+    { "id": "few-relatives-to-care", "effect": "supports" },
+    { "id": "many-more-older-people", "effect": "context" }
+  ],
+  "agrees": true,
+  "why": "I divided the figures again: 7.2 in 2001, 5.4 in 2013 and 4.5 in 2025. Left out: some years are marked as estimates or provisional, and the ratio counts people by age and not real relatives. Nothing that changes the story."
+}

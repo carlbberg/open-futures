@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261120-m2zu-anthropic",
+  "signal": "sig-20261120-m2zu",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2027-01-02",
+  "of": "c9f4a7a1dbe2",
+  "shows": "A news article about a bill from Senator Ron Wyden. It is only proposed. Among many changes to unemployment insurance, it would expand work-sharing programs to every state, where employers cut hours instead of laying people off and benefits replace part of the lost pay.",
+  "predictions": [{ "id": "work-shared-by-law", "effect": "context" }],
+  "agrees": false,
+  "why": "The title and summary match the page, and they say it is not a law yet. But the link should be context, not supports. It is a proposed bill, and the page says work sharing allows employers to cut hours instead of laying people off. It is voluntary for each company and temporary help, not a law that cuts the hours of everyone. Left out: the bill is mostly about unemployment benefits and retraining, which would not change the story."
+}
