@@ -412,8 +412,9 @@ function float(t: number): void {
   const met = view.at === "meet" ? pond.metAt(pairOf(...view.pair), t) : null;
   if (met && meeting)
     put(meeting, onPage(met), -meeting.offsetHeight / 2, t > meetFrom);
-  // On the first view the question lies on the lower edge of its ink. Later the name hangs
-  // under its point.
+  // On the first view the question lies on the lower edge of its ink, or beside it on a phone that lies on its side.
+  // Later the name hangs under its point.
+  const beside = home && innerHeight <= 480 && innerWidth > innerHeight;
   for (const { spot, node, from } of floating) {
     const drop = home ? pond.radius * cam.zoom * 1.05 - node.offsetHeight : 13;
     const p = onPage(pond.at(spot, t));
@@ -427,6 +428,13 @@ function float(t: number): void {
         p.y - r > lowest)
     )
       node.classList.remove("here");
+    else if (beside)
+      put(
+        node,
+        { ...p, x: p.x + pond.radius * cam.zoom * 0.7 + node.offsetWidth / 2 },
+        -node.offsetHeight / 2,
+        t >= from,
+      );
     else put(node, p, drop, t >= from);
   }
 }

@@ -148,7 +148,8 @@ body:not(.home, .reading) #top nav {
   left: var(--gap);
   right: var(--gap);
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   gap: 4px 40px;
   align-items: start;
   pointer-events: none;
@@ -160,7 +161,6 @@ body:not(.home, .reading) #top nav {
 #intro p {
   grid-column: 1;
   margin: 0;
-  max-width: 28em;
   font-size: 19px;
   line-height: 1.35;
 }
@@ -598,19 +598,25 @@ dialog img {
 }
 /* A phone on its side. */
 @media (max-height: 480px) {
+  #intro {
+    top: 46px;
+    gap: 2px 24px;
+  }
   #intro h1 {
-    font-size: 28px;
+    font-size: 26px;
   }
   #intro p {
-    font-size: 16px;
+    font-size: 15px;
   }
   #intro small {
-    font-size: 12.5px;
+    padding-top: 4px;
+    font-size: 12px;
+    line-height: 1.3;
   }
   .label.stone {
-    max-width: min(30vw, 210px);
-    padding: 5px 10px;
-    font-size: 15px;
+    max-width: 21vw;
+    padding: 5px 9px;
+    font-size: 14px;
   }
   #panel {
     padding-top: 54px;
