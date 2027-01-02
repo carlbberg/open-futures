@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261117-et79-openai",
+  "signal": "sig-20261117-et79",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2027-01-02",
+  "of": "0105b32150a7",
+  "shows": "NVIDIA reported 115.8 billion dollars in quarterly revenue through October 25, 2026, up 20% quarterly and 103% annually. These are sales, not market valuations or economy-wide growth.",
+  "predictions": [{ "id": "ai-investment-crash", "effect": "context" }],
+  "agrees": true,
+  "why": "The November 17 release confirms 115.8 billion dollars in revenue, up 103% year over year, 107.6 billion in data center sales and 65.3 billion in GAAP net income. It mentions the board investigation and CEO search. The omitted 20% quarterly increase points the same way. Sales alone do not measure a crash."
+}

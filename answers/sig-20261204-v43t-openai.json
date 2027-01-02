@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261204-v43t-openai",
+  "signal": "sig-20261204-v43t",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2027-01-02",
+  "of": "f8a414dc099f",
+  "shows": "The OECD projects world growth of 3.2% in 2026 and 3.3% in 2027 and 2028, below 3.4% in 2025. It credits AI investment with supporting growth but warns that disappointing returns and borrowing could amplify a market correction.",
+  "predictions": [{ "id": "ai-investment-crash", "effect": "context" }],
+  "agrees": true,
+  "why": "The December 4 outlook gives 3.2% for 2026 and 3.3% for 2027 and 2028. The 3.4% in 2025 shows a small slowdown consistent with this forecast. The debt and repricing risks are included. No crash date is given, so context and a null year fit."
+}

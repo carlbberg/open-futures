@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261214-db83-openai",
+  "signal": "sig-20261214-db83",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2027-01-02",
+  "of": "3b4d3bef8f50",
+  "shows": "Provisional G20 GDP growth accelerated from 0.8% in Q2 to 1.0% in Q3 2026. Nine economies slowed or contracted, and the report does not tie the aggregate change to AI valuations.",
+  "predictions": [{ "id": "ai-investment-crash", "effect": "context" }],
+  "agrees": true,
+  "why": "The December 14 estimates confirm 1.0% versus 0.8% quarterly and 3.3% annually. The four accelerations and nine slowdowns or contractions match. The Saudi oil rebound reinforces the mixed picture without changing the aggregate. The figures do not measure AI stock losses."
+}

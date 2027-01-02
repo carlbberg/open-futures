@@ -26,6 +26,7 @@ They don't predict it. They ask for it, plan it, imagine it, or speak about some
 - **[OECD projects steady global growth above 3% through 2028, backed by AI investment](<https://www.oecd.org/en/about/news/press-releases/2026/12/oecd-economic-outlook-growth-holds-but-buffers-are-wearing-thin.html>)**\
   OECD (paid for by its member governments, and gives them advice), 2026-12-04, forecast. The OECD projects global GDP growth of 3.2% in 2026 and 3.3% in 2027 and 2028. It says strong AI investment lifted growth through the energy shock, though buffers are wearing thin. It also warns that disappointing AI returns and growing AI debt could trigger a wider market repricing.\
   _In the source:_ "the OECD projects global growth at 3.2% in 2026 and 3.3% in both 2027 and 2028, after growth of 3.4% in 2025."\
+  _Checked by:_ two AIs\
   _Compared with our sentence:_ The OECD expects global growth to stay above 3% through 2028, while warning of AI market repricing and debt risks.
 
 ## Points towards it
@@ -40,10 +41,12 @@ They don't predict it. They ask for it, plan it, imagine it, or speak about some
 - **[G20 GDP growth rose to 1.0% in the third quarter of 2026](<https://www.oecd.org/en/data/insights/statistical-releases/2026/12/g20-gdp-growth-third-quarter-2026.html>)**\
   OECD (paid for by its member governments, and gives them advice), 2026-12-14. Provisional OECD estimates show G20 GDP grew 1.0% in Q3 2026, up from 0.8% in Q2. Year-on-year G20 growth reached 3.3%, with faster quarterly gains in the United States, China, Korea, and Britain. However, growth slowed or turned negative in nine G20 countries, including Brazil, France, and Japan.\
   _In the source:_ "GDP in the G20 area grew by 1.0% in the third quarter of 2026, up from 0.8% in the previous quarter"\
+  _Checked by:_ two AIs\
   _Why it's here:_ G20 output kept growing through September 2026, before Nvidia's late-2026 stock drop, though nine G20 countries slowed or shrank.
 - **[Nvidia's quarterly revenue doubled to 115.8 billion dollars](<https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027>)**\
   NVIDIA (sells AI chips and computing platforms, and benefits from high demand and investor confidence in AI), 2026-11-17. Nvidia reported 115.8 billion dollars in quarterly revenue through October 2026, up 103% from a year earlier. Data center revenue reached 107.6 billion dollars, and net income rose to 65.3 billion dollars. The release also noted a board committee investigation and a search for a new chief executive.\
   _In the source:_ "third quarter ended October 25, 2026, of \$115.8 billion, up 20% from the previous quarter and up 103% from a year ago."\
+  _Checked by:_ two AIs\
   _Why it's here:_ Strong hardware sales through October 2026 show ongoing demand, but this report doesn't measure share-price recovery or world growth.
 
 ## How we would check this
@@ -68,6 +71,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Last looked at on 2027-01-02.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 3 of 6 source records. Last looked at on 2027-01-02.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/ai-investment-crash.json)
