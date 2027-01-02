@@ -161,9 +161,9 @@ _If this one won:_ You could walk out tired and proud, and nobody would doubt yo
 
 ### What holds on: the past
 
+- **Most UK universities still use online exams.** [Most UK universities still used online exams from home in 2024](<https://www.timeshighereducation.com/news/ban-all-remote-unsupervised-tests-immediately-urges-report>) (a signal, points against it) _Why:_ Most UK universities in one study used online exams from home. Moving them back may be slow and expensive.
 - **Some students can't travel to an exam room.** For some, the room may be too far, or there may be a child at home. _Why:_ Exams from home could let in people who would have to stay out. That is worth something.
 - **Some students do better without a time limit.** At home, some students may think better than under a clock. _Why:_ A slow essay is an old way to learn. Some teachers may want to keep it.
-- 1 more record waits for a full check.
 
 _If this one won:_ You could still write at home, with a coffee, and talk about your work afterwards.
 

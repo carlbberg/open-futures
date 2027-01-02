@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261105-5xju-anthropic",
+  "signal": "sig-20261105-5xju",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2027-01-01",
+  "of": "4dda73f774ce",
+  "shows": "A commentary reports an earlier study: 759 of 2232 US hospitals, 34 percent, stopped responding to internet scanning right after the faulty CrowdStrike update of 19 July 2024. Of 1098 affected network services, 239 were directly patient-facing. The study did not measure the failure of single medical devices.",
+  "predictions": [{ "id": "one-fault-many-hospitals", "effect": "supports" }],
+  "agrees": true,
+  "why": "I compared 759 of 2232, the date and the patient monitoring services. All are on the page. We left out that the page is a commentary that cites another study, and that no failure of single medical devices was measured. Our summary speaks only of online services, so the story stays the same."
+}

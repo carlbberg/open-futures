@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261118-sjfe-google",
+  "signal": "sig-20261118-sjfe",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2027-01-02",
+  "of": "4278c13327f3",
+  "shows": "Could not open the CBS Netherlands page via web browse or curl, so the contents and quote could not be verified.",
+  "predictions": [],
+  "agrees": false,
+  "why": "Could not open the CBS Netherlands page via web browse or curl, so the 1.5 percent, 4.6 percent, and 5.0 percent figures, 2017 to 2025 trend, large data centre count, provisional status, and quote could not be verified."
+}

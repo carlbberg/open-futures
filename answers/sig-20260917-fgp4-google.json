@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260917-fgp4-google",
+  "signal": "sig-20260917-fgp4",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2027-01-02",
+  "of": "ddf6c54a54bb",
+  "shows": "Could not open the FoodNavigator page via web browse or curl, so the contents and quote could not be verified.",
+  "predictions": [],
+  "agrees": false,
+  "why": "Could not open the FoodNavigator page via web browse or curl, so the 22 percent and 35 percent figures, Acosta Group attribution, publication date, place, and quote could not be verified."
+}

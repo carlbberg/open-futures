@@ -31,6 +31,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[Young workers in AI-exposed jobs fall further behind in the US](<https://digitaleconomy.stanford.edu/news/canariesaug26/>)**\
   Stanford Digital Economy Lab (university researchers. A striking result brings attention), 2026-08-12. Employment of 22 to 25 year olds in the jobs most exposed to AI is about 19% below where it would be if it had followed less exposed jobs. The authors find no loss of jobs across the whole economy, and older workers show no such gap. They present this as an early description, not as proof of a cause.\
   _In the source:_ "Experienced workers show no comparable gap."\
+  _Checked by:_ two AIs\
   _Why it's here:_ Fewer beginners today could mean fewer experts later. Nobody has measured that yet.
 - **[Programmers who used AI learned less about a new tool](<https://arxiv.org/pdf/2601.20245>)**\
   arXiv (a free archive of papers that other researchers haven't always checked), 2026-01-28. Programmers learned a new tool with or without AI. On a test with 27 points, those with AI scored about 4 points less. Some ways of using AI, such as asking for explanations, kept the learning.\
@@ -76,6 +77,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 7 source records. Last looked at on 2026-12-29.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 2 of 7 source records. Last looked at on 2026-12-29.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/experts-run-short.json)

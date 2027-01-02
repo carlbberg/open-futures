@@ -24,6 +24,7 @@ The sentence at the top is our wording. These sources say it in their own words.
 - **[Utah bans smart glasses during school hours](<https://www.edweek.org/leadership/districts-expand-cellphone-bans-to-target-ai-smart-glasses-why-it-matters/2026/09>)**\
   Education Week (non-profit news publisher that earns money from subscriptions and adverts), 2026-09-14. A law from July 2026 bans smart glasses during school hours, unless the local school board makes exceptions, such as for a health condition. School districts in other US states have made their own bans.\
   _In the source:_ "A Utah law enacted in July prohibits smart glasses during school hours"\
+  _Checked by:_ two AIs\
   _Why it's here:_ A law bans a wearable AI device at school.
 
 ## Adds context, but doesn't count
@@ -64,6 +65,6 @@ These numbers are ours, not the sources'.
 
 ---
 
-An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 1 of 5 source records. Last looked at on 2026-12-26.
+An AI assistant wrote the summaries, and no person has checked them yet. Read the source before you use one. Two AIs from different companies have checked 2 of 5 source records. Last looked at on 2026-12-26.
 
 [All trends and predictions](../README.md) · [The data behind this page](../../predictions/school-bans-on-ai-devices.json)

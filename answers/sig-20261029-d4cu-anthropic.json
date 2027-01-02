@@ -1,0 +1,15 @@
+{
+  "id": "sig-20261029-d4cu-anthropic",
+  "signal": "sig-20261029-d4cu",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2027-01-01",
+  "of": "40326ea495e1",
+  "shows": "In the third quarter of 2026 Amazon had 26 percent, Microsoft 19 percent and Google 16 percent of the world market for cloud services, which grew 55 percent in a year to 168 billion dollars. Newer providers are taking share from many established ones.",
+  "predictions": [
+    { "id": "one-fault-many-hospitals", "effect": "context" },
+    { "id": "ai-investment-crash", "effect": "context" }
+  ],
+  "agrees": false,
+  "why": "The shares of 26, 19 and 16 percent are right. But the link to one-fault-many-hospitals should be context. The page is about spending on cloud services and says nothing about hospitals or faults. Our reason needs a step that the page does not take. It also says that new providers are taking share from many established ones."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sig-20261118-sjfe-anthropic",
+  "signal": "sig-20261118-sjfe",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2027-01-01",
+  "of": "4278c13327f3",
+  "shows": "Data centres used 5,664 GWh in the Netherlands in 2025, 5.0 percent of all electricity, up from 4.6 percent in 2024 and 1.5 percent in 2017. The 2025 figures are provisional, and the page does not say how much of it is AI.",
+  "predictions": [
+    { "id": "data-centres-double", "effect": "supports" },
+    { "id": "ai-tenth-of-electricity", "effect": "context" }
+  ],
+  "agrees": true,
+  "why": "I compared the 1.5 percent in 2017, the 5.0 percent in 2025, the rise in every year, the stable number of large centres and the provisional figure. All are on the page. That each large centre used more is true on average, because the page gives only their total. It does not say how much is AI, and we do not claim it. Nothing important left out."
+}

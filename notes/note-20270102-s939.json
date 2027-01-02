@@ -1,0 +1,11 @@
+{
+  "id": "note-20270102-s939",
+  "on": "2027-01-02",
+  "skill": "check-signals",
+  "kind": "page",
+  "about": "sig-20260917-fgp4",
+  "what": "www.foodnavigator.com could not be opened via web browse (blocked/paywall message) and the VM cannot resolve external DNS with curl.",
+  "ai": "Gemini",
+  "company": "google",
+  "solved": null
+}

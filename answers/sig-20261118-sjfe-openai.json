@@ -1,0 +1,15 @@
+{
+  "id": "sig-20261118-sjfe-openai",
+  "signal": "sig-20261118-sjfe",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2027-01-02",
+  "of": "4278c13327f3",
+  "shows": "Statistics Netherlands reports a provisional 5,664 GWh for data centres in 2025, up 12% from 2024 and rising from 4.6% to 5.0% of Dutch electricity consumption. Around 50 large centres accounted for about 90% of the supply to data centres.",
+  "predictions": [
+    { "id": "data-centres-double", "effect": "supports" },
+    { "id": "ai-tenth-of-electricity", "effect": "context" }
+  ],
+  "agrees": false,
+  "why": "CBS confirms the annual rise from 1.5% in 2017 to a provisional 5.0% in 2025. Large centres together used 5,289 GWh in 2025 versus 4,662 in 2024. Their roughly stable count over recent years does not show that each centre used more. The prediction links fit."
+}

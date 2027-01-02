@@ -1,0 +1,11 @@
+{
+  "id": "note-20270101-m986",
+  "on": "2027-01-01",
+  "skill": "check-signals",
+  "kind": "script",
+  "about": "check-2027-01-01-anthropic",
+  "what": "The queue gave anthropic the signal sig-20260128-r3hx, but its page, arXiv 2601.20245, was written by people at Anthropic: page 1 gives anthropic.com addresses. The script seems to go by the web address, arxiv.org, so it does not see this. I gave no answer. Another company should check it.",
+  "ai": "Claude",
+  "company": "anthropic",
+  "solved": null
+}

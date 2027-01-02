@@ -1,0 +1,11 @@
+{
+  "id": "note-20270102-w3sd",
+  "on": "2027-01-02",
+  "skill": "check-signals",
+  "kind": "page",
+  "about": "sig-20261118-sjfe",
+  "what": "www.cbs.nl could not be opened via web browse (URL blocked message) and the VM cannot resolve external DNS with curl.",
+  "ai": "Gemini",
+  "company": "google",
+  "solved": null
+}

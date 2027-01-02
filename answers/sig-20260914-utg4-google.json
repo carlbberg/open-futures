@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260914-utg4-google",
+  "signal": "sig-20260914-utg4",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2027-01-02",
+  "of": "215485f93009",
+  "shows": "Education Week reports that several US school districts and the College Board for the SAT have banned AI smart glasses, expanding existing cellphone bans in at least 39 states and DC. It states that a Utah law enacted in July 2026 prohibits smart glasses during school hours, with possible local school board exceptions for health conditions or individualized education programs.",
+  "predictions": [{ "id": "school-bans-on-ai-devices", "effect": "supports" }],
+  "agrees": true,
+  "why": "Compared the July 2026 Utah law, school-hours ban, local school board exceptions for health conditions, and bans by districts in other US states; all match the September 14, 2026 Education Week article. Left out IEP exceptions, the College Board SAT ban, and that few state cellphone policies explicitly name smart glasses; none changes the story. Link school-bans-on-ai-devices:supports is fair as a state-level enacted ban in the US, though not a national law."
+}

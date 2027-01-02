@@ -64,7 +64,7 @@ This year, find out what your city or health service lends to older people.
 From the future back to today:
 
 1. **A whole country bans AI glasses at school.** A first whole country could ban AI glasses in all of its schools. _Why first:_ For other countries, it may be easier to follow than to start. _We have no signal for it yet._
-2. **Some students may keep their AI glasses.** A rule could say who may keep them, such as students with a health condition. _Why first:_ A rule for a whole country needs an answer for students who depend on them. _Maybe seen, waits for a check._
+2. **Some students may keep their AI glasses.** A rule could say who may keep them, such as students with a health condition. _Why first:_ A rule for a whole country needs an answer for students who depend on them. _Seen._ [Utah bans smart glasses during school hours](<https://www.edweek.org/leadership/districts-expand-cellphone-bans-to-target-ai-smart-glasses-why-it-matters/2026/09>), Education Week. _But:_ Each local school board decides, and only in one state.
 3. **A state bans AI glasses in its schools.** A state or region could ban smart glasses in its public schools. _Why first:_ Exceptions only get written when there is a rule. _Maybe seen, waits for a check._
 4. **Schools report problems with AI glasses.** Some schools could report that students used AI glasses to cheat, or to film in secret. _Why first:_ A ban may follow once parents and teachers worry about cheating or secret filming. _We have no signal for it yet._
 5. **Students wear AI glasses in class.** Some students could wear AI glasses in class, and the teacher may not notice. _Why first:_ Nobody cheats or films with something that nobody owns. _We have no signal for it yet._

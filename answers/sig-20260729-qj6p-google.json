@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260729-qj6p-google",
+  "signal": "sig-20260729-qj6p",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2027-01-02",
+  "of": "4c2663f133fb",
+  "shows": "This arXiv paper tests frontier AI agents on two unpublished NeurIPS 2026 submissions, giving them six days and thousands of dollars of compute. The agents completed the engineering without human help, but failed to make substantial progress on the research questions and both papers were rejected, reproducing failures on a second model and scaffold.",
+  "predictions": [{ "id": "ai-does-ai-research", "effect": "weakens" }],
+  "agrees": true,
+  "why": "Compared the two NeurIPS 2026 papers, six days, computing budget, completed engineering, lack of substantial progress, both rejections, and the small non-blind setup; all match the arXiv abstract (29 Jul 2026, v2 7 Aug 2026). Left out that a second model and scaffold reproduced the failures and the five failure modes, which reinforce the same story. Link ai-does-ai-research:weakens is fair."
+}
