@@ -93,6 +93,7 @@ skills/lens-<method>/          how an AI brings this lens up to date
    other pictures, build the site and run `node site/art/first.mjs <lens>`.
 9. **The future is open, and it may not look grim.** Pictures shape what people expect. So a world is bright, or at least neutral,
    and as beautiful as we can make it. The lighthouse is the one place at night, because its light has to find something.
+   The words follow the same rule, in both directions: [no doom and no hype](tone.md).
 10. **What somebody sees is what the text talks about.** A thing in a picture belongs to its words: an office desk for the jobs, a
     birthday cake with many candles for the longer lives. Nothing stands there only because it looks good at sea.
 11. **A lens opens with its question and one short line.** Everything else that explains it is one touch away, in "How to read":

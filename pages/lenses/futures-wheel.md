@@ -30,7 +30,7 @@ Edition 2026-12. The method is [Futures Wheel](<https://mcguinnessinstitute.org/
   - **People pay to practise a job.** People pay to practise on made-up clients, patients and court cases. _Why:_ When companies are short of experts, practice is worth paying for.
 - **More young people work for themselves.** More young people start out by working for themselves. _Why:_ If companies hire fewer beginners, some start on their own. ([Start own company first](<../predictions/start-own-company-first.md>), no signals yet, and there are facts against it)
   - **Failed companies count as experience.** Employers ask which of your companies failed, and what you learned. _Why:_ If you have no first job to show, what you tried can be your proof.
-  - **Teenagers run companies with AI as staff.** A teenager runs a small company, with AI as the whole staff. _Why:_ If AI can do a beginner's work, a beginner can use it too.
+  - **Teenagers start small companies with AI.** Some teenagers could start a small company, and let AI do part of the work. _Why:_ If AI can do a beginner's work, a beginner can use it too.
 - **Governments pay companies to hire beginners.** Governments pay companies to take on beginners. _Why:_ If training people costs more than using AI, someone outside the company has to pay.
   - **People leave home and have children later.** People leave home, rent a place and have children later. _Why:_ These jobs may end when the public money does, and landlords want a steady income.
     - **Three generations share one home.** Grandparents, parents and children share one home and one budget. _Why:_ If the young stay at home, bringing the old in too can cost less than a second home.
@@ -69,7 +69,7 @@ Edition 2026-12. The method is [Futures Wheel](<https://mcguinnessinstitute.org/
     - **Changes for older people help everyone.** Parents with babies, delivery riders and tired teenagers use it too. _Why:_ What is made for the slowest person makes the street easier for the rest.
   - **Parents get extra votes for their children.** Some countries give parents an extra vote for each child. _Why:_ If the young are few, someone will look for a way to make them count.
 
-## What if computers got hungry for power?
+## What if data centres used much more electricity?
 
 **Data centres use much more electricity than today.** ([Data centres double](<../predictions/data-centres-double.md>), plausible)
 
@@ -78,11 +78,10 @@ Edition 2026-12. The method is [Futures Wheel](<https://mcguinnessinstitute.org/
   - **Neighbours share solar power.** Neighbours share solar panels and batteries, and need the power grid less. _Why:_ The more the grid costs, the more it pays to need it less.
     - **People without solar panels pay more.** Those who can't afford solar panels pay more for the grid. _Why:_ When others buy less power, the same lines still have to be paid for.
 - **Governments limit power for data centres.** Governments limit how much electricity data centres can take. _Why:_ When the power grid is full, governments start to choose who gets connected. ([Data centre limits](<../predictions/data-centre-limits.md>), early signs)
-  - **Data centres move to poorer countries.** Data centres move to poorer countries, where some homes still have no electricity. _Why:_ If one country sets a limit, the companies look for one that doesn't.
-  - **Countries decide what AI may be used for.** Each year, a country decides what its AI is for: medicine, adverts or war. _Why:_ If there isn't enough for everything, someone has to choose.
+  - **Data centres move to countries without limits.** Some companies could build their next data centre in a country that has no such limit. _Why:_ If one country sets a limit, a company may look for one that doesn't.
+  - **Countries decide what AI may be used for.** Some countries could decide each year what AI does first: medicine, research or adverts. _Why:_ If there is a limit, somebody has to choose what comes first.
     - **People stop asking AI small questions.** People think twice before they ask AI something silly. _Why:_ A thing with a limit starts to feel valuable.
 - **AI uses much of the world's electricity.** AI uses a large part of the world's electricity. _Why:_ If nobody sets a limit, there is room to put AI into more and more things. ([AI tenth of electricity](<../predictions/ai-tenth-of-electricity.md>), no signals yet)
-  - **Limits on home electricity at busy hours.** Rich countries limit how much electricity homes can use at busy hours. _Why:_ If there isn't enough power, homes may have to use less at busy hours. ([Home electricity limits](<../predictions/home-electricity-limits.md>), speculative)
   - **Data centres heat pools and greenhouses.** More swimming pools, greenhouses and streets are heated by data centres. _Why:_ Computers give off heat, and someone nearby could use it.
 
 ## What if more countries banned social media for children?
@@ -94,7 +93,7 @@ Edition 2026-12. The method is [Futures Wheel](<https://mcguinnessinstitute.org/
     - **Streets close to cars in the afternoon.** Some streets close to cars every afternoon. _Why:_ Parents vote, and now they want a safe street.
   - **Children build secret social networks.** Children build networks of their own, where no adult can see or help. _Why:_ Empty afternoons and a closed door are good reasons to build your own way in.
 - **One digital ID opens every website.** One digital card opens every site, from news to games. _Why:_ If sites have to check everyone's age, people may want to do it only once.
-  - **No one can be anonymous online.** Fewer people dare to say what they think. _Why:_ If a site knows who you are, others may find out.
+  - **It gets harder to be anonymous online.** Some people could think twice before they say what they think. _Why:_ If a site knows who you are, others may find out.
   - **More time in small groups than on big networks.** People spend more time in small online groups than on large social networks. _Why:_ If the large networks ask for an ID, a group of friends is easier. ([Small social networks](<../predictions/small-social-networks.md>), no signals yet)
     - **No song or joke that everyone knows.** There is no song, joke or scandal that everyone has heard of. _Why:_ When each group has its own place, nothing reaches all of them.
 - **Joining social media becomes a celebration.** The day you can join social media is a party, like getting your first driving licence. _Why:_ When everyone waits for the same age, arriving there means something.
@@ -106,18 +105,18 @@ Edition 2026-12. The method is [Futures Wheel](<https://mcguinnessinstitute.org/
 - **People ask AI before they see a doctor + Fewer office jobs for beginners:** **Young people explain AI answers to patients.** Young people get their first job explaining AI answers to patients. _Why:_ One wave leaves people with answers they don't understand. The other leaves fewer places to start.
 - **People ask AI before they see a doctor + A four-day week with full pay:** **Doctors rest on Fridays, and AI sees patients.** Family doctors take Fridays off. That day, the AI sees you alone. _Why:_ The AI needs no weekend, and doctors want the same free day as everyone.
 - **People ask AI before they see a doctor + Many more older people in the world:** **AI helps care for older people at home.** Older people are treated at home, by machines that watch and neighbours who visit. _Why:_ More people need care, and the first visit can happen at home.
-- **People ask AI before they see a doctor + Data centres use much more electricity:** **Power cuts stop AI health visits.** When the power fails, the first visit stops too. _Why:_ The first visit now runs on electricity, and many more machines want the same power.
+- **People ask AI before they see a doctor + Data centres use much more electricity:** **Clinics get batteries to keep AI running.** Some clinics could have batteries, so that AI visits go on during a power cut. _Why:_ AI needs electricity. If a clinic relies on it, somebody has to plan for a power cut.
 - **People ask AI before they see a doctor + More countries ban social media for children:** **Teens without social media tell AI secrets.** Teenagers tell a health AI what they used to post, and nobody at home knows. _Why:_ They still need to tell someone, and this one always answers.
 - **Fewer office jobs for beginners + A four-day week with full pay:** **Beginners run offices on everyone's day off.** Some offices open on Fridays too, with beginners in charge. _Why:_ The day that everyone else wants off can be a way in for beginners.
 - **Fewer office jobs for beginners + Many more older people in the world:** **Young and old start companies together.** Younger and older people start companies together. _Why:_ One knows the work. The other has the time, and few other ways in.
-- **Fewer office jobs for beginners + Data centres use much more electricity:** **First jobs move from offices to power lines.** The first job of a generation is building power lines. _Why:_ Office jobs for beginners shrink, and the grid may need more hands.
+- **Fewer office jobs for beginners + Data centres use much more electricity:** **Some beginners find first jobs on power lines.** Some beginners could learn a trade by building and repairing power lines. _Why:_ If offices hire fewer beginners and the grid grows, some could start there instead.
 - **Fewer office jobs for beginners + More countries ban social media for children:** **First jobs start on social media.** On the same birthday, some open a social media account and start to sell. _Why:_ If a first job is hard to find, an audience can be a way to start.
 - **A four-day week with full pay + Many more older people in the world:** **The day off goes to caring for older parents.** The free day becomes the day to look after an older parent. _Why:_ Families have more people to care for and, at last, some hours to do it.
-- **A four-day week with full pay + Data centres use much more electricity:** **Empty offices leave power for data centres.** One day a week, offices go dark and the machines take the power. _Why:_ What people stop using, data centres are ready to take.
+- **A four-day week with full pay + Data centres use much more electricity:** **Data centres work harder when offices close.** Data centres could do some of their biggest jobs on the day when offices are closed. _Why:_ Some of this work can wait for a day when offices use less electricity.
 - **A four-day week with full pay + More countries ban social media for children:** **Families spend a day off without social media.** Parents and children have to learn how to be bored together. _Why:_ Parents get a free day, and children have no social media to disappear into.
-- **Many more older people in the world + Data centres use much more electricity:** **Data centres slow to keep older people cool.** In hot weeks, cities open cool rooms for older people, and data centres slow down. _Why:_ Heat is more dangerous with age, and there may not be power for both.
+- **Many more older people in the world + Data centres use much more electricity:** **Retired electricians help connect data centres.** Some retired electricians could work a few days a month to connect new data centres. _Why:_ There could be more to connect, and more people with experience who are retired.
 - **Many more older people in the world + More countries ban social media for children:** **Children off social media make older friends.** Children and older people keep each other company in the afternoon. _Why:_ Children lost social media, and older people have few relatives. Both have time.
-- **Data centres use much more electricity + More countries ban social media for children:** **Social media stops at dinner to save power.** Every evening, social media switches off for an hour, for all ages. _Why:_ Parents want the table back, and homes use a lot of power in the evening.
+- **Data centres use much more electricity + More countries ban social media for children:** **Children visit data centres after school.** Some children could visit a data centre, and see the computers behind their games. _Why:_ Without social media, they may have a free afternoon. And there could be more data centres to visit.
 
 ---
 
