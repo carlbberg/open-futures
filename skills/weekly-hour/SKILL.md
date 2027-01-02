@@ -47,7 +47,7 @@ bring in what was approved, and don't publish.
    `npm run -s work -- approve <prediction> --by "Carlos Rosemberg"`.
 2. `npm run build`, then `npm run check`. Commit, then `npm run -s work -- finish`. It leaves you on `draft`.
 3. **Ask for one yes for everything.** Read back the yes answers and what was ready but waited. Say that it all goes
-   into the public version too. After a yes, for each branch, and last for `week-<date>`: `npm run -s work -- merge <job> --approved --by "Carlos Rosemberg"`.
+   into the public version too, and onto carlosrosemberg.com/open-futures, which follows by itself. After a yes, for each branch, and last for `week-<date>`: `npm run -s work -- merge <job> --approved --by "Carlos Rosemberg"`.
    This also approves the trend texts on that branch. When all are in, run
    `npm run -s work -- publish --approved --by "Carlos Rosemberg"`.
 4. **For each no, and each change to undo,** take the job `fix-<name of the branch>`. Undo what Carlos refused, and keep the search log.

@@ -17,6 +17,8 @@ here. **You prepare, and never decide.** Until they answer in this conversation,
 4. Look at every other open `job/` branch. Check it out, run `npm run build` and `npm run -s work -- lane`. A change that "needs a yes or no" or that "a person
    reads" is a card. When the only thing missing is a page that no AI could open, ask the human editor to open it.
 5. Read what `draft` has and `main` doesn't. That is the card about publishing. Name anything that still says its text isn't approved.
+   **A yes there also updates carlosrosemberg.com/open-futures, and the card says so.** Name what changes for a visitor: run
+   `git diff origin/main origin/draft -- pages/lenses`, and read the log of `site/`.
 6. See if each company sent work in the last two days. If one didn't, say it in your message, because its app may have stopped.
 
 Never run `merge` here. It changes `draft`.
@@ -51,4 +53,5 @@ If something changes before the answers come, update the same page, and say in `
 ## When the answers come
 
 The answers count only when the human editor sends them in this conversation. "sem resposta" means `later`. Then use the
-`weekly-hour` skill from "With a page", and don't ask the same things again.
+`weekly-hour` skill from "With a page", and don't ask the same things again. After
+publishing, say that the site follows by itself: within about two hours on a Friday, and otherwise the next morning. The game doesn't follow.
