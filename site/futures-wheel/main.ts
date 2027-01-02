@@ -63,7 +63,8 @@ let water: Water | null = null;
 function fill(): void {
   try {
     water = pool && new Pool(canvas, PALETTE, pool);
-  } catch {
+  } catch (e) {
+    console.warn(e);
     pool = null;
   }
   try {
@@ -84,13 +85,16 @@ function room(): [aspect: number, top: number, bottom: number] {
   const [from, to] = pool ? shores(aspect) : [-1, 1];
   return [
     aspect,
-    Math.max(y(top + 10), from + 0.02),
+    Math.max(y(top + 10), from + 0.05),
     Math.min(y(below ? note.top - 8 : innerHeight - 14), to),
   ];
 }
 /** The words are part of the layout, so the letters have to be there first. */
 [pool] = await Promise.all([
-  placeFor(shapeOf(innerWidth / innerHeight)).catch(() => null),
+  placeFor(shapeOf(innerWidth / innerHeight)).catch((e: unknown) => {
+    console.warn(e);
+    return null;
+  }),
   Promise.race([
     Promise.all([
       document.fonts.load('400 40px "Young Serif"'),
@@ -132,10 +136,14 @@ function sink(t: number, step: number): void {
     const own = pond.spots.get(s.id);
     // The clear water pushes the ink away, and no stone.
     if (own && !washed) {
-      Object.assign(s, pond.at(own, t));
+      const p = pond.at(own, t);
       s.size = pond.radius / 0.3375;
+      s.x = p.x;
+      // On a phone the question covers the lower half of a drop, so the thing stands in the upper one.
+      s.y = p.y - (pond.aspect < 0.85 ? pond.radius * 0.24 : 0);
     }
-    const down = washed || s.id === opened || t < fell + 0.5 + i * 0.24;
+    const waits = !still.matches && t < fell + 0.5 + i * 0.24;
+    const down = washed || waits || s.id === opened;
     const by = still.matches ? 1 : step / 1.3;
     s.sunk = Math.min(1, Math.max(0, s.sunk + (down ? by : -by)));
   });
@@ -401,7 +409,7 @@ function float(t: number): void {
   // On the first view the question lies on the lower edge of its ink. Later the name hangs
   // under its point.
   for (const { spot, node, from } of floating) {
-    const drop = home ? pond.radius * cam.zoom * 0.96 - node.offsetHeight : 13;
+    const drop = home ? pond.radius * cam.zoom * 1.05 - node.offsetHeight : 13;
     const p = onPage(pond.at(spot, t));
     // Somebody who zoomed in sees only the names of what is there.
     const r = home ? pond.radius * cam.zoom * 0.7 : 0;

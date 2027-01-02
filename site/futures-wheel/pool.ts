@@ -171,8 +171,8 @@ void main(){
   // Where did the sun come in that lands here? The waves pull it together, and the ink gives it a colour.
   vec2 in0 = p*(1.+low/8.)+bent-lean*low*fit; in0 += .25*low*waves(in0).xy*fit; vec4 b = waves(in0);
   float f = .25*low*fit, net = 1./max(.24, abs(1.-f*b.z+f*f*b.w)); net = mix(1., min(net, 3.4)*1.02, smoothstep(.1*D, .5*D, low));
-  vec4 cast = film(in0, 2.);
-  vec3 ray = net*mix(vec3(1), cast.rgb*.94+.03, cast.a*smoothstep(.15*D, .45*D, low))*tone; s *= ray;
+  vec4 veil = film(in0, 2.);
+  vec3 ray = net*mix(vec3(1), veil.rgb*.94+.03, veil.a*smoothstep(.15*D, .45*D, low))*tone; s *= ray;
   vec4 i = film(p, 0.); vec3 seen = mix(a+s, below.rgb/max(below.a, .001)*(.45+.55*ray), below.a)*mix(vec3(1), i.rgb, i.a);
   float usual = dot(textureLod(sun, uv(vec2(0., .22)), 6.).rgb, vec3(.333)), day = clamp(dot(textureLod(sun, q, 4.).rgb, vec3(.333))/usual, 0., 1.); day = mix(day*day, 1., close)*lit;
   seen = mix(seen, i.rgb*(fallSky+fallSun*day), .42*i.a);

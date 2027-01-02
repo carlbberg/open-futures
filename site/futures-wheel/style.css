@@ -6,6 +6,8 @@
   --water: #fbf3e6;
   /* Not quite solid. Chromium leaves out parts of a canvas that lies under something solid. */
   --veil: color-mix(in srgb, var(--water) 98%, transparent);
+  /* The edge of the pool. */
+  --stone: #ddd7ce;
   --line: #d9d4c8;
   /* The same three colours as the diagrams of the project. */
   --fact: #12683a;
@@ -26,7 +28,7 @@ body {
 body {
   margin: 0;
   overflow: hidden;
-  background: var(--water);
+  background: var(--stone);
   color: var(--ink);
   font:
     17px/1.5 "Karla Variable",
@@ -35,6 +37,7 @@ body {
 }
 body.reading {
   overflow: auto;
+  background: var(--water);
 }
 #water {
   position: fixed;
@@ -444,8 +447,8 @@ li small {
   padding: 80px var(--gap) 80px;
 }
 @media (max-width: 760px) and (orientation: portrait) {
-  #top {
-    background: var(--veil);
+  body:not(.home) #top {
+    background: color-mix(in srgb, var(--stone) 98%, transparent);
   }
 }
 body.reading #water {
@@ -548,7 +551,7 @@ dialog img {
     left: 0;
     max-width: none;
     padding: 7px var(--gap) 8px;
-    background: var(--veil);
+    background: color-mix(in srgb, var(--stone) 98%, transparent);
     font-size: 13px;
     line-height: 1.3;
   }
