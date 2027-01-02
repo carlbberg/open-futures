@@ -26,6 +26,10 @@ jobs:
       - run: npm --prefix site ci --ignore-scripts
       - run: npm --prefix site run check
       - run: npm --prefix site run build
+      # Content waits in draft for the human editor. See docs/weekly-loop.md.
+      - name: Only structure goes straight into main
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        run: npm run -s work -- structure
       - name: Who must see this change
         if: github.event_name == 'pull_request'
         env:
