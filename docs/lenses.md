@@ -86,7 +86,7 @@ skills/lens-<method>/          how an AI brings this lens up to date
 9. **The future is open, and it may not look grim.** Pictures shape what people expect. So a world is bright, or at least neutral,
    and as beautiful as we can make it. The lighthouse is the one place at night, because its light has to find something.
 10. **What somebody sees is what the text talks about.** A thing in a picture belongs to its words: an office desk for the jobs, a
-    rocking chair for the care. Nothing stands there only because it looks good at sea.
+    birthday cake with many candles for the longer lives. Nothing stands there only because it looks good at sea.
 
 ## Once a month
 

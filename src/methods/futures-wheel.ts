@@ -22,6 +22,8 @@ export interface Consequence {
 export interface Stone {
   id: string;
   prediction: string;
+  /** What stands in its drop. It shows what the text talks about. */
+  thing: string;
   short: Words;
   question: Words;
   next: Consequence[];
@@ -37,6 +39,8 @@ export interface WheelEdition extends Edition {
   together: Meeting[];
 }
 export interface WheelLens extends Lens {
+  /** What the pool has a picture of. Each one stands in at most one drop. */
+  things: string[];
   limits: {
     stones: Range;
     next_first: Range;
@@ -60,7 +64,7 @@ interface Drawn {
   next: Drawn[];
 }
 interface Drawing {
-  stones: (Drawn & { question: Words })[];
+  stones: (Drawn & { question: Words; thing: string })[];
   together: Meeting[];
 }
 
@@ -78,7 +82,7 @@ export const futuresWheel: Method<WheelEdition, WheelLens, Drawing> = {
     ...allOf(e).flatMap((c) => c.prediction ?? []),
   ],
 
-  problems(e, { limits: max }) {
+  problems(e, { limits: max, things }) {
     const bad: string[] = [];
     const say = (what: string): number => bad.push(what);
     if (!within(e.stones.length, max.stones))
@@ -86,6 +90,12 @@ export const futuresWheel: Method<WheelEdition, WheelLens, Drawing> = {
     for (const s of e.stones)
       if (!within(s.next.length, max.next_first))
         say(`${s.id}: the drawing takes ${span(max.next_first)} next to it`);
+    e.stones.forEach((s, i) => {
+      if (!things.includes(s.thing))
+        say(`${s.id}: the picture has no ${s.thing}`);
+      if (e.stones.findIndex((o) => o.thing === s.thing) < i)
+        say(`two stones with one ${s.thing}`);
+    });
     for (const c of allOf(e)) {
       if (c.depth > max.deepest)
         say(`${c.id}: deeper than ${String(max.deepest)} steps`);
@@ -132,6 +142,7 @@ export const futuresWheel: Method<WheelEdition, WheelLens, Drawing> = {
         ? [
             {
               id: s.id,
+              thing: s.thing,
               short: s.short,
               question: s.question,
               says: p.statement as Words,
