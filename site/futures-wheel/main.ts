@@ -4,6 +4,7 @@ import "./style.css";
 import { face, type Icon } from "../shared/options";
 import { arrived } from "../shared/arrive";
 import { el } from "../shared/dom";
+import { option, reached } from "../shared/count";
 import { firstLang, keepLang, type Lang } from "../shared/lang";
 import { describe } from "../shared/evidence";
 import { ways } from "../shared/ways";
@@ -114,6 +115,8 @@ let cam: Camera = { x: 0, y: 0, zoom: innerHeight / 2 };
 let moved = true;
 
 const stoneOf = (s: Spot): Spot => (s.parent ? stoneOf(s.parent) : s);
+const depth = (s: Spot): number => (s.parent ? depth(s.parent) + 1 : 0);
+const RINGS = ["drop", "first ring", "second ring", "third ring"] as const;
 
 // ---------- The stones in the pool ----------
 
@@ -454,7 +457,9 @@ function show(next: View): void {
   if (next.at === "spot") {
     const s = pond.spots.get(next.id);
     if (s) last = stoneOf(s).item.id;
+    if (s) reached(RINGS[depth(s)] ?? "third ring", next.id);
   }
+  if (next.at === "meet") reached("meeting", pairOf(...next.pair));
   draw();
   panel.scrollTop = 0;
   const place =
@@ -591,6 +596,7 @@ async function print(): Promise<void> {
     dialog.showModal();
     return;
   }
+  option("print");
   const url = page.toDataURL("image/jpeg", 0.92);
   const blob = await (await fetch(url)).blob().catch(() => null);
   const file =
@@ -982,4 +988,5 @@ cam = target();
 draw();
 const asked = location.hash.slice(1);
 if (wheel.stones.some((s) => s.id === asked)) choose(asked);
+if (!water) arrived();
 frame();

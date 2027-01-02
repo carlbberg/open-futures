@@ -3,6 +3,8 @@
  * itself, so there is something to see before any code is here. This file moves the line as the real pictures come,
  * and takes both away when the place is on the page.
  */
+import { opened } from "./count";
+
 const box = document.getElementById("arrive");
 const line = box?.querySelector("i") ?? null;
 let wanted = 0;
@@ -46,5 +48,6 @@ export function arrived(): void {
   if (document.body.classList.contains("arrived")) return;
   document.body.classList.add("arrived");
   move(1);
+  setTimeout(opened);
   setTimeout(() => box?.remove(), 2200);
 }

@@ -23,7 +23,11 @@ export type Icon = keyof typeof ICONS;
 
 /** Only the drawing. A screen reader needs a name next to it. */
 export function icon(name: Icon): HTMLElement {
-  const box = el("span", { class: "icon", "aria-hidden": "true" });
+  const box = el("span", {
+    class: "icon",
+    "aria-hidden": "true",
+    "data-icon": name,
+  });
   box.innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICONS[name]}"/></svg>`;
   return box;
 }
