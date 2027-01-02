@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260901-j3gh-anthropic",
+  "signal": "sig-20260901-j3gh",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "bc6f2d94f58c",
+  "shows": "I could not open the page: nber.org refused the PDF and the page of the paper with error 403.",
+  "predictions": [],
+  "agrees": false,
+  "why": "I could not open the page. nber.org answered 403 to the PDF and to the page of the paper, so I compared nothing. This says nothing against the facts. Someone who can open it should check it."
+}

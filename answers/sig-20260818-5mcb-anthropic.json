@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260818-5mcb-anthropic",
+  "signal": "sig-20260818-5mcb",
+  "ai": "Claude",
+  "company": "anthropic",
+  "on": "2026-12-30",
+  "of": "a29ed7bcaea8",
+  "shows": "Bank of Korea researchers count 285,000 fewer jobs for people aged 15 to 29 over four years, 268,000 of them in industries highly exposed to AI, while jobs for people in their 50s grew there. Fewer young people were hired and more left, and the authors warn that AI is not the only cause.",
+  "predictions": [{ "id": "fewer-first-jobs", "effect": "supports" }],
+  "agrees": true,
+  "why": "Compared 285,000, 94%, the growth for people in their 50s, fewer hires, more exits and the smaller falls where AI assists: all match. The report says the other causes may have played a part, a little weaker than our also mattered. We leave out that a shrinking young population explains part of the fall in hires, and that the views are the authors' own. Nothing that changes the story. Its data end in June 2026, not on 18 August."
+}
