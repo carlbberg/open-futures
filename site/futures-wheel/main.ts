@@ -11,6 +11,7 @@ import { wheel, type Meeting, type Stone } from "./data";
 import type { Point } from "./marble";
 import { asText, meetPanel, spotPanel, type Acts } from "./panel";
 import { PALETTE, Pond, pairOf, type Spot } from "./pond";
+import { Pool, placeFor, shapeOf, shores, type Place } from "./pool";
 import { makePrint, type Said } from "./print";
 import { plop } from "./sound";
 import { Water, type Camera, type Ripple } from "./water";
@@ -53,14 +54,23 @@ let touched = false;
 /** When the clear water has pushed all the ink off the page. */
 let cleanAt = Infinity;
 
-const start = performance.now();
+let start = performance.now();
 const now = (): number => (performance.now() - start) / 1000;
 
+/** The pictures of the pool. Without them the ink lies on flat water, and everything else is the same. */
+let pool: Place | null = null;
 let water: Water | null = null;
-try {
-  water = new Water(canvas, PALETTE);
-} catch {
-  reading = true;
+function fill(): void {
+  try {
+    water = pool && new Pool(canvas, PALETTE, pool);
+  } catch {
+    pool = null;
+  }
+  try {
+    water ??= new Water(canvas, PALETTE);
+  } catch {
+    reading = true;
+  }
 }
 /** The space between the words above and the words below, in units of half the page. */
 function room(): [aspect: number, top: number, bottom: number] {
@@ -70,20 +80,26 @@ function room(): [aspect: number, top: number, bottom: number] {
   const title = intro.querySelector("h1")?.getBoundingClientRect().bottom ?? 0;
   const below = note && note.top > innerHeight / 2;
   const top = Math.max(lead, title, below ? 0 : (note?.bottom ?? 0));
+  const aspect = innerWidth / innerHeight;
+  const [from, to] = pool ? shores(aspect) : [-1, 1];
   return [
-    innerWidth / innerHeight,
-    y(top + 10),
-    y(below ? note.top - 8 : innerHeight - 14),
+    aspect,
+    Math.max(y(top + 10), from + 0.02),
+    Math.min(y(below ? note.top - 8 : innerHeight - 14), to),
   ];
 }
 /** The words are part of the layout, so the letters have to be there first. */
-await Promise.race([
-  Promise.all([
-    document.fonts.load('400 40px "Young Serif"'),
-    document.fonts.load('400 17px "Karla Variable"'),
-  ]),
-  new Promise((done) => setTimeout(done, 1200)),
-]).catch(() => undefined);
+[pool] = await Promise.all([
+  placeFor(shapeOf(innerWidth / innerHeight)).catch(() => null),
+  Promise.race([
+    Promise.all([
+      document.fonts.load('400 40px "Young Serif"'),
+      document.fonts.load('400 17px "Karla Variable"'),
+    ]),
+    new Promise((done) => setTimeout(done, 1200)),
+  ]).catch(() => undefined),
+]);
+fill();
 introduce();
 /** Where the ink may be. The words can change after the first drops, for example the language. */
 let space = room();
@@ -94,6 +110,36 @@ let cam: Camera = { x: 0, y: 0, zoom: innerHeight / 2 };
 let moved = true;
 
 const stoneOf = (s: Spot): Spot => (s.parent ? stoneOf(s.parent) : s);
+
+// ---------- The stones in the pool ----------
+
+/** When the drops began to fall. Each stone comes up with its own. */
+let fell = 0;
+const stands = wheel.stones.map((s) => ({
+  id: s.id,
+  thing: s.thing,
+  x: 0,
+  y: 0,
+  size: 0,
+  sunk: still.matches ? 0 : 1,
+}));
+/** A stone sinks when somebody opens its drop, so that it doesn't cover what follows. */
+function sink(t: number, step: number): void {
+  const spot = view.at === "spot" ? pond.spots.get(view.id) : undefined;
+  const opened = spot && stoneOf(spot).item.id;
+  const washed = cleanAt < Infinity;
+  stands.forEach((s, i) => {
+    const own = pond.spots.get(s.id);
+    // The clear water pushes the ink away, and no stone.
+    if (own && !washed) {
+      Object.assign(s, pond.at(own, t));
+      s.size = pond.radius / 0.3375;
+    }
+    const down = washed || s.id === opened || t < fell + 0.5 + i * 0.24;
+    const by = still.matches ? 1 : step / 1.3;
+    s.sunk = Math.min(1, Math.max(0, s.sunk + (down ? by : -by)));
+  });
+}
 
 // ---------- Where the camera looks ----------
 
@@ -456,6 +502,7 @@ function renew(t: number): void {
   space = room();
   pond = new Pond(wheel, ...space);
   for (const o of pond.ops) o.at += t;
+  fell = t;
   cam = target();
   floaters();
   moved = true;
@@ -798,8 +845,10 @@ addEventListener("keydown", (e) => {
     acts.back();
 });
 
+/** The pixels for one point of the page. A slow machine gets fewer. */
+let sharp = 2;
 function size(): void {
-  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const dpr = Math.min(devicePixelRatio || 1, sharp);
   canvas.width = Math.round(innerWidth * dpr);
   canvas.height = Math.round(innerHeight * dpr);
   const aspect = innerWidth / innerHeight;
@@ -814,6 +863,17 @@ function size(): void {
     cam = target();
     floaters();
   }
+  const shape = shapeOf(aspect);
+  if (pool && pool.shape !== shape)
+    placeFor(shape).then(
+      (place) => {
+        if (shapeOf(innerWidth / innerHeight) !== shape) return;
+        pool = place;
+        if (water instanceof Pool) water.lay(place);
+        moved = true;
+      },
+      () => undefined,
+    );
   moved = true;
 }
 addEventListener("resize", size);
@@ -822,13 +882,9 @@ canvas.addEventListener("webglcontextlost", (e) => {
   e.preventDefault();
 });
 canvas.addEventListener("webglcontextrestored", () => {
-  try {
-    water = new Water(canvas, PALETTE);
-  } catch {
-    water = null;
-    reading = true;
-    draw();
-  }
+  water = null;
+  fill();
+  if (!water) draw();
   moved = true;
 });
 
@@ -837,6 +893,7 @@ let quality = 0.75;
 let fine = false;
 let before = 0;
 let nextRipple = 3;
+let slow = 0;
 function frame(): void {
   requestAnimationFrame(frame);
   if (!water || reading || document.hidden) return;
@@ -844,6 +901,13 @@ function frame(): void {
   const step = Math.min(0.05, t - before);
   if (before > 0 && t - before > 0.034 && !fine)
     quality = Math.max(0.45, quality * 0.97);
+  // The pool itself can be too much, even when nothing moves.
+  slow = fine && t - before > 0.04 ? slow + 1 : 0;
+  if (slow > 20 && sharp > 1 && devicePixelRatio > 1) {
+    sharp = Math.max(1, sharp - 0.5);
+    slow = 0;
+    size();
+  }
   before = t;
   if (t >= cleanAt) renew(t);
   const to = target();
@@ -882,7 +946,10 @@ function frame(): void {
       ];
     nextRipple = t + 2.5 + Math.random() * 2;
   }
-  water.drawSurface(ripples, cam, t, still.matches);
+  sink(t, step);
+  if (water instanceof Pool)
+    water.drawSurface(ripples, cam, t, still.matches, stands);
+  else water.drawSurface(ripples, cam, t, still.matches);
   arrived();
   float(t);
 }
@@ -890,6 +957,7 @@ function frame(): void {
 size();
 cam = target();
 draw();
+start = performance.now();
 const asked = location.hash.slice(1);
 if (wheel.stones.some((s) => s.id === asked)) choose(asked);
 frame();

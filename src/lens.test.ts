@@ -98,6 +98,18 @@ describe("the futures wheel", () => {
       ["the drawing takes 3 next to it", (e) => e.stones[0]?.next.pop()],
       ["needs exactly one text", (e) => e.together.pop()],
       [
+        "the picture has no whale",
+        (e) => {
+          if (e.stones[0]) e.stones[0].thing = "whale";
+        },
+      ],
+      [
+        "two stones with one laptop",
+        (e) => {
+          if (e.stones[0]) e.stones[0].thing = "laptop";
+        },
+      ],
+      [
         "is used twice",
         (e) => {
           const [a, b] = e.stones;

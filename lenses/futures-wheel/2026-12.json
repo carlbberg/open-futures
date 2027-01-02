@@ -10,6 +10,7 @@
     {
       "id": "ai-first",
       "prediction": "visits-without-doctor",
+      "thing": "first-aid",
       "short": {
         "en": "People ask AI before they see a doctor",
         "pt-BR": "As pessoas consultam a IA antes do médico"
@@ -187,6 +188,7 @@
     {
       "id": "no-first-job",
       "prediction": "fewer-first-jobs",
+      "thing": "laptop",
       "short": {
         "en": "Fewer office jobs for beginners",
         "pt-BR": "Menos vagas de escritório para iniciantes"
@@ -370,6 +372,7 @@
     {
       "id": "three-days-off",
       "prediction": "four-day-week",
+      "thing": "ukulele",
       "short": {
         "en": "A four-day week with full pay",
         "pt-BR": "Semana de quatro dias com salário integral"
@@ -553,6 +556,7 @@
     {
       "id": "older-world",
       "prediction": "many-more-older-people",
+      "thing": "cake",
       "short": {
         "en": "Many more older people in the world",
         "pt-BR": "Muito mais idosos no mundo"
@@ -750,6 +754,7 @@
     {
       "id": "hungry-machines",
       "prediction": "data-centres-double",
+      "thing": "bulb",
       "short": {
         "en": "Data centres use much more electricity",
         "pt-BR": "Data centers usam muito mais eletricidade"
@@ -927,6 +932,7 @@
     {
       "id": "no-feed",
       "prediction": "no-social-media-under-15",
+      "thing": "ball",
       "short": {
         "en": "More countries ban social media for children",
         "pt-BR": "Mais países proíbem redes sociais a menores"

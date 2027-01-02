@@ -96,11 +96,11 @@ const need = <T>(x: T | null): T => {
 };
 
 export class Water {
-  private gl: WebGL2RenderingContext;
+  protected gl: WebGL2RenderingContext;
   private inkPass: WebGLProgram;
   private surface: WebGLProgram;
   private ops: WebGLTexture;
-  private ink: WebGLTexture;
+  protected ink: WebGLTexture;
   private frame: WebGLFramebuffer;
   private data = new Float32Array(MOST * 2 * 4);
   private inkSize = [0, 0];
@@ -135,7 +135,7 @@ export class Water {
     this.frame = need(gl.createFramebuffer());
   }
 
-  private set(t: WebGLTexture, filter: number): void {
+  protected set(t: WebGLTexture, filter: number): void {
     const gl = this.gl;
     gl.bindTexture(gl.TEXTURE_2D, t);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
@@ -144,7 +144,7 @@ export class Water {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   }
 
-  private program(fragment: string): WebGLProgram {
+  protected program(fragment: string): WebGLProgram {
     const gl = this.gl;
     const p = need(gl.createProgram());
     for (const [kind, code] of [

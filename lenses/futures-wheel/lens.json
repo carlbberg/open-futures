@@ -10,6 +10,7 @@
     "year": 1971,
     "url": "https://mcguinnessinstitute.org/wp-content/uploads/2024/11/06-FuturesWheel.pdf"
   },
+  "things": ["first-aid", "laptop", "ukulele", "cake", "bulb", "ball"],
   "limits": {
     "stones": [4, 6],
     "next_first": [3, 3],

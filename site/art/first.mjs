@@ -66,17 +66,17 @@ async function look(id, [width, height, small]) {
     state: "attached",
     timeout: 40000,
   });
-  // A page that draws itself starts before its letters are here, so for those every letter counts.
+  // The index draws itself before its letters are here, so there every letter counts.
   const files = (
     await page.evaluate(
-      (atOnce) =>
-        atOnce
+      (letters) =>
+        letters
           ? performance
               .getEntriesByType("resource")
               .map((r) => r.name.split("/").pop())
               .filter((name) => name.endsWith(".woff2"))
           : window.first,
-      AT_ONCE.includes(id),
+      id === "index",
     )
   ).filter((name) => /\.(webp|jpg|png|woff2)$/.test(name));
   await page.addStyleTag({
