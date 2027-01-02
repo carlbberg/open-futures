@@ -52,6 +52,8 @@ skills/lens-<method>/          how an AI brings this lens up to date
 - **The index** takes the word lens as it is. The future is fog, and each glass shows a world in it. A new lens
   gets its entry in `site/home/lenses.ts` and its picture in `site/<method>/glass.webp`. A test fails if one is missing. The
   pictures in the index hold no evidence.
+- **The lenses count nobody.** They only tell the page around them what somebody did, and never what somebody chose. A site that
+  hosts them can listen. See [counting.md](counting.md).
 - A withdrawn prediction leaves the drawing in the next build, with the steps that rested on it.
 
 ## Rules
