@@ -46,6 +46,10 @@ function open(lang: Lang, g: Guide): void {
     [line("solid"), w.solid],
     [line("broken"), w.broken],
   ];
+  // A site that hosts the lenses can name its privacy page, as docs/counting.md asks of a site that counts.
+  const policy = document
+    .querySelector('link[rel="privacy-policy"]')
+    ?.getAttribute("href");
   const sheet = el(
     "dialog",
     { class: "guide", "aria-labelledby": "guide-title" },
@@ -75,7 +79,13 @@ function open(lang: Lang, g: Guide): void {
         el("summary", {}, w.behind),
         ...g.method.map((m) => el("p", {}, ...m)),
       ),
-      g.usedAi && el("p", { class: "made" }, w.made),
+      el(
+        "p",
+        { class: "made" },
+        g.usedAi && w.made,
+        policy && " ",
+        policy && el("a", { href: policy }, w.privacy),
+      ),
     ),
   );
   // A touch next to it closes it too.

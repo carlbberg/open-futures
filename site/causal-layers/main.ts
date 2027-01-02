@@ -114,7 +114,7 @@ canvas.addEventListener("webglcontextrestored", () => {
 // ---------- Going up and down ----------
 
 /** The part of the panel that scrolls. The buttons below it always stay in sight. */
-const words = (): Element => panel.firstElementChild ?? panel;
+const words = (): Element => panel.querySelector(".words") ?? panel;
 const DEPTHS = ["surface", "systems", "ways of seeing", "story"] as const;
 function show(focus = true): void {
   if (dive)

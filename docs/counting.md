@@ -14,7 +14,8 @@ document.addEventListener("open-futures", (e) => {
 ```
 
 If nobody listens, nothing happens. Listen before the code of the lens runs, with a plain script in the head. Whoever counts
-has to follow the privacy rules of their own country, and has to say so on their own site.
+has to follow the privacy rules of their own country, and has to say so on their own site. With
+`<link rel="privacy-policy" href="...">` in the head, the guide of every lens links to that page.
 
 The code is in `site/shared/count.ts`. Change this page and the code together.
 
