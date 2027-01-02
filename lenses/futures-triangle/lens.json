@@ -1,0 +1,26 @@
+{
+  "id": "futures-triangle",
+  "question": {
+    "en": "What pushes, what pulls, what holds on?",
+    "pt-BR": "O que empurra, o que puxa, o que segura?"
+  },
+  "method": {
+    "name": "Futures Triangle",
+    "by": "Sohail Inayatullah",
+    "year": 1997,
+    "url": "https://www.metafuture.org/wp-content/uploads/2024/06/futures-triangle-origins-and-interations.pdf"
+  },
+  "limits": {
+    "questions": [4, 6],
+    "strands": [2, 4],
+    "least": 2,
+    "name": 18,
+    "question": 60,
+    "short": 46,
+    "says": 100,
+    "because": 120,
+    "wins": 100,
+    "facts": 99,
+    "shown": 3
+  }
+}

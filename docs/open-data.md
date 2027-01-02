@@ -130,6 +130,9 @@ No prediction belongs to one future, and nothing adds up to a score per future. 
 fact can lead to different places, depending on how people respond. Others can add
 their own lens without touching the evidence.
 
+The first lens with files here is the Futures Wheel. [lenses.md](lenses.md) says which ones are planned, and the rules
+that all of them follow.
+
 ## How the repository is organised
 
 ```
@@ -137,11 +140,11 @@ sources/        one file per source
 signals/2026/   one file per fact, by the year it was added
 quotes/         one file per quote about the future
 predictions/    one file per prediction, with text per language
-lenses/         interpretations, starting with four-futures
+lenses/         interpretations, one folder per method
 trends/         one file per trend
 schema/         the rules every record must meet
 adapters/       one small script per automatic source
-site/           a simple browsable website
+site/           the interactive drawings, one folder per lens
 docs/           how to contribute, how we judge evidence, decisions log
 ```
 

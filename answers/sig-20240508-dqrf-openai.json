@@ -1,0 +1,12 @@
+{
+  "id": "sig-20240508-dqrf-openai",
+  "signal": "sig-20240508-dqrf",
+  "ai": "Codex",
+  "company": "openai",
+  "on": "2026-12-30",
+  "of": "e4db113cafa7",
+  "shows": "AI helped identify halicin. Poor absorption and rapid elimination in rats argue against systemic use, but it helped mice with intestinal infections and the study did not test prescribing in people.",
+  "predictions": [{ "id": "ai-finds-new-antibiotics", "effect": "context" }],
+  "agrees": true,
+  "why": "The May 9, 2024 paper reports 66% mortality in controls and full survival at 10 mg/kg in mice. The rat findings on low blood levels and kidney inflammation match. The lower dose also helped mice, which leaves the story unchanged. No human prescribing was measured."
+}

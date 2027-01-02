@@ -1,0 +1,11 @@
+{
+  "id": "note-20261230-v279",
+  "on": "2026-12-30",
+  "skill": "check-signals",
+  "kind": "page",
+  "about": "new-prediction-2026-12-28",
+  "what": "The X post behind sig-20261229-vd3a gave HTTP 403 in a browser and 402 in the fetch tool. A new link ended its checks, and the command found is only for pages we opened. So the quote has no valid check. The command note also refuses review-predictions as a skill.",
+  "ai": "Claude",
+  "company": "anthropic",
+  "solved": null
+}

@@ -14,7 +14,7 @@ We collect what others predict, and compare it with facts.
   to understand a prediction. A bill or a government's plan can also be a signal. Then the summary says that it is
   only a proposal.
 - `origin_id` names where the prediction started. Two articles that repeat one forecast have the same one.
-- **`by` is the year that this source gives for the change.** For a range of years, write the last one. If it gives none, write
+- **`by` is the year that this source gives for the change.** Use the year only if the source says that the change in our title could happen by then. For a range of years, write the last one. If it gives none, write
   `null`. Never guess, and never copy the year of our test.
 - If it fits nothing that we have, leave `predictions` empty. That is what we look for. One such quote is
   enough for a new prediction, with a person's yes.

@@ -1,6 +1,6 @@
 # Trends and predictions
 
-A prediction is something that could happen, in most cases by 2040. At least one source predicts it, or we do. There are 71 predictions here.
+A prediction is something that could happen, in most cases by 2040. At least one source predicts it, or we do. There are 72 predictions here.
 
 > Draft. Not every record has been checked by a person.
 
@@ -39,6 +39,7 @@ The sentences are ours. Each page shows who predicts it, when it could be common
 | [Fewer jobs overall](<predictions/fewer-jobs-overall.md>) | Fewer adults have a job, and AI is a main reason. | no signals yet, contested | 0 / 1 |
 | [Four day week](<predictions/four-day-week.md>) | A four-day week with full pay becomes common. | speculative | 1 / 0 |
 | [Group matters more than job](<predictions/group-matters-more-than-job.md>) | A group or a hobby says more about people than their job does. | no signals yet | 0 / 0 |
+| [Human shaped robots at work](<predictions/human-shaped-robots-at-work.md>) | Many robots with a human shape work in factories and warehouses. | no signals yet | 0 / 0 |
 | [Jobs change not vanish](<predictions/jobs-change-not-vanish.md>) | Most people still have a job, but the tasks are different. | speculative | 1 / 0 |
 | [Jobs go to people they know](<predictions/jobs-go-to-people-they-know.md>) | Getting a job depends more on who you know. | no signals yet | 0 / 0 |
 | [Largest companies get larger](<predictions/largest-companies-get-larger.md>) | The largest companies become an even bigger part of the world's stock markets. | no signals yet | 0 / 0 |

@@ -3,11 +3,11 @@
 How Open Futures keeps itself up to date with one hour of a person's time a week. Scripts and
 AIs find and check the evidence. A person decides what it means.
 
-**Status on 2026-12-29:** every skill and script exists. Nothing runs on a schedule yet. `loop.json` lets small
-changes merge by themselves, and that starts when an AI has passed the first exam.
+**Status on 2026-12-30:** the AIs run on a schedule. One of them passed the first exam, with 18 of 20 mistakes caught.
+So small changes now go into `draft` by themselves.
 
-The [diagram in the README](../README.md#how-it-stays-up-to-date) shows the whole loop. The two below show how a
-signal is checked, and how the rules get better. Blue is an AI, and yellow is a person. AI 1, AI 2
+The [diagram in the README](../README.md#how-it-stays-up-to-date) shows the whole loop. The three below show how a
+signal or a quote is checked, what each one does to a prediction, and how the rules get better. Blue is an AI, and yellow is a person. AI 1, AI 2
 and AI 3 are roles. Ideally they are different models from different companies. For checks, the scripts insist on it.
 
 ## Who sees a change
@@ -26,11 +26,11 @@ whole proposal strict. `src/lane.ts` does exactly this.
 Moving down is quick and moving up is slow, because being too careful for a few days costs
 little. The aim is never to move predictions up. It is to put each one where the evidence puts it.
 
-## Who checks a signal
+## Who checks a signal or a quote
 
 ```mermaid
 flowchart TD
-  found["AI 1 finds a fact<br/>and opens the page"]
+  found["AI 1 finds a signal<br/>or a quote, and<br/>opens the page"]
   second["AI 2 opens it too,<br/>says what it shows,<br/>then reads our summary"]
   agree{"Is our summary<br/>fair to the page?"}
   third["AI 3 decides"]
@@ -114,31 +114,37 @@ change to a prediction or a trend.
 
 ```mermaid
 flowchart TD
-  quotes["AI 1 collects quotes:<br/>what others predict"]
-  news["AI 1 collects facts<br/>and odd news"]
-  loose["Checked quotes and signals<br/>that fit nowhere"]
-  new["AI 1 proposes a new prediction,<br/>from one quote<br/>that predicts it"]
-  test["Searches for and against it<br/>move its level"]
-  tidy["Once a month, AI 1 proposes<br/>one better prediction<br/>and one better trend"]
-  over["When its year is over,<br/>AI 1 finds out<br/>what happened"]
+  quote["<b>Quote</b><br/>someone says<br/>what will happen"]
+  signal["<b>Signal</b><br/>something happened<br/>or was measured"]
+  known{"Do we have this<br/>prediction?"}
+  propose["AI 1 proposes<br/>a new prediction"]
   editor["The human editor<br/>decides"]
+  prediction["<b>Prediction</b><br/>with everyone<br/>who predicts it"]
+  level["A script counts the signals<br/>and works out the level"]
+  trend["<b>Trend</b><br/>AI 1 reads it again<br/>when a prediction moved"]
+  over["When its year is over,<br/>AI 1 finds out<br/>what happened"]
 
-  quotes --> loose
-  news --> loose
-  loose --> new
-  new --> editor
-  editor -->|"yes"| test
-  test --> tidy
-  test --> over
-  tidy -.-> editor
-  over -.-> editor
+  quote --> known
+  known -->|"yes"| prediction
+  known -->|"no"| propose --> editor
+  editor -->|"yes"| prediction
+  signal -->|"for or against it"| level
+  prediction --> level
+  level -->|"up to plausible<br/>or likely"| editor
+  level --> trend
+  trend -->|"new words"| editor
+  prediction --> over
 
+  classDef said fill:#ede9fe,stroke:#7c3aed,color:#111827
+  classDef fact fill:#dcfce7,stroke:#15803d,color:#111827
   classDef ai fill:#dbeafe,stroke:#2563eb,color:#111827
   classDef person fill:#fde68a,stroke:#b45309,color:#111827
   classDef place fill:#e5e7eb,stroke:#6b7280,color:#111827
-  class quotes,news,new,test,tidy,over ai
+  class quote said
+  class signal fact
+  class propose,trend,over ai
   class editor person
-  class loose place
+  class known,level,prediction place
 ```
 
 - **One source is enough for a new prediction.** Once a week, one AI collects what others predict, as quotes. A checked quote

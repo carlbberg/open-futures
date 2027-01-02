@@ -1,0 +1,497 @@
+{
+  "ai-clinics-for-rural-areas": {
+    "title": {
+      "en": "AI and robots do first exams in rural clinics",
+      "pt-BR": "IA e robôs fazem o primeiro exame no interior"
+    },
+    "summary": {
+      "en": "Rural towns struggle to find doctors, so a machine could do the first exam. In a test in China, a robot did ultrasound exams on an island. The doctor was far away. The pictures were about as good as those of a doctor in the room. But a doctor still controlled the robot, so it did not work alone.",
+      "pt-BR": "No interior, é difícil achar médicos, então uma máquina poderia fazer o primeiro exame. Em um teste na China, um robô fez ultrassom em uma ilha, com o médico longe dali. As imagens tiveram mais ou menos a mesma qualidade das de um médico na sala. Mas um médico ainda controlava o robô, que não trabalhou sozinho."
+    },
+    "signals": ["sig-20230118-usr5"]
+  },
+  "ai-ends-health-worker-shortage": {
+    "title": {
+      "en": "AI ends the shortage of health workers",
+      "pt-BR": "A IA resolve a falta de gente na saúde"
+    },
+    "summary": {
+      "en": "AI could give advice and do routine work, so that fewer people wait for care. Bill Gates expects this to end the shortage of doctors. The world was short of 5.8 million nurses in 2023, down from 6.2 million in 2020. We have no signal yet that AI is closing it.",
+      "pt-BR": "A IA poderia dar orientações e fazer tarefas de rotina, e menos gente esperaria por atendimento. Bill Gates acha que isso vai acabar com a falta de médicos. Em 2023, faltavam 5,8 milhões de enfermeiros no mundo, menos que os 6,2 milhões de 2020. Ainda não temos um sinal de que a IA esteja mudando isso."
+    },
+    "signals": ["sig-20250418-gudh", "sig-20250512-mcjn"]
+  },
+  "ai-finds-new-antibiotics": {
+    "title": {
+      "en": "Doctors prescribe antibiotics found with AI",
+      "pt-BR": "Médicos receitam antibióticos achados com IA"
+    },
+    "summary": {
+      "en": "Some bacteria resist the antibiotics we have, so doctors need new ones. AI can help to design and sort through millions of possible compounds. In 2025, researchers in the US reported one that cleared a skin infection in mice. At that time, it had not been tested in people.",
+      "pt-BR": "Algumas bactérias resistem aos antibióticos que temos, e os médicos precisam de novos. A IA ajuda a criar e a examinar milhões de compostos possíveis. Em 2025, pesquisadores dos EUA mostraram um que curou uma infecção de pele em camundongos. Naquele momento, ele ainda não tinha sido testado em pessoas."
+    },
+    "signals": ["sig-20250814-mta9"]
+  },
+  "ai-replaces-doctors": {
+    "title": {
+      "en": "Fewer family doctors because of AI",
+      "pt-BR": "Menos médicos de família por causa da IA"
+    },
+    "summary": {
+      "en": "If AI takes over routine visits, clinics could need fewer family doctors. One article from 2022 said that new technology might make them unnecessary. We have no figure for family doctors alone. But since 2010, doctors of all kinds per person rose in 36 of 38 rich countries.",
+      "pt-BR": "Se a IA assumir as consultas de rotina, as clínicas podem precisar de menos médicos de família. Um artigo de 2022 disse que a tecnologia poderia torná-los desnecessários. Não temos um número só de médicos de família. Mas, desde 2010, o total de médicos por pessoa subiu em 36 de 38 países ricos."
+    },
+    "signals": ["sig-20220426-3qnc", "sig-20261216-cesy"]
+  },
+  "ai-teaches-people-cost-extra": {
+    "title": {
+      "en": "AI teaches, and human teachers cost extra",
+      "pt-BR": "A IA ensina, e professor humano custa mais"
+    },
+    "summary": {
+      "en": "AI would explain most lessons, and families who want a human teacher would pay for one. In the US, one in ten teenagers already does all or most schoolwork with a chatbot. But the kind of AI matters. In a trial in Turkey, students with a simple chatbot did worse in an exam without it. A version made to teach did not cause that drop.",
+      "pt-BR": "A IA explicaria a maioria das aulas, e quem quisesse um professor humano pagaria por isso. Nos EUA, um em cada dez adolescentes já faz quase toda a lição com um chatbot. Mas o tipo de IA faz diferença. Em um teste na Turquia, alunos com um chatbot simples foram pior na prova sem ele. Uma versão feita para ensinar não causou essa queda."
+    },
+    "signals": ["sig-20260224-3279", "sig-20250625-9du3"]
+  },
+  "ai-tenth-of-electricity": {
+    "title": {
+      "en": "AI uses much of the world's electricity",
+      "pt-BR": "A IA usa boa parte da eletricidade do mundo"
+    },
+    "summary": {
+      "en": "AI runs in data centres, which are buildings full of computers. One forecast says AI could use up to 30% of the world's electricity by 2050, if nothing changes. In 2025, all data centres together used about 1.5%. One estimate says that AI alone used about 0.5%.",
+      "pt-BR": "A IA funciona em data centers, que são prédios cheios de computadores. Uma previsão diz que ela pode usar até 30% da eletricidade do mundo em 2050, se nada mudar. Em 2025, todos os data centers juntos usaram cerca de 1,5%. Uma estimativa diz que só a IA usou cerca de 0,5%."
+    },
+    "signals": ["sig-20260311-5gu5", "sig-20260630-suau", "sig-20260720-f6kj"]
+  },
+  "ai-writes-all-code": {
+    "title": {
+      "en": "People plan software, and AI writes the code",
+      "pt-BR": "Pessoas planejam o software, e a IA escreve"
+    },
+    "summary": {
+      "en": "Programmers would describe what they want, and AI would write the program. Google says that AI already writes 75% of its new code, and that its engineers review it. In a 2026 survey of more than 400 companies, programmers said it was about half. These figures are what people say, and not an independent count.",
+      "pt-BR": "Os programadores diriam o que querem, e a IA escreveria o programa. O Google diz que a IA já escreve 75% do seu código novo, e que engenheiros o revisam. Em uma pesquisa de 2026 com mais de 400 empresas, programadores falaram em cerca de metade. Esses números são o que as pessoas dizem, e não uma contagem independente."
+    },
+    "signals": ["sig-20260423-ggq8", "sig-20260630-dxq2"]
+  },
+  "basic-income": {
+    "title": {
+      "en": "A monthly income for every adult",
+      "pt-BR": "Uma renda mensal para todo adulto"
+    },
+    "summary": {
+      "en": "The government would pay every adult each month, with or without a job. More than 100 projects in the US have tested regular cash with no conditions. Most were only for people on low incomes, and not for everyone. One economist says that the US can't avoid a basic income or some form of socialism.",
+      "pt-BR": "O governo pagaria todo mês a cada adulto, com ou sem emprego. Mais de 100 projetos nos EUA já testaram dar dinheiro todo mês, sem condições. A maioria era só para pessoas de baixa renda, e não para todos. Um economista diz que os EUA não vão escapar da renda básica ou de alguma forma de socialismo."
+    },
+    "signals": ["sig-20250321-xdfe", "sig-20260718-nqk8"]
+  },
+  "clothes-made-after-order": {
+    "title": {
+      "en": "Many clothes are made only after you order",
+      "pt-BR": "Muitas roupas feitas só depois do pedido"
+    },
+    "summary": {
+      "en": "Nothing would be sewn until somebody buys it, so fewer clothes could end up unsold. One forecast goes further. It says that people will design clothes with AI, and a factory will make just that one piece. We have no signal yet that this is growing.",
+      "pt-BR": "Nada seria costurado antes de alguém comprar, e menos roupa poderia sobrar nas lojas. Uma previsão vai além. Ela diz que as pessoas vão criar roupas com IA, e a fábrica vai fazer só aquela peça. Ainda não temos um sinal de que isso esteja crescendo."
+    },
+    "signals": ["sig-20261216-az8h"]
+  },
+  "companion-robots": {
+    "title": {
+      "en": "Health services pay for robot companions",
+      "pt-BR": "Saúde pública paga por robôs de companhia"
+    },
+    "summary": {
+      "en": "A small talking robot could chat with older people and remind them of daily tasks. In the US, Washington State already pays for one in some homes, at 99 dollars a month. It pays for reminders, and not for company. In a review of eight trials, older people who used AI companions had fewer signs of depression. It found no clear effect on loneliness.",
+      "pt-BR": "Um pequeno robô falante poderia conversar com idosos e lembrar as tarefas do dia. Nos EUA, o estado de Washington já paga por um em algumas casas, a 99 dólares por mês. O pagamento é por lembretes, e não por companhia. Em uma revisão de oito testes, idosos que usaram companhias com IA tiveram menos sinais de depressão. Ela não achou um efeito claro na solidão."
+    },
+    "signals": ["sig-20261101-wdsh", "sig-20260507-r5py"]
+  },
+  "daily-orders-from-ai": {
+    "title": {
+      "en": "AI tells workers what to do each day",
+      "pt-BR": "A IA diz o que cada um faz no trabalho"
+    },
+    "summary": {
+      "en": "A program, and not a boss, would decide who does which task and when. Part of this is already here. In the European Union, software sets the working hours of 24% of workers. That software isn't always AI. A company that sells such software expects it to make most of a boss's routine decisions by 2030.",
+      "pt-BR": "Um programa, e não um chefe, decidiria quem faz cada tarefa e quando. Uma parte disso já existe. Na União Europeia, um software define o horário de 24% dos trabalhadores. Esse software nem sempre é IA. Uma empresa que vende esse software prevê que ele tomará a maioria das decisões de rotina até 2030."
+    },
+    "signals": ["sig-20251021-szd3", "sig-20261013-u9gb"]
+  },
+  "data-centre-limits": {
+    "title": {
+      "en": "Governments limit power for data centres",
+      "pt-BR": "Governos limitam a energia dos data centers"
+    },
+    "summary": {
+      "en": "Data centres are buildings full of computers that run websites and AI. They need so much power that some governments step in. Ireland stopped most new connections around Dublin in 2021, and Norway has paused new ones too. The UK goes the other way, and makes them easier to build.",
+      "pt-BR": "Data centers são prédios cheios de computadores que fazem funcionar os sites e a IA. Eles gastam tanta energia que alguns governos reagem. A Irlanda barrou a maioria das novas ligações perto de Dublin em 2021. A Noruega também suspendeu novas ligações por enquanto. O Reino Unido vai para o outro lado, e facilita a construção."
+    },
+    "signals": ["sig-20260713-97p3", "sig-20261110-k5su", "sig-20260721-9p5n"]
+  },
+  "data-centres-double": {
+    "title": {
+      "en": "Data centres use much more electricity",
+      "pt-BR": "Data centers usam muito mais eletricidade"
+    },
+    "summary": {
+      "en": "Data centres are buildings full of computers that run websites and AI. Their share of the world's electricity grew from 1.0% in 2020 to 1.5% in 2025. In Ireland, it is already 23%. One forecast says that by 2030 they will use more than twice as much as today.",
+      "pt-BR": "Data centers são prédios cheios de computadores que fazem funcionar os sites e a IA. A parte deles na eletricidade do mundo subiu de 1,0% em 2020 para 1,5% em 2025. Na Irlanda, já são 23%. Uma previsão diz que, em 2030, eles vão usar mais que o dobro de hoje."
+    },
+    "signals": ["sig-20260630-suau", "sig-20260707-h7tz", "sig-20260824-dc45"]
+  },
+  "data-centres-raise-bills": {
+    "title": {
+      "en": "Data centres raise US electricity bills",
+      "pt-BR": "Data centers encarecem a conta de luz nos EUA"
+    },
+    "summary": {
+      "en": "When data centres need more power, others on the same grid may pay more. On the largest US grid, companies that buy in bulk paid 76% more than a year before. The grid's monitor says that data centres are a main cause. A study paid for by these companies found no proof that homes have paid for them so far. It says that studies of the future see risks.",
+      "pt-BR": "Quando os data centers precisam de mais energia, os outros na mesma rede podem pagar mais. Na maior rede dos EUA, quem compra no atacado pagou 76% a mais que um ano antes. O fiscal da rede diz que os data centers são uma causa principal. Um estudo pago por empresas do setor não achou prova de que as casas já paguem por eles. Ele diz que estudos sobre o futuro veem riscos."
+    },
+    "signals": ["sig-20260515-4v8y", "sig-20260501-xpsq"]
+  },
+  "doctors-prescribe-company": {
+    "title": {
+      "en": "Doctors prescribe walks, clubs and visits",
+      "pt-BR": "Médicos receitam caminhadas, clubes e visitas"
+    },
+    "summary": {
+      "en": "Some patients may need company or exercise as much as a pill. In England, doctors can send them to a worker who finds a club, a walk or practical help. The health service pays 3,390 of these workers. It doesn't reach everyone equally, because poorer areas got fewer offers.",
+      "pt-BR": "Alguns pacientes podem precisar de companhia ou exercício tanto quanto de um remédio. Na Inglaterra, o médico de família pode indicar alguém que acha um clube, uma caminhada ou ajuda prática. O sistema de saúde paga 3.390 desses profissionais. Nem todos têm a mesma chance, porque as áreas mais pobres receberam menos ofertas."
+    },
+    "signals": ["sig-20260608-h8eu"]
+  },
+  "every-adult-owns-a-share": {
+    "title": {
+      "en": "Everyone owns part of a public AI fund",
+      "pt-BR": "Todos são donos de um fundo público de IA"
+    },
+    "summary": {
+      "en": "A public fund would invest in AI companies, and every adult would own a part of it. If AI makes a lot of money, everyone would get some. Mongolia does something like this with mining. In 2025, its citizens had about 49 dollars each in a national fund. They can't use the money until 2030.",
+      "pt-BR": "Um fundo público investiria em empresas de IA, e cada adulto seria dono de uma parte. Se a IA der muito dinheiro, todos receberiam um pouco. A Mongólia faz algo parecido com a mineração. Em 2025, cada cidadão tinha cerca de 49 dólares em um fundo nacional. Só vai poder usar o dinheiro a partir de 2030."
+    },
+    "signals": ["sig-20260701-zuk4", "sig-20250828-umeu"]
+  },
+  "experts-run-short": {
+    "title": {
+      "en": "Companies run short of experienced experts",
+      "pt-BR": "Faltam especialistas experientes nas empresas"
+    },
+    "summary": {
+      "en": "Every expert starts as a beginner. If companies stop hiring beginners now, they may have too few experts later. In a 2026 survey of 415 chief executives, 43% said they were cutting junior jobs. A year before, it was 17%. But the companies that earn the most from AI hired more juniors than the others.",
+      "pt-BR": "Todo especialista começa como iniciante. Se as empresas param de contratar iniciantes agora, podem faltar especialistas depois. Em uma pesquisa de 2026 com 415 presidentes de empresas, 43% disseram que cortam vagas júnior. Um ano antes, eram 17%. Mas as empresas que mais ganham com IA contrataram mais juniores que as outras."
+    },
+    "signals": ["sig-20260604-564w"]
+  },
+  "few-relatives-to-care": {
+    "title": {
+      "en": "Fewer relatives to care for older Europeans",
+      "pt-BR": "Menos parentes para cuidar dos idosos europeus"
+    },
+    "summary": {
+      "en": "Many older people count on family for help, and there may be fewer relatives to share it. Look at the European Union. In 2001, there were 7.2 people aged 45 to 64 for each person of 80 or over. In 2025, there were 4.5. One forecast says that by 2050 there will be only two. These figures count everyone of that age, and not only relatives.",
+      "pt-BR": "Muitos idosos contam com a ajuda da família, e pode haver menos parentes para dividir esse cuidado. Veja a União Europeia. Em 2001, havia 7,2 pessoas de 45 a 64 anos para cada pessoa de 80 ou mais. Em 2025, havia 4,5. Uma previsão diz que, em 2050, serão só duas. Esses números contam todos dessa idade, e não só parentes."
+    },
+    "signals": ["sig-20261210-g3tu", "sig-20211222-9psp"]
+  },
+  "fewer-first-jobs": {
+    "title": {
+      "en": "Fewer office jobs for beginners",
+      "pt-BR": "Menos vagas de escritório para iniciantes"
+    },
+    "summary": {
+      "en": "AI can do some of the simple tasks that beginners learn from. A US study looked at people aged 22 to 25 in the jobs most exposed to AI. Their employment is about 19% below where it would be if it had kept up with other jobs. The study doesn't prove that AI is the cause. In Norway, young workers mostly kept up, but that result is not exact.",
+      "pt-BR": "A IA consegue fazer algumas das tarefas simples com que os iniciantes aprendem. Um estudo dos EUA olhou para pessoas de 22 a 25 anos nos empregos mais expostos à IA. O emprego delas está cerca de 19% abaixo do que estaria se tivesse acompanhado os outros. O estudo não prova que a culpa é da IA. Na Noruega, os jovens quase sempre acompanharam os demais, mas o resultado não é exato."
+    },
+    "signals": ["sig-20260812-k4tx", "sig-20260601-vk8a"]
+  },
+  "fewer-jobs-overall": {
+    "title": {
+      "en": "Fewer adults have a job because of AI",
+      "pt-BR": "Menos adultos têm emprego por causa da IA"
+    },
+    "summary": {
+      "en": "AI could take over so much paid work that fewer people are needed. Many expect this: 64% of US adults think AI will lead to fewer jobs within 20 years. AI experts are less sure, at 39%. Europe shows no sign of it yet. In 2025, 76.1% of European Union adults aged 20 to 64 had a job. In 2012, it was 66.9%.",
+      "pt-BR": "A IA poderia assumir tanto trabalho pago que menos gente seria necessária. Muitos esperam isso: 64% dos adultos dos EUA acham que a IA vai reduzir empregos em 20 anos. Entre especialistas em IA, são 39%. Na Europa, isso ainda não aparece. Em 2025, 76,1% dos adultos de 20 a 64 anos na União Europeia tinham emprego. Em 2012, eram 66,9%."
+    },
+    "signals": ["sig-20250403-h3fy", "sig-20261210-dsxh"]
+  },
+  "four-day-week": {
+    "title": {
+      "en": "A four-day week with full pay",
+      "pt-BR": "Semana de quatro dias com salário integral"
+    },
+    "summary": {
+      "en": "People would work four days and earn the same as for five. In a British trial in 2022, 61 organisations tried a four-day week. A year later, at least 54 still had it. That is only one country. In the US, four-day work tripled from 1973 to 2018, but often with less pay.",
+      "pt-BR": "As pessoas trabalhariam quatro dias e ganhariam o mesmo que por cinco. Em um teste britânico em 2022, 61 organizações tentaram a semana de quatro dias. Um ano depois, pelo menos 54 continuavam com ela. Mas é um país só. Nos EUA, o trabalho de quatro dias triplicou de 1973 a 2018, mas muitas vezes com salário menor."
+    },
+    "signals": ["sig-20240221-evdh", "sig-20220601-e2z6"]
+  },
+  "group-matters-more-than-job": {
+    "title": {
+      "en": "Hobbies define people more than jobs do",
+      "pt-BR": "Hobbies definem as pessoas mais que o emprego"
+    },
+    "summary": {
+      "en": "Today, people often introduce themselves by their job. In this future, a choir, a team or a fan group would say more about who they are. One writer expects this, because hobbies are things that we choose to do. We have no signal of it yet.",
+      "pt-BR": "Hoje, muita gente se apresenta pela profissão. Neste futuro, um coral, um time ou um grupo de fãs diria mais sobre quem a pessoa é. Um autor espera isso, porque hobbies são coisas que a gente escolhe fazer. Ainda não temos um sinal disso."
+    },
+    "signals": ["sig-20260814-fxq8"]
+  },
+  "home-electricity-limits": {
+    "title": {
+      "en": "Limits on home electricity at busy hours",
+      "pt-BR": "Limite de luz em casa nos horários de pico"
+    },
+    "summary": {
+      "en": "When many homes use power at the same time, the local grid can get overloaded. In Germany, grid companies can already control the heat pumps and car chargers of homes at those times. In return, these homes pay less for the grid. Other rich countries could do the same.",
+      "pt-BR": "Quando muitas casas usam energia ao mesmo tempo, a rede local pode ficar sobrecarregada. Na Alemanha, a rede já pode controlar bombas de calor e carregadores de carro das casas nessas horas. Em troca, essas casas pagam menos pela rede. Outros países ricos poderiam fazer o mesmo."
+    },
+    "signals": ["sig-20260528-xmn7"]
+  },
+  "human-shaped-robots-at-work": {
+    "title": {
+      "en": "Human-shaped robots work in factories",
+      "pt-BR": "Robôs com forma humana trabalham em fábricas"
+    },
+    "summary": {
+      "en": "Robots with arms and legs could do jobs that were designed for people. The head of Microsoft AI expects more than 100,000 to be shipped in 2027, mostly from China. His company sells AI, so he has a stake in this. We have no signal yet that many are at work.",
+      "pt-BR": "Robôs com braços e pernas poderiam fazer trabalhos pensados para pessoas. O chefe da Microsoft AI espera a entrega de mais de 100.000 em 2027, a maioria da China. A empresa dele vende IA, então ele tem interesse nisso. Ainda não temos um sinal de que muitos já estejam trabalhando."
+    },
+    "signals": ["sig-20261229-vd3a"]
+  },
+  "made-by-people-label": {
+    "title": {
+      "en": "A legal label for things made by people",
+      "pt-BR": "Um selo legal para o que é feito por gente"
+    },
+    "summary": {
+      "en": "When AI can make texts, pictures and music, buyers may want to know what a person made. At least eight groups are already making a label for that. Some labels can be downloaded with no check at all, and experts say that shoppers get confused. A law could decide who may use one, as it does for organic food.",
+      "pt-BR": "Se a IA faz textos, imagens e músicas, quem compra pode querer saber o que uma pessoa fez. Pelo menos oito grupos já estão criando um selo para isso. Alguns podem ser baixados sem nenhuma checagem, e especialistas dizem que isso confunde. Uma lei poderia decidir quem pode usar o selo, como nos orgânicos."
+    },
+    "signals": ["sig-20260316-q7ma"]
+  },
+  "many-more-older-people": {
+    "title": {
+      "en": "Many more older people in the world",
+      "pt-BR": "Muito mais idosos no mundo"
+    },
+    "summary": {
+      "en": "In 2020, 733 million people in the world were aged 65 or over. In 2025, there were 855 million. One forecast says that by 2050 there will be twice as many as in 2021. More people could then need pensions, doctors and help at home.",
+      "pt-BR": "Em 2020, o mundo tinha 733 milhões de pessoas com 65 anos ou mais. Em 2025, eram 855 milhões. Uma previsão diz que, em 2050, serão o dobro de 2021. Mais gente poderia precisar de aposentadoria, médicos e ajuda em casa."
+    },
+    "signals": ["sig-20261216-afua", "sig-20250711-x3ee"]
+  },
+  "medicine-made-for-one-person": {
+    "title": {
+      "en": "Public health pays for one person's medicine",
+      "pt-BR": "Saúde pública paga remédio para uma só pessoa"
+    },
+    "summary": {
+      "en": "Some illnesses come from one person's genes, so a medicine could be made just for them. In 2025, a baby in Philadelphia was the first to get a gene therapy made only for him. One forecast says that by 2038, public and private payers will cover this for some groups.",
+      "pt-BR": "Algumas doenças vêm dos genes de uma só pessoa. O remédio poderia ser feito só para ela. Em 2025, um bebê na Filadélfia foi o primeiro a receber uma terapia genética feita só para ele. Uma previsão diz que, em 2038, governos e planos de saúde vão pagar por isso para alguns grupos."
+    },
+    "signals": ["sig-20260224-kjc7", "sig-20261001-9fcq"]
+  },
+  "nine-in-ten-online": {
+    "title": {
+      "en": "Almost everyone in the world is online",
+      "pt-BR": "Quase todo mundo está na internet"
+    },
+    "summary": {
+      "en": "In 2025, about 74% of the world's people used the internet. In rich countries it was 94%. In the poorest countries it was only 29%, but that was up from 18% five years before. A forecast from 2019 says that 90% of people aged six or over will be online by 2030.",
+      "pt-BR": "Em 2025, cerca de 74% das pessoas do mundo usavam a internet. Nos países ricos, eram 94%. Nos mais pobres, eram só 29%, mas cinco anos antes eram 18%. Uma previsão de 2019 diz que 90% das pessoas a partir de seis anos estarão conectadas em 2030."
+    },
+    "signals": ["sig-20251015-xtu3", "sig-20261216-u9ux", "sig-20190718-wa9y"]
+  },
+  "no-social-media-under-15": {
+    "title": {
+      "en": "More countries ban social media for children",
+      "pt-BR": "Mais países proíbem redes sociais a menores"
+    },
+    "summary": {
+      "en": "Australia has banned social media for under-16s since December 2025. The UK plans to start a similar ban in spring 2027. A ban doesn't mean that children stop using it. In March 2026, about seven in ten under-16s in Australia still had an active account.",
+      "pt-BR": "A Austrália proíbe redes sociais para menores de 16 anos desde dezembro de 2025. O Reino Unido planeja começar uma proibição parecida na primavera europeia de 2027. Proibir não quer dizer que as crianças parem de usar. Em março de 2026, cerca de sete em cada dez menores de 16 australianos ainda tinham conta ativa."
+    },
+    "signals": ["sig-20260619-y8wh", "sig-20260616-3ygk"]
+  },
+  "pension-age-70": {
+    "title": {
+      "en": "Pension age rises to seventy or more",
+      "pt-BR": "Aposentadoria só aos setenta anos ou mais"
+    },
+    "summary": {
+      "en": "People live longer, so some countries plan to have them work longer too. Denmark is on course for a pension age of 70 in 2040. It was 67 in 2022, and parliament still has to agree to each step. One forecast says that five other European countries will reach 70 or 71 by the late 2060s.",
+      "pt-BR": "As pessoas vivem mais, e alguns países planejam que elas também trabalhem por mais tempo. A Dinamarca caminha para uma idade de aposentadoria de 70 anos em 2040. Em 2022 era 67, e o parlamento ainda precisa aprovar cada passo. Uma previsão aponta 70 ou 71 em outros cinco países europeus no fim da década de 2060."
+    },
+    "signals": ["sig-20240524-86wx", "sig-20260731-mnw4"]
+  },
+  "people-still-do-the-caring": {
+    "title": {
+      "en": "People still give most care to older people",
+      "pt-BR": "Pessoas ainda cuidam mais dos idosos que robôs"
+    },
+    "summary": {
+      "en": "Robots could help with some tasks, but people would still give most of the care. Researchers expect robots to work beside carers, and not to replace them. In Japan, about one in four care providers in a study had any care robot. Only about half of them answered, so the real figure may differ.",
+      "pt-BR": "Robôs poderiam ajudar em algumas tarefas, mas as pessoas ainda fariam a maior parte do cuidado. Pesquisadores esperam que eles trabalhem ao lado dos cuidadores, sem substituí-los. No Japão, cerca de um em cada quatro serviços de cuidado em um estudo tinha algum robô. Só cerca de metade respondeu, então o número real pode ser outro."
+    },
+    "signals": ["sig-20250711-zpyv", "sig-20260218-8zh5"]
+  },
+  "same-doctor-costs-extra": {
+    "title": {
+      "en": "Paying extra to keep the same doctor",
+      "pt-BR": "Pagar a mais para ter sempre o mesmo médico"
+    },
+    "summary": {
+      "en": "Some clinics ask patients for a yearly fee, and give them easier access to a doctor in return. In the US, the number of these clinics grew by 83% from 2018 to 2023. If this spreads, people with money could keep a doctor who knows them. Others might get a chatbot first.",
+      "pt-BR": "Algumas clínicas cobram uma taxa anual e, em troca, dão acesso mais fácil a um médico. Nos EUA, o número dessas clínicas cresceu 83% de 2018 a 2023. Se isso se espalhar, quem tem dinheiro poderia manter um médico que o conhece. Os outros talvez fossem atendidos primeiro por um chatbot."
+    },
+    "signals": ["sig-20251201-ec4y"]
+  },
+  "school-bans-on-ai-devices": {
+    "title": {
+      "en": "More countries ban AI glasses at school",
+      "pt-BR": "Mais países proíbem óculos de IA na escola"
+    },
+    "summary": {
+      "en": "AI glasses could help students to cheat or to film others, and a teacher may not notice. In the US, Utah has banned smart glasses during school hours since July 2026. Local school boards there can allow exceptions. In Australia, New South Wales bans them in public schools from 2027. So far, these are states and not whole countries.",
+      "pt-BR": "Óculos com IA poderiam ajudar alunos a colar ou a filmar os outros, sem o professor notar. Nos EUA, Utah proíbe óculos inteligentes no horário das aulas desde julho de 2026. Lá, os conselhos escolares locais podem abrir exceções. Na Austrália, Nova Gales do Sul os proíbe nas escolas públicas a partir de 2027. Por enquanto são estados, e não países inteiros."
+    },
+    "signals": ["sig-20260914-utg4", "sig-20261209-nsw7"]
+  },
+  "shorter-week": {
+    "title": {
+      "en": "Full-time workers work fewer hours",
+      "pt-BR": "Menos horas no trabalho em tempo integral"
+    },
+    "summary": {
+      "en": "Full-time work could come to mean fewer days, or fewer hours a day. In Iceland, most workers won shorter hours or the right to them. Many went from 40 hours a week to 35 or 36. In 2026, Brazil's Senate voted to cut the longest legal week from 44 to 40 hours. Pay stays the same.",
+      "pt-BR": "Trabalhar em tempo integral poderia passar a ser menos dias, ou menos horas por dia. Na Islândia, a maioria conquistou jornadas menores ou o direito a elas. Muitos passaram de 40 horas por semana para 35 ou 36. Em 2026, o Senado brasileiro aprovou reduzir a jornada máxima de 44 para 40 horas. O salário continua igual."
+    },
+    "signals": ["sig-20210601-z74d", "sig-20261014-d7rh"]
+  },
+  "skills-lost-to-ai": {
+    "title": {
+      "en": "Workers lose skills when they rely on AI",
+      "pt-BR": "Quem depende da IA perde habilidades"
+    },
+    "summary": {
+      "en": "If AI does the hard part, people may get less practice. In Poland, doctors used AI in bowel exams. Later, without it, they found fewer growths than before. Something else may explain part of that. A similar study in Norway found no loss, but it was small.",
+      "pt-BR": "Se a IA faz a parte difícil, as pessoas podem praticar menos. Na Polônia, médicos usaram IA em exames do intestino. Depois, sem ela, acharam menos lesões do que antes. Outra coisa pode explicar parte disso. Um estudo parecido na Noruega não achou perda, mas era pequeno."
+    },
+    "signals": ["sig-20250812-k7pd", "sig-20260603-n4vc"]
+  },
+  "small-hospitals-close": {
+    "title": {
+      "en": "Many small hospitals close in Europe",
+      "pt-BR": "Muitos hospitais pequenos fecham na Europa"
+    },
+    "summary": {
+      "en": "Care could move to fewer and larger hospitals, so some people would have to travel further. One forecast about Germany says that most small hospitals there will be gone by 2042. In 2024, the European Union had 13% fewer hospital beds per person than in 2009. That counts beds, and not hospitals that closed.",
+      "pt-BR": "O atendimento poderia ir para menos hospitais, e maiores, e algumas pessoas teriam que viajar mais. Uma previsão sobre a Alemanha diz que a maioria dos hospitais pequenos de lá vai sumir até 2042. Em 2024, a União Europeia tinha 13% menos leitos por pessoa do que em 2009. Isso conta leitos, e não hospitais fechados."
+    },
+    "signals": ["sig-20241118-j99v", "sig-20260713-f9eb"]
+  },
+  "small-social-networks": {
+    "title": {
+      "en": "More time in small groups than on big networks",
+      "pt-BR": "Mais tempo em grupos que nas grandes redes"
+    },
+    "summary": {
+      "en": "People would share more with a few friends, and spend less time among strangers online. One forecast expects new apps made for the handful of people who matter most to you. The same source expects the largest networks to stay, for entertainment. We have no signal of this yet.",
+      "pt-BR": "As pessoas compartilhariam mais com poucos amigos, e passariam menos tempo entre estranhos na internet. Uma previsão espera novos aplicativos feitos para as poucas pessoas que mais importam para você. A mesma fonte espera que as maiores redes continuem, para entretenimento. Ainda não temos um sinal disso."
+    },
+    "signals": ["sig-20261216-az9j"]
+  },
+  "start-own-company-first": {
+    "title": {
+      "en": "More young people work for themselves",
+      "pt-BR": "Mais jovens trabalham por conta própria"
+    },
+    "summary": {
+      "en": "Instead of looking for a first job, young people would sell their work or start a small company. One forecast says that most young Africans will have to create their own work. In the European Union, this isn't happening yet. In 2025, only 3.8% of workers aged 15 to 24 worked for themselves. In 2010, it was 4.0%.",
+      "pt-BR": "Em vez de procurar o primeiro emprego, jovens venderiam o próprio trabalho ou abririam uma pequena empresa. Uma previsão diz que a maioria dos jovens africanos terá que criar o próprio trabalho. Na União Europeia, isso ainda não acontece. Só 3,8% dos trabalhadores de 15 a 24 anos eram autônomos em 2025, e em 2010 eram 4,0%."
+    },
+    "signals": ["sig-20190101-hz7c", "sig-20261210-6tes"]
+  },
+  "tax-on-ai-work": {
+    "title": {
+      "en": "Governments tax work done by AI and robots",
+      "pt-BR": "Governos cobram imposto de IA e robôs"
+    },
+    "summary": {
+      "en": "Governments get a lot of their money from taxes on people's pay. If AI and robots do more of the work, that money could shrink. So machines might be taxed too. The head of Microsoft AI says that the US should tax the use of AI. We have no signal yet of a government that does it.",
+      "pt-BR": "Os governos tiram boa parte do dinheiro dos impostos sobre salários. Se a IA e os robôs fizerem mais do trabalho, esse dinheiro poderia encolher. Então as máquinas talvez pagassem também. O chefe da Microsoft AI diz que os EUA deveriam taxar o uso de IA. Ainda não temos um sinal de um governo que faça isso."
+    },
+    "signals": ["sig-20261229-7wr3"]
+  },
+  "teachers-stay-with-ai": {
+    "title": {
+      "en": "Schools use AI and keep their teachers",
+      "pt-BR": "Escolas usam IA e mantêm os professores"
+    },
+    "summary": {
+      "en": "AI could explain lessons, while teachers stay in the classroom. One study asked people who work with schools and AI. They didn't expect many teachers to lose their jobs within ten years. So far, pupils don't have fewer teachers either. In 2025, the world had 23.0 pupils for each primary teacher. In 2005, it had 25.2. Most of those years came before AI in schools.",
+      "pt-BR": "A IA poderia explicar a matéria, e os professores continuariam na sala. Um estudo ouviu pessoas que trabalham com escolas e IA. Elas não esperavam que muitos professores perdessem o emprego em dez anos. Por enquanto, não há menos professores por aluno. Em 2025 havia 23,0 alunos por professor do ensino primário no mundo, e em 2005 eram 25,2. A maior parte desse período foi antes da IA nas escolas."
+    },
+    "signals": ["sig-20260930-webe", "sig-20261216-gacq"]
+  },
+  "tests-in-person-for-diplomas": {
+    "title": {
+      "en": "Universities return to exams in person",
+      "pt-BR": "Universidades voltam às provas presenciais"
+    },
+    "summary": {
+      "en": "When students write at home, a teacher can't be sure that AI didn't do the work. The University of Sydney will test every student in person from 2027, and gives AI as the reason. England's regulator suggests exams in person, but doesn't demand them. In 2024, 78% of the UK universities asked still relied on online exams from home.",
+      "pt-BR": "Quando o aluno escreve em casa, o professor não tem certeza de que não foi a IA. A Universidade de Sydney vai avaliar todos os alunos presencialmente a partir de 2027, por causa da IA. O órgão que fiscaliza as universidades inglesas sugere provas presenciais, mas não obriga. Em 2024, 78% das universidades britânicas consultadas ainda usavam provas on-line feitas em casa."
+    },
+    "signals": ["sig-20261125-5hjj", "sig-20261111-xa87", "sig-20260818-v7kx"]
+  },
+  "visits-without-doctor": {
+    "title": {
+      "en": "People ask AI before they see a doctor",
+      "pt-BR": "As pessoas consultam a IA antes do médico"
+    },
+    "summary": {
+      "en": "You would describe a cough or a fever to an AI first. You would see a doctor only if needed. Part of this has begun. In a US survey in early 2026, 32% had asked a chatbot for health advice within a year. Most of those who asked about physical health still spoke to a professional later.",
+      "pt-BR": "Você contaria da tosse ou da febre a uma IA, e só iria ao médico se precisasse. Uma parte disso já começou. Em uma pesquisa de 2026 nos EUA, 32% tinham perguntado sobre saúde a um chatbot no último ano. A maioria dos que perguntaram sobre saúde física ainda falou com um profissional depois."
+    },
+    "signals": ["sig-20261215-6kk6"]
+  },
+  "wages-smaller-share": {
+    "title": {
+      "en": "Workers get a smaller share of income",
+      "pt-BR": "Trabalhadores ficam com menos da renda total"
+    },
+    "summary": {
+      "en": "The money that an economy earns goes partly to workers, as pay, and partly to owners. In the world, the workers' part fell from 53.0% in 2014 to 52.4% in 2024. Pay per hour still rose, but by less than what workers produced per hour. The ILO, a United Nations agency, says AI could lower it further if governments do nothing.",
+      "pt-BR": "O dinheiro que a economia ganha vai em parte para os trabalhadores, e em parte para os donos. No mundo, a parte dos trabalhadores caiu de 53,0% em 2014 para 52,4% em 2024. O pagamento por hora ainda subiu, mas menos do que a produção por hora. A OIT, uma agência da ONU, diz que a IA poderia reduzi-la mais, se os governos não agirem."
+    },
+    "signals": ["sig-20250528-p767", "sig-20240904-pcgd", "sig-20240901-hmas"]
+  },
+  "work-shared-by-law": {
+    "title": {
+      "en": "Shorter hours by law, to share out jobs",
+      "pt-BR": "Menos horas por lei, para dividir os empregos"
+    },
+    "summary": {
+      "en": "If everyone works a little less, companies may need more people. In 2020, governments paid companies to cut hours and not jobs, and this supported about 50 million jobs. That was for a crisis, and not for good. A review of countries that cut working hours didn't find that more people got a job.",
+      "pt-BR": "Se todos trabalham um pouco menos, as empresas podem precisar de mais gente. Em 2020, governos pagaram empresas para cortar horas e não empregos. Isso apoiou cerca de 50 milhões de vagas. Foi em uma crise, e não para sempre. Uma revisão sobre países que cortaram a jornada não mostrou que mais gente conseguiu emprego."
+    },
+    "signals": ["sig-20201012-y8qa", "sig-20191202-c4ns"]
+  },
+  "work-without-needing-money": {
+    "title": {
+      "en": "Most people work even with a basic income",
+      "pt-BR": "Com renda básica, a maioria ainda trabalha"
+    },
+    "summary": {
+      "en": "If everyone had enough money to live on, most people might still want to work. Studies of lottery winners in the US and Sweden give a hint. Between 85% and 89% of them kept working, though many took time off or worked fewer hours. In a Swiss survey of workers, 2% said they would stop completely. Another 8% said they would rather stop.",
+      "pt-BR": "Se todos tivessem dinheiro para viver, a maioria talvez ainda quisesse trabalhar. Estudos com ganhadores de loteria nos EUA e na Suécia dão uma pista. Entre 85% e 89% continuaram trabalhando, mas muitos tiraram um tempo ou reduziram as horas. Em uma pesquisa com trabalhadores suíços, 2% disseram que parariam de vez. Outros 8% disseram que prefeririam parar."
+    },
+    "signals": ["sig-20260910-wnr5", "sig-20160128-t38d"]
+  }
+}

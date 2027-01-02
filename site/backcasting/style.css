@@ -1,0 +1,741 @@
+:root {
+  --guide-paper: var(--night);
+  --guide-head: 400 23px "Karla Variable", system-ui, sans-serif;
+  --guide-ink: var(--ink);
+  color-scheme: light;
+  --night: #fbf7ef;
+  --ink: #26231c;
+  --soft: #5d574a;
+  --line: #26231c55;
+  --flame: #8f4a00;
+  --red: #b3261e;
+  --gap: 44px;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--ink);
+  font:
+    400 17px/1.5 "Karla Variable",
+    system-ui,
+    sans-serif;
+}
+body.reading {
+  overflow: auto;
+}
+#road,
+#road canvas,
+#shade {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#road {
+  opacity: 0;
+  transition: opacity 1.6s ease;
+  /* One finger walks. Two fingers make the page larger. */
+  touch-action: pinch-zoom;
+}
+.ready #road {
+  opacity: 1;
+}
+.walking #road {
+  cursor: ns-resize;
+}
+#shade {
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, #fbf7efcc, #fbf7ef00 96px),
+    linear-gradient(
+      to right,
+      #fbf7eff2 0,
+      #fbf7efe0 min(29vw, 390px),
+      #fbf7ef8c min(37vw, 475px),
+      #fbf7ef00 min(47vw, 640px)
+    );
+}
+.reading #road,
+.reading #shade {
+  display: none;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 330;
+  letter-spacing: -0.022em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(34px, 3.6vw, 50px);
+}
+h2 {
+  font-size: clamp(27px, 2.4vw, 34px);
+}
+h3 {
+  font-size: 25px;
+}
+h1:focus,
+h2:focus {
+  outline: none;
+}
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--flame);
+}
+a:hover {
+  color: var(--flame);
+}
+small {
+  display: block;
+  color: var(--soft);
+  font-size: 14px;
+}
+b,
+strong {
+  font-weight: 700;
+}
+button {
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fbf7ef80;
+  color: inherit;
+  font:
+    550 16px/1.25 "Karla Variable",
+    system-ui,
+    sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--flame);
+}
+button[aria-pressed="true"] {
+  border-color: var(--flame);
+  box-shadow: inset 0 0 0 1px var(--flame);
+  color: #6d3800;
+}
+button.main {
+  border-color: #f2a81d;
+  background: #ffb93b;
+  color: var(--ink);
+  font-weight: 700;
+}
+button.main:hover {
+  background: #ffca66;
+}
+:focus-visible {
+  outline: 3px solid #1d5fbf;
+  outline-offset: 2px;
+}
+
+#top {
+  position: fixed;
+  z-index: 4;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding: 6px var(--gap);
+  font-size: 15px;
+  font-weight: 550;
+  pointer-events: none;
+}
+#top > * {
+  pointer-events: auto;
+}
+#top a {
+  padding-block: 11px;
+  text-decoration: none;
+}
+#top div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#top button {
+  padding-inline: 10px;
+  border-color: transparent;
+  background: none;
+  font-size: 15px;
+}
+#top button:hover {
+  color: var(--flame);
+}
+.draft {
+  padding: 2px 9px;
+  border: 1px dashed var(--soft);
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+#panel {
+  position: fixed;
+  z-index: 2;
+  top: 72px;
+  bottom: 92px;
+  left: calc(var(--gap) - 14px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(440px, 38vw);
+  padding: 8px 14px 20px;
+  --ways-top: 8px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #26231c55 transparent;
+}
+/* In the middle while there is room, and never cut off at the top. */
+#panel::before,
+#panel::after {
+  content: "";
+  flex: 1;
+}
+#panel > * {
+  flex: none;
+}
+.fresh > * {
+  animation: come 0.9s 0.12s both ease-out;
+}
+@keyframes come {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.lead {
+  font-size: 19px;
+  line-height: 1.4;
+}
+.futures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.futures button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+/* Solid is a prediction from the records. Broken is what we imagined. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid var(--ink);
+}
+.card.ours {
+  border-left: 2px dashed var(--flame);
+}
+.origin {
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.ours .origin {
+  color: var(--flame);
+}
+.says {
+  font-size: 20px;
+  line-height: 1.38;
+}
+.place {
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 600;
+}
+.tip {
+  font-size: 18px;
+}
+.known {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 16px;
+}
+details summary {
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.known ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.known li {
+  padding-left: 12px;
+  border-left: 2px solid #2f8f55;
+}
+.known li.quote {
+  border-left-style: dotted;
+  border-left-color: #7a4fc0;
+}
+.mark {
+  display: block;
+  color: #1f6b3e;
+  font-size: 14px;
+  font-weight: 600;
+}
+.known li.quote .mark {
+  color: #5d36a0;
+}
+.known > a,
+.state a {
+  display: inline-block;
+  padding-block: 9px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.made {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.lamp {
+  flex: none;
+  width: 16px;
+  height: 27px;
+}
+.lamp svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.post {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.glass {
+  fill: #fffdf8;
+  stroke: var(--soft);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.board {
+  fill: #fffdf8;
+  stroke: var(--soft);
+  stroke-width: 1.6;
+}
+.stripe {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 2;
+}
+.burns .glass {
+  fill: #ffb52e;
+  stroke: var(--flame);
+  filter: drop-shadow(0 0 5px #ffab1a);
+}
+.waits .glass {
+  fill: #ffe2ad;
+  stroke: var(--flame);
+  stroke-dasharray: 3 2.4;
+}
+.red.burns .glass {
+  fill: #ff5a36;
+  stroke: var(--red);
+  filter: drop-shadow(0 0 5px #ff5a36);
+}
+.red.waits .glass {
+  fill: #ffd0c6;
+  stroke: var(--red);
+}
+.state {
+  display: flex;
+  gap: 14px;
+}
+.state > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.state .lamp {
+  width: 22px;
+  height: 37px;
+}
+.state .fact {
+  padding-left: 12px;
+  border-left: 2px solid #2f8f55;
+}
+.state .fact a {
+  padding-block: 4px;
+}
+.why {
+  color: var(--ink);
+}
+.moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* The way in stays in sight on a low page. */
+body:not(.walking) #panel > .main {
+  position: sticky;
+  bottom: -20px;
+  box-shadow: 0 0 0 10px var(--night);
+}
+
+/* The next step stays in sight when the words are longer than the page. */
+/* Only a card that scrolls needs something behind its top. */
+#panel.long {
+  --ways-behind: #fbf7ef;
+}
+#panel.long .moves {
+  position: sticky;
+  order: 9;
+  bottom: -20px;
+  margin-inline: -14px;
+  padding: 10px 14px 14px;
+  background: linear-gradient(to right, #fbf7effa calc(100% - 14px), #fbf7ef00);
+}
+
+#stops {
+  position: fixed;
+  z-index: 3;
+  right: var(--gap);
+  bottom: 18px;
+  display: flex;
+  align-items: flex-end;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: #fbf7efb8;
+}
+#stops button {
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  min-height: 48px;
+  padding: 4px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  font-size: 15px;
+}
+#stops .end {
+  font-size: 23px;
+}
+#stops .today {
+  padding-inline: 10px;
+}
+#stops button:hover {
+  background: #26231c14;
+}
+#stops [aria-current] {
+  border-bottom-color: var(--flame);
+}
+#spots {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+#spots button {
+  position: absolute;
+  top: -34px;
+  left: -26px;
+  width: 52px;
+  height: 68px;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+  touch-action: pinch-zoom;
+}
+#spots span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: #fbf7efe0;
+  font-size: 15px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(
+    calc(var(--side, 0px) - 50%),
+    calc(6px - var(--up, 0px))
+  );
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+#spots button:hover span,
+#spots .here span {
+  opacity: 1;
+  transform: translate(
+    calc(var(--side, 0px) - 50%),
+    calc(0px - var(--up, 0px))
+  );
+}
+#said {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#text {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 92px var(--gap) 80px;
+}
+#text,
+#text section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+#text section {
+  margin-top: 44px;
+}
+#text .place {
+  margin-top: 14px;
+}
+#text h2 {
+  font-size: 32px;
+}
+.reading #top {
+  background: var(--night);
+}
+
+@media (max-width: 760px) and (min-height: 481px), (max-aspect-ratio: 85/100) {
+  :root {
+    --gap: 18px;
+  }
+  body {
+    font-size: 16px;
+  }
+  #shade {
+    background:
+      linear-gradient(to bottom, #fbf7efd9, #fbf7ef80 50px, #fbf7ef00 84px),
+      linear-gradient(to top, #fbf7ef 47%, #fbf7ef00 60%);
+  }
+  .rest {
+    display: none;
+  }
+  #top {
+    min-height: 52px;
+    padding-block: 2px;
+  }
+  #panel {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    gap: 14px;
+    width: auto;
+    max-height: 50%;
+    padding: 14px var(--gap) max(18px, env(safe-area-inset-bottom));
+    --ways-top: 14px;
+    background: #fbf7eff2;
+  }
+  .walking #panel {
+    height: 50%;
+    padding-bottom: 0;
+  }
+  #panel::before,
+  #panel::after {
+    display: none;
+  }
+  h1 {
+    font-size: 30px;
+  }
+  h2 {
+    font-size: 25px;
+  }
+  .lead,
+  .says {
+    font-size: 18px;
+  }
+  /* The next step stays under the thumb while the words scroll. */
+  .walking #panel .moves {
+    position: sticky;
+    order: 9;
+    bottom: 0;
+    margin: auto calc(-1 * var(--gap)) 0;
+    padding: 8px var(--gap) max(10px, env(safe-area-inset-bottom));
+    /* Not quite solid: Chrome leaves out a strip of the road behind a solid bar that sticks. */
+    background: #fbf7effa;
+  }
+  .moves {
+    flex-wrap: nowrap;
+  }
+  .moves button {
+    flex: 1 1 auto;
+    padding-inline: 12px;
+    text-align: center;
+  }
+  body:not(.walking) #panel > .main {
+    position: sticky;
+    order: 9;
+    bottom: 0;
+    margin-top: auto;
+    text-align: center;
+    box-shadow:
+      0 0 0 12px var(--night),
+      0 12px 0 12px var(--night);
+  }
+  #stops {
+    right: 0;
+    bottom: 50%;
+    left: 0;
+    padding: 0 6px;
+    border-radius: 0;
+    background: linear-gradient(to top, #fbf7efe6, #fbf7ef80 70%, #fbf7ef00);
+  }
+  /* The name is right below, and here it would cover the road. */
+  #spots span {
+    display: none;
+  }
+  #stops button {
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    padding-inline: 0;
+  }
+  #stops .today {
+    flex: 1.3;
+    padding-inline: 0;
+  }
+  body:not(.walking) #stops {
+    display: none;
+  }
+  #text h2 {
+    font-size: 27px;
+  }
+}
+/* A phone on its side: the words on the left, the road on the right, and nothing over the words. */
+@media (max-height: 480px) and (min-aspect-ratio: 85/100) {
+  :root {
+    --gap: 24px;
+  }
+  body {
+    font-size: 16px;
+  }
+  #top {
+    min-height: 48px;
+    padding-block: 2px;
+  }
+  #shade {
+    background:
+      linear-gradient(to bottom, #fbf7efcc, #fbf7ef00 64px),
+      linear-gradient(to right, #fbf7eff2 0, #fbf7efe6 41vw, #fbf7ef00 54vw);
+  }
+  #panel {
+    top: 50px;
+    bottom: 8px;
+    gap: 12px;
+    width: 42vw;
+    padding-block: 4px 12px;
+    --ways-top: 4px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+  h2 {
+    font-size: 22px;
+  }
+  .lead,
+  .says {
+    font-size: 17px;
+  }
+  #panel > .main,
+  #panel.long .moves {
+    position: sticky;
+    order: 9;
+    bottom: -12px;
+  }
+  #panel > .main {
+    text-align: center;
+    box-shadow: 0 0 0 10px #fbf7effa;
+  }
+  #panel.long .moves {
+    gap: 6px;
+    padding-block: 8px 10px;
+    background: #fbf7effa;
+  }
+  .moves button {
+    padding-inline: 8px;
+    font-size: 15px;
+  }
+  #stops {
+    right: 12px;
+    bottom: 8px;
+    left: calc(42vw + 22px);
+    justify-content: flex-end;
+  }
+  #stops button {
+    flex: 0 1 46px;
+    min-width: 0;
+    min-height: 44px;
+  }
+  #stops .today {
+    flex: 0 0 auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* The side of a card already has the line, so here the mark is only the word. */
+.whose-line {
+  margin: 0 !important;
+  opacity: 0.8;
+}
+.whose-line > i {
+  display: none;
+}
+/* What the lamp of this step does, next to a small one that does the same. */
+.says-lamp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.says-lamp .lamp {
+  flex: none;
+}
