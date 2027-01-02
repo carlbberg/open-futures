@@ -64,8 +64,9 @@ body.reading {
   opacity: 0;
   transition: opacity 1.8s;
 }
+/* The light follows the mouse, but people still look for their arrow. */
 .ready #sea {
-  cursor: none;
+  cursor: default;
 }
 .ready.past #sea {
   cursor: grab;
