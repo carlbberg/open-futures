@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261214-db83-google",
+  "signal": "sig-20261214-db83",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2027-01-02",
+  "of": "3b4d3bef8f50",
+  "shows": "Provisional OECD statistics show G20 GDP grew 1.0 percent in Q3 2026 (up from 0.8 percent in Q2) and 3.3 percent year over year, with faster growth in the US, China, Korea, and the UK but slower or negative growth in nine G20 economies including Brazil, France, and Japan.",
+  "predictions": [{ "id": "ai-investment-crash", "effect": "context" }],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}

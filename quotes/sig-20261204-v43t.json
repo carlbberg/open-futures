@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261204-v43t",
+  "status": "proposed",
+  "title": "OECD projects steady global growth above 3% through 2028, backed by AI investment",
+  "summary": "The OECD projects global GDP growth of 3.2% in 2026 and 3.3% in 2027 and 2028. It says strong AI investment lifted growth through the energy shock, though buffers are wearing thin. It also warns that disappointing AI returns and growing AI debt could trigger a wider market repricing.",
+  "url": "https://www.oecd.org/en/about/news/press-releases/2026/12/oecd-economic-outlook-growth-holds-but-buffers-are-wearing-thin.html",
+  "source": "oecd",
+  "published": "2026-12-04",
+  "opened_on": "2027-01-02",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "forecast",
+  "origin_id": "oecd-economic-outlook-2026-12",
+  "by": null,
+  "quote": "the OECD projects global growth at 3.2% in 2026 and 3.3% in both 2027 and 2028, after growth of 3.4% in 2025.",
+  "factors": ["ai", "economy"],
+  "predictions": [
+    {
+      "id": "ai-investment-crash",
+      "effect": "context",
+      "why": "The OECD expects global growth to stay above 3% through 2028, while warning of AI market repricing and debt risks."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

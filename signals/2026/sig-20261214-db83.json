@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261214-db83",
+  "status": "proposed",
+  "title": "G20 GDP growth rose to 1.0% in the third quarter of 2026",
+  "summary": "Provisional OECD estimates show G20 GDP grew 1.0% in Q3 2026, up from 0.8% in Q2. Year-on-year G20 growth reached 3.3%, with faster quarterly gains in the United States, China, Korea, and Britain. However, growth slowed or turned negative in nine G20 countries, including Brazil, France, and Japan.",
+  "url": "https://www.oecd.org/en/data/insights/statistical-releases/2026/12/g20-gdp-growth-third-quarter-2026.html",
+  "source": "oecd",
+  "published": "2026-12-14",
+  "opened_on": "2027-01-02",
+  "places": ["WORLD"],
+  "language": "en",
+  "type": "official_series",
+  "origin_id": "oecd-g20-gdp-q3-2026",
+  "data_until": "2026-09-30",
+  "quote": "GDP in the G20 area grew by 1.0% in the third quarter of 2026, up from 0.8% in the previous quarter",
+  "factors": ["economy"],
+  "predictions": [
+    {
+      "id": "ai-investment-crash",
+      "effect": "context",
+      "why": "G20 output kept growing through September 2026, before Nvidia's late-2026 stock drop, though nine G20 countries slowed or shrank."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}

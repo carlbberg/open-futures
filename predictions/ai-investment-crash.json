@@ -20,7 +20,7 @@
       "why": "Less money for AI means fewer new data centres."
     }
   ],
-  "last_checked": "2026-12-27",
+  "last_checked": "2027-01-02",
   "search_log": [
     {
       "on": "2026-12-26",
@@ -34,9 +34,18 @@
       "looked_for": "for",
       "where": "Web search, then the originals that opened",
       "found": "Nvidia lost 46% of its value in seven weeks, from October to November 2026. We found no proof that the world economy slowed down."
+    },
+    {
+      "on": "2027-01-02",
+      "looked_for": "against",
+      "where": "Web search, NVIDIA investor newsroom, OECD Economic Outlook and G20 GDP releases, IMF WEO, BIS Annual Economic Report",
+      "found": "Nvidia reported Q3 FY2027 revenue up 103% to 115.8 billion dollars through October 2026, OECD provisional data showed G20 GDP grew 1.0% in Q3 2026 (mixed across countries), and the OECD projected global growth above 3% through 2028 while warning of AI repricing and debt risks. All three were filed as context. We found no Q4 2026 global GDP data yet and no clear reversal of the late-2026 AI share sell-off."
     }
   ],
-  "not_found": ["We found no proof that the world economy slowed down."],
+  "not_found": [
+    "We found no proof that the world economy slowed down.",
+    "We found no Q4 2026 global GDP data yet, and no clear evidence that the late-2026 AI share sell-off reversed."
+  ],
   "not_counted": [],
   "added_by": "AI assistant, for Carlos Rosemberg",
   "used_ai": true,

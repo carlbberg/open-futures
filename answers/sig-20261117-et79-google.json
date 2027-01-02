@@ -1,0 +1,12 @@
+{
+  "id": "sig-20261117-et79-google",
+  "signal": "sig-20261117-et79",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2027-01-02",
+  "of": "0105b32150a7",
+  "shows": "NVIDIA reported Q3 FY2027 revenue of 115.8 billion dollars through October 25, 2026 (up 103 percent year over year), with Data Center revenue of 107.6 billion dollars and net income of 65.3 billion dollars, while also noting an independent board committee investigation and a CEO search.",
+  "predictions": [{ "id": "ai-investment-crash", "effect": "context" }],
+  "agrees": true,
+  "why": "It found the signal and opened the page."
+}

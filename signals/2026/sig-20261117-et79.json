@@ -1,0 +1,28 @@
+{
+  "id": "sig-20261117-et79",
+  "status": "proposed",
+  "title": "Nvidia's quarterly revenue doubled to 115.8 billion dollars",
+  "summary": "Nvidia reported 115.8 billion dollars in quarterly revenue through October 2026, up 103% from a year earlier. Data center revenue reached 107.6 billion dollars, and net income rose to 65.3 billion dollars. The release also noted a board committee investigation and a search for a new chief executive.",
+  "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+  "source": "nvidia",
+  "published": "2026-11-17",
+  "opened_on": "2027-01-02",
+  "places": ["US"],
+  "language": "en",
+  "type": "event",
+  "origin_id": "nvidia-q3-fy2027-earnings",
+  "data_until": "2026-10-25",
+  "quote": "third quarter ended October 25, 2026, of $115.8 billion, up 20% from the previous quarter and up 103% from a year ago.",
+  "factors": ["ai", "economy"],
+  "predictions": [
+    {
+      "id": "ai-investment-crash",
+      "effect": "context",
+      "why": "Strong hardware sales through October 2026 show ongoing demand, but this report doesn't measure share-price recovery or world growth."
+    }
+  ],
+  "added_by": "Gemini, for Carlos Rosemberg",
+  "used_ai": true,
+  "checked_by": null,
+  "checked_on": null
+}
