@@ -3,14 +3,14 @@
   "signal": "sig-20261229-7wr3",
   "ai": "Gemini",
   "company": "google",
-  "on": "2026-12-30",
-  "of": "54bf76296fd8",
-  "shows": "Mustafa Suleyman argues that most monetary gains will keep going to capital owners and that the United States must invert its taxes on labor (about 25 percent) and software (about 5 percent) via a token tax, expecting it to be contentious in 2027 and more settled by 2028.",
+  "on": "2027-01-02",
+  "of": "c32f758f48d7",
+  "shows": "In his 2027 predictions post, Mustafa Suleyman argues that US taxes on labor (about 25 percent) and software (about 5 percent) must invert via a tax on tokens, and calls removing tax on the bottom 50 percent a first step toward UBI that will be contentious in 2027 and more settled by 2028.",
   "predictions": [
     { "id": "tax-on-ai-work", "effect": "expects" },
-    { "id": "wages-smaller-share", "effect": "expects" },
-    { "id": "basic-income", "effect": "context" }
+    { "id": "basic-income", "effect": "context" },
+    { "id": "wages-smaller-share", "effect": "context" }
   ],
   "agrees": true,
-  "why": "Checked item 15 of the 29 December 2026 X post: matches the 2027-2028 timeline, US focus, capital-owner gains, and inverting labor vs software taxes via tokens; omitting the 25 percent and 5 percent figures from the summary is fine since they are in the quote, and linking tax-on-ai-work as expects while keeping wages-smaller-share and basic-income as context is fair."
+  "why": "Compared against Mustafa Suleyman's 2026-12-29 X article '15 Predictions for AI in 2027': the quote (25 percent labor tax vs 5 percent software tax), dates (2026-12-29 publication, 2027 contentious and 2028 more settled), null by-year, opinion type, and tax-on-ai-work:expects link all match the page. Left out: removing tax on the bottom 50 percent as a first step toward UBI is omitted from the summary (though noted in the basic-income context link), which changes nothing important about the token-tax story."
 }

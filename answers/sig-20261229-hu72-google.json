@@ -3,10 +3,10 @@
   "signal": "sig-20261229-hu72",
   "ai": "Gemini",
   "company": "google",
-  "on": "2026-12-30",
-  "of": "1afe68f4cb0d",
-  "shows": "In a 29 December 2026 post on X, Mustafa Suleyman predicts overwhelming pressure in 2027 to remove human AI researchers from the loop as recursive self-improvement accelerates.",
+  "on": "2027-01-02",
+  "of": "aea8809633a0",
+  "shows": "In his 2027 predictions post, Mustafa Suleyman predicts recursive self-improvement will trigger an intelligence takeoff in the next 12 months, saying swarms of AI researchers already exist and pressure to remove human AI researchers from the loop will be overwhelming, while urging regulation and a slowdown.",
   "predictions": [{ "id": "ai-does-ai-research", "effect": "expects" }],
   "agrees": true,
-  "why": "It found the signal and opened the page."
+  "why": "Compared against Mustafa Suleyman's 2026-12-29 X article '15 Predictions for AI in 2027': the quote, dates (2026-12-29 publication, 2027 timeframe), null by-year, opinion type, swarms of thousands of AI researchers, regulation/slowdown warning, and ai-does-ai-research:expects link all match the page. Left out: human researchers spending tens of millions of dollars on tokens and his separate prediction of a later pause, which change nothing important about this quote."
 }
