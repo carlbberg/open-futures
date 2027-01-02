@@ -1,0 +1,12 @@
+{
+  "id": "sig-20260616-3ygk-google",
+  "signal": "sig-20260616-3ygk",
+  "ai": "Gemini",
+  "company": "google",
+  "on": "2027-01-02",
+  "of": "d4dbb8439e17",
+  "shows": "TechRadar reports that the UK government announced restrictions banning social media for under-16s, with a Downing Street timetable targeting spring 2027 and detailed proposals still due later in 2026. The article notes that both Parliament houses already decided the government must act, Australia's ban took effect in December 2025, and the UK plans also restrict livestreaming, gaming chats with strangers, and companion AI chatbots for under-18s, while enforcement and the final app list are not yet settled.",
+  "predictions": [{ "id": "no-social-media-under-15", "effect": "context" }],
+  "agrees": false,
+  "why": "The summary matches the June 16 report on the spring 2027 timetable and pending detailed rules, though it leaves out that enforcement, the exact cut-off date, and the final app list are undecided. The link is marked supports, but this is a government plan not yet in force rather than a ban taking effect, so it should be context rather than supports."
+}
